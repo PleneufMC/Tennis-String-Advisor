@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/guide-materiel-tennis-bras`, partie de `main` @ `5751bcc` |
 | Ouvert le | 2026-12-03, par l'orchestrateur |
 | Demande d'origine | Lignes `2026-W49-1` (score 3,9, la plus haute de l'onglet « Idées »), `2026-W49-3` (3,2), `2026-W49-2` (3,3) et `2026-W45-3` (2,8) de « TSA · Idées d'articles », regroupées parce qu'elles visent toutes `guide-materiel-tennis`. Pierre, 03/12/2026 : « continue avec un prochain sujet proposé de la feuille google sheet » ; consigne permanente du même jour : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site ». |
-| Statut | rédaction faite ; fact-check (§5) et revue SEO (§6) versés le 2026-12-03 → passe finale |
+| Statut | PR #182 ouverte le 2026-12-03 (https://github.com/PleneufMC/Tennis-String-Advisor/pull/182), en attente du GO de Pierre |
 | Mise à jour planifiée | **2027-06-03** (fixée par `tsa-acquisition` le 2026-12-03 : modèles cités, décompte de la base et réglages de pros datés ; voir §1 « Durée de vie ») |
 
 ### Note de l'orchestrateur (cadrage)
