@@ -57,7 +57,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // 301 vers le classement 2026, cf. redirects() de next.config.js.
   { slug: 'plan-de-cordage-tennis.html', modified: '2026-10-22' },
   { slug: 'jauge-cordage-tennis.html', modified: '2026-10-23' },
-  { slug: 'guide-tension-cordage-tennis.html', modified: '2026-11-12' },
+  { slug: 'guide-tension-cordage-tennis.html', modified: '2026-12-03' },
   // Satellite du guide : même consigne, tamis différent (13/11/2026)
   { slug: 'comparer-deux-montages-cordage-tension.html', modified: '2026-11-13' },
   { slug: 'cordage-tennis-elbow.html', modified: '2026-11-26' },
@@ -114,7 +114,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'tennis-string-pattern.html', modified: '2026-10-23' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
   { slug: 'polyester-vs-multifilament-strings.html', modified: '2026-11-26' },
-  { slug: 'tennis-string-tension-guide.html', modified: '2026-11-12' },
+  { slug: 'tennis-string-tension-guide.html', modified: '2026-12-03' },
   // Adapté du FR comparer-deux-montages-cordage-tension (13/11/2026), appairé en hreflang.
   { slug: 'compare-two-string-setups-same-tension.html', modified: '2026-11-13' },
   // Article chaleur (28/08/2026), appairé en hreflang avec
