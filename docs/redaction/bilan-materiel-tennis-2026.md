@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/bilan-materiel-tennis-2026`, partie de `main` @ `b358472` |
 | Ouvert le | 2026-12-03, par l'orchestrateur |
 | Demande d'origine | Pierre, 03/12/2026 : « J'aimerais bien un article bilan de la saison 2026 sous le prisme du matériel qui soit complémentaire à ce que le site offre déjà. Mais qui cite les préférences des joueurs, les tendances émergeantes et ce qu'on peut attendre de 2027 qui commencera avec la tournée Australe » ; puis : « je souhaite quelques photos de joueurs: on ne peut pas constamment s'en dispenser. On ne peut pas trop "site IA"... ». Hors feuille « TSA · Idées d'articles » (aucune ligne voisine au 03/12). |
-| Statut | vérification |
+| Statut | PR #183 ouverte le 2026-12-03 (https://github.com/PleneufMC/Tennis-String-Advisor/pull/183), en attente du GO de Pierre |
 | Mise à jour planifiée | **03/02/2027** (fixée par `tsa-acquisition` le 03/12/2026) : le mercredi qui suit la finale messieurs de l'Open d'Australie 2027, date à confirmer par le pigiste (§1, Q13). Ce jour-là, le volet 2027 passe du futur au constat (ce que Melbourne a montré, sources datées), le `dateModified` et la date visible changent, et l'on décide si l'article reste en l'état jusqu'au bilan 2027 (décembre 2027). Relecture légère possible vers le 06/01/2027 si des sorties 2027 annoncées deviennent officielles entre-temps. |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -1581,3 +1581,4 @@ $ grep -rn "À SOURCER" public/blog public/en/blog
 
   - **Non vérifié** : build et rendu (FR et EN à 1280 et 390 px, clair et sombre, en-tête FR avec le lien EN, grandes cartes de l'index EN, cartes `challengers`). Ils reviennent à l'orchestrateur, avec un serveur ; `audit:jsonld` a relu le sitemap construit du build précédent.
   - Rien n'est commité ; aucun `git add`. RELAIS → orchestrateur (build, rendu, commit par chemins explicites, PR ; GO de Pierre avant toute fusion).
+- 2026-12-03 · orchestrateur — build 0 ; rendu Playwright (Chrome) sur `next start` (port 3417, arrêté par PID) : FR et EN à 1280 et 390 px, clair et sombre, index FR et EN, challengers FR et EN : aucun débordement, aucune image cassée, aucune 4xx ; 55 liens internes testés (200, trois 308 de barre finale). PR #183 ouverte vers `main`, en attente du GO de Pierre.
