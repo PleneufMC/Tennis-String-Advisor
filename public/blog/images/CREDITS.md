@@ -101,6 +101,7 @@ image).
 | couverture-blog-fr.webp / -en.webp | Générée | Tennis String Advisor | Propriété TSA | Tamis de cordage et balle | og:image de /blog/ et /en/blog/ | 09/10/2026 |
 | couverture-comparer-deux-montages-fr.webp / -en.webp | Générée le 13/11/2026 par le même script (`--only couverture-comparer-deux-montages`), sous Linux : police DejaVu Sans, et non Segoe UI | Tennis String Advisor | Propriété TSA | Deux tamis génériques de tailles différentes, corde centrale soulignée ; aucun chiffre | comparer-deux-montages-cordage-tension (FR), compare-two-string-setups-same-tension (EN) | 13/11/2026 |
 | couverture-montage-hybride-fr.webp / -en.webp | Générée le 23/11/2026 par le même script (`--only couverture-montage-hybride`), sous Windows : police Segoe UI | Tennis String Advisor | Propriété TSA | Tamis générique cordé en hybride, montants blancs et travers vert-jaune ; aucun chiffre | montage-hybride-cordage-tennis (FR), hybrid-tennis-string-setup (EN) | 23/11/2026 |
+| couverture-guide-materiel-en.webp | Générée le 03/12/2026 par le même script (`--only couverture-guide-materiel`), sous Windows : police Segoe UI ; EN seulement (le FR garde la photo `en-tete-raquette-balles-court.webp`) | Tennis String Advisor | Propriété TSA | Raquette générique cordée et petite jauge de fermeté en cinq zones ; aucun chiffre | how-to-choose-tennis-equipment (EN) | 03/12/2026 |
 
 ## Illustrations générées
 

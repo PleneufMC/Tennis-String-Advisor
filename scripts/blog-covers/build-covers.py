@@ -60,6 +60,15 @@ def overlay(img: Image.Image) -> tuple[Image.Image, ImageDraw.ImageDraw]:
 
 
 def motif_racquet(img: Image.Image) -> None:
+    """Silhouette de raquette générique : tamis ovale cordé, coeur, manche, et balle."""
+    motif_racquet_frame(img)
+    layer, d = overlay(img)
+    bx, by, br = 735 * S, 470 * S, 46 * S
+    ball(d, bx, by, br)
+    img.paste(layer, (0, 0), layer)
+
+
+def motif_racquet_frame(img: Image.Image) -> None:
     """Silhouette de raquette générique : tamis ovale cordé, coeur, manche."""
     layer, d = overlay(img)
     cx, cy, rx, ry = 930 * S, 250 * S, 175 * S, 215 * S
@@ -77,9 +86,22 @@ def motif_racquet(img: Image.Image) -> None:
     d.line([(cx - 70 * S, cy + ry - 30 * S), (cx - 18 * S, cy + ry + 95 * S)], fill=(255, 255, 255, 235), width=14 * S)
     d.line([(cx + 70 * S, cy + ry - 30 * S), (cx + 18 * S, cy + ry + 95 * S)], fill=(255, 255, 255, 235), width=14 * S)
     d.rounded_rectangle([cx - 24 * S, cy + ry + 90 * S, cx + 24 * S, cy + ry + 300 * S], radius=12 * S, fill=(255, 255, 255, 235))
-    # balle
-    bx, by, br = 735 * S, 470 * S, 46 * S
-    ball(d, bx, by, br)
+    img.paste(layer, (0, 0), layer)
+
+
+def motif_racquet_gauge(img: Image.Image) -> None:
+    """Raquette générique (comme motif_racquet) et petite jauge de fermeté en cinq zones, sans chiffre :
+    choisir le matériel, puis lire la fermeté du montage complet (guide du matériel)."""
+    motif_racquet_frame(img)
+    layer, d = overlay(img)
+    cx, cy, r = 735 * S, 575 * S, 95 * S
+    zones = [(34, 197, 94), (132, 204, 22), (234, 179, 8), (249, 115, 22), (239, 68, 68)]
+    for i, c in enumerate(zones):
+        a0 = 180 + i * 36
+        d.arc([cx - r, cy - r, cx + r, cy + r], a0 + 2, a0 + 36 - 2, fill=c + (255,), width=24 * S)
+    ang = math.radians(180 + 1.6 * 36)
+    d.line([(cx, cy), (cx + math.cos(ang) * (r - 30 * S), cy + math.sin(ang) * (r - 30 * S))], fill=(255, 255, 255, 255), width=7 * S)
+    d.ellipse([cx - 11 * S, cy - 11 * S, cx + 11 * S, cy + 11 * S], fill=(255, 255, 255, 255))
     img.paste(layer, (0, 0), layer)
 
 
@@ -244,6 +266,8 @@ COVERS = [
      "Cordage hybride", "Que mettre en montants, que mettre en travers, et quelle fermeté attendre"),
     ("couverture-montage-hybride-en.webp", motif_hybrid, "Strings",
      "Hybrid string setup", "What goes in the mains, what goes in the crosses, and how firm it gets"),
+    ("couverture-guide-materiel-en.webp", motif_racquet_gauge, "Equipment",
+     "How to choose tennis equipment", "Racquet, string and tension, checked by how firm the whole setup is"),
     ("couverture-blog-fr.webp", motif_grid, "Blog",
      "Cordage, tension et confort du bras", "Guides et analyses fondés sur des mesures publiées"),
     ("couverture-blog-en.webp", motif_grid, "Blog",
