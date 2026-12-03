@@ -496,6 +496,84 @@ Aucune correction **bloquante**. Après C1-C5 (circuit court, aucune valeur prod
 
 Bilan : 13 affirmations contestables ; 1 sans défense en l'état (C4), 2 à reformuler pour rester défendues (C1, C5).
 
+### Fact-check du réalignement v10, 03/12/2026
+
+> `tsa-pigiste`, circuit court, sur `3f3bfb5`. Périmètre : les seules valeurs et
+> phrases touchées par le passage de la fiche Blade 100 v9 à la fiche
+> `wilson-blade-100-v10` (PR #180), FR et EN, et les deux chiffres de
+> `guide-materiel-tennis.html`. Le reste du §5 ci-dessus n'est pas rouvert ; la
+> ligne « Seuil 32 … pas sur la Blade v9 » du test de glissance est remplacée par
+> le tableau G ci-dessous.
+
+**Contrôles outillés**
+
+- `npm run redaction:valeurs -- docs/redaction/guide-tension-cordage-tennis-depart.md` :
+  « 88 valeur(s) contrôlée(s), 0 écart(s) », code de sortie 0 (les 12 lignes v10
+  du §2 et les 12 du §5 comprises).
+- `npx tsx scripts/blog-covers/build-tension-depart-figure.mts --check` : « graphique
+  conforme à la base » FR et EN, code 0 ; EXPECTED `wilson-blade-100-v10` [28, 29, 31],
+  `babolat-pure-drive-standard` [31, 32, 33].
+- `npm run audit:comptages` : conforme, 0 échec, 0 avertissement (140 raquettes /
+  180 cordages ; blog : 40 pages, aucun total divergent).
+- FAQPage JSON-LD, question Blade : réponse identique mot pour mot à la réponse
+  visible, FR et EN (comparaison après normalisation des espaces insécables).
+
+**Recalcul indépendant** (script du pigiste, `calculateRCS` et
+`getStringRecommendation` de `src/data/strings-database.ts`, RA lu dans
+`racquets-database.ts` ; fiche v10 RA 61, source L2 Tennis Warehouse US et EU dans
+`racquet-additions-provenance.ts`, `addedOn` 2026-12-03). Valeur brute → indice affiché :
+
+| Fiche | Cordage | 21,319 kg (47 lb) | 23 kg | 23,587 kg (52 lb) | 24 kg | 25,855 kg (57 lb) |
+|---|---|---|---|---|---|---|
+| Blade 100 v10, RA 61 | 4G Soft (217,2) | 28,27 → 28 Standard | 29,11 → 29 Standard | 29,40 → 29 Standard | 29,61 → 30 Ferme | 30,54 → 31 Ferme |
+| Blade 100 v10 | X-One Biphase (166,9) | 22,78 → 23 Confortable | 23,62 → 24 | 23,91 → 24 Confortable | 24,12 → 24 | 25,05 → 25 Standard |
+| Blade 100 v10 | Poly Tour Air (154,9) | 21,47 → 21 Confortable | 22,31 → 22 | 22,61 → 23 Confortable | 22,81 → 23 | 23,74 → 24 Confortable |
+| Blade 100 v9, RA 67 (repère) | 4G Soft | 30,33 → 30 | 31,17 → 31 | 31,46 → 31 Ferme | 31,67 → 32 | 32,59 → 33 |
+| Pure Drive Standard, RA 69 | 4G Soft | — | 31,85 → 32 Ferme | — | — | — |
+
+Seuils de palier sur la fiche v10 avec le 4G Soft : Ferme dès 23,78 kg (52,43 lb),
+seuil d'alerte 32 seulement à 27,78 kg (61,25 lb), hors de la plage 47-57 lb.
+
+**Affirmations touchées**
+
+| # | Phrase (FR · EN) | Vérification | Conforme |
+|---|---|---|---|
+| V1 | 5.2 tableau Blade 100 v10 : 28/29/31 · 23/24/25 · 21/23/24 et paliers, FR et EN | recalcul ci-dessus ; `redaction:valeurs` | oui |
+| V2 | Note sous le tableau : « 23,6 kg donnent 29, palier Standard, et 24 kg donnent 30, palier Ferme » · « 52 lb (23.6 kg) gives 29 … 52.9 lb (24 kg) gives 30 » | bruts 29,40 et 29,61 : le piège d'arrondi est réel et change de palier | oui |
+| V3 | « L'essentiel » / « Key points » : 29 (Standard) au milieu sur la Blade v10 (52 lb, 23,6 kg), 32 sur la Pure Drive (23 kg · 50.5 lb, 22.9 kg) | 29,40 → 29 ; 31,85 / 31,80 → 32 | oui |
+| V4 | FAQ Blade (visible et FAQPage) : 47-57 lb (21,3-25,9 kg) ; RA 61 ; 4G Soft 29 Standard ; X-One Biphase 24 Confortable | recalcul ; JSON-LD = visible, FR et EN | oui |
+| V5 | Repère v9 : « notre fiche Blade 100 v9 est à RA 67 : à 52 lb avec le Luxilon 4G Soft, elle donne 31 (palier Ferme) au lieu de 29 » (FR, EN) | RA 67 en base ; 31,46 → 31 Ferme | oui |
+| V6 | Lecture : « la fiche Blade 100 v10 [ferme] seulement au-dessus du milieu de la sienne … 28 puis 29 (Standard) jusqu'au milieu (52 lb), 31 (Ferme) à 57 lb : il n'atteint pas le seuil de 32 dans la plage » | Ferme dès 52,43 lb, donc strictement au-dessus du milieu ; 32 à 61,25 lb, hors plage ; 35 nulle part | oui |
+| V7 | Lecture : « à 23 kg, le 4G Soft donne 29 (Standard) sur la Blade 100 v10 … et 32 (Ferme) sur la Pure Drive » ; écart « net » · « clear » | 29,11 contre 31,85 bruts (2,74), 3 points affichés et deux paliers différents : « net » est défendu par l'indice affiché et le changement de palier | oui |
+| V8 | Lecture : X-One Biphase Confortable jusqu'au milieu (23, 24) puis Standard à 57 lb (25) ; Poly Tour Air confortable sur toute la plage (21 à 24) ; Pure Drive confortable en bas (24) puis Standard (25, 26) | recalcul ; F7 : palier, indice et montage nommés dans la phrase | oui |
+| V9 | « 2 ou 3 points » de la borne basse à la haute ; « +6 » Blade v10 / « +7 » Pure Drive au milieu | v10 : 3, 2, 3 ; Pure Drive : 2, 2, 2 ; 29 − 23 = 6 ; 32 − 25 = 7 | oui |
+| V10 | Graphique et légende : 28, 29, 31 à 21,3 / 23,6 / 25,9 kg (47 / 52 / 57 lb) ; « à 23 kg [50,7 lb], 29 sur la première et 32 sur la seconde » | `--check` OK ; recalcul | oui |
+| V11 | 5.2 texte : RA 61, « la valeur que publie Tennis Warehouse » ; liens `/racquets/wilson-blade-100-v10` et `/en/racquets/wilson-blade-100-v10.html` | provenance L2 TW US et EU ; la page EN existe dans `public/en/racquets/` | oui |
+| V12 | Transparence : « Le même jour, la fiche Wilson Blade 100 v10 (RA 61) est entrée au catalogue » · « The same day … » | `addedOn: '2026-12-03'` ; PR #180 fusionnée le 2026-12-03 (`2ca5455`) | oui |
+| V13 | `guide-materiel-tennis.html` l. 707 : « le RA va de 57 à 72 (il est publié pour 109 des 140 raquettes, médiane 64, état au 3 décembre 2026) » | `racquetsDatabase` : 140 fiches, 109 avec RA, min 57, max 72, médiane (55e valeur sur 109) 64 | oui |
+| V14 | `guide-materiel-tennis.html` l. 915 : « plus de 130 raquettes » | 140 ; borne basse vraie ; `audit:comptages` conforme ; date visible, `dateModified` et sitemap au 3/12 | oui |
+
+Aucune trace de l'ancien sens (« ferme sur toute la plage » pour la Blade,
+« écart faible », « pas encore de fiche ») dans les deux pages.
+
+**Test de glissance (G), phrases dont le sens a changé**
+
+| Affirmation | Par qui | Défense |
+|---|---|---|
+| G1 · Écart « net » à 23 kg (29 contre 32) | fabricant (Babolat), cordeur | indice affiché et palier différents (Standard / Ferme) ; brut 2,74 points, l'article ne cite que les entiers, comme le configurateur |
+| G2 · Blade v10 ferme « seulement au-dessus du milieu », n'atteint pas 32 | fabricant (Wilson) | Ferme dès 52,43 lb, 32 à 61,25 lb hors plage ; la note d'arrondi dit que 24 kg donne déjà 30 Ferme : le lecteur qui tend un peu au-dessus du milieu est prévenu |
+| G3 · X-One Biphase et Poly Tour Air au palier Confortable sur la Blade | cordeur | palier de la grille publiée, indice et montage nommés (F7) ; aucune promesse au-delà du palier |
+| G4 · Le même cordage atteint le seuil bras sensible sur une fiche et pas sur l'autre | médecin | constat sur l'entier arrondi, sans conseil ni condition de santé (F7) ; renvoi au professionnel de santé inchangé en 5.2 |
+| G5 · RA 61 de la Blade v10 | fabricant | valeur attribuée à Tennis Warehouse dans la phrase ; fiche Wilson non lue, dite |
+| G6 · Aucun effet santé prêté au matériel | médecin | aucun « protège », « ménage », « réduit la charge » dans les phrases réécrites ; le seuil 32 est un constat de fermeté |
+
+Bilan : 6 affirmations contestables, 0 sans défense.
+
+**Corrections**
+
+Aucune. Pas de R1 : ni bloquante ni non bloquante. **Fact-check du réalignement
+v10 soldé** : conforme.
+
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
