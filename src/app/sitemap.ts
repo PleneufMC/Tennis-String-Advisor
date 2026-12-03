@@ -61,7 +61,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Satellite du guide : même consigne, tamis différent (13/11/2026)
   { slug: 'comparer-deux-montages-cordage-tension.html', modified: '2026-11-13' },
   { slug: 'cordage-tennis-elbow.html', modified: '2026-11-26' },
-  { slug: 'guide-materiel-tennis.html', modified: '2026-11-26' },
+  { slug: 'guide-materiel-tennis.html', modified: '2026-12-03' },
   { slug: 'analyse-setups-atp-top-20.html', modified: '2026-10-22' },
   { slug: 'nouveautes-equipement-tennis-2025-2026.html', modified: '2026-10-23' },
   { slug: 'cordage-terre-battue.html', modified: '2026-10-23' },

@@ -12,8 +12,8 @@
  *   - indice : `calculateRCS`, la fonction du site ; paliers : `getStringRecommendation` (sondée) ;
  *     seuils d'alerte bras : `ARM_ALERT_RCS` (src/lib/advanced-rcs.ts) ;
  *   - seules données saisies ici, les plages de tension, viennent du dossier :
- *       Blade 100 v10 : 47-57 lb selon Tennis Warehouse (fait T1) — la base n'a que la v9 : la courbe porte
- *       la fiche v9 et le dit (T11) ; Pure Drive Gen11 : 21-25 kg / 46-55 lb selon Babolat (T7).
+ *       Blade 100 v10 : 47-57 lb selon Tennis Warehouse (fait T1), portée sur la fiche `wilson-blade-100-v10`
+ *       (RA 61, ajoutée le 03/12/2026, PR #180) ; Pure Drive Gen11 : 21-25 kg / 46-55 lb selon Babolat (T7).
  *   - le script ÉCHOUE si les indices aux bornes et au milieu ne sont plus ceux que le texte de l'article
  *     cite (EXPECTED) : la base a changé, il faut relire l'article.
  *
@@ -46,11 +46,11 @@ const TARGETS = [
 const STRING_ID = 'luxilon-4g-soft';
 // Plages du dossier ; `unit` = unité dans laquelle la source les publie (affichage FR en kg, EN en lb)
 const FRAMES = [
-  { id: 'wilson-blade-100-v9', lb: [47, 57], kg: null, color: 'var(--tsa-a3)', side: 1 },
+  { id: 'wilson-blade-100-v10', lb: [47, 57], kg: null, color: 'var(--tsa-a3)', side: 1 },
   { id: 'babolat-pure-drive-standard', lb: [46, 55], kg: [21, 25], color: 'var(--tsa-a2)', side: -1 },
 ] as const;
 // indices aux bornes et au milieu, tels que l'article les cite (FR en kg, EN en lb : mêmes valeurs)
-const EXPECTED: Record<string, number[]> = { 'wilson-blade-100-v9': [30, 31, 33], 'babolat-pure-drive-standard': [31, 32, 33] };
+const EXPECTED: Record<string, number[]> = { 'wilson-blade-100-v10': [28, 29, 31], 'babolat-pure-drive-standard': [31, 32, 33] };
 
 function facts() {
   const s = stringsDatabase.find((x) => x.id === STRING_ID);
@@ -81,7 +81,7 @@ function render(fa: Facts, lang: Lang): string {
   const [D0, D1] = lang === 'fr' ? [20.5, 26.5] : [45, 58];
   const toAxis = (kg: number) => (lang === 'fr' ? kg : kg / LB);
   const X = (kg: number) => X0 + ((toAxis(kg) - D0) / (D1 - D0)) * (X1 - X0);
-  const I0 = 28.5, I1 = 35.8;
+  const I0 = 26.5, I1 = 35.8;
   const Y = (i: number) => Y1 - ((i - I0) / (I1 - I0)) * (Y1 - Y0);
   const id = `fig-tension-depart-${lang}`;
   const o: string[] = [];
@@ -101,8 +101,8 @@ function render(fa: Facts, lang: Lang): string {
       ? `${num(p.lo, 'fr')}, ${num(p.mid, 'fr')} et ${num(p.hi, 'fr')} kg`
       : `${num(toAxis(p.lo), 'en')}, ${num(toAxis(p.mid), 'en')} and ${num(toAxis(p.hi), 'en')} lb`;
   const title = T(
-    `Même cordage, deux cadres : indice RCS du ${fa.s.brand} ${fa.s.model} (${num(fa.s.stiffness, 'fr')} lb/in) selon la tension. Fiche ${bl.f.name} (RA ${bl.f.ra}) sur la plage que Tennis Warehouse donne pour la Blade 100 v10 : ${bl.idx.join(', ')} à ${lbl(bl)}. Fiche ${pd.f.name} (RA ${pd.f.ra}) sur la plage Babolat : ${pd.idx.join(', ')} à ${lbl(pd)}. Seuils d'alerte bras du configurateur : ${ARM_ALERT_RCS.sensitive} (bras sensible) et ${ARM_ALERT_RCS.standard}.`,
-    `Same string, two frames: RCS index of ${fa.s.brand} ${fa.s.model} (${num(fa.s.stiffness, 'en')} lb/in) by tension. ${bl.f.name} product page (RA ${bl.f.ra}) over the range Tennis Warehouse gives for the Blade 100 v10: ${bl.idx.join(', ')} at ${lbl(bl)}. ${pd.f.name} product page (RA ${pd.f.ra}) over Babolat's range: ${pd.idx.join(', ')} at ${lbl(pd)}. Configurator arm alert thresholds: ${ARM_ALERT_RCS.sensitive} (sensitive arm) and ${ARM_ALERT_RCS.standard}.`,
+    `Même cordage, deux cadres : indice RCS du ${fa.s.brand} ${fa.s.model} (${num(fa.s.stiffness, 'fr')} lb/in) selon la tension. Fiche ${bl.f.name} (RA ${bl.f.ra}) sur la plage que lui donne Tennis Warehouse : ${bl.idx.join(', ')} à ${lbl(bl)}. Fiche ${pd.f.name} (RA ${pd.f.ra}) sur la plage Babolat : ${pd.idx.join(', ')} à ${lbl(pd)}. Seuils d'alerte bras du configurateur : ${ARM_ALERT_RCS.sensitive} (bras sensible) et ${ARM_ALERT_RCS.standard}.`,
+    `Same string, two frames: RCS index of ${fa.s.brand} ${fa.s.model} (${num(fa.s.stiffness, 'en')} lb/in) by tension. ${bl.f.name} product page (RA ${bl.f.ra}) over the range Tennis Warehouse gives for it: ${bl.idx.join(', ')} at ${lbl(bl)}. ${pd.f.name} product page (RA ${pd.f.ra}) over Babolat's range: ${pd.idx.join(', ')} at ${lbl(pd)}. Configurator arm alert thresholds: ${ARM_ALERT_RCS.sensitive} (sensitive arm) and ${ARM_ALERT_RCS.standard}.`,
   );
   o.push(`<svg class="tsa-schema" viewBox="0 0 ${W} 590" width="${W}" height="590" role="img" aria-labelledby="${id}"><title id="${id}">${esc(title)}</title>`);
   o.push(`<g font-family="${FONT}">`);
@@ -172,7 +172,7 @@ function render(fa: Facts, lang: Lang): string {
   // légende
   let ly = Y1 + 90;
   for (const p of pts) {
-    const range = p.f.id === 'wilson-blade-100-v9'
+    const range = p.f.id === 'wilson-blade-100-v10'
       ? T(`plage de la Blade 100 v10 selon Tennis Warehouse${NB}: 47-57${NB}lb (${num(p.lo, 'fr')}-${num(p.hi, 'fr')}${NB}kg)`, `Blade 100 v10 range per Tennis Warehouse: 47-57${NB}lb`)
       : T(`plage Babolat${NB}: 21-25${NB}kg`, `Babolat range: 46-55${NB}lb`);
     o.push(`<line x1="8" y1="${ly - 6}" x2="40" y2="${ly - 6}" style="stroke:${p.f.color};stroke-width:4"/>`);
@@ -193,8 +193,8 @@ function render(fa: Facts, lang: Lang): string {
   o.push(`</svg>`);
 
   const caption = T(
-    `Indice RCS du ${fa.s.brand} ${fa.s.model}${NB}† (${num(fa.s.stiffness, 'fr')}${NB}lb/in) selon la tension demandée, sur deux fiches du site${NB}: ${bl.f.name}, RA${NB}${bl.f.ra}, sur la plage de 47 à 57${NB}lb que Tennis Warehouse donne pour la Blade 100 v10, qui n'a pas encore de fiche chez nous${NB}; ${pd.f.name}, RA${NB}${pd.f.ra}, sur la plage de 21 à 25${NB}kg publiée par Babolat. À 23${NB}kg, le même cordage donne ${calculateRCS(bl.f.ra, fa.s.stiffness, 23)} sur la première et ${calculateRCS(pd.f.ra, fa.s.stiffness, 23)} sur la seconde. Schéma Tennis String Advisor, indices calculés avec la formule du configurateur, état au ${AS_OF.fr}.`,
-    `RCS index of ${fa.s.brand} ${fa.s.model}${NB}† (${num(fa.s.stiffness, 'en')}${NB}lb/in) by requested tension, on two of the site's product pages: ${bl.f.name}, RA${NB}${bl.f.ra}, over the 47-57${NB}lb range Tennis Warehouse gives for the Blade 100 v10, which has no product page on our site yet; ${pd.f.name}, RA${NB}${pd.f.ra}, over the 46-55${NB}lb range published by Babolat. At 50.7${NB}lb (23${NB}kg), the same string gives ${calculateRCS(bl.f.ra, fa.s.stiffness, 23)} on the first and ${calculateRCS(pd.f.ra, fa.s.stiffness, 23)} on the second. Chart by Tennis String Advisor, indices calculated with the configurator's formula, as of ${AS_OF.en}.`,
+    `Indice RCS du ${fa.s.brand} ${fa.s.model}${NB}† (${num(fa.s.stiffness, 'fr')}${NB}lb/in) selon la tension demandée, sur deux fiches du site${NB}: ${bl.f.name}, RA${NB}${bl.f.ra}, sur la plage de 47 à 57${NB}lb que lui donne Tennis Warehouse${NB}; ${pd.f.name}, RA${NB}${pd.f.ra}, sur la plage de 21 à 25${NB}kg publiée par Babolat. À 23${NB}kg, le même cordage donne ${calculateRCS(bl.f.ra, fa.s.stiffness, 23)} sur la première et ${calculateRCS(pd.f.ra, fa.s.stiffness, 23)} sur la seconde. Schéma Tennis String Advisor, indices calculés avec la formule du configurateur, état au ${AS_OF.fr}.`,
+    `RCS index of ${fa.s.brand} ${fa.s.model}${NB}† (${num(fa.s.stiffness, 'en')}${NB}lb/in) by requested tension, on two of the site's product pages: ${bl.f.name}, RA${NB}${bl.f.ra}, over the 47-57${NB}lb range Tennis Warehouse gives for it; ${pd.f.name}, RA${NB}${pd.f.ra}, over the 46-55${NB}lb range published by Babolat. At 50.7${NB}lb (23${NB}kg), the same string gives ${calculateRCS(bl.f.ra, fa.s.stiffness, 23)} on the first and ${calculateRCS(pd.f.ra, fa.s.stiffness, 23)} on the second. Chart by Tennis String Advisor, indices calculated with the configurator's formula, as of ${AS_OF.en}.`,
   );
   return `<figure class="tsa-fig">\n${o.join('\n')}\n<figcaption>${caption}</figcaption>\n</figure>`;
 }

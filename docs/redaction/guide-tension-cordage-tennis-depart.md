@@ -8,7 +8,7 @@
 | Ouvert le | 2026-12-03, par l'orchestrateur |
 | Demande d'origine | Ligne `2026-W49-1` de « TSA · Idées d'articles » (score 4,2, rang 1). Pierre, 03/12/2026 : « connecte toi à ma feuille google sheets TSA et traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés » |
 | Dossier précédent | `docs/redaction/guide-tension-cordage-tennis.md` (ligne W46-1, PR #158, en ligne le 12/11/2026) : écart montants-travers, tension demandée contre tension du tamis. Ce dossier-ci ne refait pas ce travail. |
-| Statut | PR #179 ouverte le 2026-12-03 (https://github.com/PleneufMC/Tennis-String-Advisor/pull/179), en attente du GO de Pierre |
+| Statut | PR #179 ouverte le 2026-12-03 (https://github.com/PleneufMC/Tennis-String-Advisor/pull/179), en attente du GO de Pierre ; **réalignée sur la fiche `wilson-blade-100-v10` (RA 61) le 03/12/2026** après la fusion de la PR #180 (section 5, FAQ, « L'essentiel », graphique ; lignes v10 au §2 et au §5) |
 | Mise à jour planifiée | **2027-09-30** (fixée par `tsa-acquisition`, 2026-12-03) : revoir les deux exemples (Wilson Blade 100 v10, Babolat Pure Drive de 11ᵉ génération) et les tensions de pros datées ; plus tôt si une nouvelle génération de l'un des deux cadres sort, ou si une source datée rapporte un changement de consigne d'Alcaraz ou de Sinner |
 
 ### Ligne du comité, recopiée (source : feuille « Idées », 2026-W49-1, proposée le 2026-12-02 16:23)
@@ -255,6 +255,20 @@ rcs wilson-blade-100-v9 + luxilon-4g-soft @ 21             | rcs | 30 | 5.2
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 24             | rcs | 32 | 5.2
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 26             | rcs | 33 | 5.2
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 23             | rcs | 31 | 5.2 / graphique
+# REMPLACÉ le 03/12/2026 : les lignes v9 ci-dessus ne sont plus citées par l'article (sauf 4G Soft @ 23,587 = 31, repère v9 en 5.2) ;
+# fiche wilson-blade-100-v10 ajoutée par la PR #180 (RA 61, TW L2, src/data/racquet-additions-provenance.ts)
+raquette wilson-blade-100-v10                              | ra       | 61     | 5.2 tableau
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 21,319         | rcs | 28 | 5.2
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 23,587         | rcs | 29 | 5.2
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 25,855         | rcs | 31 | 5.2
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 21,319 | rcs | 23 | 5.2
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 23,587 | rcs | 24 | 5.2
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 25,855 | rcs | 25 | 5.2
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 21,319     | rcs | 21 | 5.2
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 23,587     | rcs | 23 | 5.2
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 25,855     | rcs | 24 | 5.2
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 23             | rcs | 29 | 5.2 / graphique
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 24             | rcs | 30 | 5.2 note
 # Pure Drive Gen11 (RA 69), plage Babolat 21 / 23 / 25 kg
 rcs babolat-pure-drive-standard + luxilon-4g-soft @ 21     | rcs | 31 | 5.2
 rcs babolat-pure-drive-standard + luxilon-4g-soft @ 23     | rcs | 32 | 5.2
@@ -354,12 +368,12 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 
 ```valeurs-produit
 # sujet                                                     | champ    | valeur citée | où
-raquette wilson-blade-100-v9                                | ra       | 67    | 5.2 texte, titre du tableau, FAQ, graphique (FR, EN)
+raquette wilson-blade-100-v9                                | ra       | 67    | REMPLACÉE le 03/12 par la v10 ; reste citée : 5.2 texte, repère v9 (FR, EN)
 raquette babolat-pure-drive-standard                        | ra       | 69    | 5.2 texte, titre du tableau, FAQ, graphique (FR, EN)
 cordage luxilon-4g-soft                                     | rigidite | 217,2 | 5.2 tableaux, graphique (FR, EN)
 cordage tecnifibre-x-one-biphase                            | rigidite | 166,9 | 5.2 tableaux (FR, EN)
 cordage yonex-poly-tour-air                                 | rigidite | 154,9 | 5.2 tableaux (FR, EN)
-# Tableau Blade 100 v9, 47 / 52 / 57 lb (FR et EN, mêmes colonnes)
+# Tableau Blade 100 v9, 47 / 52 / 57 lb — REMPLACÉ le 03/12/2026 par le bloc v10 ci-dessous ; seule la ligne 4G Soft @ 23,587 reste citée (repère v9, 5.2 texte)
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 21,319           | rcs | 30 | 5.2, graphique
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 23,587           | rcs | 31 | 5.2, essentiel, FAQ, graphique
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 25,855           | rcs | 33 | 5.2, lecture, graphique
@@ -369,9 +383,22 @@ rcs wilson-blade-100-v9 + tecnifibre-x-one-biphase @ 25,855  | rcs | 27 | 5.2
 rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 21,319       | rcs | 24 | 5.2
 rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 23,587       | rcs | 25 | 5.2, lecture (« +6 »)
 rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 25,855       | rcs | 26 | 5.2
-# Note sous le tableau et lecture « à 23 kg »
+# Note sous le tableau et lecture « à 23 kg » — REMPLACÉES le 03/12/2026 (bloc v10)
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 24               | rcs | 32 | note sous le tableau (FR ; EN 52,9 lb)
 rcs wilson-blade-100-v9 + luxilon-4g-soft @ 23               | rcs | 31 | lecture, légende du graphique (FR ; EN 50,7 lb)
+# Réalignement du 03/12/2026 (tsa-redacteur, circuit court) : fiche wilson-blade-100-v10, plage TW 47 / 52 / 57 lb, FR et EN
+raquette wilson-blade-100-v10                               | ra       | 61    | 5.2 texte, titre du tableau, FAQ, lecture, graphique (FR, EN)
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 21,319          | rcs | 28 | 5.2, lecture, graphique
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 23,587          | rcs | 29 | 5.2, essentiel, FAQ, lecture, repère v9, graphique
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 25,855          | rcs | 31 | 5.2, lecture, graphique
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 21,319 | rcs | 23 | 5.2, lecture
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 23,587 | rcs | 24 | 5.2, FAQ, lecture
+rcs wilson-blade-100-v10 + tecnifibre-x-one-biphase @ 25,855 | rcs | 25 | 5.2, lecture
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 21,319      | rcs | 21 | 5.2, lecture
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 23,587      | rcs | 23 | 5.2, lecture (« +6 »)
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 25,855      | rcs | 24 | 5.2, lecture
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 24              | rcs | 30 | note sous le tableau (FR ; EN 52,9 lb)
+rcs wilson-blade-100-v10 + luxilon-4g-soft @ 23              | rcs | 29 | lecture « à 23 kg », légende du graphique (FR ; EN 50,7 lb)
 # Tableau Pure Drive FR, 21 / 23 / 25 kg
 rcs babolat-pure-drive-standard + luxilon-4g-soft @ 21       | rcs | 31 | 5.2 FR, graphique FR
 rcs babolat-pure-drive-standard + luxilon-4g-soft @ 23       | rcs | 32 | 5.2 FR, essentiel, FAQ, lecture, graphique
@@ -515,3 +542,4 @@ Bilan : 13 affirmations contestables ; 1 sans défense en l'état (C4), 2 à ref
 - 2026-12-03 · `tsa-acquisition` — étape 4b, passe on-page (§6). `<head>` des deux guides : title (59 / 54), meta, og, twitter (alt, title, description), `article:modified_time`, hreflang `x-default` ; JSON-LD en `@graph` avec `BreadcrumbList` ajouté, headline = H1, auteur organisation inchangé ; FAQPage FR et EN régénérés sur la FAQ visible ; FAQPage des deux « comparer » alignés (Q-4 répondue). Index FR et EN mis à jour, carte « French » de l'index EN redirigée vers la page FR. Q-5 : lien entrant depuis `challengers-sinner-alcaraz-2026` non posé (décision de l'orchestrateur), consigné en suite à donner. Contrôles : `audit:jsonld` 0 échec (4 avant), `audit:blog-funnel` A3 intact, `audit:blog-images` conforme, `audit:claims` 0 échec. Propositions P1 (lien hiver) et P2 (URL configurateur EN du gabarit). RELAIS → `tsa-redacteur`.
 - 2026-12-03 · `tsa-pigiste` — fact-check final (§5) sur `fd69a79`. `redaction:valeurs` 64 contrôlées, 0 écart (34 lignes recopiées au §5, FR et EN, colonnes en lb comprises) ; dossier précédent 37 / 0 (tableau §4 re-daté) ; médiane 1,25 recalculée (76, 215,25 ; indices inchangés) ; `build-tension-depart-figure.mts --check` OK ; conversions EN exactes ; liens et ancres présents ; aperçu ATP Finals de Tennisnerd rouvert (notation 25/23 non expliquée). Aucune correction bloquante ; C1-C5 non bloquantes (essentiel FR « même milieu de plage », EN « measured », conversions EN non dites hors du tableau 5.5, « changer de cordage » à borner, ordre montants/travers non sourcé) ; C6 pour `tsa-acquisition` (FAQPage). Glissance : 13 affirmations, 1 sans défense (C4). `<head>` non relu. RELAIS → `tsa-redacteur` (C1-C5, circuit court).
 - 2026-12-03 · `tsa-redacteur` — étapes 5 et 6. **Passe finale** : C1-C5 appliquées FR et EN (§5, fact-check soldé, aucune refusée) ; C6 : réponse FAQ EN « pros » recopiée dans le FAQPage (seul changement du `<head>`) ; P1 acceptée (lien hiver en 5.3, FR et EN ; le corps liait déjà ces pages en 2.1) ; P2 acceptée (4 liens `/en/configurator.html` → `/en/configurator` sur la page EN, dont un dans le corps). Aucune affirmation coupée au-delà de C4 (test de glissance : la seule phrase sans défense est bornée au tableau). **Contrôles** : `redaction:valeurs` 64 contrôlées, 0 écart ; `npx tsx scripts/blog-covers/build-tension-depart-figure.mts --check` OK FR et EN ; `audit:blog-images` conforme (11 avertissements d'exceptions préexistantes, aucune sur les pages touchées) ; `audit:blog-funnel` « instrument A3 intact » (1 avertissement préexistant, `next-gen-tennis-racquets-…`) ; `audit:jsonld` 0 échec, 0 avertissement après build (sitemap construit vérifié) ; `audit:claims` 0 échec (10 avertissements, aucun sur les pages touchées) ; « À SOURCER » : aucun dans `public/blog` et `public/en/blog` ; `npm run build` OK. **Rendu** : Chrome (Playwright, `channel: 'chrome'`) sur `next start` port 3187, FR et EN, 1280 et 390 px, clair et sombre : HTTP 200, `scrollWidth` = largeur de la fenêtre dans les 8 cas (aucun débordement de page ; à 390 px les tableaux FR défilent dans leur conteneur `overflow-x-auto`), 0 image cassée, 0 erreur JS, 3 figures ; graphique lisible à 1280 et 390 px. Réserve : les deux guides ne chargent pas `/js/theme.js`, ils restent donc en thème clair pour tout lecteur ; le « sombre » a été rendu en forçant `html.dark` : le graphique (`tsa-schema`) y est lisible, la légende passe en gris clair sur fond clair, cas qui ne se produit pas en ligne. Serveur arrêté par son PID (10060).
+- 2026-12-03 · `tsa-redacteur` — circuit court, **réalignement sur la fiche Blade 100 v10** (PR #180 fusionnée ; Pierre, 03/12/2026 : « Il faut évidemment d'urgence rajouter la gamme Wilson Blade V10 », puis « Oui fusionne et n'oublie pas d'inclure le nouvel article »). FR et EN : section 5.2 (texte, titre et cellules du tableau, note d'arrondi, quatre puces de lecture), « L'essentiel » / « Key points », FAQ visible et FAQPage JSON-LD (réponse recopiée mot pour mot), transparence ; la conclusion ne citait pas la Blade (inchangée). Indices recalculés avec `calculateRCS` (RA 61) : 4G Soft 28 / 29 / 31 (Standard, Standard, Ferme ; v9 : 30 / 31 / 33, tous Ferme) ; X-One Biphase 23 / 24 / 25 (Confortable, Confortable, Standard ; v9 : 25 / 26 / 27 Standard) ; Poly Tour Air 21 / 23 / 24 (tous Confortable ; v9 : 24 / 25 / 26). Sens changé : la Blade n'est plus « ferme sur toute la plage » (Standard jusqu'au milieu, valeur brute 29,40 à 23,587 kg) et n'atteint plus le seuil 32 ; l'écart à 23 kg avec la Pure Drive passe de 1 à 3 points (29 contre 32 ; bruts 29,11 et 31,85) : « faible » devient « net » ; le piège d'arrondi demeure et change de palier (23,6 kg → 29 Standard, 24 kg → 30 Ferme ; brut 29,61). Inchangés : « 2 ou 3 points » de la borne basse à la haute, « +6 » / « +7 » au milieu. La v9 reste citée une fois en 5.2 comme repère (RA 67, fiche du site : 31 à 52 lb avec le 4G Soft). Graphique : `build-tension-depart-figure.mts` lit `wilson-blade-100-v10`, EXPECTED [28, 29, 31], axe des indices abaissé à 26,5 pour loger le 28 ; titre et légende sans « pas encore de fiche ». Hors guide : `guide-materiel-tennis.html`, « 100 des 129 raquettes … état au 21 octobre 2026 » re-daté « 109 des 140 raquettes, médiane 64, état au 3 décembre 2026 » (recalculé depuis `src/data/` à `7452c29` : 109 RA publiés, 57 à 72, médiane usuelle 64) ; « base de 129 raquettes » → « plus de 130 raquettes » (borne basse, règle de `audit:comptages`) ; date visible et `dateModified` au 3/12. Aucune page EN équivalente (pas de hreflang). Lignes `valeurs-produit` v10 ajoutées au §2 et au §5, lignes v9 marquées « REMPLACÉ ». RELAIS → `tsa-pigiste` : fact-check des seules valeurs v10 (§5, bloc du 03/12) et des chiffres RA de `guide-materiel-tennis.html` ; `tsa-acquisition` : `lastmod` du sitemap et carte de l'index pour `guide-materiel-tennis` (date du 3/12), si sa règle le demande.
