@@ -171,22 +171,139 @@ Niveaux : **L0** constructeur · **L1** laboratoire (TWU) · **L2** revendeur ·
 médicale ou étude publiée · **BASE** `src/data/`.
 Statuts : **confirmé** · **divergent** (→ `tsa-core`) · **introuvable** · **signal**.
 
+> Dossier du 2026-12-03, `tsa-pigiste`. Base lue au commit `e749736`. Les faits
+> F1 à F38 du dossier précédent (`guide-tension-cordage-tennis.md` §2) restent
+> valables sauf mention contraire ci-dessous ; ce dossier ne les recopie pas et
+> s'y réfère par « D1-Fn ». Numérotation propre à ce dossier : T1 à T33.
+
+### Réponses aux questions du brief (synthèse)
+
+| Q | Réponse | Statut | Faits |
+|---|---|---|---|
+| **Q1** Plage Blade 100 v10 | **47-57 lb, « optimum 52 lb »** chez Tennis Warehouse (L2, page ouverte), qui ne dit pas d'où vient l'optimum. **Wilson (L0) non lu** : wilson.com a répondu 429 (arrêt, F9). Un extrait de moteur prête à la page Wilson NZ « 50-60 lb, optimum 55 » : **non ouvert, donc signal**, mais il suffit à ne pas écrire 47-57 comme « la plage Wilson ». Sortie de la gamme v10 : **15/04/2026** (communiqué Wilson). | **divergent** (L2 confirmé, L0 introuvable, signal contraire) | T1-T5 |
+| **Q2** Plage Pure Drive | La « Pure Drive 2024 » des forums n'a pas de fiche à ce nom : la génération courante est la **Gen11**, vendue « 2025 » par TW (« This model is version 11 »). **Babolat (L0, page ouverte) : 21-25 kg / 46-55 lb**, cordage conseillé RPM Blast / RPM Power. TW : 46-55 lb, « optimum 51 ». Concordance L0-L2. Babolat annonce **RA 72 ± 3** ; TW et la base : 69. | **confirmé** (plage) ; RA : divergence documentée | T6-T10 |
+| **Q3** Base contre v10 | Pas de Blade 100 v10 dans la base (seulement `wilson-blade-100-v9`, RA 67). TW : RA 61 pour la v10. Le tableau 5.2 peut porter la fiche v9 **libellée « fiche du site : Blade 100 v9, RA 67 »** et la plage v10 en texte, sans prêter le RA 67 à la v10. Écart à `tsa-core` (tableau Divergences). | **divergent** → `tsa-core` | T4, T11 |
+| **Q4** Indices RCS | Calculés (T12-T19). Lecture courte : **au milieu de la plage, le polyester proche de la médiane donne 31 (Ferme) sur la fiche Blade v9 à 52 lb et 32 (Ferme, seuil bras sensible atteint) sur la Pure Drive à 23 kg** ; multifilament X-One Biphase † 26 (Standard) sur les deux ; Poly Tour Air † 25 (Standard). Le seuil 35 n'est atteint par aucun de ces trois cordages dans les plages. | **confirmé** (BASE) | T12-T19 |
+| **Q5** « Milieu de plage ; poly 2 lb plus bas ; hybride −5 % » | Page TW ouverte : **les trois consignes y sont, sans date, sans auteur nommé (« Tennis Warehouse Staff »), sans mesure** ; seule justification : la raideur du polyester. Wilson donne « 2 lb (1 kg) de moins » pour le polyester, motif la raideur (D-durée F18). Deux auteurs, aucune mesure, aucune source primaire (TWU, fabricant avec essai). | **signal** (usage de revendeur et de fabricant, attribué) | T20-T21 |
+| **Q6** Alcaraz, Sinner | **Alcaraz** : RPM Team 1,30, « around 25/23 kg » (Tennisnerd, 25/08/2026) ; même cordage et 25/23 kg dans le tableau de l'aperçu des ATP Finals (Tennisnerd, 12/11/2026), cadre Pure Aero 98 ; 25 kg à l'Open d'Australie 2026 (Puntodebreak, 02/02/2026, d'après un compte X). **Sinner** : Hawk Touch, 28 kg (Tennisnerd, 25/08/2026 et profil mis à jour le 04/05/2026 : « around 28 kg or 61 lbs ») ; **29 kg** à l'Open d'Australie 2026 (Puntodebreak). Sinner absent de l'aperçu ATP Finals (« sidelined »). **RPM Team, pas RPM Blast**, pour Alcaraz depuis au moins le 25/08/2026. | **confirmé** (une source datée, F4 v1.3) ; **désaccord dit** pour Sinner (28/29) | T22-T28 |
+| **Q7** Concordance `challengers-sinner-alcaraz-2026` | L'article (FR et EN) **ne donne aucune tension de Sinner ni d'Alcaraz** : seulement celles des six challengers (« 59/56 lbs », « 24/25 kg »…), sans source visible. Pas de contradiction avec Q6. Hors périmètre : ces tensions de challengers ne sont pas vérifiées ici (signal). | **confirmé** (pas d'écart) ; signal hors périmètre | T29 |
+| **Q8** Perte après la pose | Les deux phrases de 5.4 sont couvertes : chute de 30 % (nylon) à 40 % (polyester) juste après la pose (D1-F1, D1-F2 ; dossier durée F4) ; **compensation chiffrée introuvable** au 21/11/2026 (dossier durée F20). Ancres `#cordage-neuf` et `#new-strings` présentes. Aucun fait nouveau. | **confirmé** | T30 |
+| **Q9** A5 contre Sync | NON DOCUMENTÉ (comité) ; non cherché, sur consigne. | **introuvable** (non cherché) | — |
+| **Q10** Testeurs YouTube | Non rouverts : aucun fait daté utile au plan du brief. Ne pas citer. | — | — |
+
+### Faits
+
 | # | Énoncé | Valeur | Niveau | Source (URL ouverte) | Consulté le | Extrait verbatim (25 mots au plus) | Recoupement | Base TSA | Statut |
 |---|---|---|---|---|---|---|---|---|---|
-| F1 | | | | | | | | | |
+| T1 | Plage de tension de la Wilson Blade 100 v10, et « optimum » | 47-57 lb ; optimum 52 lb | L2 (Tennis Warehouse, fiche WB1001, non datée) | https://www.tennis-warehouse.com/Wilson_Blade_100_v10/descpage-WB1001.html | 2026-12-03 | « Tension range 47 to 57 pounds, optimum 52 pounds. » ; tableau : « String Tension: 47-57 pounds » | L0 non lu (T3) ; second revendeur refusé (T5) ; la page ne dit pas d'où vient l'optimum (moyenne arithmétique de 47 et 57) | aucune plage de tension n'est stockée pour les raquettes | **confirmé L2 seulement** ; à écrire « selon Tennis Warehouse », jamais « plage Wilson » |
+| T2 | Specs TW de la Blade 100 v10 (identifient la génération) | 100 in² ; 318 g cordée ; 4 pts HL ; swingweight 319 ; **RA 61** ; 16 × 19 | L2 (idem T1) | idem T1 | 2026-12-03 | « Stiffness: 61 » ; « For 2026, Wilson adds StableFeel+ technology » | — | fiche v9 : RA 67, 300 g, 16 × 19 | confirmé (L2) ; **génération v10 établie** (« For 2026 », StableFeel+) |
+| T3 | Page Wilson (L0) de la Blade 100 v10 | — | L0 | https://www.wilson.com/en-us/products/blade-100-v10-tennis-racket-wr20820 ; https://nz.wilson.com/products/blade-100-v10-tennis-racket ; https://au.wilson.com/products/blade-100-v10-tennis-racket (adresses trouvées par moteur) | 2026-12-03 | — | — | — | **introuvable : HTTP 429 sur les trois**, arrêt sans nouvelle tentative (F9). À relire à la main par Pierre, ou sur l'étiquette du cœur du cadre |
+| T4 | Extrait de moteur sur la page Wilson NZ : plage « 50 to 60 lb, 55 lb optimum » ; page AU de la Blade 100L v10 : même plage, 52 lb par défaut | 50-60 lb ; 55 | L4 de fait (extrait de moteur, page non ouverte) | — (pages en 429, T3) | 2026-12-03 | — (pas d'extrait lu sur la page) | contredit T1 de 3 lb aux deux bornes | — | **signal** : empêche d'attribuer 47-57 à Wilson ; ne s'écrit pas |
+| T5 | Second revendeur pour la plage Blade 100 v10 | — | L2 | https://www.merchantoftennis.com/collections/newest/products/wilson-blade-100-v10 (429) ; https://tennisexpress.com/products/blade-100-v10-tennis-racquet (403) | 2026-12-03 | — | — | — | **refus d'accès** (F9), arrêt |
+| T6 | Sortie de la gamme Blade v10 | 15/04/2026 ; huit modèles dont la Blade 100 ; 289 à 299 $ | L0 (communiqué Wilson, PR Newswire, Chicago) | https://www.prnewswire.com/news-releases/wilson-introduces-blade-v10--the-most-played-racket-on-tour-302742439.html | 2026-12-03 | « Blade v10 will be available in-store and online at wilson.com starting today » (daté « CHICAGO, April 15, 2026 ») | T2 (« For 2026 ») | — | confirmé ; le communiqué ne donne **aucune spec** de la Blade 100 |
+| T7 | Plage de tension Babolat de la Pure Drive Gen11, cordage conseillé | **21-25 kg / 46-55 lb** ; RPM Blast / RPM Power | L0 (babolat.com, fiche « Pure Drive Gen11 Unstrung » 101553) | https://www.babolat.com/us/pure-drive-gen11-unstrung/101553.html | 2026-12-03 | « Tension Recommended » « 21-25 Kg / 46-55 Lbs » ; « Recommended String » « RPM Blast / RPM Power » | T8 (même plage en lb) | — | **confirmé** |
+| T8 | Plage et « optimum » TW de la Pure Drive 2025 | 46-55 lb ; optimum 51 lb | L2 (TW, fiche BPD25R) | https://www.tennis-warehouse.com/Babolat_Pure_Drive_2025/descpage-BPD25R.html | 2026-12-03 | « Tension range 46 to 55 pounds, optimum 51 pounds. » | T7 | — | confirmé ; optimum = valeur TW, non Babolat |
+| T9 | La « 2025 » de TW est la 11ᵉ génération ; specs TW | « version 11 » ; 100 in² ; 318 g cordée ; swingweight 317 ; **RA 69** ; 16 × 19 | L2 (idem T8) | idem T8 | 2026-12-03 | « This model is version 11 » ; « For 2025, Babolat enhances comfort with an updated version of NF2 Tech » | T7 (Gen11) | fiche `babolat-pure-drive-standard` « Standard (2025) », RA 69, 300 g, 16 × 19 | confirmé : **la « Pure Drive 2024 » des forums n'est pas une génération établie** ; la fiche du site est la Gen11 |
+| T10 | RA déclaré par Babolat pour la Pure Drive Gen11 | **72 ± 3** ; 300 g ± 7 non cordée ; 320 mm ± 7 | L0 (idem T7) | idem T7 | 2026-12-03 | « Stiffness (RA) » « 72 +/- 3 » | T9 : 69 (TW) ; commentaire de la base : « RA 72 -> 69 (révisé par TWE le 02/04/2025) » | 69 | **divergent documenté** (la base a choisi la valeur relevée par le revendeur ; 69 est dans la tolérance déclarée) → `tsa-core` pour information |
+| T11 | Fiche de la base pour la Blade 100 | seule fiche : `wilson-blade-100-v9`, RA 67, 300 g, 100 in², 16 × 19 ; **aucune v10** | BASE | `src/data/racquets-database.ts` | 2026-12-03 (`e749736`) | — | T2 : RA 61 pour la v10 | oui | **divergent** → `tsa-core` (création de fiche hors de cette PR) |
+| T12 | Formule, paliers et seuils relus | inchangés depuis D1-F31 : `calculateRCS` (+0,5 pt par kg) ; paliers < 20 / 20-24 / 25-29 / 30-34 / ≥ 35 ; `ARM_ALERT_RCS = { sensitive: 32, standard: 35 }` | BASE | `src/data/strings-database.ts` ; `src/lib/advanced-rcs.ts` | 2026-12-03 (`e749736`) | — | D1-F31 | oui | confirmé |
+| T13 | Polyesters de la base qui proposent la jauge 1,25 : quartiles de la rigidité de fiche | **76 fiches** ; Q1 205,0 · **médiane 215,25** · Q3 230,1 lb/in | BASE (calcul) | `src/data/strings-database.ts` | 2026-12-03 (`e749736`) | — | D1-F32 donnait 75 fiches et 215,5 le 12/11 : **la base a gagné une fiche** | — | confirmé ; **le guide en ligne cite 215,5** (une occurrence en FR, une en EN) : à mettre à 215,25 s'il garde la médiane (point glissant) ; les indices de la médiane n'en changent pas sur les montages de D1-F33 |
+| T14 | Cordages retenus pour le tableau 5.2 | polyester proche de la médiane : **Luxilon 4G Soft 217,2 †** (Hyper-G 218,3 † donne les mêmes indices) ; multifilament : **Tecnifibre X-One Biphase 166,9 †** ; polyester souple : **Yonex Poly Tour Air 154,9 †** | BASE | `src/data/strings-database.ts` ; `src/data/string-stiffness-provenance.ts` (statut `appliquee` pour les trois) | 2026-12-03 | — | — | oui | confirmé ; † = rigidité alignée sur TWU, « mesuré » permis (F7). La médiane (215,25) n'est pas un produit : `redaction:valeurs` ne la contrôle pas, d'où le cordage nommé |
+| T15 | Indices, fiche Blade 100 v9 (RA 67), plage TW 47-57 lb (21,3 / 23,6 / 25,9 kg) | médiane 215,25 : **30 / 31 / 32** · 4G Soft † : **30 / 31 / 33** · X-One Biphase † : **25 / 26 / 27** · Poly Tour Air † : **24 / 25 / 26** | BASE (calcul `calculateRCS`) | idem T12 | 2026-12-03 | — | `redaction:valeurs` (bloc ci-dessous) | oui | confirmé. Paliers : médiane et 4G Soft Ferme partout ; X-One Standard ; Poly Tour Air Confortable à 47 lb, Standard ensuite |
+| T16 | Même fiche, aux kilos ronds 21 / 22 / 23 / 24 / 26 | médiane : 30 / 30 / 31 / 31 / 32 · 4G Soft † : 30 / 31 / 31 / **32** / 33 · X-One † : 25 / 25 / 26 / 26 / 27 · Poly Tour Air † : 23 / 24 / 24 / 25 / 26 | BASE (calcul) | idem | 2026-12-03 | — | idem | oui | confirmé ; **piège d'arrondi** : le milieu 52 lb (23,6 kg) donne 31 avec la 4G Soft, mais « 24 kg » donne 32. Écrire la tension exacte du calcul |
+| T17 | Indices, fiche Pure Drive Gen11 (RA 69), plage Babolat 21 / 23 / 25 kg | médiane : **31 / 32 / 33** · 4G Soft † : **31 / 32 / 33** · X-One † : **25 / 26 / 27** · Poly Tour Air † : **24 / 25 / 26** | BASE (calcul) | idem | 2026-12-03 | — | mêmes valeurs aux bornes en lb (46 / 50,5 / 55 lb) | oui | confirmé. Polyester proche de la médiane : Ferme sur toute la plage ; **seuil bras sensible (32) atteint dès le milieu de plage**, dépassé à 25 kg (33) ; seuil 35 non atteint |
+| T18 | Même fiche, aux kilos ronds 22 et 24 | médiane et 4G Soft : 31 et 32 · X-One : 26 et 27 · Poly Tour Air : 25 et 26 | BASE (calcul) | idem | 2026-12-03 | — | indicatif du brief (« ≈ 31 à 22 kg », « ≈ 32 à 24 kg ») : **confirmé** | oui | confirmé |
+| T19 | « Même milieu de plage, deux fermetés » : à **la même tension**, les deux fiches diffèrent de 0 à 1 point (RA 67 contre 69 : +0,68 pt avant arrondi) ; leurs milieux de plage ne sont **pas** la même tension (23,6 kg pour la Blade selon TW, 23 kg pour la Pure Drive selon Babolat) | à 23 kg : Blade v9 31 / Pure Drive 32 (médiane) ; à 24 kg : 31 / 32 | BASE (calcul) | idem | 2026-12-03 | — | — | oui | confirmé ; le titre de graphique « même milieu de plage » est **inexact** : écrire « même tension, deux fermetés » ou « chaque cadre à son milieu de plage » |
+| T20 | Usage de revendeur : milieu de la plage ; polyester ou kevlar 2 lb sous le milieu ; poly d'un hybride ≈ 5 % plus bas | consignes | L2 (TW, « How to Choose Tennis String Tension », « Tennis Warehouse Staff », non daté) | https://www.tennis-warehouse.com/learning_center/gear_guides/tennis_string/what_tension_do_I_string_my_tennis_racquet_at.html | 2026-12-03 | « Start at the middle of the recommended tension range that's printed on your racquet. » ; « String 2 lbs below the middle of the recommended tension range » | T21 (Wilson, 2 lb, même motif) ; aucune mesure | — | **signal** : usage attribué, jamais une règle (F3). La page dit aussi que la tension est « really a matter of personal preference » |
+| T21 | Wilson : polyester ≈ 1 kg (2 lb) plus bas que le nylon, pour sa raideur | −2 lb (−1 kg) | L0 (Wilson, blog mis à jour le 09/05/2024) | https://www.wilson.com/en-de/blogs/blog/what-string-tension-should-i-use-in-my-tennis-racket (ouverte le 21/11/2026 par le dossier `combien-de-temps-dure-un-cordage`, F18 ; **non rouverte** ce jour : wilson.com en 429) | 2026-11-21 | « Because polyester is a stiffer material, string 2lbs (1kg) looser than nylon » | T20 : même chiffre, même motif ; aucune mesure | — | confirmé comme **consigne de fabricant**, pas une mesure ; vrai au 21/11/2026 |
+| T22 | Alcaraz : cordage et tension | Babolat RPM Team 1,30 ; « around 25/23 kg » | L3 (Tennisnerd, J. Eriksson, 25/08/2026 ; feuilles de cordage, cordeurs, messages de joueurs) | https://www.tennisnerd.net/?p=68882 | 2026-12-03 | « Carlos Alcaraz has moved off RPM Blast onto Babolat RPM Team 1.30, generally strung around 25/23 kg in this data. » | T23, T24 | RPM Team dans la base : `babolat-rpm-team`, 280,6 † | confirmé (F4 v1.3) ; **le RPM Blast n'est plus son cordage** selon cette source |
+| T23 | Alcaraz à Turin (aperçu des ATP Finals 2026) : cadre, cordage, tension | Babolat Pure Aero 98 ; RPM Team 1,30, 25/23 kg ; « around 24 kg » dans le texte | L3 (Tennisnerd, J. Eriksson, 12/11/2026) | https://www.tennisnerd.net/?p=70621 | 2026-12-03 | « Tiafoe at 19 kg is the loosest of the known setups, Alcaraz the tightest at around 24 kg. » | T22 (même auteur : **pas indépendant**) | — | confirmé ; « around 24 kg » = moyenne de 25/23 (même donnée) ; source la plus récente |
+| T24 | Alcaraz à l'Open d'Australie 2026 | 25 kg (cordage non nommé) | L3 relayant L4 (Puntodebreak, P. de Pablos, 02/02/2026, d'après @TennisLegende, X, 01/02/2026) | https://www.puntodebreak.com/en/2026/02/02/this-is-the-tension-to-which-alcaraz-and-sinner-tighten | 2026-12-03 | « The Italian player used a tension of 29 kg, while the world number one won the tournament with a tension of 25 kg. » | T22 : concorde sur 25 kg aux montants | — | confirmé (source datée) ; origine : un compte X |
+| T25 | Sinner : cordage et tension | HEAD Hawk Touch ; 28 kg | L3 (Tennisnerd, 25/08/2026) | https://www.tennisnerd.net/?p=68882 | 2026-12-03 | « Meanwhile Sinner is up at 28 kg with HEAD Hawk Touch » | T26 (même auteur) ; T24 : 29 kg | Hawk Touch dans la base : `head-hawk-touch`, 215 (sans provenance TWU) | **désaccord** avec T24 |
+| T26 | Sinner : profil matériel (cadre pro stock, cordage, tension) | Hawk Touch 1,30 « around 28 kg or 61 lbs » ; cadre peint en Speed MP Auxetic, dessous un HEAD TGT 301.4 personnalisé | L3 (Tennisnerd, J. Eriksson, publié le 03/10/2020, **mis à jour le 04/05/2026**) | https://tennisnerd.net/gear/racquets/pro-player-racquets/jannik-sinners-racquet/23204 | 2026-12-03 | « Sinner uses a full bed of HEAD Hawk Touch 1.30 at a pretty high tension around 28 kg or 61 lbs. » | T25 | — | confirmé ; **fonde la réserve pro stock** (F4) pour Sinner |
+| T27 | Sinner absent de l'aperçu ATP Finals 2026 | « sidelined » | L3 (idem T23) | idem T23 | 2026-12-03 | « sidelined » (mot relevé ; la phrase entière n'a pas été extraite) | — | — | signal ; pas de tension de Sinner plus récente que le 25/08/2026 |
+| T28 | Réserve pro stock d'Alcaraz | un profil Tennisnerd dit qu'il « allegedly » joue une Pure Aero 98 du commerce | L3 (extrait de moteur seulement) | — (https://www.tennisnerd.net/gear/racquets/pro-player-racquets/carlos-alcaraz-racquet/26903 **non ouverte**) | 2026-12-03 | — | — | — | **signal** : ne rien écrire sur le cadre d'Alcaraz au-delà de « Pure Aero 98 selon Tennisnerd (12/11/2026) » et de la réserve générale F4 |
+| T29 | Tensions dans `challengers-sinner-alcaraz-2026` (FR et EN, `dateModified` 2026-10-22) | aucune tension de Sinner ni d'Alcaraz ; tensions de cinq challengers (« 59/56 lbs », « 24/25 kg », « ~50 lbs », « 60/57 lbs », « ~50 lbs (22.5 kg) ») | BASE (page du site) | `public/blog/challengers-sinner-alcaraz-2026.html` ; `public/en/blog/challengers-sinner-alcaraz-2026.html` | 2026-12-03 | — | — | — | Q7 : **pas d'écart** ; tensions de challengers sans source visible : signal pour un circuit court ultérieur, hors de cette PR |
+| T30 | Couverture de la section 5.4 par l'article durée | chute ≈ 30 % (nylon) à 40 % (polyester) à la pose ; compensation chiffrée introuvable (21/11/2026) ; ancres `#cordage-neuf` (FR), `#new-strings` (EN) | BASE (pages du site et dossier `combien-de-temps-dure-un-cordage.md`, F4 et F20) | `public/blog/combien-de-temps-dure-un-cordage.html` ; dossier cité | 2026-12-03 | — | D1-F1, D1-F2 | — | confirmé |
+| T31 | FAQ de `comparer-deux-montages-cordage-tension` contraire à la charte v1.3 | **deux** phrases FR : « Nous ne publions aucune tension de joueur sans deux sources indépendantes. » (FAQ, et JSON-LD) et, dans les sources, « les premières ne sont pas confirmées par deux sources indépendantes » | BASE (page du site) | `public/blog/comparer-deux-montages-cordage-tension.html` (lignes 537 et 561 du texte) | 2026-12-03 | — | brief §1, cannibalisation | — | confirmé ; le rédacteur corrige **les deux** passages, FR et EN, et le FAQPage |
+| T32 | Sources du guide en ligne sur les pros | le guide cite déjà Tennisnerd (2026) et Puntodebreak (2026) comme « tensions de pros divergentes » | BASE (page du site) | `public/blog/guide-tension-cordage-tennis.html` | 2026-12-03 | « tensions de pros divergentes » | T22-T25 | — | confirmé ; à remplacer par les dates exactes (25/08/2026, 12/11/2026, 02/02/2026) |
+| T33 | Hors brief, utile : la plage Babolat conseille RPM Blast ; Alcaraz, joueur Babolat, est passé au RPM Team (280,6 †, Très ferme à toute tension de la plage sur la fiche Pure Drive : 38 à 40) | constat | BASE + T7 + T22 | idem | 2026-12-03 | — | — | oui | confirmé ; ne pas en tirer un conseil (le cadre d'Alcaraz n'est pas la fiche du site) |
+
+### Lignes `valeurs-produit` prêtes (Q4)
+
+À recopier au §5 pour chaque valeur que l'article affichera ; contrôlées ce jour (sortie ci-dessous). Tensions exactes : 47 lb = 21,319 kg ; 52 lb = 23,587 kg ; 57 lb = 25,855 kg ; 46 lb = 20,865 kg ; 50,5 lb = 22,906 kg ; 55 lb = 24,948 kg.
+
+```valeurs-produit
+# sujet                                                   | champ    | valeur | où (prévu)
+raquette wilson-blade-100-v9                              | ra       | 67     | 5.2 tableau
+raquette babolat-pure-drive-standard                      | ra       | 69     | 5.2 tableau
+cordage luxilon-4g-soft                                   | rigidite | 217,2  | 5.2
+cordage tecnifibre-x-one-biphase                          | rigidite | 166,9  | 5.2
+cordage yonex-poly-tour-air                               | rigidite | 154,9  | 5.2
+# Blade 100 v9 (RA 67), plage TW 47 / 52 / 57 lb
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 21,319         | rcs | 30 | 5.2
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 23,587         | rcs | 31 | 5.2
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 25,855         | rcs | 33 | 5.2
+rcs wilson-blade-100-v9 + tecnifibre-x-one-biphase @ 21,319 | rcs | 25 | 5.2
+rcs wilson-blade-100-v9 + tecnifibre-x-one-biphase @ 23,587 | rcs | 26 | 5.2
+rcs wilson-blade-100-v9 + tecnifibre-x-one-biphase @ 25,855 | rcs | 27 | 5.2
+rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 21,319     | rcs | 24 | 5.2
+rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 23,587     | rcs | 25 | 5.2
+rcs wilson-blade-100-v9 + yonex-poly-tour-air @ 25,855     | rcs | 26 | 5.2
+# Blade 100 v9, kilos ronds
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 21             | rcs | 30 | 5.2
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 24             | rcs | 32 | 5.2
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 26             | rcs | 33 | 5.2
+rcs wilson-blade-100-v9 + luxilon-4g-soft @ 23             | rcs | 31 | 5.2 / graphique
+# Pure Drive Gen11 (RA 69), plage Babolat 21 / 23 / 25 kg
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 21     | rcs | 31 | 5.2
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 23     | rcs | 32 | 5.2
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 25     | rcs | 33 | 5.2
+rcs babolat-pure-drive-standard + tecnifibre-x-one-biphase @ 21 | rcs | 25 | 5.2
+rcs babolat-pure-drive-standard + tecnifibre-x-one-biphase @ 23 | rcs | 26 | 5.2
+rcs babolat-pure-drive-standard + tecnifibre-x-one-biphase @ 25 | rcs | 27 | 5.2
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 21 | rcs | 24 | 5.2
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 23 | rcs | 25 | 5.2
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 25 | rcs | 26 | 5.2
+# Pure Drive, bornes en lb (46 / 50,5 / 55)
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 20,865 | rcs | 31 | EN
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 22,906 | rcs | 32 | EN
+rcs babolat-pure-drive-standard + luxilon-4g-soft @ 24,948 | rcs | 33 | EN
+```
+
+Valeurs hors outil (pas un produit) : médiane des 76 polyesters en 1,25 (215,25 lb/in) et ses indices (T13, T15-T18), recalculés par script depuis `src/data/strings-database.ts` au commit `e749736`.
+
+Sortie de `npm run redaction:valeurs -- docs/redaction/guide-tension-cordage-tennis-depart.md` (2026-12-03, base `e749736`) : `30 valeur(s) contrôlée(s), 0 écart(s)`, code de sortie 0 (les 30 lignes en OK).
 
 ### Introuvable
 
-- …
+- **La plage Wilson (L0) de la Blade 100 v10** : wilson.com en 429 (T3) ; un extrait de moteur prête à Wilson NZ 50-60 lb (T4), contraire à TW (47-57). Tant qu'elle n'est pas lue, la plage s'écrit « selon Tennis Warehouse ».
+- L'origine des « optimums » TW (52 lb Blade, 51 lb Pure Drive) : la page ne la donne pas ; pour la Blade, c'est la moyenne arithmétique de la plage.
+- Une source primaire (mesure, TWU, fabricant avec essai) pour « polyester 2 lb plus bas » et « poly d'un hybride 5 % plus bas » (T20, T21).
+- Une tension de Sinner postérieure au 25/08/2026 (T27).
+- Une « Pure Drive 2024 » comme génération : aucune fiche Babolat ni TW à ce nom (T9).
+- Q9 (A5 contre Sync) : non cherché, sur consigne.
 
 ### Divergences avec la base (pour `tsa-core`)
 
 | Produit | Champ | Base | Source externe (niveau, URL) | Écart |
 |---|---|---|---|---|
+| Wilson Blade 100 v10 | fiche entière | **absente** (seule `wilson-blade-100-v9`, RA 67, 300 g) | TW, L2 : RA 61, 318 g cordée, 16 × 19, sortie « For 2026 » (T2) ; communiqué Wilson du 15/04/2026 (T6) ; specs Wilson L0 non lues (429, T3) | génération manquante ; création de fiche hors de cette PR. **Le RA 67 de la v9 ne doit pas être prêté à la v10** |
+| Babolat Pure Drive « Standard (2025) » | `stiffness` (RA) | 69 | Babolat, L0 : « 72 +/- 3 » (T10) ; TW, L2 : 69 (T9) | écart **déjà documenté** dans le commentaire de la fiche (choix de la valeur relevée) ; pour information, aucune action demandée par le pigiste |
+| Polyesters proposant la jauge 1,25 | effectif et médiane (dérivés) | 76 fiches, médiane 215,25 lb/in | D1-F32 (12/11/2026) : 75 fiches, 215,5 | pas une divergence de source : **la base a changé** ; à signaler si `tsa-core` publie ces quartiles quelque part |
 
 ### Points glissants repérés
 
-- …
+- **« Plage du fabricant » pour la Blade 100 v10** : seule une plage de revendeur est lue (T1) et un signal la contredit (T4). Écrire « 47-57 lb selon Tennis Warehouse » et inviter à lire la plage imprimée sur le cadre ; jamais « Wilson recommande 47-57 ».
+- **Libellé de la ligne Blade du tableau** : « fiche du site : Blade 100 v9 (RA 67) ». La v10 mesure 61 chez TW : à 61, les indices seraient d'environ 2 points plus bas ; ce chiffre n'est pas publiable (règle 3) mais justifie de dire que l'indice de la v10 n'est pas calculé.
+- **« Même milieu de plage, deux fermetés »** (titre de graphique proposé) : les milieux diffèrent (23,6 et 23 kg) et l'écart d'indice à tension égale est de 0 à 1 point (T19). Formulation défendable : « à 23 kg, 31 sur la Blade v9, 32 sur la Pure Drive : le même polyester franchit le seuil bras sensible sur l'une et pas sur l'autre ».
+- **Arrondi kg / lb** : 52 lb = 23,6 kg donne 31 (4G Soft), « 24 kg » donne 32 (T16). La tension écrite doit être celle du calcul.
+- **Seuil 32 sur la Pure Drive** : constat (F7) seulement, montage nommé ; aucun conseil conditionné par le bras.
+- **Alcaraz et le RPM Blast** : toute mention « Alcaraz joue RPM Blast » est périmée (T22, T23). La fiche Pure Drive conseille RPM Blast (T7), ce qui n'a rien à voir avec Alcaraz (cadre Pure Aero).
+- **Sinner 28 ou 29 kg** : dire le désaccord et les dates (T24, T25) ; la source à 29 relaie un compte X.
+- **Indépendance** : T22, T23, T25, T26 sont du même auteur (Tennisnerd). F4 v1.3 n'exige qu'une source datée ; ne pas écrire « confirmé par deux sources » pour Alcaraz.
+- **Article `comparer-deux-montages`** : deux passages à corriger, pas un (T31).
+- **Médiane polyester 215,5 et « 75 fiches »** dans le guide en ligne (si cités) : la base dit aujourd'hui 215,25 et 76 (T13).
 
 ---
 
@@ -199,7 +316,13 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 | # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | couverture | | | | | | | |
+| I1 | couverture | 1 (existante) | `en-tete-tension-cordeur.webp` (Pexels), inchangée selon le brief | voir `public/blog/images/CREDITS.md` | non relue ce jour (image déjà publiée et créditée) | inchangées | aucun nouveau | |
+| I2 | corps, 5.2 (**recommandé, obligatoire** : l'exception de `qa-blog-images.exceptions.json` tombe) | 2 (script, `scripts/blog-covers/`, ou SVG écrit dans la page) | Graphique « deux cadres, même cordage, la tension en abscisse » : pour la fiche Blade 100 v9 (RA 67) et la fiche Pure Drive Gen11 (RA 69), une barre de la plage (Blade : 21,3-25,9 kg **selon TW** ; Pure Drive : 21-25 kg **selon Babolat**), le milieu marqué (23,6 et 23 kg), et l'indice de la Luxilon 4G Soft † aux bornes et au milieu (Blade 30 / 31 / 33 ; Pure Drive 31 / 32 / 33) ; fond des paliers (Standard 25-29, Ferme 30-34, Très ferme ≥ 35) ; lignes 32 et 35. Option : seconde série X-One Biphase † (25 / 26 / 27 sur les deux). Chaque chiffre : T15, T17, lignes `valeurs-produit` | Tennis String Advisor (schéma) | sans objet | légende « Schéma Tennis String Advisor, indices calculés le … avec le configurateur » ; plage Blade attribuée à TW dans la légende | **titre « même milieu de plage » inexact** (T19) : préférer « même cordage, deux cadres » ; ne pas écrire « Blade 100 v10 » sur la barre de la fiche v9 ; aucun logo ni nom de marque stylisé | |
+| I3 | corps, 5.5 (option) | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_-_Roland_Garros_2025_-_serving.jpg : Alcaraz au service, 1er tour contre Giulio Zeppieri, Roland-Garros, 26/05/2025 | « Kuberzog » (téléverseur) ; **les métadonnées disent « Martin Terrien »** | CC BY-SA 4.0 (lue le 2026-12-03) | crédit visible, lien de licence, mention « recadrée » si recadrage, partage à l'identique de l'image dérivée | **auteur ambigu** : créditer « Kuberzog (Martin Terrien selon les métadonnées) » ou écarter ; marque du cadre et de la tenue probablement lisible (non vérifiée : l'image n'a pas été vue) → contrôle visuel du rédacteur obligatoire ; légende : qui, où, quand, sans lien avec un produit de nos liens | |
+| I4 | corps, 5.5 (option) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_vs_Richard_Gasquet,_2025_Roland_Garros,_2025-05-29_(1068).jpg : Sinner contre Gasquet, court Philippe-Chatrier, 29/05/2025 | « Like tears in rain » (Wikimedia Commons) | CC BY-SA 4.0 (lue le 2026-12-03) | idem I3 | photo prise au téléphone depuis les tribunes (Galaxy S24 Ultra, 4000 × 3000) : joueur probablement petit dans le cadre ; marques de court et de tenue possibles ; contrôle visuel obligatoire | |
+| I5 | corps, 5.5 (option, **déconseillé**) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_2025_US_Open.jpg | « The White House » | domaine public (œuvre du gouvernement américain), Public Domain Mark 1.0 (lue le 2026-12-03) | aucune obligation légale ; crédit conseillé | **la page se contredit** : résumé « President Donald Trump attends the US Open », nom de fichier « Jannik Sinner at the 2025 US Open » ; scène officielle hors jeu, risque de lecture politique : écarter | |
+
+Recommandation du pigiste : I2 suffit à lever l'exception et sert mieux le lecteur qu'une photo (charte §4). I3 ou I4 seulement si le rédacteur veut une accroche joueur ; aucune image générée d'un joueur (charte §4).
 
 ---
 
@@ -207,6 +330,8 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 - **Q-1** · de `<agent>` à `<agent>` · AAAA-MM-JJ — …
   - → `<agent>`, AAAA-MM-JJ : … (fait n° …)
+- **Q-2** · de `tsa-pigiste` à l'orchestrateur (pour Pierre) · 2026-12-03 — wilson.com refuse l'accès automatisé (429, T3). Pierre peut-il ouvrir à la main la fiche Blade 100 v10 (par exemple https://www.wilson.com/en-us/products/blade-100-v10-tennis-racket-wr20820) et relever la plage de tension et le RA affichés ? Un extrait de moteur prête à la fiche NZ « 50-60 lb » (T4), contre 47-57 chez TW (T1). Sans réponse, le rédacteur écrit « 47-57 lb selon Tennis Warehouse » et renvoie à la plage imprimée sur le cadre. Non bloquant.
+- **Q-3** · de `tsa-pigiste` à `tsa-core` · 2026-12-03 — fiche Blade 100 v10 absente de la base (tableau « Divergences » du §2, T2, T6, T11). Création hors de cette PR ; le tableau 5.2 porte la fiche v9, libellée comme telle.
 
 ---
 
@@ -267,3 +392,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 - AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
 - 2026-12-03 · `tsa-acquisition` — brief SEO (§1) écrit. Relevé SERP : Bing, Google et DuckDuckGo refusent l'accès automatisé (arrêt à la première réponse, charte F9) ; indice pris avec l'outil de recherche de la session, à refaire à la main. Décisions : mise à jour de la paire, slugs inchangés ; title FR et EN ramenés sous 60 caractères ; nouveau H2 « tension de départ, raquette par raquette » (plage du fabricant, indice RCS, une seule variable, pros datés) ; perte après la pose = renvoi vers `combien-de-temps-dure-un-cordage#cordage-neuf`, sans redite ; FAQ de `comparer-deux-montages` à corriger (règle des deux sources périmée depuis la charte v1.3). Charte F4 v1.3 appliquée de préférence au garde-fou « deux sources » du comité. Écart signalé : pas de Blade 100 v10 dans la base (v9 RA 67, TW donne 61 pour la v10) → `tsa-core`. Mise à jour planifiée fixée au 2027-09-30. RELAIS → `tsa-pigiste` : Q1 à Q10.
+- 2026-12-03 · `tsa-pigiste` — dossier de faits (§2, T1-T33) et iconographie (§3, I1-I5). Pages ouvertes : TW (Blade 100 v10, Pure Drive 2025, guide des tensions), Babolat (Pure Drive Gen11), communiqué Wilson (PR Newswire), Tennisnerd (×3), Puntodebreak, Wikimedia Commons (×3 fiches). Refus d'accès, arrêt sans nouvelle tentative (F9) : wilson.com (US, NZ, AU : 429), Merchant of Tennis (429), Tennis Express (403). Q1 divergent (plage TW lue, plage Wilson non lue, signal contraire) ; Q2 confirmé (Babolat 21-25 kg, Gen11 = fiche du site) ; Q3 → `tsa-core` ; Q4 calculé, `redaction:valeurs` 30 contrôlées, 0 écart ; Q5 signal ; Q6 confirmé avec désaccord Sinner 28/29 ; Alcaraz sur RPM Team 1,30 ; Q7 aucun écart ; Q8 couvert. Constats : médiane polyester 1,25 = 215,25 (76 fiches), le guide en ligne écrit 215,5 ; titre de graphique « même milieu de plage » inexact. Q-2 (Pierre, plage Wilson) et Q-3 (`tsa-core`) ouvertes au §4. RELAIS → `tsa-redacteur`.
