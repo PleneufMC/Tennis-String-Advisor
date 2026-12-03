@@ -5,9 +5,9 @@
   "articles": [
     {
       "fichier": "public/blog/actualite-materiel-tennis-2026-guerre-du-spin.html",
-      "empreinte": "sha256:ec3727248ce16e1e33e677f451bd72c6fc6dce3125b5a44171b303e902f0afe1",
-      "depuis": "2026-10-26",
-      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #102 : valeurs produit alignées sur la base, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 23/10/2026 (passages « bras » réécrits au gabarit F7 v1.2, PR #150 ; relecture du pigiste appliquée le 26/10/2026 (effet « vibrations » attribué à la marque, date au 26/10/2026 ; #150) ; visuel de corps toujours à créer)"
+      "empreinte": "sha256:8258be967a9fa7bd79c0dbe59dde0001daec6e8385379e66f87c0ce5e79bb319",
+      "depuis": "2026-12-03",
+      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #102 : valeurs produit alignées sur la base, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 23/10/2026 (passages « bras » réécrits au gabarit F7 v1.2, PR #150 ; relecture du pigiste appliquée le 26/10/2026 (effet « vibrations » attribué à la marque, date au 26/10/2026 ; #150) ; visuel de corps toujours à créer) ; renouvelée le 03/12/2026, lien entrant du bilan 2026 : une phrase de renvoi vers bilan-materiel-tennis-2026 ajoutée à la fin de « Les mouvements du circuit » (brief §1 « Maillage » du dossier docs/redaction/bilan-materiel-tennis-2026.md), aucune autre modification, aucun chiffre changé, dateModified inchangé ; la correction des passages dépassés (Raducanu, Humbert, Blade v10, Python) reste hors de cette PR (dossier, §4 Q-1) ; visuel de corps toujours à créer"
     },
     {
       "fichier": "public/blog/challengers-sinner-alcaraz-2026.html",
@@ -17,9 +17,9 @@
     },
     {
       "fichier": "public/blog/materiel-next-gen-fonseca-mensik-cobolli-jodar.html",
-      "empreinte": "sha256:9a1e6702493c7a97928da24c0c23103bed9fc970139f123e601b6f35cef68a96",
-      "depuis": "2026-10-23",
-      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #116 : rigidités, indices et rangs alignés sur la base après la règle C et le lot 3, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 22/10/2026 (avis conditionnés par la santé réécrits en constats chiffrés, charte F7 v1.2, urgence d'exactitude ; visuel de corps toujours à créer) ; puis outils décrits tels qu'ils sont, même jour ; renouvelée le 23/10/2026 : head aligné sur le corps et dates (tsa-acquisition), puis dernières corrections du rédacteur, toutes du 22/10/2026 (PR #136) ; visuel de corps toujours à créer ; puis corrections finales du pigiste et de l'avis Opus 5.5, 23/10/2026 ; puis article:modified_time aligné sur dateModified, 23/10/2026"
+      "empreinte": "sha256:d0016ba39f6f46f1d48d186d3ccc73563b5a69064f0cde4a4313b647b2d26eeb",
+      "depuis": "2026-12-03",
+      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #116 : rigidités, indices et rangs alignés sur la base après la règle C et le lot 3, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 22/10/2026 (avis conditionnés par la santé réécrits en constats chiffrés, charte F7 v1.2, urgence d'exactitude ; visuel de corps toujours à créer) ; puis outils décrits tels qu'ils sont, même jour ; renouvelée le 23/10/2026 : head aligné sur le corps et dates (tsa-acquisition), puis dernières corrections du rédacteur, toutes du 22/10/2026 (PR #136) ; visuel de corps toujours à créer ; puis corrections finales du pigiste et de l'avis Opus 5.5, 23/10/2026 ; puis article:modified_time aligné sur dateModified, 23/10/2026 ; renouvelée le 03/12/2026, lien entrant du bilan 2026 : une phrase de renvoi vers bilan-materiel-tennis-2026 ajoutée en fin de conclusion (brief §1 « Maillage » du dossier docs/redaction/bilan-materiel-tennis-2026.md), aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
     },
     {
       "fichier": "public/blog/meilleur-cordage-polyester-2026.html",
@@ -59,9 +59,9 @@
     },
     {
       "fichier": "public/en/blog/next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar.html",
-      "empreinte": "sha256:34207cd1363dea95e395e1e23e8b2610bb8f8c277693cb46788ed490023316f7",
-      "depuis": "2026-10-23",
-      "motif": "Antérieur à la règle images du 10/10/2026 : couverture conforme, visuel de corps à créer (première mission de l’équipe éditoriale) ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 23/10/2026 (passages « bras » réécrits au gabarit F7 v1.2, PR #150 ; visuel de corps toujours à créer)"
+      "empreinte": "sha256:6e9c0b6001868c07776ccd9c8a30f058d034f48b42eea92e25454dffd57a79bf",
+      "depuis": "2026-12-03",
+      "motif": "Antérieur à la règle images du 10/10/2026 : couverture conforme, visuel de corps à créer (première mission de l’équipe éditoriale) ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 23/10/2026 (passages « bras » réécrits au gabarit F7 v1.2, PR #150 ; visuel de corps toujours à créer) ; renouvelée le 03/12/2026, lien entrant du bilan 2026 : une phrase de renvoi vers pro-tennis-equipment-2026-review ajoutée en fin de conclusion (brief §1 « Maillage » du dossier docs/redaction/bilan-materiel-tennis-2026.md), aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
     },
     {
       "fichier": "public/en/blog/tennis-string-tension-cold-weather.html",

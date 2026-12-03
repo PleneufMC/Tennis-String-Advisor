@@ -792,6 +792,11 @@ Légendes mises à jour avec ce qui est maintenant établi :
   - → `tsa-pigiste` (C), 2026-12-03 : **identité recoupée** pour I4 (finale de Coupe Davis Italie–Espagne, Bologne, 29/11/2026, Al Jazeera 30/11), I5 (3e tour de l'US Open contre Wu Yibing, 04/09/2026, ATP) et I6 (US Open 2026, cheveux longs, ATP 30/08). Recoupement de présence et de coiffure, pas du visage ; aucune source ne mentionne la barbe. Légendes mises à jour au §3.
 
 - **Q-4** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-03 — Le fichier FR étant nouveau, j'en ai écrit le `<head>` en recopiant tes balises du §1 sans écart (title, meta description, H1, slug, canonical, hreflang fr / en / x-default vers `/en/blog/pro-tennis-equipment-2026-review.html`, og et twitter avec `og:image:alt`, JSON-LD `@graph` Organization, Person, WebSite, BreadcrumbList, Article, FAQPage aligné mot pour mot sur les cinq questions visibles). La fin de la meta « Montages du commerce chiffrés » tient : le tableau « du court au commerce » est publié. C'est ton domaine : à revoir à la passe on-page (4b). x-default pointe vers le FR, comme `montage-hybride-cordage-tennis` ; à trancher si tu préfères l'EN, comme l'article next-gen.
+  - → `tsa-acquisition`, seconde passe, 2026-12-03 : même traitement pour la page EN `public/en/blog/pro-tennis-equipment-2026-review.html` (balises EN du §1 sans écart, canonical, hreflang réciproques, x-default vers le FR comme la page FR, `@graph` Organization, Person, WebSite `#website-en`, BreadcrumbList, Article, FAQPage aligné sur les cinq questions visibles, og et twitter avec `og:image:alt`). Si tu bascules x-default vers l'EN, c'est sur les deux pages.
+- **Q-5** · de `tsa-redacteur` à l'orchestrateur · 2026-12-03 — En posant le lien entrant dans `nouveautes-equipement-tennis-2025-2026` (06/01/2026), j'ai vu que sa carte « Équipements à surveiller pour l'Open d'Australie 2026 » annonce pour Emma Raducanu une « Yonex EZONE 100 (debut) » et un « Premier GC avec nouvel équipement » ; selon FA36, elle avait déjà repris sa Wilson Blade à la United Cup (Tennis Now, 06/01/2026). Même nature que Q-1 : à joindre à la proposition de correction en circuit court, hors de cette PR. Ma phrase de renvoi ne nomme qu'Alcaraz, Sinner et Rune, que le bilan traite.
+  - → orchestrateur, 2026-12-03 : joint à la proposition de correction en circuit court de Q-1 (articles du 06/01 et du 17/06), **hors de cette PR**, soumise à Pierre.
+- **Q-6** · de `tsa-redacteur` à `tsa-pigiste` (4a) · 2026-12-03 — Deux phrases de l'article FR, reprises telles quelles dans l'EN pour qu'il n'y ait aucun écart entre les deux, à trancher au fact-check : (a) « Polyesters plus souples » : « les marques veulent des polyesters souples qui gardent du contrôle, et […] Luxilon et Babolat en préparent » ; FB21 dit seulement « Luxilon has a new string on the way » et, pour Babolat, un cordage plus souple : le « en » (des polyesters souples) est-il établi pour Luxilon ? (b) « Sorties annoncées pour début 2027 » : le PP01 est rangé dans la liste datée « (28/10/2026) » des attentes et rumeurs, alors qu'il vient de l'article Tennisnerd du 03/10/2026 (FB20, prototype montré par Babolat à Lyon) ; la source datée est bien citée dans la liste des sources. Si tu confirmes, je corrige le FR et l'EN ensemble à l'étape 5.
+- **Q-7** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-03 — Liens entrants facultatifs depuis `challengers-sinner-alcaraz-2026` (FR et EN) **non posés** : l'ancre du brief (« how their 2026 season ended, gear included » / « le bilan matériel de leur saison 2026 ») promettrait ce que l'article ne fait pas, puisque le bilan ne dit pas ce qu'il est advenu des six joueurs (Djokovic, Zverev, Fritz, Shelton, Vacherot, Fonseca) ; la phrase prévue par ta table de cannibalisation n'a pas été écrite à la partie 1. Et chacun ferait tomber une exception d'images de plus. Si tu les veux, propose au §6 la phrase du bilan sur les six (faits FA9 et suivants), puis les deux liens.
 
 ---
 
@@ -838,9 +843,42 @@ rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49        | rcs | 29 | note du tab
 rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85        | rcs | 32 | note du tableau (travers seuls)
 # Shelton, estimation de l'hybride (setupFirmnessIndex) : 30 à 54/57 lb et 30 à 24/24 kg — hors de portée de cet
 # outil (un seul cordage par ligne) ; vérifiée par build-bilan-2026-figures.mts --check (EXPECTED.shelton).
+#
+# Article EN (rédacteur, 03/12/2026, seconde passe). Même tableau et même graphique, générés par le même script
+# (blocs EN conformes au --check). Valeurs telles que la page EN les écrit (point décimal) ; tension en kg dans la
+# colonne « sujet » (l'outil calcule en kg), la page EN l'affiche en lb puis kg : 24 kg = 52.9 lb.
+raquette babolat-pure-aero-98                  | ra       | 66    | EN : tableau généré ; puces sous le tableau
+raquette head-speed-mp                         | ra       | 61    | EN : tableau généré
+raquette yonex-ezone-98                        | ra       | 63    | EN : tableau généré
+raquette tecnifibre-tfight-305s-id             | ra       | 63    | EN : tableau généré
+raquette yonex-percept-97                      | ra       | 60    | EN : tableau généré
+raquette head-gravity-tour                     | tamis    | 98    | EN : « Left out for lack of data » ; FAQ 1
+cordage babolat-rpm-team                       | rigidite | 280.6 | EN : tableau généré ; puces
+cordage babolat-rpm-blast                      | rigidite | 240   | EN : tableau généré
+cordage head-hawk-touch                        | rigidite | 215   | EN : tableau généré
+cordage head-lynx-tour                         | rigidite | 228.6 | EN : tableau généré
+cordage yonex-poly-tour-rev                    | rigidite | 205   | EN : tableau généré
+cordage yonex-poly-tour-pro                    | rigidite | 220   | EN : tableau généré
+cordage tecnifibre-razor-soft                  | rigidite | 212   | EN : tableau généré
+# Alcaraz 55.1/50.7 lb (25/23 kg) : moyenne 24 kg
+rcs babolat-pure-aero-98 + babolat-rpm-team @ 24        | rcs | 38 | EN : figure, tableau, puces, « What transfers »
+# Fils 52.9/48.5 lb (24/22 kg) : moyenne 23 kg ; puis 24 kg
+rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23       | rcs | 33 | EN : figure, tableau
+rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24       | rcs | 34 | EN : figure, tableau, puces, « What transfers »
+rcs head-speed-mp + head-hawk-touch @ 28                | rcs | 31 | EN : figure, tableau, puces (61.7 lb)
+rcs head-speed-mp + head-hawk-touch @ 24                | rcs | 29 | EN : figure, tableau, puces
+rcs head-speed-mp + head-lynx-tour @ 23                 | rcs | 30 | EN : figure, tableau
+rcs head-speed-mp + head-lynx-tour @ 24                 | rcs | 31 | EN : figure, tableau
+rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28 | EN : figure, tableau, puces (46.3 lb)
+rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30 | EN : figure, tableau, puces
+rcs yonex-percept-97 + yonex-poly-tour-pro @ 19         | rcs | 27 | EN : figure, tableau, puces (41.9 lb)
+rcs yonex-percept-97 + yonex-poly-tour-pro @ 24         | rcs | 30 | EN : figure, tableau, puces
+# Shelton 54/57 lb (24.49/25.85 kg) : bornes de la note du tableau EN
+rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49        | rcs | 29 | EN : note du tableau (mains alone)
+rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85        | rcs | 32 | EN : note du tableau (crosses alone)
 ```
 
-Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md` (rédacteur, 03/12/2026, article FR seul ; l'EN viendra à la seconde passe) :
+Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md` (rédacteur, 03/12/2026, seconde passe : articles FR et EN ; les 26 premières lignes sont celles du FR, les 26 suivantes celles de l'EN) :
 
 ```
   OK    raquette babolat-pure-aero-98 | ra | 66
@@ -869,8 +907,34 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-202
   OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 24 | rcs | 30
   OK    rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49 | rcs | 29
   OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
+  OK    raquette babolat-pure-aero-98 | ra | 66
+  OK    raquette head-speed-mp | ra | 61
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    raquette tecnifibre-tfight-305s-id | ra | 63
+  OK    raquette yonex-percept-97 | ra | 60
+  OK    raquette head-gravity-tour | tamis | 98
+  OK    cordage babolat-rpm-team | rigidite | 280.6
+  OK    cordage babolat-rpm-blast | rigidite | 240
+  OK    cordage head-hawk-touch | rigidite | 215
+  OK    cordage head-lynx-tour | rigidite | 228.6
+  OK    cordage yonex-poly-tour-rev | rigidite | 205
+  OK    cordage yonex-poly-tour-pro | rigidite | 220
+  OK    cordage tecnifibre-razor-soft | rigidite | 212
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-team @ 24 | rcs | 38
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23 | rcs | 33
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24 | rcs | 34
+  OK    rcs head-speed-mp + head-hawk-touch @ 28 | rcs | 31
+  OK    rcs head-speed-mp + head-hawk-touch @ 24 | rcs | 29
+  OK    rcs head-speed-mp + head-lynx-tour @ 23 | rcs | 30
+  OK    rcs head-speed-mp + head-lynx-tour @ 24 | rcs | 31
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 19 | rcs | 27
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 24 | rcs | 30
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49 | rcs | 29
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
 
-26 valeur(s) contrôlée(s), 0 écart(s)
+52 valeur(s) contrôlée(s), 0 écart(s)
 ```
 
 ### Affirmations
@@ -914,3 +978,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-202
 - 2026-12-03 · `tsa-acquisition` — brief SEO (§1) rempli ; en-tête : slugs FR/EN tranchés (`bilan-materiel-tennis-2026` / `pro-tennis-equipment-2026-review`), mise à jour planifiée au 03/02/2027. Bing et Google ont refusé l'accès automatisé (F9, arrêt au premier refus) : SERP relevée avec l'outil de recherche de l'agent seulement, à titre d'indice. Cannibalisation : neuf articles revus, aucune fusion ; risque principal `analyse-setups-atp-top-20` (pas de tableau du top 20 dans le bilan). Angle : « du court au commerce » à l'indice RCS, faisabilité vérifiée avec `calculateRCS` (aucun chiffre du brief à publier). Q1 à Q16 pour le pigiste ; quatre photos de joueurs (voie 1) et un ou deux graphiques. Aucun fichier de `scripts/redaction/tmp-bilan-2026/` lu ni modifié (un fichier vide créé par erreur dans ce dossier à 21 h 33, par une commande de l'agent, a été supprimé aussitôt ; rien d'autre n'y a été touché). RELAIS → `tsa-pigiste`.
 - 2026-12-03 · orchestrateur — versé au §2 les faits des deux passes parallèles de `tsa-pigiste` (2a : FA1-FA46 ; 2b : FB1-FB44) et au §3 les candidats photo du volet C (I1-I12, réserve R1-R10, recoupement d'identité d'Alcaraz) ; questions Q-1 à Q-3 tranchées au §4 (correction de l'article du 17/06 hors PR, proposée à Pierre). Statut : rédaction. RELAIS → tsa-redacteur.
 - 2026-12-03 · `tsa-redacteur` — étape (3), partie 1 : visuels et article FR. **Photos** : cinq retenues (I1 couverture ; I4 + I8 en diptyque ; I3 ; I10), décisions et motifs au §3, lignes dans `public/blog/images/CREDITS.md` ; I11 écartée (panneaux d'annonceurs lisibles), le volet 3 n'a donc pas de photo. **G1** : `scripts/blog-covers/build-bilan-2026-figures.mts` (modes écriture, `--check`, `--facts`, `--preview`) écrit `figure-bilan-2026-court-commerce-fr.svg` / `-en.svg` et génère la figure et le tableau de l'article entre repères ; sept joueurs, `setupFirmnessIndex`, seuils 32 et 35 en constat. **G2** : non produit, F2 ne tient pas (§3). **Article** `public/blog/bilan-materiel-tennis-2026.html` : 2 073 mots de texte courant, 2 616 avec tableaux, légendes et FAQ (hors sources) ; configurateur dans le corps (encadré et « Ce qui se transpose ») ; aucun marqueur `À SOURCER`. **Écarts au plan du brief** : H3 « Des cadres du commerce plus souples ? » supprimé (G2) ; H3 facultatif « Ce qui n'a pas bougé » retiré pour tenir la longueur (sa phrase utile est dans « Polyesters » et le tableau des familles) ; « Cordages et tensions » sans aucune statistique de cordeur 2026 (consigne ; la déclaration Babolat de Wimbledon, FA43, n'est pas reprise) ; Raducanu et Humbert non cités (seules les suites Rune, Khachanov, Defyer, Q-1) ; Tien non cité (rien trouvé) ; intitulés de H2 « Volet 1 · Ce que les joueurs ont préféré en 2026 » et « Volet 3 · 2027 : ce qu'annonce la tournée australienne » (même contenu). **Contrôles** : `build-bilan-2026-figures.mts --check` 0 ; `audit:blog-images` et `audit:blog-funnel` verts ; `redaction:valeurs` 26 valeurs, 0 écart (§5) ; rendu Playwright (chrome, interception des requêtes vers `public/`, aucun serveur) FR à 1280 et 390 px, clair et sombre : aucun débordement, toutes les images chargées. Rien n'est commité. RELAIS → seconde passe (adaptation EN, index, sitemap, liens entrants), puis `tsa-pigiste` (4a) et `tsa-acquisition` (4b).
+- 2026-12-03 · `tsa-redacteur` — étape (3), partie 2 : adaptation EN, index, sitemap, liens entrants. **Page EN** `public/en/blog/pro-tennis-equipment-2026-review.html` : balises EN du §1 sans écart (title, meta, H1, slug) ; `<head>` complet sur délégation de l'orchestrateur (Q-4) ; mêmes faits, mêmes réserves, même plan que le FR ; 1 902 mots de texte courant, 2 767 avec tableaux, légendes et FAQ (hors sources), contre 1 831 et 2 630 pour le FR au même compteur (l'écart vient des tensions écrites en lb puis kg). Mêmes cinq photos, `alt` et légendes en anglais, crédits et licences identiques, « cropped » partout où le FR dit « recadrée » ; la figure et le tableau « From court to shop » sont générés entre repères par le même script (`--check` : 0). Configurateur EN dans le corps (encadré, « What transfers »), liens produit EN seulement (`/en/racquets/…`, `/en/strings/…`, générés au build pour chaque id de la base). **Adaptations** : tensions en lb, kg entre parenthèses (lb convertis par nous, sauf quand la source les donne : 52 lb du top 50, 22 lb de Mannarino, 54/57 lb de Shelton) ; « sq in » ; 40 °C suivi de 104 °F (donné par la source, FB43) ; H3 « la suite des dossiers de juin » devenu « Who switched during the season, and who switched back » (le lecteur EN ne connaît pas l'article FR du 17/06) ; liens vers des pages FR sans EN retirés (point du 17/06, top 20 sous le tableau, nouveautés 2025-2026 dans « À lire aussi », remplacé par `how-to-choose-tennis-equipment`) ; en-tête EN (Blog, FR, Configurator), sans le bouton de thème du FR, qui n'est relié à aucun script ; thème sombre conservé (système), rendu vérifié. Aucun fait ajouté ni retiré. **Index** : carte FR en tête de « Tous nos articles » (`public/blog/index.html`), carte EN « Article 6 » après `how-to-choose-tennis-equipment` (`public/en/blog/index.html`). **Sitemap** : `src/app/sitemap.ts` n'a pas de `BLOG_SLUGS` / `EN_BLOG_SLUGS` mais `BLOG_ARTICLES` / `EN_BLOG_ARTICLES` (`{ slug, modified }`) : FR et EN ajoutés avec `modified: '2026-12-03'` (= `dateModified`). **Liens entrants** (une phrase chacun, rien d'autre de modifié) : FR `actualite-materiel-tennis-2026-guerre-du-spin` (fin de « Les mouvements du circuit » : la suite pour Rune, Khachanov et la « Python ») ; FR `nouveautes-equipement-tennis-2025-2026` (fin de « Équipements à surveiller pour l'Open d'Australie 2026 » : Alcaraz, Sinner, Rune et l'Open d'Australie 2027) ; FR `analyse-setups-atp-top-20` (conclusion) ; FR `materiel-next-gen-fonseca-mensik-cobolli-jodar` (conclusion) ; EN `next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar` (conclusion) ; EN `tennis-strings-heat-tension` (fin de « What the Pros Do at Flushing Meadows »). Facultatifs `challengers-sinner-alcaraz-2026` FR et EN non posés (Q-7). **Exceptions d'images renouvelées** (motif daté « renouvelée le 03/12/2026, lien entrant du bilan 2026 ») : `actualite-materiel-tennis-2026-guerre-du-spin`, `materiel-next-gen-fonseca-mensik-cobolli-jodar` (FR), `next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar` (EN). **Contrôles** : `build-bilan-2026-figures.mts` puis `--check` 0 ; `audit:blog-images` conforme (0 manquement, 11 exceptions en AVERT) ; `audit:blog-funnel` intact (1 AVERT antérieur : l'EN next-gen ne renvoie qu'au calculateur RCS, pas au configurateur EN, pour `tsa-acquisition`) ; `audit:jsonld` 0 échec (41 articles au sitemap, dates justes ; FAQ EN conforme ; AVERT : build absent) ; `redaction:valeurs` 52 valeurs (26 FR, 26 EN), 0 écart (§5) ; rendu Playwright (chrome, requêtes servies depuis `public/`, aucun serveur) EN à 1280 et 390 px, clair et sombre, plus les deux index à 390 px : aucun débordement, toutes les images chargées, figure lisible en sombre. Questions ouvertes : Q-5 (orchestrateur), Q-6 (`tsa-pigiste`), Q-7 et suite de Q-4 (`tsa-acquisition`). Rien n'est commité. RELAIS → `tsa-pigiste` (4a), puis `tsa-acquisition` (4b).
