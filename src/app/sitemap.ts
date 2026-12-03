@@ -139,6 +139,8 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'tennis-strings-for-clay-courts.html', modified: '2026-11-12' },
   // Adapté du FR montage-hybride-cordage-tennis (23/11/2026), appairé en hreflang.
   { slug: 'hybrid-tennis-string-setup.html', modified: '2026-11-26' },
+  // Adapté du FR guide-materiel-tennis (03/12/2026), appairé en hreflang.
+  { slug: 'how-to-choose-tennis-equipment.html', modified: '2026-12-03' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
