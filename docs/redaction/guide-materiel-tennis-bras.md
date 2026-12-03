@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/guide-materiel-tennis-bras`, partie de `main` @ `5751bcc` |
 | Ouvert le | 2026-12-03, par l'orchestrateur |
 | Demande d'origine | Lignes `2026-W49-1` (score 3,9, la plus haute de l'onglet « Idées »), `2026-W49-3` (3,2), `2026-W49-2` (3,3) et `2026-W45-3` (2,8) de « TSA · Idées d'articles », regroupées parce qu'elles visent toutes `guide-materiel-tennis`. Pierre, 03/12/2026 : « continue avec un prochain sujet proposé de la feuille google sheet » ; consigne permanente du même jour : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site ». |
-| Statut | faits (§2 et §3 versés le 2026-12-03) → rédaction |
+| Statut | rédaction faite ; fact-check (§5) et revue SEO (§6) versés le 2026-12-03 → passe finale |
 | Mise à jour planifiée | **2027-06-03** (fixée par `tsa-acquisition` le 2026-12-03 : modèles cités, décompte de la base et réglages de pros datés ; voir §1 « Durée de vie ») |
 
 ### Note de l'orchestrateur (cadrage)
@@ -532,6 +532,7 @@ Niveaux : L0 constructeur ou fédération · L1 laboratoire (TWU, ITF Technical)
 | FB44 | Q19 | Serena Williams est passée du boyau intégral à un hybride avec polyester | — | L3 (ESPN, M. Isaacson, 09/09/2015) | https://www.espn.com/espnw/news-commentary/article/13616431/us-open-how-serena-williams-found-new-level-success-coach-patrick-mouratoglou | 2026-12-03 | « switched racket strings, from old-school natural gut to a hybrid poly setup » | FB43 ; NYT (2012, sens montants/travers) : miroir newssniffer **403**, arrêt (F9) | — | confirmé ; sens et marque du boyau **introuvables** |
 | FB45 | Q21 | TW : les polyesters sont les plus rigides et offrent le plus de contrôle, d'effet **et de durabilité** | qualitatif | L2 (TW, « Understanding Tennis String Stiffness », mis à jour en mai 2026) | https://www.tennis-warehouse.com/learning_center/gear_guides/tennis_string/understanding_string_stiffness.html | 2026-12-03 | « they do offer the most control, spin and durability » | FB31 ; aucune étude rigidité ↔ casse trouvée | — | contredit la FAQ « casse plus vite » |
 | FB46 | Q21 | ITF : un cordage plus rigide produit des forces d'impact plus grandes | qualitatif | L1 (idem FB20) | https://www.world.tennis/media/2155/equipment-strings.pdf | 2026-12-03 | « From a scientific perspective, stiffer strings will generate larger impact forces » | — | — | confirmé ; **ne dit rien de la casse** |
+| FB47 | Q12 (C9) | TWU : la rigidité d'un cordage s'exprime en livres de force nécessaires pour étirer la corde d'un pouce (rigidité dynamique, corde frappée rapidement), d'où l'unité lb/in | définition | L1 (TWU, C. Lindsey, « String Stiffness », non daté) | https://twu.tennis-warehouse.com/learning_center/stringstiffness.php | 2026-12-03 | « measured in units of how many pounds of force it takes to stretch the string one inch » | même définition déjà publiée dans `cordage-tennis-elbow` et `best-tennis-strings-for-tennis-elbow` (même page TWU) ; FB19 (même page) | unité des fiches de la base (lb/in) | confirmé |
 
 #### Introuvable
 
@@ -611,11 +612,17 @@ Recommandation : I1 pour le FR ; I3 pour l'EN (même famille visuelle que les co
 
 ## 5. Fact-check final — `tsa-pigiste`
 
+*Fichier de travail à reverser au §5 du dossier `docs/redaction/guide-materiel-tennis-bras.md` par l'orchestrateur (tsa-acquisition écrit le §6 en parallèle, je n'ai pas touché au dossier). Worktree `redac-guide-materiel`, tête `7e74c4e`. Articles lus en entier, FR et EN, y compris head, JSON-LD Article et FAQPage, `<title>` des SVG, alt et légendes ; diffs des trois liens entrants (`git diff 5751bcc`).*
+
+*Contrôles rejoués ce jour : `faits-base.mts` (sortie identique octet pour octet à `sortie.txt` : base inchangée entre `5751bcc` et `7e74c4e`, `git diff --stat` vide sur `src/data` et `src/lib`) ; `build-guide-materiel-figures.mts --check` (4 OK) ; `redaction:valeurs` sur le dossier (30/0, exit 0) et sur le bloc complété ci-dessous (35/0, exit 0). Script d'appoint non versionné : `scripts/redaction/tmp-guide-materiel/fc-extra.mts` (ids et RA des gammes Boom, EZONE, Pure Drive ; jauges des cordages cités).*
+
+*Sources de joueurs rouvertes ce jour (WebFetch, 2026-12-03) : Tennisnerd `?p=68882` (25/08/2026), `?p=70633` (14/11/2026), profil Medvedev (mis à jour le 13/01/2026), profil Sinner (mis à jour le 04/05/2026) ; Mouratoglou (10/12/2024) ; Tennis.com Świątek (22/09/2024), « Winning Combination » (02/10/2009), « Luxilon 4G » (15/07/2013) ; ESPN (09/09/2015). Rouverte aussi : TWU « Spin and Tennis String Movement » (snapback, jauge). Tous les extraits cités dans FB10-FB44 se retrouvent, avec deux nuances (C5, C6).*
+
+---
+
 ### Valeurs produit (contrôle automatique)
 
-Chaque valeur produit affichée par l'article, FR et EN, y compris dans les
-tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
-`scripts/redaction/verifier-valeurs.mts`.
+Bloc **complété** : les 30 lignes du rédacteur sont gardées telles quelles ; **5 lignes ajoutées** pour les bornes des « repères de gamme » (§2 RA, FR et EN : « Head Boom de RA 62 à 64 », « EZONE de 63 à 68 », « Pure Drive de 67 à 72 »), affichées mais non recopiées. À substituer au bloc actuel du §5 du dossier.
 
 ```valeurs-produit
 # sujet                                   | champ           | valeur citée | où
@@ -651,52 +658,321 @@ rcs head-boom-team-2024 + restring-zero @ 24     | rcs  | 30           | §3 exe
 rcs head-boom-team-2024 + solinco-mach-10 @ 24   | rcs  | 31           | §3 exemples
 rcs head-boom-team-2024 + wilson-nxt @ 24        | rcs  | 26           | FAQ boyau
 rcs head-boom-team-2024 + tecnifibre-nrg2 @ 24   | rcs  | 25           | FAQ boyau
-# Médianes de famille, distribution des RA et indices du polyester médian selon le RA : contrôlés par
+# Ajouts du fact-check (2026-12-03) : bornes des repères de gamme, §2 RA, FR et EN
+raquette head-boom-mp-2024                | ra              | 62           | §2 repères (borne basse Boom)
+raquette head-boom-pro-2024               | ra              | 64           | §2 repères (borne haute Boom)
+raquette yonex-ezone-98                   | ra              | 63           | §2 repères (borne basse EZONE)
+raquette babolat-pure-drive-98            | ra              | 67           | §2 repères (borne basse Pure Drive)
+raquette babolat-pure-drive-rg            | ra              | 72           | §2 repères (borne haute Pure Drive)
+# Médianes de famille, distribution des RA et indices du polyester médian selon le RA et la tension : contrôlés par
 # `npx --yes tsx scripts/blog-covers/build-guide-materiel-figures.mts --check` (EXPECTED), pas par cet outil.
+# Hors outil (aucun champ) : jauges 1,23 / 1,25 / 1,23 mm d'O-Toro, A5, ReString Zero, relues dans S par fc-extra.mts (conformes).
 ```
 
-Sortie de `npm run redaction:valeurs -- docs/redaction/guide-materiel-tennis-bras.md` (rédacteur, 2026-12-03) :
+Sortie de `npm run redaction:valeurs -- scripts/redaction/tmp-guide-materiel/fact-check-s5.md` (pigiste, 2026-12-03 ; même outil, même base que la commande sur le dossier) :
 
 ```
-30 lignes « OK » (raquettes : ra, poids, tamis ; cordages : rigidite ; rcs au montage RA 64 / 24 kg)
-30 valeur(s) contrôlée(s), 0 écart(s)
+  OK    raquette babolat-pure-drive-standard | ra | 69
+  OK    raquette head-titanium-tis6 | ra | 71
+  OK    raquette wilson-blade-104-v10 | tamis | 104
+  OK    raquette head-boom-team-2024 | poids | 275
+  OK    raquette head-boom-team-2024 | tamis | 102
+  OK    raquette head-boom-team-2024 | ra | 64
+  OK    raquette yonex-ezone-105 | poids | 275
+  OK    raquette yonex-ezone-105 | tamis | 105
+  OK    raquette yonex-ezone-105 | ra | 64
+  OK    raquette head-gravity-mp | ra | 57
+  OK    raquette head-gravity-mp-l | ra | 57
+  OK    raquette head-prestige-classic | ra | 57
+  OK    raquette wilson-clash-100-v2 | ra | 57
+  OK    raquette wilson-clash-100l-v3 | ra | 57
+  OK    raquette wilson-clash-100-pro-v2 | ra | 57
+  OK    raquette head-prestige-pro | ra | 58
+  OK    raquette wilson-clash-98-v2 | ra | 58
+  OK    raquette yonex-ezone-100 | ra | 68
+  OK    cordage toroline-o-toro | rigidite | 165,7
+  OK    cordage toroline-a5 | rigidite | 204,6
+  OK    cordage restring-zero | rigidite | 210
+  OK    cordage solinco-mach-10 | rigidite | 222,3
+  OK    cordage wilson-nxt | rigidite | 173,7
+  OK    cordage tecnifibre-nrg2 | rigidite | 164
+  OK    rcs head-boom-team-2024 + toroline-o-toro @ 24 | rcs | 25
+  OK    rcs head-boom-team-2024 + toroline-a5 @ 24 | rcs | 29
+  OK    rcs head-boom-team-2024 + restring-zero @ 24 | rcs | 30
+  OK    rcs head-boom-team-2024 + solinco-mach-10 @ 24 | rcs | 31
+  OK    rcs head-boom-team-2024 + wilson-nxt @ 24 | rcs | 26
+  OK    rcs head-boom-team-2024 + tecnifibre-nrg2 @ 24 | rcs | 25
+  OK    raquette head-boom-mp-2024 | ra | 62
+  OK    raquette head-boom-pro-2024 | ra | 64
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    raquette babolat-pure-drive-98 | ra | 67
+  OK    raquette babolat-pure-drive-rg | ra | 72
+
+35 valeur(s) contrôlée(s), 0 écart(s)
 exit 0
 ```
 
-Compléments outillés : `npx --yes tsx scripts/blog-covers/build-guide-materiel-figures.mts --check` → 4 × OK (médianes et indices des quatre familles, n = 7 / 45 / 16 / 103, RA 140 / 109 / 57-72 / 64, polyester médian RA 57 → 28, 58 → 29, 64 → 31, 69 → 32, 72 → 33 ; le script échoue si l'un change).
+Une fois le bloc reversé au dossier, `npm run redaction:valeurs -- docs/redaction/guide-materiel-tennis-bras.md` doit donner la même sortie (35/0) : à rejouer par l'orchestrateur après fusion du §5.
+
+*Rejoué par `tsa-redacteur` le 2026-12-03, après la passe finale (étape 5) : `npm run redaction:valeurs -- docs/redaction/guide-materiel-tennis-bras.md` donne la sortie ci-dessus à l'identique, « 35 valeur(s) contrôlée(s), 0 écart(s) », exit 0 ; `build-guide-materiel-figures.mts --check` : 4 OK. Aucune valeur produit touchée par la passe finale.*
+
+`npx --yes tsx scripts/blog-covers/build-guide-materiel-figures.mts --check` (2026-12-03) :
+
+```
+  OK    public/blog/guide-materiel-tennis.html : graphique « ra » conforme à la base
+  OK    public/blog/guide-materiel-tennis.html : graphique « familles » conforme à la base
+  OK    public/en/blog/how-to-choose-tennis-equipment.html : graphique « ra » conforme à la base
+  OK    public/en/blog/how-to-choose-tennis-equipment.html : graphique « familles » conforme à la base
+```
+
+---
 
 ### Affirmations
 
+Sauf mention, chaque ligne vaut pour la FR et l'EN (même fait, mêmes chiffres ; conversions lb recalculées : 19 kg = 41,9 lb, 20 = 44,1, 22 = 48,5, 23 = 50,7, 24 = 52,9, 25 = 55,1, 26 = 57,3, 28 = 61,7 ; 2-3 kg = 4,4-6,6 lb ; « 49 lb » pour Medvedev est le chiffre de la source elle-même). « JSON » = la même phrase dans le FAQPage, vérifiée identique mot pour mot à la FAQ visible (7 questions, FR et EN).
+
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | Chapeau : ordre raquette → famille → tension dans la plage du cadre → indice et palier | méthode (§1 brief) ; paliers `getStringRecommendation` | oui | — |
+| A2 | Chapeau : « Le cordage pèse plus que le cadre. » · « The string weighs more than the frame. » puis 31 / 25 / 17 à RA 64 / 24 kg | FA5 ; FA6 (5 points de RA 57 à 72 contre 14 de boyau à polyester) | oui sur le fond ; la phrase seule est générale | **C1** (mineure) |
+| A3 | Chapeau : RA 57 → 28, RA 69 → 32 ; RA de 57 à 72, médiane 64 ; 0,5 point par kg | FA5, FA6, FA9, FA4 | oui | — |
+| A4 | Chapeau : valeurs de la base au 3 décembre 2026, formule du configurateur, réglages de joueurs datés | FA1, FA9, FA33 ; F11 | oui | — |
+| A5 | NTRP de 1.5 à 7.0 (USTA) ; FR seule : aucune grille officielle vers le classement français | FB9 ; Q6 introuvable | oui | — |
+| A6 | Swingweight renseigné pour 26 des 140 ; deux pages du même revendeur, deux grilles | FA28 ; FB5, FB6 | oui | — |
+| A7 | Familles : « leurs bornes … varient d'une source à l'autre » · « change from one source to the next » | FB1-FB4 : un seul revendeur, des bornes qui varient d'**une page à l'autre** chez lui | partiel | **C7** (mineure) |
+| A8 | Tableau des familles (Puissance 14, 100-115 in², 225-300 g, RA méd. 68 ; Tweener 24, 97-104, 280-300, 65 ; Joueur moderne 31, 98-100, 280-315, 66 ; Contrôle 29, 95-100, 280-320, 62 ; Légère 9, 100-107, 265-280) ; 29 juniors, 4 « joueur classique » 93-98 in², 305-320 g ; total 140 | FA24 ; somme 14+24+31+29+9+4+29 = 140 | oui | — |
+| A9 | Exemples du tableau rangés dans la bonne famille de la base (Pure Drive Standard et Ti.S6 Puissance, Blade 104 v10 et Clash 100 v2 Tweener, EZONE 98 et TF40 305 Joueur moderne, Pro Staff 97 v14 et TF40 315 Contrôle, Boom Team et EZONE 105 Légère) | FA16-FA23, FA29-FA30 ; `fc-extra.mts` | oui (G1 soldé) | — |
+| A10 | « Les fiches ne disent pas toujours si le poids est cordé ou non » | G4, FA16 | oui | — |
+| A11 | 98 ou 100 : « C'est la question la plus fréquente entre deux raquettes proches » · « the most common question » | aucun : signal Google du comité (W49-3), pas une mesure | **non** | **C2** (moyenne : superlatif sans donnée, charte §5) |
+| A12 | 42 raquettes 97-98 in², RA méd. 64 (35 publiés), 305 g ; 62 de 100 in², RA méd. 66 (50), 295 g ; « une description de notre catalogue, pas une loi du tamis » | FA27 | oui | — |
+| A13 | Poids, équilibre, swingweight : définitions qualitatives ; aucun des trois n'entre dans l'indice | FA1 (formule sans poids ni équilibre) ; définitions générales, inchangées depuis la version précédente | oui | — |
+| A14 | Manches Wilson 0 à 5, 4 à 4 5/8 pouces ; 2 femmes, 3 hommes ; plus petite dans le doute, surgrip | FB7 | oui | — |
+| A15 | Longueurs junior Wilson 19 / 21 / 23 / 26 pouces ; « la taille de l'enfant prime sur son âge » · « matters more than age » | FB8 (« Kids who are tall for their age may want to go up a size ») | oui (25" écarté à juste titre) ; « prime » légèrement plus fort que la source | **C8** (mineure) |
+| A16 | « rigide » à partir de RA 68 sur une page de TW, 69 sur une autre | FB3, FB4 | oui | — |
+| A17 | RA publié pour 109 des 140, 57 à 72, médiane 64 ; 31 autres = 29 juniors + deux Blade v10 ; RA 64 par défaut | FA9, FA10 | oui | — |
+| A18 | 0,34 point par point de RA ; poly médian 216,6 à 24 kg : RA 57 → 28 (standard), 64 → 31 (ferme), 69 (Pure Drive Standard (2025)) → 32, 72 → 33 | FA2, FA5, FA8 ; `--check` | oui | — |
+| A19 | Ti.S6 (RA 71) : poly médian 33 (ferme), multi médian 27 (standard) ; « c'est encore le cordage qui fait le plus d'écart » | FA8 (6 points de cordage contre 2 de RA 64 → 71) | oui | — |
+| A20 | Listes RA 57 (6 cadres) et RA 58 (2), Clash 100 Pro **V3** liée à l'id `-v2` | FA12, FA13, FA14 | oui | — |
+| A21 | Repères : Boom 62-64, EZONE 63-68 (68 pour l'EZONE 100 (2025)), Pure Drive 67-72 | FA15 ; bloc (5 lignes ajoutées) | oui | — |
+| A22 | Essayer une raquette : noter cordage et tension, comparer l'indice des deux montages | méthode ; renvoi `comparer-deux-montages-cordage-tension` | oui | — |
+| A23 | Réserve pro stock (modèle ancien ou personnalisé, peint aux couleurs du modèle courant) | F4 ; FB11, FB14, FB17 | oui | — |
+| A24 | Sabalenka : Tennisnerd 14/11/2026, moule Blade v10, 18 × 20, non vendu dans le commerce, « Luxilon Ace » en travers ; tension : aucune source | FB11 rouvert : « It sits in a Wilson Blade V10 mold with an 18×20 pattern » ; « It just isn't sold at retail » ; « she uses Ace in the crosses » ; 19 kg = cordage du testeur | oui ; « Luxilon » vient de FB10 (Luxilon, non daté), pas de Tennisnerd | **C6** (mineure) |
+| A25 | Świątek : Tempo 298 → T-Fight 300 au début de 2024 (Tennis.com, 22/09/2024) ; cordage et tension : aucune source | FB12 rouvert (« formerly been using her signature Tempo 298 racquet » ; « switch to the T-Fight 300 at the start of 2024 ») ; FB13 | oui | — |
+| A26 | Medvedev : Tennisnerd (13/01/2026), ancien modèle, Dynacore 305 de 95 in² alourdie vers 360 g, non une TF40 | FB14 rouvert (« Updated 13th January, 2026 » ; « Tecnifibre Dynacore 305 with plenty of weight added to get it up close to 360 grams » ; « 95 sq inches, not 98 as the later models ») ; la page ne parle pas de TF40 : « et non une TF40 » est la correction de l'ancien guide | oui | — |
+| A27 | ITF (novembre 2019) : le cadre touche rarement la balle, ce sont les cordes ; la raideur du tamis plus que la tension | FB20 | oui | — |
+| A28 | « C'est aussi pourquoi le cordage pèse lourd dans l'indice RCS. » · « That is also why the string weighs heavily in the RCS index. » | FA1 donne les poids (0,4 cordage, 0,4 cadre, 0,2 tension), aucune source ne dit que la formule a été construite d'après l'ITF | **non** (lien de cause sans fait) | **C3** (moyenne) |
+| A29 | Unité lb/in : « la force qu'il faut pour étirer la corde d'un pouce à l'impact » | aucune ligne du §2 ; même définition déjà publiée dans `best-tennis-strings-for-tennis-elbow` (EN), sourcée TWU par son dossier | oui sur le fond, non rattaché ici | **C9** (mineure : rattacher) |
+| A30 | Tableau des familles (7 / 45 / 16 / 103 fiches ; 95 / 162 / 180 / 216,6 lb/in ; 17 très confortable / 25 standard / 27 standard / 31 ferme ; étendues 17-18, 22-26, 25-27, 24-38) | FA34-FA37 ; `--check` | oui | — |
+| A31 | 180 cordages ; 63 alignés sur TWU, aucun boyau ; les hybrides ne forment pas une famille | FA33, FA50, FA37, G3 | oui | — |
+| A32 | Légende et `<title>` SVG des familles : « pas toutes des mesures de laboratoire (aucune pour le boyau) » ; seuils 32 / 35 | FA37, FA50, `ARM_ALERT_RCS` | oui (G2 respecté : jamais « mesuré ») | — |
+| A33 | 14 points entre boyau et polyester médians, 5 entre RA 57 et RA 72 ; polyesters de 24 à 38 ; 32 vers 225 lb/in, 35 vers 253 lb/in | FA5, FA6, FA8, FA34, FA7 | oui | — |
+| A34 | TW (revendeur) : polyesters, les plus rigides, le plus de contrôle, d'effet et de durabilité | FB45 | oui (attribué) | — |
+| A35 | `cordage-mono-vs-multifilament` tranche par trois questions (casse, geste, confort) ; multi 25 et boyau 17 sous le poly médian 31 | article relu (§ « trois questions ») ; FA5 | oui | — |
+| A36 | « Quatre polyesters souvent cités par les joueurs sur les forums » · « players often mention on forums » | signaux W49-1 : A5, O-Toro, ReString Zero cités sur plusieurs types de sources ; **Mach-10 seulement dans une vidéo YouTube** (Rackets & Runners), aucun fil de forum ; « souvent » non mesuré | **non** | **C4** (mineure) |
+| A37 | O-Toro 1,23 mm, 165,7 †, 25 standard, « loin sous la médiane des polyesters » ; A5 1,25 mm, 204,6 †, 29 ; ReString Zero 1,23 mm, 210 sans mesure indépendante, 30 ferme ; Mach-10 222,3 †, 31 ferme | FA40, FA41, FA44, FA45 ; bloc ; jauges relues (`fc-extra.mts`) ; avis de rang seulement sur une valeur † (F7 « Mesuré », G8 respecté) | oui | — |
+| A38 | Confidential et Tour Bite non cités (D-A1, D-A2) | Q-3 | oui | — |
+| A39 | 17 cordages triés par indice dans `cordage-tennis-elbow` · `best-tennis-strings-for-tennis-elbow` | titres et cartes des deux articles (« 17 cordages », « 17 strings ») | oui ; ancres « cordage et tennis elbow » / « strings and tennis elbow » : reprennent le titre de l'article, pas « pour tennis elbow » | — |
+| A40 | Selon TWU, matière, construction, jauge et tension sont des éléments de la rigidité | FB28 | oui | — |
+| A41 | Ashaway : un polyester et un synthétique ont perdu chacun environ 13 % les premiers jours, sans jouer | FB25 (et CT-F7) | oui | — |
+| A42 | Snapback : « plus prononcé avec les polyesters, qui glissent mieux les uns sur les autres, est en grande partie responsable de l'effet » · « accounts for much of the spin » | TWU rouvert (stringmovement.php, C. Lindsey, non daté) : « polyester strings tend to move farther » ; le retour des montants « would cause more spin » (hypothèse testée par l'auteur) ; montage-hybride F26 (mécanisme). « En grande partie » : aucune part chiffrée | partiel | **C10** (mineure) |
+| A43 | Jauge : n'entre pas dans l'indice ; TW, jauges épaisses plus durables ; TWU, ses essais concluaient que la jauge ne change rien à l'effet | FA1, FB31, FB29 (rouvert : rangé par TWU parmi les conclusions antérieures, la question est ensuite rouverte : « Gauge? ») | oui (« concluaient » au passé rend la nuance) | — |
+| A44 | Tension : 0,5 point par kg ; poly médian RA 64 : 29 à 20 kg, 30 à 22, 31 à 24, 32 à 26 | FA4, FA5, FA8 | oui | — |
+| A45 | Wilson (09/05/2024) : nylon et boyau 22,5-27 kg, hybride 21-25,5, polyester 20-24,5 ; « 1 kg sous le nylon selon la même page » | FB22 (dont l'incohérence interne : plages décalées de 2,5 kg, conseil de 1 kg) | oui, chaque chiffre est exact et attribué ; le lecteur voit deux consignes Wilson qui ne concordent pas | **C11** (mineure) |
+| A46 | RacketStation (17/05/2026) 2 à 3 kg ; « Aucune règle en pourcentage n'a de source » · « No percentage rule has a source » | FB23 ; Q14 « introuvable » | oui sur le fond ; la forme absolue dépasse le dossier (introuvable ≠ inexistant) | **C12** (mineure) |
+| A47 | Tiafoe : environ 19 kg, PolyTour Pro 1,25 (Tennisnerd, 25/08/2026) | FB32 rouvert : « around 19 kg with Yonex PolyTour Pro 1.25 » | oui | — |
+| A48 | Medvedev : environ 22 kg, boyau en montants, Razor Soft en travers (13/01/2026) ; Mouratoglou (10/12/2024) Razor Code ou Ice Code vers 23 kg | FB14, FB16 rouverts (« Approximately 23 kg ») ; FB15 (« low 20s », 25/08/2026) concorde | oui | — |
+| A49 | Rublev : 24 à 25 kg, ALU Power Rough (Mouratoglou, 10/12/2024) | FB33 rouvert (« Between 24 and 25 kg ») | oui | — |
+| A50 | Djokovic : environ 28 kg, hybride boyau / ALU Power Rough (Tennisnerd, 25/08/2026) | FB42 rouvert (« roughly 28 kg too, on his natural gut/Luxilon Alu Power Rough hybrid ») | oui | — |
+| A51 | Caractère des relevés Tennisnerd (feuilles de cordage, cordeurs, messages de joueurs, sans nom ; codes de réduction) | rouvert : « I piece this together from stringing sheets, chats with stringers, the odd DM from a player » ; FB11 | oui | — |
+| A52 | Certains joueurs du circuit +1 kg par temps chaud (RacketStation, 17/05/2026) ; aucune source n'en fait la règle | FB34 ; Q17 introuvable | oui | — |
+| A53 | Hybride : un cordage en montants, un autre en travers, deux polyesters différents compris ; Babolat (28/07/2020) boyau + polyester le plus courant en hybride, sans le sens | FB37 ; HY (définition du site) | oui | — |
+| A54 | 10 des 50 premiers ATP jouent du boyau en hybride, décrit avec un travers polyester (25/08/2026) | FB38 rouvert | oui | — |
+| A55 | Federer : boyau en montants, ALU Power Rough en travers (Tennis.com, 02/10/2009) | FB39 rouvert | oui | — |
+| A56 | Djokovic : Mouratoglou nomme un boyau Babolat VS Team | FB41 rouvert (« Babolat VS Team Natural Gut Hybrid ») | oui | — |
+| A57 | Serena Williams : 4G en 2013 (Tennis.com) ; FR : « était passée du boyau intégral à un hybride avec du polyester **en 2015** (ESPN) » · EN : « had moved … **by** 2015 » | FB43 rouvert ; FB44 rouvert : l'article est du 09/09/2015, il ne date pas le changement et le place dans la période de son retour (après l'embolie pulmonaire), antérieure à 2015 | FR **non** (date du changement prêtée à l'article) ; EN oui | **C5** (moyenne : FR et EN ne disent pas la même chose) |
+| A58 | §6 : indice calculé de RA, rigidité, tension ; paliers < 20 / 20-24 / 25-29 / 30-34 / ≥ 35 | FA1 ; `getStringRecommendation` | oui | — |
+| A59 | Alerte bras dès 35, dès 32 si la case « Bras sensible ou douleur au coude / à l'épaule » est cochée ; second critère = score de confort calculé à partir de la note de confort du cordage quand elle existe | `ARM_ALERT_RCS` (`src/lib/advanced-rcs.ts` l. 139) ; libellés `ARM_SENSITIVE_LABEL` / `_EN` (`src/app/configurator/page.tsx` l. 45, 49), recopiés à l'identique ; second filet `armRisk` l. 420-422 (55 / 45, « seulement si la note de confort existe ») | oui | — |
+| A60 | « ni un traitement ni un avis médical » ; douleur persistante → professionnel de santé | F7 | oui | — |
+| A61 | « Ce qui fait bouger l'indice » : 0,34 / ~1,1 par 10 lb/in / 0,5 par kg ; n'entrent pas : poids, équilibre, manche, plan, jauge | FA1-FA4 | oui | — |
+| A62 | « Ce que pèse chaque changement » : 31 → 25 → 17 ; RA 69 → 57 : 32 → 28 ; 24 → 20 kg : 31 → 29 | FA5 | oui | — |
+| A63 | §7 : règle « autant de fois par an que de fois par semaine » sans origine mesurée ; TWU, le polyester perd plus que le nylon, qui perd plus que le boyau ; EN date « (2013) » ; FR seule : mesures en impacts sur banc, perte du simple au double d'un polyester à l'autre | section inchangée depuis `5751bcc` (FR, fact-checkée par `combien-de-temps-dure-un-cordage`, CT-F21, CT-F24) ; date EN : TWU « Go Dead » partie 1, 21/03/2013 (CT-F1, GT-F10) | oui | — |
+| A64 | FAQ « plus rigide casse plus vite ? » (+ JSON) : aucune source ; TW, polyesters les plus durables, jauges épaisses plus durables | FB45, FB31 ; Q21 | oui | — |
+| A65 | FAQ débutant (+ JSON) : 18 adultes « débutant », 225-285 g (méd. 267,5), 100-115 in² (méd. 106) ; Boom Team 275 g, 102 in², RA 64 ; EZONE 105 275 g, 105 in², RA 64 ; « classement de notre base » | FA32, FA29, FA30 ; bloc | oui | — |
+| A66 | FAQ polyester (+ JSON) : Wilson 1 kg (mai 2024), RacketStation 2-3 kg (mai 2026), 0,5 point par kg | FB22, FB23, FA4 | oui | — |
+| A67 | FAQ boyau (+ JSON) : « Sur l'indice de fermeté, oui » ; boyau médian 95 → 17 très confortable ; les sept donnent 17 ou 18 ; NXT 173,7 → 26, NRG2 164 → 25 standard ; aucune rigidité de boyau mesurée | FA37, FA47, FA48 ; bloc ; G9 respecté | oui (confort dit par le palier, F7) | — |
+| A68 | FAQ 16 × 19 (+ JSON) : le plan n'entre pas dans l'indice | FA1 | oui | — |
+| A69 | FAQ pro stock (+ JSON) : Sinner, peinture Speed MP Auxetic, HEAD TGT 301.4 personnalisée (Tennisnerd, mai 2026) | FB17 rouvert (« Updated 4 May 2026 ») | oui | — |
+| A70 | FAQ manche (+ JSON) | FB7 | oui | — |
+| A71 | « Par où commencer » : confort avant contrôle → multi ou boyau, bas de plage ; casse → polyester, 24 à 38 ; geste rapide, contrôle → polyester ou hybride boyau-polyester ; changer de raquette → garder cordage et tension | FA34-FA37, FB45, FB38 ; conditions de préférence, jamais de santé (F7) | oui | — |
+| A72 | Sources : « pages ouvertes le 3 décembre 2026 » ; dates de chaque page | FB (toutes consultées le 2026-12-03) | oui | — |
+| A73 | Cartes : 140 raquettes, 180 cordages (état au 3 décembre 2026) | FA9, FA33 | oui | — |
+| A74 | Histogramme RA (`<title>` FR et EN) : effectifs 57:6 … 72:3 | FA11 ; `--check` | oui | — |
+| A75 | Couverture FR : alt « Image de synthèse » ; légende « Photo : Kingsley Mkpandiok / Unsplash » | I1 (rendu 3D selon la page Unsplash) | préexistant, permis par la charte (légende « Photo » ou « Illustration ») ; l'alt est exact | **C13** (suggestion, non bloquante) |
+| A76 | Couverture EN : « Illustration: Tennis String Advisor » ; alt décrit raquette générique, jauge cinq zones, titre | I3 | oui | — |
+| A77 | Trois liens entrants (`cordage-mono-vs-multifilament` §09, `polyester-vs-multifilament-strings`, `tennis-string-tension-guide`) | `git diff 5751bcc` : une phrase de renvoi chacun, aucun chiffre, aucun fait | oui | — |
+
+**Bilan : 77 affirmations (ou groupes d'affirmations portant le même fait) ; 64 conformes sans réserve ; 12 avec correction (C1-C12, dont 3 moyennes : C2, C3, C5) ; 1 avec suggestion (C13).** Aucune valeur produit fausse, aucun fait de joueur faux, aucune allégation de santé.
+
+#### Règles que le script ne voit pas
+
+- **F5** : aucune chaîne de testeurs présentée comme auteur d'une note ; Tennisnerd n'est cité que pour des faits datés, avec son caractère (A51). Conforme.
+- **F6** : aucune métadonnée interne (ni confiance, ni pondération, ni nombre d'avis). Les poids de la formule (0,34 / 1,1 / 0,5) sont publics sur le site. Conforme.
+- **F7** (relu sur les deux pages : bras, coude, épaule, santé, douleur, protéger, prévenir, soulager, vibrations, chocs, arm, elbow, shoulder, pain, injury, protect, relieve) : seules occurrences = l'alerte du configurateur (constat de seuil, libellé de la case recopié), la mise en garde « ni un traitement ni un avis médical », le renvoi au professionnel de santé, et les ancres vers l'article « cordage et tennis elbow » (titre de cet article). Aucune promesse d'effet, aucune condition de santé dans un conseil ; les conseils de « Par où commencer » sont conditionnés par une préférence (confort, contrôle, casse). Les allégations santé des sources (Wilson « to avoid arm injuries », TW « more harsh on your arm ») ne sont pas reprises. Conforme.
+- **F11** : chaque réglage de joueur porte sa date ; base datée du 3 décembre 2026 ; sources datées ou dites « non datées ». Conforme, sauf C5 (date du changement de Serena Williams).
+- **F4** : réserve pro stock écrite (A23, FAQ) ; aucune spec de fiche du commerce prêtée à un cadre de joueur. Conforme.
+- **FR / EN** : mêmes faits, mêmes chiffres, mêmes dates. Écarts d'adaptation admis (exemples, liens de matériel des pros, NTRP sans phrase FFT, §7 EN condensé sans les listes de signes, date « (2013) » ajoutée à TWU, sourcée). **Un écart de fait : C5.**
+
+---
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| « Le cordage pèse plus que le cadre » (chapeau, §3, §6) | fabricant de raquettes | FA5, FA6, FA8 : vrai **dans l'indice**, sur l'étendue réelle de la base (14 points entre familles, 5 de RA 57 à 72). Défendu à condition que la phrase dise « dans l'indice » partout (C1) |
+| « C'est aussi pourquoi le cordage pèse lourd dans l'indice » (ITF → formule) | cordeur, lecteur technique | **sans défense** : aucune source ne relie la construction de la formule à l'ITF (C3) |
+| « La question la plus fréquente » (98 ou 100) | tout lecteur | **sans défense** : signal Google, pas une mesure (C2) |
+| Familles de cadres par l'étiquette du site, Pure Drive « Puissance », Blade 104 « Tweener » | fabricant (Babolat, Wilson) | FA24, FA16, FA18 : dit comme le classement de la base, « pas une norme » |
+| Aucun seuil « RA 68+ » ne fait référence | revendeur | FB3, FB4 : le même revendeur se contredit |
+| « 98 ou 100 » : RA médian 64 contre 66 | fabricant | FA27, et la phrase dit « pas une loi du tamis » |
+| Medvedev sur une Dynacore 305 et non une TF40 | Tecnifibre | FB14 (13/01/2026), réserve pro stock écrite |
+| Sabalenka : cadre non vendu dans le commerce | Wilson | FB11 (14/11/2026), attribué à Tennisnerd |
+| Tensions de pros (Tiafoe 19, Medvedev 22/23, Rublev 24-25, Djokovic 28 kg) | cordeur du circuit | FB32, FB14-FB16, FB33, FB42 : une source datée chacune (F4 v1.4), dissensus Medvedev écrit, caractère des relevés dit |
+| « Chez les pros, le boyau est souvent en montants » | cordeur | FB38-FB42, FB14 : 10 des 50 premiers ATP en hybride boyau avec travers poly ; trois exemples datés |
+| Serena Williams « passée à l'hybride en 2015 » (FR) | cordeur, journaliste | **sans défense telle quelle** : ESPN (2015) ne date pas le changement, antérieur (C5) ; défendu en « avant 2015 » |
+| Polyesters de 24 à 38 : « polyester » ne dit pas si un montage est ferme | fabricant de polyester souple ou rigide | FA34 |
+| ReString Zero « ferme » (30), sans mesure indépendante | ReString | FA45 : valeur de fiche, dite comme telle ; aucun rang ni avis de souplesse (G8) |
+| O-Toro « loin sous la médiane des polyesters » | Toroline (dans le sens favorable) | FA41 : valeur † (TWU), 3e plus souple des 103 |
+| NXT et NRG2 « ne remplacent pas le boyau sur ce critère » | Wilson, Tecnifibre | FA47, FA48, FA37 : critère nommé (indice), valeurs † |
+| Boyau « très confortable » (17) | fabricant de boyau (favorable) ; médecin | FA37 ; palier publié, aucune rigidité de boyau mesurée (dit) ; aucun effet santé |
+| Jauge : TWU, « ne change rien à l'effet » | fabricant (formule « fine = plus d'effet ») | FB29 (rouvert), attribué, au passé ; FB27 nommé comme formule répandue |
+| Snapback « en grande partie responsable de l'effet » | physicien, cordeur | partiel : TWU (stringmovement.php) soutient « plus d'effet » et « les polyesters glissent plus loin », pas la part (C10) |
+| Plages Wilson et « 1 kg plus bas », sur la même page | Wilson, cordeur | FB22 : chiffres exacts et attribués ; l'incohérence de la source mérite d'être dite (C11) |
+| « Aucune règle en pourcentage n'a de source » | cordeur qui en applique une | FB23, Q14 : défendable en « aucune que nous ayons trouvée » (C12) |
+| Rigidité et casse : « aucune source ne l'établit » | cordeur | FB45, FB31, FB46 (forces d'impact ≠ casse) |
+| Alerte bras 32 / 35, case « Bras sensible… » | médecin | `ARM_ALERT_RCS`, libellé du configurateur ; « ni un traitement ni un avis médical » ; renvoi au professionnel de santé (F7) |
+| Ashaway : environ 13 % les premiers jours, polyester comme synthétique | fabricant de polyester | FB25 (essai d'un fabricant, attribué) |
+
+**23 affirmations contestables ; 3 sans défense en l'état (C2, C3, C5) ; 3 défendues partiellement (C1, C10, C12).** Le verdict principal de l'article (choisir dans l'ordre, puis lire l'indice et son palier ; le cordage pèse plus que le cadre dans l'indice) passe le test.
+
+---
+
+### Corrections demandées au rédacteur
+
+Gravité : **moyenne** = affirmation sans défense ou FR ≠ EN, à corriger avant la PR ; **mineure** = précision de forme ou rattachement, à corriger de préférence ; **suggestion** = non bloquante.
+
+- **C1 (mineure)** — Chapeau FR « Le cordage pèse plus que le cadre. » · EN « The string weighs more than the frame. » La phrase seule est générale ; le fait (FA5, FA6) ne vaut que dans l'indice. Écrire « Dans l'indice, le cordage pèse plus que le cadre » · « In the index, the string weighs more than the frame », comme au §6.
+  - soldé : appliquée mot pour mot, FR et EN (puce du chapeau) ; le §6 disait déjà « Dans l'indice ». (tsa-redacteur, 2026-12-03)
+- **C2 (moyenne)** — §2 « 98 ou 100 in² ? » : « C'est la question la plus fréquente entre deux raquettes proches. » · « It is the most common question between two similar racquets. » Superlatif sans donnée (charte §5) : le dossier n'a qu'un signal (questions Google relevées par le comité, W49-3). Écrire « une question fréquente » · « a common question », ou retirer la phrase.
+  - soldé : appliquée : « C'est une question fréquente entre deux raquettes proches. » · « It is a common question between two similar racquets. » (tsa-redacteur, 2026-12-03)
+- **C3 (moyenne)** — §3 « Pourquoi le cordage compte » : « C'est aussi pourquoi le cordage pèse lourd dans l'indice RCS. » · « That is also why the string weighs heavily in the RCS index. » Lien de cause sans fait : FA1 donne les poids de la formule, aucune source ne dit qu'ils découlent de l'ITF. Écrire un constat : « Dans l'indice aussi, le cordage pèse lourd : 0,4 du calcul, autant que le cadre » (FA1) · idem EN, ou retirer la phrase.
+  - soldé : constat à la place de la cause : « Dans l'indice RCS, le cordage compte pour 0,4 du calcul, autant que le cadre. » · « In the RCS index, the string accounts for 0.4 of the calculation, as much as the frame. » (FA1). « autant que le cadre » plutôt que « pèse lourd », qui aurait contredit l'égalité des poids. (tsa-redacteur, 2026-12-03)
+- **C4 (mineure)** — §3 « Quatre polyesters souvent cités par les joueurs sur les forums » · « Four polyesters players often mention on forums ». Le Mach-10 n'apparaît que dans une vidéo YouTube (Rackets & Runners, signal W49-1), pas sur un forum ; « souvent » n'est pas mesuré. Écrire « Quatre polyesters cités sur des forums ou par des testeurs » · « Four polyesters mentioned on forums or by reviewers ».
+  - soldé : appliquée mot pour mot, FR et EN. (tsa-redacteur, 2026-12-03)
+- **C5 (moyenne, FR ≠ EN)** — §5 hybrides, FR : « était passée du boyau intégral à un hybride avec du polyester en 2015 (ESPN) ». L'article d'ESPN (09/09/2015, rouvert) ne date pas le changement et le place dans la période de son retour, antérieure ; l'EN dit justement « by 2015 ». Écrire « était passée, avant 2015, du boyau intégral à un hybride avec du polyester (ESPN, septembre 2015) », ce qui aligne la FR sur l'EN.
+  - soldé : appliquée : FR « était passée, avant 2015, du boyau intégral à un hybride avec du polyester (ESPN, septembre 2015) » ; EN garde « by 2015 » et reçoit la même date de source « (ESPN, September 2015) ». FR = EN. (tsa-redacteur, 2026-12-03)
+- **C6 (mineure)** — Sabalenka, FR « avec du Luxilon Ace en travers » · EN « with Luxilon Ace in the crosses », attribué à Tennisnerd (14/11/2026). Tennisnerd écrit seulement « Ace » ; « Luxilon » vient de la page Luxilon (FB10), non datée. Écrire « avec du Ace en travers » attribué à Tennisnerd, ou garder « Luxilon Ace » en citant aussi la page Luxilon comme non datée. Pas de changement de fait.
+  - soldé : première option : « avec un cordage Ace en travers » · « with Ace in the crosses », attribué à Tennisnerd seul ; « Luxilon » retiré de cette phrase (aucun autre changement). (tsa-redacteur, 2026-12-03)
+- **C7 (mineure)** — §2 familles : « leurs bornes de tamis et de poids varient d'une source à l'autre » · « change from one source to the next ». Le dossier n'a qu'un revendeur (TW), dont les bornes varient d'une page à l'autre (FB1-FB4). Écrire « varient d'une page à l'autre, chez un même revendeur » · « vary from one page to the next, even at the same retailer ».
+  - soldé : appliquée : « varient d'une page à l'autre, chez un même revendeur » · « vary from one page to the next, even at the same retailer ». (tsa-redacteur, 2026-12-03)
+- **C8 (mineure)** — §2 manche : « la taille de l'enfant prime sur son âge » · « the child's height matters more than age ». Wilson dit seulement qu'un enfant grand pour son âge peut prendre la taille au-dessus (FB8). Écrire « en précisant qu'un enfant grand pour son âge peut passer à la taille au-dessus » · « adding that a child who is tall for their age may go up a size ».
+  - soldé : appliquée mot pour mot, FR et EN. (tsa-redacteur, 2026-12-03)
+- **C9 (mineure, rattachement)** — §3 « la force qu'il faut pour étirer la corde d'un pouce à l'impact » · « the force needed to stretch the string one inch in an impact ». Juste, mais sans fait au §2 de ce dossier. Rattacher à la définition TWU déjà sourcée par le dossier de `best-tennis-strings-for-tennis-elbow` / `cordage-tennis-elbow` (l'orchestrateur ou moi l'ajoutons au §2 comme fait repris), ou écrire seulement « en lb/in ».
+  - soldé : définition gardée et attribuée, « à l'impact » retiré : « (en lb/in : selon Tennis Warehouse University, la force qu'il faut pour étirer la corde d'un pouce) » · « (in lb/in: according to Tennis Warehouse University, the force needed to stretch the string one inch) ». Fait repris : définition de C. Lindsey (TWU) citée entre guillemets dans `cordage-tennis-elbow` l. 281 et `best-tennis-strings-for-tennis-elbow` l. 214 ; la page TWU `howstringworks.php` figure déjà aux sources du guide. RELAIS → pigiste ou orchestrateur : inscrire ce fait au §2 (ligne FB reprise). (tsa-redacteur, 2026-12-03)
+  - C9 vérifiée : FB47 (page TWU rouverte le 2026-12-03) ; phrase FR « selon Tennis Warehouse University, la force qu'il faut pour étirer la corde d'un pouce » et EN « according to Tennis Warehouse University, the force needed to stretch the string one inch » conformes à l'extrait. (tsa-pigiste, 2026-12-03)
+- **C10 (mineure)** — §3 snapback : « est en grande partie responsable de l'effet » · « accounts for much of the spin ». TWU (C. Lindsey, « Spin and Tennis String Movement », rouvert le 03/12) soutient que le retour des montants augmente l'effet et que les polyesters glissent plus loin, pas une part. Écrire « contribue à l'effet que ces cordages peuvent donner, selon les essais de TWU » · « contributes to the spin these strings can produce, according to TWU's tests », et ajouter la page à la liste des sources.
+  - soldé : appliquée : FR « contribue à l'effet que ces cordages peuvent donner, selon les essais de TWU » · EN « contributes to the spin these strings can produce, according to TWU's tests ». La page `stringmovement.php` était déjà dans les sources FR et EN (rien à ajouter). (tsa-redacteur, 2026-12-03)
+- **C11 (mineure)** — §4 « Partir de la plage » : les plages Wilson (polyester 2,5 kg sous le nylon) et le conseil « 1 kg sous le nylon » viennent de la même page et ne concordent pas (FB22). Les deux chiffres sont exacts ; ajouter « (la page donne ainsi deux écarts différents) » · « (the page thus gives two different gaps) », pour qu'un cordeur ne croie pas à une erreur de transcription.
+  - soldé : appliquée au §4 « Partir de la plage », FR et EN. La FAQ « À quelle tension corder un polyester ? » (et son JSON) ne cite que le « 1 kg » sans les plages : inchangée, rien à préciser. (tsa-redacteur, 2026-12-03)
+- **C12 (mineure)** — §4 « Aucune règle en pourcentage n'a de source » · « No percentage rule has a source ». Le dossier établit « introuvable » (Q14), pas l'inexistence. Écrire « Nous n'avons trouvé aucune source pour une règle en pourcentage » · « We found no source for a percentage rule ».
+  - soldé : appliquée mot pour mot, FR et EN. (tsa-redacteur, 2026-12-03)
+- **C13 (suggestion, préexistante)** — Couverture FR : alt « Image de synthèse » et légende « Photo : Kingsley Mkpandiok / Unsplash ». La page Unsplash décrit un rendu 3D (I1) ; « Illustration : Kingsley Mkpandiok / Unsplash » serait plus exact. La charte admet les deux mots ; non bloquant.
+  - soldé : appliquée (simple légende) : « Illustration : Kingsley Mkpandiok / Unsplash » (FR, espace insécable). Aucun autre article ne change ; `audit:blog-images` vert. (tsa-redacteur, 2026-12-03)
+
+Hors périmètre, déjà au §4 : Q-1 (« environ 10 % » dans `cordage-mono-vs-multifilament`), Q-2 (G5, G6), Q-3 (D-A1, D-A2). Rien de nouveau pour `tsa-core`.
+
+**Conclusion : non conforme en l'état, 3 corrections moyennes (C2, C3, C5) et 9 mineures (C1, C4, C6-C12), 1 suggestion (C13).** Aucune ne touche une valeur produit (35/35 conformes), un indice, un palier, un seuil ou un réglage de joueur. Après C2, C3 et C5, l'article passe le test de glissance ; le rédacteur solde la liste au §5 du dossier (passe finale, étape 5) et relance `redaction:valeurs` sur le bloc reversé.
 
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
 
+*Passe on-page (étape 4b) du 2026-12-03, sur le commit `7e74c4e` (worktree `redac-guide-materiel`), comparé à `5751bcc`. Pages lues : `public/blog/guide-materiel-tennis.html`, `public/en/blog/how-to-choose-tennis-equipment.html`, les deux index, `src/app/sitemap.ts` et les trois pages qui reçoivent un lien entrant. Aucun fichier modifié. Les longueurs sont comptées sur le texte rendu (entités décodées), sans suffixe de marque.*
+
 ### Contrôle on-page
 
-- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
-- [ ] canonical ; hreflang réciproques sur la paire FR/EN
-- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
-- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
-- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
-- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
-- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+- [x] **title, meta, H1 et slug FR et EN conformes au brief.** Le texte est identique, à la lettre, aux balises du §1.
+  - FR, title : « Choisir raquette, cordage et tension : le guide du matériel » (**59** caractères, ≤ 60). Meta : **141** (≤ 155). H1 : 95, unique (une seule balise `<h1>`). Slug `guide-materiel-tennis` inchangé.
+  - EN, title : « How to Choose Tennis Equipment: Racquet, String and Tension » (**59**). Meta : **141**. H1 : 86, unique. Slug `how-to-choose-tennis-equipment`, comme tranché au §1.
+  - og:title et twitter:title reprennent le title, og:description et twitter:description reprennent la meta, dans les deux langues. Le headline du JSON-LD reprend le H1.
+  - **Réserve de typographie (FR)** : le title, la meta, les og/twitter et les deux `alt` de partage ont une espace ordinaire avant « : ». Le H1 a bien une espace insécable, comme les titles des autres articles FR (`guide-tension-cordage-tennis`, `montage-hybride-cordage-tennis`). → **P2**.
+- [x] **canonical ; hreflang réciproques sur la paire FR/EN.**
+  - Chaque page a sa canonical sur elle-même.
+  - Les deux pages portent la même grappe : `fr` → FR, `en` → EN, `x-default` → FR. Les deux URL existent dans le dépôt, et chacune pointe vers l'autre et vers elle-même.
+  - Les sélecteurs de langue visibles (🇬🇧 EN, 🇫🇷 FR) ouvrent bien l'article de l'autre langue.
+  - **Écart avec mon brief, tranché en faveur du rédacteur.** Mon brief et ma fiche de rôle écrivaient `fr-FR` / `en-US`. Le blog n'emploie que des codes sans région : dans `public/blog/` et `public/en/blog/`, on compte 40 `hreflang="fr"`, 43 `hreflang="en"`, 28 `x-default` et **aucun** `fr-FR` ou `en-US`. Ces deux codes régionaux ne servent qu'aux fiches produit et aux routes Next : 320 de chaque dans `public/en/racquets|strings`, plus `racquets/[slug]/page.tsx` et `en/configurator/page.tsx`. Les deux formes sont valides, et chaque grappe reste cohérente en elle-même. La forme du rédacteur, alignée sur les paires du blog, est donc la bonne.
+  - `x-default` vers le FR suit la règle des paires dont le FR est l'original (`montage-hybride`, `guide-tension`, `cordage-tennis-elbow`…).
+  - `route-map.ts` n'a pas changé, et il ne devait pas changer : il ne contient aucune correspondance article par article.
+- [ ] **JSON-LD.**
+  - Les blocs sont valides : `json.loads` passe sur les 2 blocs FR et les 2 blocs EN.
+  - **EN, conforme** : `@graph` avec Organization, WebSite, BreadcrumbList (Home / Blog / How to Choose Tennis Equipment) et Article (`image` = couverture EN, `datePublished` et `dateModified` 2026-12-03, `inLanguage` « en », `breadcrumb` rattaché). FAQPage : 7 questions, celles de la FAQ visible (7 H3 au §8).
+  - **FR, Article conforme** : `image` = couverture FR, `datePublished` 2025-01-01, `dateModified` 2026-12-03, `inLanguage` « fr ». FAQPage : 7 questions, celles de la FAQ visible.
+  - **FR, il manque le `BreadcrumbList`.** La page affiche pourtant un fil d'Ariane visible (Accueil / Blog / Guide du matériel), et les 14 autres articles FR qui ont un JSON-LD récent en portent un. → **P1, bloquant au regard de cette liste.**
+  - **Auteur** : l'Organization est déclarée sur les deux pages. C'est la forme des guides (`guide-tension-cordage-tennis` et sa paire EN), et elle correspond au byline visible « Par Tennis String Advisor ». Les articles récents de matériel déclarent la Person `#pierre-fermanian`. Les deux formes coexistent sur le blog : je n'en fais pas une proposition.
+  - `inLanguage` « fr » : 34 blocs FR du blog écrivent « fr-FR ». → **P3**.
+- [x] **og:image et twitter:image en 1200 × 630, avec `og:image:alt`.**
+  - Dimensions mesurées avec PIL : `en-tete-raquette-balles-court.webp` (FR) **1200 × 630**, `couverture-guide-materiel-en.webp` (EN) **1200 × 630**.
+  - `og:image:width` et `og:image:height` sont déclarés. og:image et twitter:image désignent la même image, `og:image:alt` et `twitter:image:alt` sont présents dans les deux langues.
+  - L'EN est servi depuis `/blog/images/`, comme les autres couvertures EN (`couverture-montage-hybride-en.webp`).
+  - Les deux langues ont des vignettes distinctes (I3 au §3).
+- [x] **Index du blog FR et EN ; sitemap.**
+  - Index FR : la carte existante est réécrite (« Comment choisir son matériel de tennis », « Janvier 2025, mis à jour en décembre 2026 »), sans « Guide Expert ».
+  - Index EN : la carte « Complete Tennis Equipment Guide » marquée 🇫🇷 et liée au FR est **remplacée** par la page EN (🇬🇧, December 3, 2026), comme le demandait le brief.
+  - Sitemap : `BLOG_ARTICLES` contient `guide-materiel-tennis.html` daté du 2026-12-03, qui est bien son `dateModified`. `EN_BLOG_ARTICLES` reçoit `how-to-choose-tennis-equipment.html` daté du 2026-12-03, avec un commentaire de provenance. Les noms réels des listes sont `BLOG_ARTICLES` et `EN_BLOG_ARTICLES`, pas `*_SLUGS` comme l'écrit le modèle.
+  - `audit:jsonld` confirme : 39 articles, chaque `modified` égal au `dateModified` de l'article.
+- [ ] **Maillage.**
+  - **Sortants FR** : 15 articles du blog, dont les 11 de la table de cannibalisation, plus `cordage-tennis-chaleur`, `tension-cordage-hiver` et `analyse-setups-atp-top-20`. S'y ajoutent les fiches `/racquets/<id>` et `/tennis-strings/<id>` des produits cités, avec des ids vérifiés dans `src/data/`.
+  - **Sortants EN** : 15 articles EN, dont toutes les paires de la table, plus `challengers-sinner-alcaraz-2026` et `next-gen-…` à la place de l'`analyse-setups-atp-top-20` FR, qui n'a pas de paire. S'y ajoutent 23 fiches `/en/racquets|strings/<id>.html`, toutes présentes dans `public/`.
+  - **Configurateur dans le corps (A3)** :
+    - FR : `/configurator` dans le paragraphe d'ouverture (l. 308), au §2 RA (l. 550) et au §6 (l. 877), plus l'encart et le bloc de fin ;
+    - EN : `/en/configurator` dans l'ouverture (l. 275), au RA (l. 452) et au §6 (l. 712), plus le bloc de fin ;
+    - aucun `rel="noreferrer"` ni `referrerpolicy`, et aucune ancienne URL `/en/configurator.html`.
+  - **Entrants : 3 sur les 8 prévus au brief.**
+    - Posés : FR `cordage-mono-vs-multifilament` (méthode en trois questions) ; EN `polyester-vs-multifilament-strings` (méthode) et `tennis-string-tension-guide` (« Where to start »). Les liens anciens restent en place : la carte de `guide-tension-cordage-tennis` (FR) et les deux index.
+    - Manquent : FR `meilleures-raquettes-tennis-2026`, `raquette-point-fort-ou-point-faible`, `cordage-tennis-elbow` ; EN `best-tennis-racquets-2026`, `racquet-strengths-or-weaknesses`. → **P5**.
+  - **Plan EN conforme au brief** : 8 H2 numérotés dans le même ordre que le FR (profil, raquette, cordage, tension, hybrides, vérification du montage, recordage, FAQ), puis « Where to start », les sources et les articles connexes. Ce n'est pas une traduction mot à mot : tensions en lb puis kg, NTRP seul, « racquet », renvois vers les paires EN.
+- [x] **`npm run audit:blog-funnel` et `npm run audit:blog-images` verts**, plus `npm run audit:jsonld`. Relancés le 2026-12-03 sur `7e74c4e`, tous trois en **exit 0**.
+  - `audit:blog-funnel` : 22 pages FR et 19 EN contrôlées, instrument A3 intact. Un AVERT, déjà présent avant cette PR : `next-gen-tennis-racquets-…` (EN) n'a aucun lien vers le configurateur.
+  - `audit:blog-images` : 21 articles FR et 18 EN conformes (couverture, partage, JSON-LD, provenance). 11 AVERT, tous des exceptions « visuel de corps » datées, dont **aucune** sur les deux pages du dossier.
+  - `audit:jsonld` : « Conforme — 0 échec(s), 0 avertissement(s) ». 702 blocs lisibles, 35 FAQPage dont chaque question et chaque réponse figurent en entier dans le texte visible, sitemap (source et construit) aux vraies dates.
 
 ### Propositions au rédacteur
 
-| # | Où | Proposition | Motif SEO | Réponse du rédacteur |
-|---|---|---|---|---|
+| # | Où | Proposition | Motif SEO | Gravité | Réponse du rédacteur |
+|---|---|---|---|---|---|
+| P1 | FR, `<head>`, JSON-LD | Ajouter un `BreadcrumbList` (Accueil `https://tennisstringadvisor.org/` › Blog `…/blog/` › « Guide du matériel », sans `item` au dernier niveau), calqué sur le fil d'Ariane visible. Forme conseillée : passer le bloc Article en `@graph` (Organization, WebSite, BreadcrumbList, Article avec `breadcrumb` et `isPartOf`) comme `guide-tension-cordage-tennis.html`, sans changer `headline`, `image`, `datePublished` ni `dateModified`. Le bloc FAQPage reste tel quel. Je peux le poser moi-même (le `<head>` est mon périmètre) une fois le fact-check du pigiste terminé. | Point exigé par la liste de contrôle. Les 14 articles FR récents en ont un, ainsi que la page EN. Le fil d'Ariane s'affiche dans le résultat Bing et Google à la place de l'URL. | **bloquant** | **Acceptée, appliquée** (sur instruction de l'orchestrateur, le `<head>` étant hors de mon périmètre ordinaire) : bloc Article passé en `@graph` (Organization, WebSite, BreadcrumbList Accueil › Blog › « Guide du matériel » sans `item` au dernier niveau, Article avec `breadcrumb` et `isPartOf`), calqué sur `guide-tension-cordage-tennis.html`. `headline`, `image`, `description`, `datePublished`, `dateModified`, `articleSection` inchangés (vérifié par script) ; FAQPage intact. `audit:jsonld` conforme. |
+| P2 | FR, `<head>` : `<title>`, `meta description`, `og:title`, `og:description`, `twitter:title`, `twitter:description`, `og:image:alt`, `twitter:image:alt` | Remplacer l'espace avant « : » par `&nbsp;`, soit 2 occurrences par champ dans le title, la meta et leurs copies, et 1 dans les `alt`. Le JSON-LD garde une espace simple, comme sur `guide-tension-cordage-tennis`. Les longueurs rendues ne changent pas (59 / 141). | Charte §5, qui vaut aussi pour les titres, descriptions et `alt`. Alignement sur les autres titles FR et sur le H1 de la page. Le libellé de l'onglet et du résultat ne se coupe plus avant les deux-points. | **bloquant** (charte) | **Acceptée, appliquée** : `&nbsp;` avant « : » dans title, meta description, og:title, og:description, twitter:title, twitter:description, og:image:alt, twitter:image:alt (1 occurrence par champ : le title n'en a qu'une) et dans le `alt` de la couverture du corps, pour qu'il reste identique à og:image:alt. JSON-LD laissé en espace simple. |
+| P3 | FR, JSON-LD Article | `"inLanguage": "fr"` → `"fr-FR"`. Le hreflang reste `fr` (forme du blog). | Cohérence avec les 34 blocs FR du blog. Sans effet de classement attendu. | souhaitable | **Acceptée, appliquée** : `inLanguage` « fr-FR » sur l'Article et le WebSite. Usage vérifié : 13 articles FR du blog portent « fr-FR », aucun autre que celui-ci ne portait « fr ». Le hreflang reste `fr`. |
+| P4 | FR, en-tête (« ⏱️ 15 min de lecture ») et carte de l'index FR (« 15 min ») ; EN, en-tête (« 14 min read ») | Recompter le temps de lecture sur le corps seul. Mon comptage, qui inclut le sommaire, les sources et les articles connexes, donne environ 4 900 mots dans le `<main>` FR et 4 400 en EN, soit 18 à 21 minutes à 230-270 mots par minute. Ce comptage est majoré : à affiner sur le corps. Le brief demandait ce recomptage au chapeau. | Une durée sous-estimée crée un écart entre la promesse et la page, ce qui nuit à l'engagement. Ce n'est pas un facteur d'indexation. | souhaitable | **Acceptée, appliquée.** Aucune convention écrite trouvée (`docs/`, `scripts/`, prompts) ; convention déduite des articles récemment recomptés : environ 250 mots par minute sur le corps (`<article>` sans SVG ni scripts, jusqu'aux sources) — `how-long-do-tennis-strings-last` 4 517 mots / 18 min, `tennis-string-tension-guide` 4 047 / 16, `combien-de-temps-dure-un-cordage` 4 990 / 19. Guide : FR 4 246 mots → **17 min** (en-tête et carte de l'index FR), EN 3 920 → **16 min** (en-tête ; la carte de l'index EN n'affiche pas de durée). |
+| P5 | Corps d'articles voisins (liens entrants) | Poser les entrants prévus au §1 « Maillage », une phrase chacun, sans toucher aux dates s'il n'y a aucun chiffre :<br>– FR `meilleures-raquettes-tennis-2026` : « comment choisir sa raquette, au-delà du classement » ;<br>– FR `raquette-point-fort-ou-point-faible` : « le guide du matériel » ;<br>– FR `cordage-tennis-elbow` : « choisir le reste du montage » (ancre neutre, jamais « cordage pour tennis elbow ») ;<br>– EN `best-tennis-racquets-2026` et `racquet-strengths-or-weaknesses` : « how to choose your racquet, string and tension together ».<br>`cordage-tennis-elbow` porte déjà des corrections ouvertes (Q-2, G5) : ce lien peut attendre la PR qui les traitera. | La page d'entrée du blog ne reçoit aujourd'hui que 3 liens contextuels. Les deux articles de classement de raquettes sont ceux qui captent la requête voisine « quelle raquette choisir ». | souhaitable (peut faire l'objet d'une PR suivante) | **Acceptée, appliquée, une phrase chacun, aucun chiffre, dates inchangées** : FR `meilleures-raquettes-tennis-2026` (ancre « comment choisir sa raquette », fin du paragraphe « Le cadre n'est qu'une partie du montage ») ; FR `raquette-point-fort-ou-point-faible` (« le guide du matériel », Question 3) ; FR `cordage-tennis-elbow` (« choisir le reste du montage », §5 après le configurateur) ; EN `best-tennis-racquets-2026`, `racquet-strengths-or-weaknesses` (« how to choose your racquet, string and tension together ») et `best-tennis-strings-for-tennis-elbow` (« choose the rest of the setup »). Q-2 (G5) reste ouvert sur `cordage-tennis-elbow` : le lien n'y touche pas. Deux exceptions images renouvelées (empreinte, depuis 2026-12-03, motif) : `meilleures-raquettes-tennis-2026` et `best-tennis-racquets-2026`. |
+
+Aucune proposition sur le fond : je n'ai relevé aucun fait, chiffre ou verdict à reprendre dans les balises.
+
+**Note pour Pierre (hors PR)** : ma fiche de rôle (`.claude/agents/tsa-acquisition.md`, étape 4b) prescrit `fr-FR`, `en-US`, alors que le blog emploie `fr`, `en`. Je propose de remplacer la règle par « la forme de la grappe existante : `fr` / `en` sur le blog, `fr-FR` / `en-US` sur les fiches et les routes Next ». C'est une modification de prompt : Pierre seul l'édite.
 
 ### Vérification en production (après fusion)
 
-- …
+À faire après le GO de Pierre, la fusion et le déploiement (environ 2 min 30). Rien n'est vérifié à ce jour.
+
+- [ ] `https://tennisstringadvisor.org/blog/guide-materiel-tennis.html` et `https://tennisstringadvisor.org/en/blog/how-to-choose-tennis-equipment.html` répondent **200**.
+- [ ] Images : `node scripts/qa-blog-images.mjs --url https://tennisstringadvisor.org`, à 0 échec. La couverture EN `…/blog/images/couverture-guide-materiel-en.webp` et les figures SVG FR et EN répondent 200.
+- [ ] Le HTML servi a les mêmes canonical et grappe hreflang (`fr` / `en` / `x-default`) que le dépôt, sur les deux pages. Aucune redirection ne s'intercale.
+- [ ] `https://tennisstringadvisor.org/sitemap.xml` contient les deux URL avec `lastmod` 2026-12-03.
+- [ ] L'index EN `…/en/blog/` mène à la page EN, plus au guide FR.
+- [ ] Le JSON-LD servi passe le test des résultats enrichis (Article, BreadcrumbList, FAQPage), avec P1 appliquée.
+- [ ] **Non fait sans consentement** : la soumission de l'URL à Bing Webmaster Tools, à Search Console ou par IndexNow est une soumission externe. Elle demande l'accord explicite de Pierre (charte §6), et les accès ne sont pas ouverts.
+- [ ] S+4 (vers le 2026-12-31), avec `tsa-measure` : utilisateurs humains des deux pages, passages vers le configurateur (A3). À ce volume, on constate, on ne conclut pas.
+
+**RELAIS → `tsa-redacteur`** : répondre à P1-P5 dans la colonne « Réponse du rédacteur ». P1 et P2 avant la PR. Je peux appliquer P1 et P2 dans le `<head>` si l'orchestrateur me le confie après le fact-check.
 
 ---
 
@@ -705,3 +981,4 @@ Compléments outillés : `npx --yes tsx scripts/blog-covers/build-guide-materiel
 - AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
 - 2026-12-03 · `tsa-acquisition` — brief SEO (§1) : requêtes FR/EN, durée de vie et mise à jour planifiée au 2027-06-03 (en-tête), SERP Bing et Google non relevées (page vide servie au client automatisé, aucun contournement), indice WebSearch daté, cannibalisation (14 lignes), slug EN tranché `how-to-choose-tennis-equipment`, balises FR/EN, plan section par section, maillage (EN : `/en/configurator`), 25 questions Q1-Q25, visuels. Exigence « deux sources » des lignes du comité levée par F4 v1.4. RELAIS → `tsa-pigiste`.
 - 2026-12-03 · `tsa-redacteur` — étape 3 (circuit complet). **FR révisé** `public/blog/guide-materiel-tennis.html` sur le plan du §1 : chapeau en réponse directe ; NTRP 1.5-7.0 (USTA), équivalence FFT non écrite ; tableau swingweight retiré (introuvable, FA28) remplacé par « trois questions » ; familles de cadres par la base (FA24, étiquettes du site, Blade 104 = Tweener, Pure Drive = Puissance), bornes TW retirées ; H3 « 98 ou 100 » (FA27) ; manche et longueur junior (FB7-FB8) ; « RA 68+ » remplacé par la distribution (FA9-FA13, FA15) + graphique ; « Essayer une raquette » ; pros datés (Sabalenka FB11, Świątek FB12, Medvedev FB14 ; « Tempo », « TF40 », « ~24/~23/25-26 kg » retirés) ; tableau à étoiles remplacé par famille · fiches · médiane · indice · palier · étendue (FA34-FA37, FA50) + graphique ; exemples A5, O-Toro, ReString Zero, Mach-10 (FA40-FA45 ; Confidential et Tour Bite non cités, D-A1/D-A2) ; phrase TWU remplacée par l'ITF (FB20) ; « ~10-15 % en 24 h », « rendement énergétique », « cordages texturés » retirés (Ashaway FB25) ; jauge réduite à FB28/FB29/FB31 ; puces « confort au bras » / « stress sur le bras » retirées ; tableau de tensions par famille remplacé par Wilson (FB22) et le désaccord 1 kg / 2-3 kg (FB23) ; circuit : Tiafoe ~19 kg, Medvedev ~22 kg (dissensus 23 kg), Rublev 24-25 kg, Djokovic ~28 kg ; « 0,5 à 1 kg chez la plupart des pros » retiré (FB34) ; hybride : définition corrigée, « poly en montants = le plus courant chez les pros » retiré, Djokovic ALU Power **Rough**, Serena sans sens ni marque (FB37-FB44) ; §6 titre changé, cœur gardé ; FAQ : « casse plus vite » reformulée (FB45, FB31), débutant par la base (FA29-FA32 ; fourchette 260-280 g retirée), poly aligné (FB22-FB23), boyau requalifié par l'indice (« douceur sur le bras » retirée, NXT/NRG2 Standard, G9), 16 × 19 réduit à un renvoi, pro stock (FB17), + taille de manche ; sources datées, « Talk Tennis Forums » et sites non cités retirés ; décomptes 140 / 180 datés. FAQPage = FAQ visible mot pour mot. **Head** : title, meta, og/twitter, H1 et headline du brief ; hreflang fr / en / x-default (forme des paires existantes, pas `fr-FR`/`en-US`) ; `og:locale`, `article:modified_time`, `twitter:image:alt`, `inLanguage`. **EN créé** `public/en/blog/how-to-choose-tennis-equipment.html` (gabarit de `tennis-string-tension-guide`), mêmes faits, lb puis kg (conversions à nous), `/en/configurator`, fiches `/en/racquets/<id>.html` et `/en/strings/<id>.html` ; un seul écart de forme : le lien vers `analyse-setups-atp-top-20` (sans paire EN) devient deux liens vers les articles EN de matériel des pros ; NTRP sans phrase FFT. **Visuels** : voir §3 (I3, I7, I8). **Index** FR (carte réécrite) et EN (carte FR remplacée par la page EN) ; `src/app/sitemap.ts` (`EN_BLOG_ARTICLES` + `how-to-choose-tennis-equipment.html`, 2026-12-03) ; `route-map.ts` sans changement (les articles n'y ont pas de correspondance 1:1). **Entrants** (3, une phrase chacun) : `cordage-mono-vs-multifilament` §09, `polyester-vs-multifilament-strings` (méthode en trois questions), `tennis-string-tension-guide` (« Where to start ») ; dates de ces articles inchangées (ajout de lien, aucun chiffre). **Écart de rôle** : head, index et sitemap touchés sur instruction de l'orchestrateur (normalement `tsa-acquisition`, étape 4b) : à revoir par lui au §6. **Contrôles** : `audit:blog-images` 0 échec (11 AVERT préexistants), `audit:blog-funnel` 0 échec (1 AVERT préexistant), `audit:jsonld` conforme (AVERT : build absent), `audit:claims` 0 échec (10 AVERT, aucun sur ces deux pages), `audit:comptages` 0 échec (aucun AVERT sur ces pages après reformulation des légendes « 109 »), `redaction:valeurs` 30/30, `build-guide-materiel-figures --check` 4 OK. Build et rendu Playwright non faits (orchestrateur). RELAIS → `tsa-pigiste` (§5 affirmations et glissance), puis `tsa-acquisition` (§6).
+- 2026-12-03 · `tsa-redacteur` — étape 5, passe finale. **Fact-check soldé, aucune contestation** : C1 à C12 appliquées FR et EN (C3 en constat FA1 ; C6 première option ; C9 définition attribuée à TWU, fait à inscrire au §2 ; C11 au §4 seulement, la FAQ ne cite pas les plages) ; C13 appliquée (légende « Illustration »). Paires FR/EN relues : mêmes faits, même date ESPN. **SEO** : P1 à P5 acceptées (§6). Écart de rôle, sur instruction de l'orchestrateur : `<head>` FR (P1 `@graph` + BreadcrumbList, P2 insécables, P3 `fr-FR`), carte de l'index FR (17 min), et corps de six articles voisins (P5) ; deux exceptions de `scripts/qa-blog-images.exceptions.json` renouvelées. `dateModified` inchangé partout (aucun chiffre changé). **Contrôles** : `redaction:valeurs` 35/0 exit 0 ; `build-guide-materiel-figures --check` 4 OK ; `audit:blog-images` exit 0 (11 AVERT d'exceptions, aucune sur les deux pages du guide) ; `audit:blog-funnel` exit 0 (1 AVERT préexistant) ; `audit:jsonld` conforme 0/0 ; `audit:claims` exit 0 (10 AVERT préexistants, dont 6 sur la paire `cordage-tennis-elbow`, lignes non touchées) ; `audit:comptages` conforme 0/0. Non faits : build, rendu Playwright, commit (orchestrateur). RELAIS → orchestrateur (C9 au §2, puis étapes 6-7).
