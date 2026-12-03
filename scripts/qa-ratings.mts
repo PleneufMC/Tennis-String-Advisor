@@ -117,7 +117,7 @@ const ok = (msg: string) => notes.push(`  ok   ${msg}`);
     fail(verdict);
   } else {
     ok(
-      `RA par défaut ${DEFAULT_RACQUET_RA} (convention du site), médiane haute mesurée ${median} (valeur n° ${Math.floor(published.length / 2) + 1} sur ${published.length} raquettes ; médiane usuelle ${(published[published.length / 2 - 1] + published[published.length / 2]) / 2}) : ` +
+      `RA par défaut ${DEFAULT_RACQUET_RA} (convention du site), médiane haute mesurée ${median} (valeur n° ${Math.floor(published.length / 2) + 1} sur ${published.length} raquettes ; médiane usuelle ${published.length % 2 === 1 ? published[(published.length - 1) / 2] : (published[published.length / 2 - 1] + published[published.length / 2]) / 2}) : ` +
         `écart ${Math.abs(DEFAULT_RACQUET_RA - median)}, dans la bande ±${DEFAULT_RA_BAND}`
     );
   }
@@ -167,7 +167,7 @@ const ok = (msg: string) => notes.push(`  ok   ${msg}`);
   if (unresolved.length > 0) {
     fail(`${unresolved.length} raquette(s) sans RA exploitable après effectiveRacquetRA().`);
   } else {
-    ok('effectiveRacquetRA() renvoie une valeur finie pour les 129 raquettes');
+    ok(`effectiveRacquetRA() renvoie une valeur finie pour les ${racquetsDatabase.length} raquettes`);
   }
 }
 
@@ -6089,6 +6089,90 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
     ok(`hybrides prémontés : ${v.length} fiches « Hybrid » consignées (${n('publiee')} à composition publiée, ${n('fiche')} à composition de fiche, set introuvable, ${n('non-publiee')} non publiée : valeur conservée, hors classements) ; ` +
       `rigidité = plus haut de la valeur d'avant et de la valeur dérivée des deux cordages, recalculée, sauf ${v.filter((e) => e.held).length} tenue(s) datée(s) au-dessus (règle 2 : ${Object.keys(T0).filter((k) => T0[k].held).join(', ')}) ; indice de la fiche jamais sous celui du moteur pour les deux cordages à la même tension (${RAS_22.length} RA × ${TENS_22.length} tensions ; ${nAbove} montage(s) au-dessus, par l'arrondi au dixième supérieur) ; ` +
       `sources (URL, niveau, date, extrait), jauges et mention de la fiche FR vérifiées ; ${neg24.length} tests négatifs détectés`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 25. FICHES RAQUETTES AJOUTÉES : chaque valeur a sa source (gamme Wilson Blade v10, 03/12/2026)
+// ---------------------------------------------------------------------------
+// Une fiche ajoutée n'a pas de valeur « avant » : la provenance (`racquet-additions-provenance.ts`) porte, champ par champ,
+// la valeur, l'URL https, le niveau et l'extrait de la page qui l'écrit. Échoue si une fiche consignée manque au catalogue,
+// si un champ chiffré présent sur la fiche n'a pas de source, si la valeur consignée diffère de la fiche, si l'extrait ne
+// porte pas la valeur (équilibre : en cm ; plan : « 16 Mains / 19 Crosses » ou « 16x19 » ; tamis : « 98 in »), si un champ
+// absent n'a pas de motif ou si un motif d'absence couvre un champ renseigné (une valeur devinée ne passe pas en silence).
+{
+  const before25 = failures.length;
+  const { RACQUET_ADDITIONS } = await import('../src/data/racquet-additions-provenance');
+  type Add = (typeof RACQUET_ADDITIONS)[string];
+  type R = (typeof racquetsDatabase)[number];
+  const FIELDS25 = ['stiffness', 'weight', 'headSize', 'balance', 'length', 'stringPattern', 'swingWeight'] as const;
+  const variants25 = (field: string, v: number | string): string[] => {
+    if (field === 'stringPattern') {
+      const [m, c] = String(v).split('x');
+      return [`${m} Mains / ${c} Crosses`, `${m}x${c}`];
+    }
+    if (field === 'balance') {
+      const cm = Number(v) / 10;
+      return [`${String(cm).replace('.', ',')}cm`, `${String(cm).replace('.', ',')} cm`, `${cm}cm`, `${cm} cm`];
+    }
+    if (field === 'headSize') return [`${v} in`, `Blade ${v} `];
+    return [String(v)];
+  };
+  const check25 = (db: readonly R[], adds: Readonly<Record<string, Add>>): string[] => {
+    const out: string[] = [];
+    for (const [id, a] of Object.entries(adds)) {
+      const r = db.find((x) => x.id === id) as unknown as Record<string, unknown> | undefined;
+      if (!r) { out.push(`${id} : fiche consignée absente du catalogue`); continue; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.addedOn) || a.request.trim() === '') out.push(`${id} : date d'ajout ou demande manquante`);
+      for (const field of FIELDS25) {
+        const val = r[field];
+        const present = val !== null && val !== undefined;
+        const prov = a.fields[field];
+        const why = a.absent[field];
+        if (present && why !== undefined) out.push(`${id} : ${field} renseigné (${val}) mais déclaré absent`);
+        if (!present) {
+          if (prov) out.push(`${id} : ${field} sourcé (${prov.value}) mais absent de la fiche`);
+          else if (!why || why.trim() === '') out.push(`${id} : ${field} absent sans motif`);
+          continue;
+        }
+        if (!prov || prov.sources.length === 0) { out.push(`${id} : ${field} = ${val} sans source`); continue; }
+        if (prov.value !== val) out.push(`${id} : ${field} de la fiche ${val} ≠ valeur sourcée ${prov.value}`);
+        for (const s of prov.sources) {
+          if (!/^https:\/\/[^\s/]+\.[^\s/]+\//.test(s.url)) out.push(`${id} : ${field} : source sans URL https (${s.url})`);
+          if (!['L0', 'L1', 'L2'].includes(s.level)) out.push(`${id} : ${field} : niveau inconnu (${s.level})`);
+          if (s.extract.trim().split(/\s+/).length > 40) out.push(`${id} : ${field} : extrait de plus de 40 mots`);
+          if (!variants25(field, prov.value).some((needle) => s.extract.includes(needle))) out.push(`${id} : ${field} : l'extrait « ${s.extract} » ne porte pas ${prov.value}`);
+        }
+      }
+    }
+    return out;
+  };
+  const issues25 = check25(racquetsDatabase, RACQUET_ADDITIONS);
+  issues25.forEach((i) => fail(`fiches ajoutées : ${i}`));
+  const id0 = 'wilson-blade-98-16x19-v10', idN = 'wilson-blade-98s-v10';
+  const setR = (id: string, patch: Record<string, unknown>) => racquetsDatabase.map((r) => (r.id === id ? ({ ...r, ...patch } as R) : r));
+  const setA = (id: string, patch: Partial<Add>) => ({ ...RACQUET_ADDITIONS, [id]: { ...RACQUET_ADDITIONS[id], ...patch } });
+  const A0 = RACQUET_ADDITIONS[id0], AN = RACQUET_ADDITIONS[idN];
+  const neg25: Array<[string, string[], string]> = [
+    ['fiche retirée', check25(racquetsDatabase.filter((r) => r.id !== id0), RACQUET_ADDITIONS), 'absente du catalogue'],
+    ['RA retouché sur la fiche (61 → 63)', check25(setR(id0, { stiffness: 63 }), RACQUET_ADDITIONS), 'stiffness de la fiche 63'],
+    ['RA deviné sur une fiche sans RA', check25(setR(idN, { stiffness: 64 }), RACQUET_ADDITIONS), 'déclaré absent'],
+    ['swingweight ajouté sans source', check25(setR(idN, { swingWeight: 320 }), setA(idN, { absent: { ...AN.absent, swingWeight: undefined } })), 'swingWeight = 320 sans source'],
+    ['champ absent sans motif', check25(racquetsDatabase, setA(idN, { absent: { ...AN.absent, stiffness: '' } })), 'stiffness absent sans motif'],
+    ['source sans URL https', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, weight: { value: 305, sources: [{ level: 'L2', url: 'tenniswarehouse-europe.com/x', extract: 'Unstrung Weight: 305g' }] } } })), 'sans URL https'],
+    ['extrait qui ne porte pas la valeur', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, balance: { value: 320, sources: [{ level: 'L2', url: 'https://www.tenniswarehouse-europe.com/x', extract: 'Unstrung Balance: 33cm' }] } } })), 'ne porte pas 320'],
+    ['niveau inconnu', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, length: { value: 27, sources: [{ level: 'L9' as 'L2', url: 'https://www.tennis-warehouse.com/x', extract: 'Length: 27in' }] } } })), 'niveau inconnu'],
+    ['plan de cordage changé (16x19 → 18x20)', check25(setR(id0, { stringPattern: '18x20' }), RACQUET_ADDITIONS), 'stringPattern de la fiche 18x20'],
+    ['extrait de plus de 40 mots', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, weight: { value: 305, sources: [{ level: 'L2', url: 'https://www.tennis-warehouse.com/x', extract: '305 ' + 'mot '.repeat(41) }] } } })), 'plus de 40 mots'],
+  ];
+  for (const [name, found, needle] of neg25) {
+    if (!found.some((i) => i.includes(needle))) fail(`fiches ajoutées : garde-fou muet sur « ${name} » (${needle})`);
+  }
+  if (failures.length === before25) {
+    const adds = Object.values(RACQUET_ADDITIONS);
+    const nSrc = adds.reduce((n, a) => n + Object.values(a.fields).reduce((m, p) => m + (p?.sources.length ?? 0), 0), 0);
+    const nAbs = adds.reduce((n, a) => n + Object.keys(a.absent).length, 0);
+    ok(`fiches ajoutées : ${adds.length} fiches consignées, chaque champ chiffré sourcé (${nSrc} extraits, URL https, niveau, valeur portée par l'extrait), ${nAbs} champ(s) absent(s) motivé(s) ; ${neg25.length} tests négatifs détectés`);
   }
 }
 

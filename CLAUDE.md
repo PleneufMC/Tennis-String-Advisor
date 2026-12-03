@@ -1,7 +1,7 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.45
-> **Date** : 26 novembre 2026
+> **Version** : 2.3.46
+> **Date** : 3 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
 > **Branche de référence** : `main` (seule branche longue ; la production Netlify en déploie)
@@ -374,6 +374,31 @@ existante ne bouge ; médiane des polyesters 216,9 → 216,6. **À reprendre par
 relève 18 écarts dans 4 articles (« polyester et tennis elbow » FR et EN, « cordage et tennis elbow », « best strings for tennis elbow »
 EN : 103 polyesters, 47 à rigidité mesurée, médiane 216,6, 180 fiches) ; `audit:comptages` : 7 avertissements « 179 » dans le blog
 (phrases datées).
+
+**Changelog v2.3.45 → v2.3.46** — **Gamme Wilson Blade v10 ajoutée : 129 → 140 raquettes ; provenance par champ des fiches
+ajoutées, contrôle 25** (demande de Pierre du 03/12/2026, mot pour mot : « Il faut évidemment d'urgence rajouter la gamme Wilson Blade
+V10 » ; `tsa-core`). **Gamme** : le communiqué Wilson du 15/04/2026 (PR Newswire) annonce « eight models » sans les nommer tous ;
+Tennis Warehouse US liste 8 modèles v10, Tennis Warehouse Europe 11 adultes plus un junior et deux éditions de coloris « Fall Layers »
+(non créées : même cadre). **11 fiches** : Blade 98 16x19, 98 18x20, 100, 100L, 100UL, 104, 98S, 101 Team, Blade Pro 98 16x19, Pro 98
+18x20, Pro 100, toutes « v10 ». Ids `wilson-blade-<modèle>-v10` ; les fiches v9 restent (ni retrait ni redirection). **Sources** (lues
+le 03/12/2026, une requête par page) : fiches produit TW US et TWE (L2, même groupe : deux extraits concordants ne valent pas deux sources
+indépendantes) ; « Tennis Warehouse University Lab Data » des pages d'essai (L1) pour la 98 16x19 (RA 61, swingweight 322), la 98 18x20
+(61, 325) et la Pro 100 (68, 318). RA : 61, 61, 61 (100, L2), 67 (100L, L2), 65 (100UL, L2), 64 (104, L2), 61 et 60 (Pro 98, L2), 68
+(Pro 100, L1) ; poids et équilibre non cordés (TWE), swingweight cordé. **Absents** (`null` ou champ omis, motif consigné) : RA et
+swingweight de la 98S et de la 101 Team (une seule page, TWE, sans RA : indice calculé avec le RA par défaut 64, convention du site),
+longueur de ces deux fiches (publiée en cm seulement) ; aucun prix (aucun prix européen relevé). wilson.com (L0) non lu : hôte consigné
+depuis le 22/10/2026. Junior « Blade 26" v10 » non créé : 255 g sans dire cordé ou non cordé (Q-3 : juniors au poids non cordé).
+**Provenance** `src/data/racquet-additions-provenance.ts` (non affiché) : par fiche et par champ, valeur, URL https, niveau et extrait
+qui porte la valeur. **Contrôle 25** de `audit:ratings` : fiche consignée présente, chaque champ chiffré présent sourcé et égal à la
+valeur consignée, extrait qui porte la valeur (équilibre en cm, plan « 16 Mains / 19 Crosses », tamis), champ absent motivé, motif
+d'absence sur un champ renseigné refusé ; 10 tests négatifs. Photos : 11 quarantaines « fiche créée sans photo » dans
+`product-images-mapping.json`. **Effet** (grille du contrôle 5, 1 080 montages par fiche, `scripts/scraper/ajouts-effet-alertes.mts`) :
+**0 alerte disparue**, aucune alerte des 129 raquettes existantes ne bouge ; ajoutées +645 standard, +2 423 bras sensible, +1 532
+`calculateCompatibility` ; taux 6,47 → 6,39 % (standard) et 22,85 → 22,66 % (sensible) par le dénominateur. **Contrôle 1** : la médiane
+haute des RA publiés passe de 65 à 64 (109 RA, 55e valeur), écart 0 avec la convention ; message de la médiane usuelle corrigé pour un
+nombre impair de RA (il affichait NaN). **Comptages** : `audit:comptages` conforme (bornes « more than 120 racquets » vraies, sortie
+du build lue) ; 2 avertissements « 129 raquettes » dans `guide-materiel-tennis.html` (lignes 707, datée, et 915, sans date) pour
+`tsa-redacteur`.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
@@ -1434,10 +1459,10 @@ configurateur EN (`/en/configurator`, 20/11/2026) et la page Premium EN (`/en/pr
 22/11/2026), routes Next qui rendent les composants FR. Le
 `route-map.ts` fait le pont entre les deux univers.
 
-**Base** : 129 raquettes, 180 cordages (`src/data/*.ts` ; 190 avant le
+**Base** : 140 raquettes, 180 cordages (`src/data/*.ts` ; 190 avant le
 nettoyage du 28/09/2026, 174 après, 181 depuis le lot 3 Toroline du 29/09/2026,
 179 depuis la fusion de deux doublons le 10/10/2026, 180 depuis l'ajout du
-Toroline A5 le 26/11/2026).
+Toroline A5 le 26/11/2026 ; raquettes : 129, puis 140 depuis la gamme Wilson Blade v10 le 03/12/2026).
 
 **Écosystème** : tennismatchfinder.net (même propriétaire) référence TSA.
 ⚠️ **Corrigé le 31/08/2026** — ce site était présenté ici comme « un canal de
@@ -1483,7 +1508,7 @@ corrigé dans la même PR.
   GA4 (lit la barre d'adresse et double le page_view de chaque navigation interne ; réglage d'administration).
 - Export PDF, thème sombre, i18n FR/EN livrés.
 - Photos produit Tennis Warehouse (29/09/2026), Tennis Warehouse Europe et
-  sites officiels des fabricants (10/10 et 22/10/2026) : 75/129 raquettes, 65/180
+  sites officiels des fabricants (10/10 et 22/10/2026) : 75/140 raquettes, 65/180
   cordages, hébergées chez nous, FR (140 fiches EN sur 309 comprises) ; légende
   « Photo : <Marque> » sous les photos de fabricants, **aucun crédit** sous les photos
   Tennis Warehouse et TWE (décision de Pierre du 24/11/2026 ; provenance gardée au
@@ -1970,4 +1995,4 @@ modèle par agent, éditer la frontmatter du fichier concerné.
 
 ---
 
-*CLAUDE.md v2.3.45 — Tennis String Advisor — « Mesurer avant d'affirmer. »*
+*CLAUDE.md v2.3.46 — Tennis String Advisor — « Mesurer avant d'affirmer. »*
