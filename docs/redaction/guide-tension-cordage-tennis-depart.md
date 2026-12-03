@@ -8,7 +8,7 @@
 | Ouvert le | 2026-12-03, par l'orchestrateur |
 | Demande d'origine | Ligne `2026-W49-1` de « TSA · Idées d'articles » (score 4,2, rang 1). Pierre, 03/12/2026 : « connecte toi à ma feuille google sheets TSA et traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés » |
 | Dossier précédent | `docs/redaction/guide-tension-cordage-tennis.md` (ligne W46-1, PR #158, en ligne le 12/11/2026) : écart montants-travers, tension demandée contre tension du tamis. Ce dossier-ci ne refait pas ce travail. |
-| Statut | brief |
+| Statut | PR #179 ouverte le 2026-12-03 (https://github.com/PleneufMC/Tennis-String-Advisor/pull/179), en attente du GO de Pierre |
 | Mise à jour planifiée | **2027-09-30** (fixée par `tsa-acquisition`, 2026-12-03) : revoir les deux exemples (Wilson Blade 100 v10, Babolat Pure Drive de 11ᵉ génération) et les tensions de pros datées ; plus tôt si une nouvelle génération de l'un des deux cadres sort, ou si une source datée rapporte un changement de consigne d'Alcaraz ou de Sinner |
 
 ### Ligne du comité, recopiée (source : feuille « Idées », 2026-W49-1, proposée le 2026-12-02 16:23)
