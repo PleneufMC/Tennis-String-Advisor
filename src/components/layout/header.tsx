@@ -8,6 +8,7 @@ import { useLanguage, type TranslationKey } from '@/lib/i18n';
 import { ThemeToggle } from './theme-toggle';
 import { LanguageToggle } from './language-toggle';
 import { AuthButton } from './auth-button';
+import { localizeHref } from '@/lib/i18n/route-map';
 import { trackPremiumCtaClick } from '@/components/analytics/analytics';
 
 // Navigation items (libellés via clés i18n)
@@ -82,7 +83,9 @@ function SparklesIcon({ className }: { className?: string }) {
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  // Page Premium dans la langue du visiteur (22/11/2026) : `/en/pricing` rend la même page que `/pricing`, mêmes Payment Links.
+  const premiumHref = locale === 'en' ? '/en/pricing' : '/pricing';
 
   const isActive = (href: string) => {
     if (href === '/') return pathname === '/';
@@ -95,7 +98,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2 group">
+            <Link href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
               <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
                 <TennisIcon className="w-6 h-6 text-white" />
               </div>
@@ -111,7 +114,7 @@ export function Header() {
             {navigation.map((item) => (
               <Link
                 key={item.key}
-                href={item.href}
+                href={localizeHref(item.href, pathname)}
                 className={cn(
                   'px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors',
                   isActive(item.href)
@@ -129,7 +132,7 @@ export function Header() {
             {secondaryNavigation.map((item) => (
               <Link
                 key={item.key}
-                href={item.href}
+                href={localizeHref(item.href, pathname)}
                 className={cn(
                   'px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors',
                   isActive(item.href)
@@ -150,7 +153,7 @@ export function Header() {
 
             {/* Premium CTA - Hidden on mobile */}
             <Link
-              href="/pricing"
+              href={premiumHref}
               onClick={() => trackPremiumCtaClick('header_desktop')}
               className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-amber-700 bg-amber-100 rounded-lg hover:bg-amber-200 transition-colors dark:bg-amber-400/15 dark:text-amber-300 dark:hover:bg-amber-400/25"
             >
@@ -185,7 +188,7 @@ export function Header() {
               {navigation.map((item) => (
                 <Link
                   key={item.key}
-                  href={item.href}
+                  href={localizeHref(item.href, pathname)}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     'block px-4 py-3 text-base font-medium rounded-lg transition-colors',
@@ -203,7 +206,7 @@ export function Header() {
               {secondaryNavigation.map((item) => (
                 <Link
                   key={item.key}
-                  href={item.href}
+                  href={localizeHref(item.href, pathname)}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
                     'block px-4 py-3 text-base font-medium rounded-lg transition-colors',
@@ -220,7 +223,7 @@ export function Header() {
               
               {/* Mobile Premium CTA */}
               <Link
-                href="/pricing"
+                href={premiumHref}
                 onClick={() => {
                   trackPremiumCtaClick('header_mobile');
                   setMobileMenuOpen(false);

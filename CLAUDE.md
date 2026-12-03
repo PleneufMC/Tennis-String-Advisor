@@ -1,7 +1,7 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.33
-> **Date** : 26 octobre 2026
+> **Version** : 2.3.45
+> **Date** : 26 novembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
 > **Branche de référence** : `main` (seule branche longue ; la production Netlify en déploie)
@@ -30,7 +30,7 @@ raquettes**, 60 → **63/179 cordages**, **137 fiches EN sur 308** : Wilson 6 (B
 US Open Jr 21/23/25), Yonex 2 (EZONE 105, avec la légende « coloris présenté : Espresso Brown » ; VCORE 98 Tour), Tecnifibre 3 (Tempo
 285 V2, TGV, Multifeel), Babolat 1 (RPM Team), toutes de fiches alignées le 10/10 ou à caractéristiques identiques. **Quarantaines
 datées** : Pure Strike 100 16x20 (contre-vérification du 23/10 : génération de la fiche non établie, RA ± 3 non discriminante, même
-règle que TF40 305 et FX 500 2026), T-Fight 315S (seule vue entière au code article du 305S), 6 cordages Wilson de la collection officielle (jauge 1,32, coloris, montages hybrides
+règle que TF40 305 et FX 500 2026 ; génération établie le 26/10/2026 : la 2024, seule 100 en 16x20, V143 du dossier du 23/10), T-Fight 315S (seule vue entière au code article du 305S), 6 cordages Wilson de la collection officielle (jauge 1,32, coloris, montages hybrides
 différents), Dynamix VP (noir seulement). **Produit voisin** : une photo d'une autre jauge de la fiche porte la légende « jauge présentée :
 1,25 mm » (FR) / « gauge shown » (EN) ; un autre coloris n'est admis que sur une fiche sans coloris (« coloris présenté » / « colour shown », toute fiche raquette) ; une raquette
 voisine, jamais. **Accès** : `fetch` lit robots.txt (règles appliquées à chaque URL), agents.md et llms.txt avant la première requête ;
@@ -154,9 +154,226 @@ un public de santé** (avis Opus 5.5 du 23/10/2026, points 7, 8 et 3 ; PR « Pie
 colonne associait des paliers à des publics (« < 20 : Bras sensibles, débutants », « > 35 : Risque tennis elbow ») : les rédacteurs
 la recopiaient en avis conditionnés par un état de santé (relevé E-h2, article next gen). Bornes alignées sur `getStringRecommendation`,
 indice entier : < 20, 20-24, 25-29, 30-34, dès 35 (alerte pour tous les profils), et l'alerte dès 32 pour un bras déclaré sensible.
-**Dans la même PR, à fusionner par Pierre seul** : premier paragraphe du §1 de `docs/redaction/CHARTE.md` (v1.3 : plus de « prévention
+**Dans la même PR, à fusionner par Pierre seul** : premier paragraphe du §1 de `docs/redaction/CHARTE.md` (v1.4 à la fusion du 03/12/2026, la v1.3 de main étant prise : plus de « prévention
 du tennis elbow »), ligne 108 du prompt `tsa-redacteur` (verdicts selon le jeu et le montage, jamais selon un état de santé) et règle de
 slug du prompt `tsa-acquisition` (aucun nouveau slug qui recommande un matériel pour un état de santé). Aucun code, aucune donnée.
+**Changelog v2.3.33 → v2.3.34** — **P6 : treize rigidités de cordage abaissées à leur mesure TWU, premier lot qui RETIRE des
+alertes bras (GO explicite de Pierre du 26/10/2026)** (mesure préalable AD de `tsa-measure` du 23/10/2026 ; `tsa-core`). **Critères** (AD §1,
+rejoués) : toutes les jauges de la fiche mesurées par TWU (relevé versionné du 29/09/2026, 51 lbs, Fast), appariement strict, série non
+suspecte ; valeur = règle C (jauge la plus rigide mesurée, ou jauge unique). **Changé** (lb/in) : Solinco Tour Bite Diamond Rough 260 → 192,6 ;
+Yonex Poly Tour Tough 245 → 193,7 ; Luxilon 4G Soft 235 → 217,2 ; Luxilon 4G Rough 262 → 216 ; Head Lynx 225 → 185,7 ; Luxilon ALU Power Soft
+210 → 197,7 ; Luxilon Adrenaline Rough 212 → 202,9 ; Head Hawk Rough 212 → 201,2 ; Tecnifibre Ruff Code 215 → 207,5 ; Yonex Poly Tour Air
+195 → 154,9 (le polyester le moins rigide du catalogue) ; Head Reflex MLT 170 → 159,4 ; Head RIP Control 180 → 156,6 ; Isospeed Control
+Classic 178 → 136. Provenance : 13 entrées `appliquee` avec `loweringApprovedBy` (`string-stiffness-provenance.ts`). **Effet** (grille du
+contrôle 5, 774 montages par fiche, `c2-effet-alertes.mts --base=9c9e275`) : **−1 037 alertes standard, −1 275 bras sensible, −1 743
+`calculateCompatibility`, 0 ajoutée** ; grille complète : standard 7,29 → 6,54 %, sensible 23,95 → 23,02 %, compatibilité 16,00 → 14,74 %,
+« Très Ferme » 8,60 → 7,49 % ; détail par fiche dans la PR. **Tenu, non abaissé** : le set Wilson Duo Control (4G Rough + NXT Control), dont la
+rigidité dérivée tomberait de 222 à 194,4 (−16 / −274 / −198 alertes) : le GO couvre les 13 cordages, pas ce set ; champ `held` daté et
+motivé de `prepacked-hybrids.ts` (cordage abaissé, valeur d'avant et valeur dérivée non appliquée consignés), mention de la fiche FR qui
+les nomme (4G Rough à 262 sans source, mesuré 216, valeur dérivée 194,4 non appliquée), contrôle 24 (tenue inutile, sans motif, retirée en
+silence, valeur dérivée ou composant mal consignés : 5 tests négatifs). **Contrôle 23** : 10 exceptions datées, motivées, avec le GO,
+**bornées** à la seule baisse de rigidité du cordage à la valeur écrite (une alerte n'est excusée que si elle existe encore avec la rigidité
+d'avant et que type et note de confort n'ont pas bougé) ; une note de confort relevée, retirée ou créée, le retrait de la fiche ou une autre
+baisse restent détectés sur ces fiches (7 tests négatifs ; revue indépendante de #153, défaut n° 1). Les 3 multifilaments n'ont aucune
+alerte à retirer sur cette grille.
+**Conséquences** : médianes polyester 220 → 216,9 et multifilament 162,9 → 162 lb/in ; contrôle 19 : quatre descriptions corrigées (Isospeed
+Cream « sixième » polyester le moins rigide ; « confort » retiré de Pro Stacked, RPM Power et Primal, à 220 lb/in, désormais au-dessus de la
+médiane). **Articles** (FR et EN) : « polyester et tennis elbow » (46 polyesters à rigidité mesurée au lieu de 36, plage 154,9 à 286,9,
+médiane 216,9, 15 plus souples et 18 plus fermes refaits, FAQ et JSON-LD), « cordage et tennis elbow » (tableau des familles, Poly Tour Air
+195 → 154,9 et indice 28 → 24 dans le tableau des dix-sept, deux phrases devenues fausses réécrites), médianes citées par « mono ou
+multifilament », « meilleur cordage polyester 2026 », « chaleur », « hiver » et le guide du matériel (indices recalculés : cadres de RA 57
+et 58, 28 à 29 au lieu de 29 ; de RA 69 à RA 57, 32 → 28 au lieu de 33 → 29) ; figures régénérées par `build-rigidite-figures.mts` (axe des polyesters 150-290) ; `dateModified`, sitemap
+et cartes des deux index alignés. Aucune note /10, formule ni seuil modifié ; libellés de nature des notes inchangés.
+
+**Changelog v2.3.34 → v2.3.35** — **Deux RA abaissés sur mesure TWU de la génération exacte (GO explicite de Pierre du 26/10/2026) ;
+trois baisses tenues faute de génération établie** (règle des mesures L1 de la v2.3.32 : une baisse exige la mesure L1 de la génération
+exacte ; `tsa-core`). **Appliqué** : Dunlop CX 200 RA 66 → 64 (page d'essai TWU « Dunlop CX 200 2024 », V121 ; la fiche nomme la CX 200 2024 ;
+Dunlop déclare 65, protocole non publié, autre nature) ; Babolat Pure Strike 100 16x20 RA 64 → 61 (page d'essai TWU de la 2024, V138 ; seule
+Pure Strike 100 en 16x20, « brand new model » de la 4e génération, V143 ; le « 65 ± 3 » de Babolat est un RA non cordé). Provenance : `changes` avec `loweringReview` (GO, mesure exacte,
+alertes chiffrées, revue indépendante AX). **Effet**, mesuré sur `main` après #153 (P6) (grille du contrôle 5 : 1 074 montages par
+raquette, 18 à 28 kg, moteur réel) : CX 200 −21 standard / −59 bras sensible / −36 `calculateCompatibility` ; Pure Strike −26 / −70 / −48 ;
+**total −47 / −129 / −84, 0 ajoutée** ; palier « Très Ferme » sur la grille du contrôle 8 (19 à 29 kg) : −24 et −32, total −56 ; grille
+complète : standard 6,54 → 6,51 %, sensible 23,02 → 22,93 %. Avant #153 : −52 / −134 / −86 et « Très Ferme » −64 (les cordages abaissés par
+P6 portaient une partie de ces alertes). **Tenu** (la fiche ne nomme aucune génération et une
+génération voisine mesure plus haut ou autant) : FX 500 Tour 67 (69 en 2020, 65 en 2023 et 2025 ; −30 / −57 / −33 si 65), Speed MP 61
+(60 en 2024, L1 ; 62 en 2022 selon le rapport AC, hors dossier ; −6 / −17 / −9 si 60), Instinct MP 65 (64 en 2025, L1 ; 65 en 2019 selon
+le même rapport ; −8 / −33 / −14 si 64) : une baisse exige la
+mesure de la génération exacte ; les nommer (comme la Ripstick) est un arbitrage. **Contrôles** : 14 bis, une baisse exige un fait L1 dont le RA
+MESURÉ (« Flex Rating (Test) N » de l'extrait, « RA N » ou nombre seul de la colonne « Valeur ») est la valeur écrite, jamais une sous-chaîne
+de la ligne (3 tests négatifs, dont la baisse sans GO et une Pure Strike à 59, lu dans « Balance Point 12.59 ») ; 23, deux exceptions
+datées, motivées, avec le GO, **bornées** au RA écrit (64, 61), sur le modèle de celles de P6 (bornées à la rigidité écrite) : une valeur plus
+basse, un retrait, un poids changé ou une exception sans date, motif ou GO échouent (5 tests négatifs) ; un montage qui ne diffère de la
+référence que par deux baisses autorisées (raquette et cordage exemptés) est excusé. La médiane haute des RA publiés (51e valeur, lue par le contrôle 1) reste 65 ; la médiane
+usuelle passe de 65 à 64,5 (la 50e valeur passe à 64) ; bande ±1 satisfaite. Aucun article ne cite le RA de ces deux fiches.
+
+**Changelog v2.3.35 → v2.3.36** — **Configurateur EN = configurateur FR, en anglais ; le questionnaire EN est retiré** (demande de
+Pierre du 20/11/2026 : « Le configurator en anglais doit être le même qu'en français. Ce pseudo quizz pour trouver sa raquette est
+vraiment nul. » ; `tsa-acquisition` ; `[verrou: configurator/page.tsx]` et `[verrou: header.tsx]`). `/en/configurator` est une route
+Next qui rend LE composant de `src/app/configurator/page.tsx` : même parcours, même calcul, mêmes alertes, mêmes événements GA4 ; seuls
+les textes changent, choisis par l'URL (`src/lib/i18n/configurator.ts`, valeurs FR extraites à l'identique). Les textes du moteur
+(alertes, recommandations, synthèse, mention d'hybride, paliers) restent écrits en français par `tsa-core` et sont traduits à
+l'affichage, motif par motif avec les nombres du moteur ; un texte non reconnu s'affiche en français, jamais masqué
+(`npm run audit:configurator-en`). `public/en/configurator.html` (questionnaire en 4 étapes, moteur `rcs-calculator-en.js`) est
+supprimé et redirigé en 301 vers `/en/configurator` ; `rcs-calculator-en.js` reste, il sert `rcs-calculator.html` et `setups.html`.
+Contrôles 9 (c), 21 quater et 21 quinquies de `audit:ratings` : parties « page statique » sautées seulement si la page est absente
+ET que la route EN rend le composant FR (revus par `tsa-core`). `audit:configurator-en` (propriétaire `tsa-measure`, dans
+`audit:all`, ajouté au §6) relit aussi le SENS de chaque alerte traduite (11 clauses : atteint/dépassé, profil, sous/au-dessus,
+seuil, renvoi santé) et les nombres des 77 textes fixes FR/EN. Restent en français sur la page EN : bouton d'affiliation
+(`buy-button.tsx`), lien d'accès rapide du layout, `/pricing`, `/auth/signin`, `/account/configurations`, et `<html lang="fr">` au
+rendu serveur (corrigé à l'hydratation).
+
+**Changelog v2.3.36 → v2.3.37** — **Offre et liens d'achat : affirmations fausses retirées ; règle 2 rétablie dans le
+configurateur** (plan de monétisation du 21/11/2026 ; Pierre : « Oui on lance les corrections qui peuvent se faire » ; `tsa-revenue` ;
+`[verrou: configurator/page.tsx]`). **Affiliation** : aucun accord n'existe (Pierre, 20/11/2026) ; la mention du pied de page
+(`affiliate-disclosure.tsx`) annonçait une commission possible. Mention, libellés (« liens directs, sans commission » au lieu de
+« liens partenaires » / « partner links », fiches raquette et cordage, `aria-label` du bouton) et `rel` (`nofollow` au lieu de
+`sponsored`, `buyLinkRel` dans `affiliate.ts`) suivent désormais `isAffiliateEnabled()` et basculent seuls au build qui renseignera
+les variables Awin. **`/pricing`** : badge « PLUS POPULAIRE » retiré (aucun abonné établi ; la carte reste mise en avant,
+`highlighted`) ; « Prix réservé aux 200 premiers » retiré (aucune limite dans Stripe ; `LIFETIME_SEATS` ne fait que masquer l'offre ;
+prix inchangé) ; « Annulation Facile — À tout moment » remplacé par « Résiliation sur demande — par e-mail : » et l'adresse déjà
+publiée sur `/payment-success` (aucune résiliation en libre-service n'existe) ; vignette « Statistiques — Analysez vos performances »
+retirée (`/statistics` est ouverte à tous). `CHECKOUT_DISPONIBLE` et les prix inchangés. **Pied de page** : formulaire « newsletter »
+retiré (ni `action` ni `onSubmit`, aucun backend ; une soumission rechargeait la page avec `?email-address=…`, repris par le
+`page_path` du `page_view` GA4) avec ses 5 clés i18n FR/EN ; `footer.tsx` n'est pas dans la carte de propriété (§5). **Règle 2** :
+le bloc d'achat du configurateur précédait le bloc des alertes bras (mesure Playwright du 21/11 : chaque lien 100 à 200 px AU-DESSUS
+de l'alerte, à 390 et 1440 px) ; il suit désormais le bloc « Analyse RCS Avancée », alertes comprises (§2 point 3). **Suite, même
+PR** : `/pricing` « 2 MOIS GRATUITS » devient « PRÈS DE 2 MOIS OFFERTS » (9,89 € d'économie, 1,98 mois) et « Activation sous 24 h —
+Confirmation par email » devient « Activation automatique — dès l'encaissement du paiement » ; `/payment-success` cesse d'annoncer une
+activation manuelle sous 24 h, un e-mail de confirmation (le site n'en envoie aucun) et un reçu Stripe (réglages du compte Stripe non
+vérifiés) ; la mention du pied de page suit la langue du pied de page (`useLanguage().locale`, FR ou EN, même condition
+`isAffiliateEnabled()`) ; le titre du configurateur, rendu aussi sur `/en/configurator`, perd « Premium » (la page est gratuite, le
+Premium ne s'achète pas en anglais) et le sous-titre FR/EN décrit la page (« Indice RCS de votre montage, alerte bras et journal de
+cordage »).
+
+**Changelog v2.3.37 → v2.3.38** — **Premium anglais : `/en/pricing`, même page et mêmes Payment Links que `/pricing`** (décision
+de Pierre du 22/11/2026 : « Il n'y a aucune raison de ne pas faire une page de paiement en anglais pour le premium en incluant les
+mêmes liens Stripe » ; `tsa-revenue` ; `[verrou: header.tsx]`). `/en/pricing` est une route Next qui rend le composant de
+`src/app/pricing/page.tsx` : mêmes trois Payment Links, mêmes prix en euros, même rattachement par `client_reference_id` (id
+Prisma `User`), donc un achat anglais est activé par le webhook ; seuls les textes changent, choisis par l'URL
+(`src/lib/i18n/pricing.ts`, valeurs FR extraites à l'identique, texte visible de `/pricing` comparé avant/après : identique). La
+page anglaise dit que le PDF exporté et l'espace compte sont en français. `/en/premium.html` et `/en/premium` → 301 `/en/pricing`
+(`next.config.js`) ; `route-map.ts` : `/pricing` ↔ `/en/pricing` ; lien Premium de l'en-tête vers `/en/pricing` quand la langue du
+visiteur est l'anglais ; lien Premium du pied de page localisé comme les autres. La langue de la page d'achat est notée au clic
+(`localStorage` `tsa-checkout-locale`) pour les pages de retour Stripe (PR empilée).
+
+**Changelog v2.3.38 → v2.3.39** — **Retours Stripe et pages de connexion dans la langue de l'acheteur** (suite de #171 ;
+`tsa-revenue`). `/payment-success` et `/payment-cancelled` (URL de retour fixée dans Stripe, commune aux deux langues) suivent la
+langue de la page d'achat, notée au clic, sinon celle du site. `/auth/signin`, `/auth/signup`, `/auth/verify-request` et
+`/auth/error` passent en anglais si le `callbackUrl` mène à `/en/…`, sinon suivent la langue du site ; le `callbackUrl` est
+transmis entre connexion et inscription (un acheteur qui crée son compte revient à la page Premium, plus à l'accueil). Retirés, FR
+compris : l'encadré « vous économisez en moyenne 30€ par an » de `/payment-cancelled` (aucune mesure) et « L'équipe a été notifiée
+» de `/auth/error` (aucun suivi d'erreurs). Quand le `callbackUrl` mène à `/en/…`, l'en-tête, le pied de page, `lang` et le titre
+d'onglet passent aussi en anglais, quelle que soit la langue du navigateur : `forceLocale` du `LanguageProvider`, en mémoire et
+jamais stocké, posé par les pages de connexion et d'inscription ; `generateMetadata` dans signin et signup (blocs de
+`tsa-acquisition`, signalé).
+
+**Changelog v2.3.39 → v2.3.40** — **`audit:stripe-webhook` : le circuit EN est contrôlé par sa structure et le contrôle est juste
+avec ou sans `public/en/premium.html` et `/en/pricing`** (décision de Pierre du 22/11/2026 : « Il n'y a aucune raison de ne pas
+faire une page de paiement en anglais pour le premium en incluant les mêmes liens Stripe » ; `tsa-measure`). **Constat** :
+`scripts/qa-stripe-webhook.mjs` lisait `public/en/premium.html` en dur. Sa suppression (#166) le faisait sortir en 1 (« fichier
+absent »), et la route `/en/pricing` (`tsa-revenue`) n'était pas lue. **Changé** : le contrôle 6 devient structurel. La route
+`src/app/en/pricing/page.tsx`, si elle existe, rend le composant FR (import d'exécution de `src/app/pricing/page.tsx`, ou d'un
+composant de `src/app/pricing/` que la page FR rend aussi). Son graphe d'imports locaux atteint la page FR, et elle ne porte ni
+lien `buy.stripe.com` ni drapeau `CHECKOUT_DISPONIBLE` propre. `premium.html`, tant qu'il existe, reste fermé et sans lien.
+L'absence de l'une ou l'autre est un état valide, signalé en sortie. Contrôle 7 : `src/app/pricing/page.tsx` est le seul fichier
+autorisé à porter des liens, fichiers non suivis compris ; une panne de `git grep` est un échec (hors dépôt, elle donnait un vert
+silencieux). Contrôle 8 : un seul drapeau, celui du FR. **Vérifié** dans les quatre états (page statique présente ou absente ×
+route présente ou absente) sur `origin/main`, sur la tête de #166 et sur des états simulés de `pricing-en` : vert partout, de 25 à
+31 contrôles selon l'état, alors que l'ancien script sortait en 1 dès que `premium.html` manquait. 10 cas négatifs sont détectés,
+dont deux que l'ancien script laissait passer (lien dans un fichier non suivi, exécution hors dépôt git). **Conséquence** : avec
+la grille confinée à `page.tsx`, et sachant que Next refuse les exports nommés d'un `page.tsx`, la seule route EN verte est celle
+qui rend l'export par défaut de la page FR.
+
+**Changelog v2.3.40 → v2.3.41** — **FAQ anglaise alignée sur le code, ancienne page Premium anglaise supprimée** (plan de
+monétisation du 21/11/2026 ; Pierre : « Oui on lance les corrections qui peuvent se faire », puis le 22/11/2026 : « Il n'y a
+aucune raison de ne pas faire une page de paiement en anglais pour le premium en incluant les mêmes liens Stripe » ;
+`tsa-acquisition`). **`public/en/premium.html` supprimée** : son circuit (compte Supabase Auth, `CHECKOUT_DISPONIBLE = false`
+depuis le 09/10/2026) est remplacé par la route Next `/en/pricing` de `tsa-revenue` (même composant et mêmes trois Payment Links
+que `/pricing`, achat rattaché au compte NextAuth), qui pose aussi la 301 `/en/premium.html` → `/en/pricing`.
+**`public/en/faq.html`** renvoie vers `/en/pricing` et décrit l'offre comme `/pricing` : 4,99 €/mois, 49,99 €/an ou 19,99 € une
+fois ; configurations illimitées, analyse RCS avancée, export PDF (« in French ») ; compte gratuit requis pour souscrire ;
+résiliation par e-mail ; aucune rareté. Elle dit que le compte créé sur `auth.html` (Supabase) est distinct du compte du site et
+ne porte pas le Premium. Elle ne promet plus d'alertes de prix, d'historique ou de journal de cordage, de support prioritaire, ni
+un calculateur RCS « limité à 1 usage » (il est libre : `canCalculate()` de `rcs-calculator.html` renvoie toujours `true`) ; «
+Delete my account » n'efface que les setups (`handleDeleteAccount()` d'`account.html`) ; aucune page de résiliation n'existe dans
+`src/app/`. JSON-LD `FAQPage` identique au texte visible. Paiement, articles et libellés d'achat du configurateur (à
+`tsa-revenue`) inchangés. `src/app/sitemap.ts` : `/en/premium.html` remplacée par `/en/pricing`. La 301 de #171 prend effet avec
+cette suppression (le fichier statique l'emportait tant qu'il existait). Le §2 (« Le paiement est ouvert ») a été mis à jour par
+#171.
+
+**Changelog v2.3.41 → v2.3.42** — **Pages anglaises hors blog alignées sur le code ; liens Premium vers `/en/pricing`** (suite de
+#166 ; plan de monétisation du 21/11/2026 et décision de Pierre du 22/11/2026 ; `tsa-acquisition` ; périmètre `public/en/` hors
+blog). `index.html` : 3 liens vers `/en/pricing`, badge « New » retiré, formulaire newsletter et son script d'écriture dans
+`newsletter_subscribers` retirés (aucun envoi, aucune désinscription, table lue nulle part ; même décision que le pied de page FR
+de #167). `auth.html`, `account.html`, `setups.html`, `rcs-calculator.html` : le Premium s'achète sur `/en/pricing` et se rattache
+au compte du site ; le compte anglais (Supabase Auth) ne le porte pas et reste limité à 3 setups ; export PDF « (in French) ».
+Blocs jamais affichés et faux retirés : carte `#freeUserCta` d'`account.html`, bloc `#premiumRequired` de `setups.html`, modale de
+paywall du calculateur avec `showPaywall()` et `canCalculate()` (le commentaire « RÈGLE 2 : ne pas rétablir de paywall sur le
+calcul » reste). `racquets.html`, `strings.html`, `setups.html` : `rel` des liens d'achat selon la règle de `buyLinkRel()` (#167),
+`nofollow` tant qu'aucun identifiant d'affiliation n'est présent. Plus aucun lien vers `premium.html` dans `public/en/` hors blog
+(7 deviennent `/en/pricing`, 3 partent avec les blocs morts) ; plus aucune mention « French site ».
+
+**Changelog v2.3.42 → v2.3.43** — **GA4 : l'application Next et les pages statiques ne transmettent plus de l'URL que le chemin et
+les cinq `utm_*` ; contrôle `audit:analytics-url`** (plan de monétisation du 21/11/2026 : un formulaire en GET mettait
+`?email-address=…` dans l'URL ; Pierre : « Oui on lance les corrections qui peuvent se faire » ; `tsa-measure`). **Constat, en
+exécution** (vrai gtag.js, collectes interceptées et annulées) : gtag joint `page_location` et `page_referrer` complets à chaque
+événement, y compris ceux qu'il émet seul ; le caviardage du flux GA4 (actif, adresses e-mail seulement) remplaçait l'adresse par
+« (redacted) », mais un nom, un téléphone ou une adresse doublement encodée partaient en clair. **Changé** :
+`src/components/analytics/url-allowlist.ts` (liste blanche `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content` —
+aucun autre paramètre n'est lu par un rapport ; utm portant un @ refusé ; fragment jamais transmis) ; `analytics.tsx` pose
+`gtag('set', …)` nettoyé à chaque navigation et joint le contexte nettoyé, en dernier, à chaque événement ;
+`public/js/analytics.js` (désormais à `tsa-measure`, §5), chargé par les 356 pages statiques (308 fiches EN générées comprises),
+en porte le miroir dans `gtag('set')`, `gtag('config')` et `trackEvent` (mêmes cas vérifiés, exécuté dans un bac à sable). A3
+intact (referrer d'article conservé, vérifié) ; faux positif A3 mesuré (article → accueil → configurateur sans rechargement,
+compté comme arrivée directe), consigné dans le rapport A3. **Reste** : le page_view que GA4 émet seul à chaque navigation côté
+client (« Page changes based on browser history events », actif) lit la barre d'adresse et **double** celui du composant : réglage
+d'administration à couper par Pierre, rupture de série du page_view des navigations internes. La recherche de site GA4 (`q`,
+`search`…) ne voit plus ses termes.
+
+**Changelog v2.3.43 → v2.3.44** — **Photos Tennis Warehouse et Tennis Warehouse Europe affichées sans crédit ; contrôle 12
+ajusté** (décision de Pierre du 24/11/2026, mot pour mot : « Toute les photos "marquée" avec la mention tennis warehouse n'ont qu'à
+être retouchée et basta » ; `tsa-core`). **Constat** : aucune des 111 photos de ces deux sources (106 TW, 5 TWE) ne porte de
+filigrane ni de texte Tennis Warehouse (19 ouvertes en pleine résolution, dont les 5 TWE ; les 111 relues aux blancs amplifiés) ;
+la seule mention était la légende « Photo : Tennis Warehouse » (fiches FR) / « Photo: Tennis Warehouse » (fiches EN statiques).
+Aucun pixel retouché. **Changé** : libellé de crédit vide pour ces deux sources (`SOURCE_LABELS` de `tw_product_images.py`),
+manifeste régénéré hors ligne (`read_manifest()` puis `write_manifest()`, aucune requête : 140 entrées identiques, seule la table
+`PRODUCT_IMAGE_CREDITS` change) ; légende composée par `productImageCaption` (`src/lib/product-images.ts`, FR) et
+`productFigureHtml` (`scripts/catalog/product-images.mjs`, EN) : crédit s'il y en a un, puis jauge ou coloris présentés, séparés
+par « · », première lettre en capitale ; rien à afficher, pas de légende. Provenance inchangée au manifeste (`source`,
+`sourcePageUrl`, `sourceImageUrl`, `twProduct`, `retrievedAt`), `purge <source>` intacte ; la marque n'est pas créditée à la
+place (règle de `qa-ratings` inchangée). **Mesure** (build) : « Photo : Tennis Warehouse » 111 → 0 sur les 308 fiches FR
+prérendues, « Photo: Tennis Warehouse » 111 → 0 sur les 308 fiches EN ; 29 légendes de fabricants identiques (texte) ; 197 pages
+identiques dans chaque langue, les 111 autres ne perdent que leur légende ; aucune légende réduite à la jauge ou au coloris
+(aucune photo TW n'en porte). **Contrôle 12** : libellé vide admis pour ces deux sources seulement, et un libellé rétabli y
+échoue ; toute autre source sans libellé (vide ou absent, table ou entrée) échoue ; légendes FR rendues en exécution
+(`renderToStaticMarkup`) et légendes EN comparées au texte attendu, avec quatre invariants (Tennis Warehouse jamais nommé,
+« Photo : » jamais vide, « · » jamais orphelin, légende jamais vide) ; 80 tests négatifs (53 avant), 18 témoins ; vérifié aussi
+sur la table réellement altérée (Wilson sans libellé, crédit TW rétabli : l'audit échoue). Les citations de Tennis Warehouse
+comme source de données (tests, notes, rigidités, Learning Center, articles) ne changent pas.
+
+**Changelog v2.3.44 → v2.3.45** — **Toroline A5 ajouté : 179 → 180 cordages ; mesure TWU postérieure au relevé de référence,
+extrait daté versionné, contrôle 13 quinquies** (demande de Pierre du 26/11/2026, mot pour mot : « Il manque le Toroline A5 dans les
+cordages intéressant... Je laisse l'équipe l'incorporer » ; `tsa-core`). **Constat** : le lot 3 Toroline (29/09/2026) avait écarté
+l'A5, que TWU ne publiait qu'à 40 lbs (204,6 lb/in) : seul des 503 cordages mesurés à 40 lbs sans ligne à 51 lbs. **Relevé TWU du
+26/11/2026** (formulaire de `twu-fetch-strings.mjs`, robot nommé, robots.txt, agents.md et llms.txt de l'hôte lus avant : 404 ; une
+requête à 51 lbs / Fast, une à 40 lbs pour vérifier l'ancienne ligne) : « Toroline A5 16L (1.25) » est publié à 51 lbs, Fast (204,6
+lb/in, Polyester, jauge nominale 1,25) et a disparu de la liste à 40 lbs, dont c'est la seule différence avec le 29/09 : TWU a
+reclassé la mesure. **Fiche** `toroline-a5` : Polyester, jauge 1.25, rigidité 204,6 (mesure à jauge unique) ; description réduite à
+la jauge et au lien avec le Cash (fiche officielle du Cash, lue le 28/09) ; ni prix, ni coloris, ni section, ni note /10, ni tension :
+toroline.com est consigné depuis le 22/10/2026 (agents.md : Web Bot Auth), aucune requête ; photo : illustration par défaut,
+quarantaine motivée dans `product-images-mapping.json`. **A5 Tour** (17/1.20, vendu à part chez Tennis Warehouse) : aucune ligne TWU à
+aucune tension, non créé. **Référence inchangée** : le relevé complet du 29/09 (788 enregistrements, sha256 ancré) n'est pas refait
+pour une ligne ; la mesure vit dans `data/reference/twu-releve-2026-11-26-toroline-a5.json` (en-tête, sha256 du brut de 795
+enregistrements, ligne au schéma du relevé, historique 40 → 51 lbs) ; pas de `stiffnessByGauge`, table générée depuis la référence.
+**Contrôle 13 quinquies** de `audit:ratings` : un extrait `twu-releve-AAAA-MM-JJ-<objet>.json` porte l'URL, 51 lbs / Fast, une date
+postérieure à la référence et un sha256 ; chaque ligne est au schéma, absente de la référence (sinon l'extrait est inutile et la table
+de D1 doit la reprendre) et citée par sa fiche (modèle exact, matière, jauge nominale), dont la rigidité est la mesure ; 11 tests
+négatifs. **Effet** (grille du contrôle 5, 774 montages de plus) : l'A5 donne 0 alerte standard, 66 bras sensible, 100
+`calculateCompatibility` (RA 64 à 24 kg : indice 29) ; taux 6,51 → 6,47 % et 22,93 → 22,85 % par le dénominateur ; aucune alerte
+existante ne bouge ; médiane des polyesters 216,9 → 216,6. **À reprendre par `tsa-redacteur`** : `build-rigidite-figures.mts --check`
+relève 18 écarts dans 4 articles (« polyester et tennis elbow » FR et EN, « cordage et tennis elbow », « best strings for tennis elbow »
+EN : 103 polyesters, 47 à rigidité mesurée, médiane 216,6, 180 fiches) ; `audit:comptages` : 7 avertissements « 179 » dans le blog
+(phrases datées).
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
@@ -1212,12 +1429,15 @@ Links, déploiement Netlify (adaptateur OpenNext). (Zustand est déclaré dans
 
 **Architecture** : hybride assumé. L'application Next sert le FR à la racine
 (`/configurator`, `/racquets`…). Le blog et la version anglaise sont des pages
-**HTML statiques** dans `public/blog/*.html` et `public/en/*.html`. Le
+**HTML statiques** dans `public/blog/*.html` et `public/en/*.html`, sauf le
+configurateur EN (`/en/configurator`, 20/11/2026) et la page Premium EN (`/en/pricing`,
+22/11/2026), routes Next qui rendent les composants FR. Le
 `route-map.ts` fait le pont entre les deux univers.
 
-**Base** : 129 raquettes, 179 cordages (`src/data/*.ts` ; 190 avant le
+**Base** : 129 raquettes, 180 cordages (`src/data/*.ts` ; 190 avant le
 nettoyage du 28/09/2026, 174 après, 181 depuis le lot 3 Toroline du 29/09/2026,
-179 depuis la fusion de deux doublons le 10/10/2026).
+179 depuis la fusion de deux doublons le 10/10/2026, 180 depuis l'ajout du
+Toroline A5 le 26/11/2026).
 
 **Écosystème** : tennismatchfinder.net (même propriétaire) référence TSA.
 ⚠️ **Corrigé le 31/08/2026** — ce site était présenté ici comme « un canal de
@@ -1257,10 +1477,17 @@ corrigé dans la même PR.
 - **Notes de confort contredites par la mesure, recalées (D2 restreint, 23/10/2026)** : 7 fiches, uniquement à la baisse, étiquetées
   « note de confort recalée sur la rigidité mesurée (TWU) » partout où la note s'affiche. Garde-fous : contrôle 22 (règle) et contrôle 23
   (aucune note de confort ne monte, aucune alerte bras ne disparaît par rapport à la référence du 23/10/2026) de `audit:ratings`.
+- **GA4 ne reçoit de l'URL que le chemin et les `utm_*`** (21/11/2026), app Next et pages statiques : liste blanche de
+  `src/components/analytics/url-allowlist.ts` et son miroir `public/js/analytics.js`, posée par `gtag('set')` et jointe à
+  chaque événement. Garde-fou : `audit:analytics-url`. ⚠️ Hors de portée du code : le page_view automatique « historique » de
+  GA4 (lit la barre d'adresse et double le page_view de chaque navigation interne ; réglage d'administration).
 - Export PDF, thème sombre, i18n FR/EN livrés.
 - Photos produit Tennis Warehouse (29/09/2026), Tennis Warehouse Europe et
-  sites officiels des fabricants (10/10 et 22/10/2026) : 75/129 raquettes, 65/179
-  cordages, hébergées chez nous, FR (140 fiches EN sur 308 comprises) ; envois
+  sites officiels des fabricants (10/10 et 22/10/2026) : 75/129 raquettes, 65/180
+  cordages, hébergées chez nous, FR (140 fiches EN sur 309 comprises) ; légende
+  « Photo : <Marque> » sous les photos de fabricants, **aucun crédit** sous les photos
+  Tennis Warehouse et TWE (décision de Pierre du 24/11/2026 ; provenance gardée au
+  manifeste ; contrôle 12 : libellé vide pour ces deux sources seulement) ; envois
   manuels de Pierre possibles (`import-upload`, source `upload:pierre`, aucun à ce jour) ;
   drapeau `PRODUCT_IMAGES_ENABLED` et commande `purge` (globale ou par source,
   ex. `purge fabricant:wilson`) pour le retrait ; associations vérifiées par
@@ -1287,8 +1514,9 @@ corrigé dans la même PR.
 | # | Problème | Impact |
 |---|---|---|
 | 1 | **Aucun webhook Stripe.** ⚠️ Complété le 13/09/2026 : les **deux Payment Links FR** renvoient « The link is no longer active. » (navigation réelle, HTTP 200 + page d'erreur Stripe), tandis que les **deux liens EN de `public/en/premium.html` sont actifs** — à **2,99 €/mois et 24,99 €/an**, soit la moitié des tarifs annoncés en FR (4,99 / 49,90). Un visiteur EN peut donc payer aujourd'hui, sans qu'aucun droit ne s'active. Côté FR, le CTA est désamorcé depuis `pricing/page.tsx` (drapeau `CHECKOUT_DISPONIBLE`) et annonce l'indisponibilité. **Grille unique depuis le 13/09/2026, trois offres** — 4,99 €/mois
-(`…8Vi0b`), 49,99 €/an (`…8Vi0f`), 19,99 € une fois (`…8Vi0d`, « prix réservé aux
-200 premiers »). Les trois liens ont été **ouverts et lus** avant d'être collés ;
+(`…8Vi0b`), 49,99 €/an (`…8Vi0f`), 19,99 € une fois (`…8Vi0d` ; la mention « prix réservé aux
+200 premiers » est retirée de `/pricing` le 21/11/2026 : aucune limite n'est posée dans Stripe et `LIFETIME_SEATS` ne fait que
+masquer l'offre). Les trois liens ont été **ouverts et lus** avant d'être collés ;
 trois candidats ont été écartés à la lecture, dont un intitulé « Annuel » qui
 facturait 49,99 € **par mois**. Les deux circuits, FR et EN, portent les mêmes
 liens et la même grille.
@@ -1304,17 +1532,21 @@ jamais `emailVerified`. Remboursement et litige retirent l'accès. Les deux circ
 transmettent l'identifiant de compte — ⚠️ **mais seul le circuit FR est activable**
 (constat du 09/10/2026) : l'id EN est un uuid Supabase Auth absent de la table Prisma
 `User`, le webhook acquitte « compte introuvable » et n'écrit jamais
-`profiles.is_premium`. Checkout EN **fermé** (`CHECKOUT_DISPONIBLE = false`) jusqu'à ce
-que le webhook sache activer un compte Supabase (option à arbitrer par Pierre ; toute
-écriture dans `profiles` passe par `db-guardian`). ⚠️ **`profiles.is_premium` est
+`profiles.is_premium`. **Depuis le 22/11/2026, le Premium anglais se vend sur `/en/pricing`** :
+route Next qui rend le composant de `/pricing` (mêmes trois Payment Links,
+`client_reference_id` = id Prisma `User`), activable par le webhook. L'ancien circuit
+Supabase (`/en/premium.html`, fermé depuis le 09/10/2026) est redirigé en 301 vers
+`/en/pricing` et supprimé par #166. Les comptes Supabase Auth des pages statiques EN
+(`auth.html`, `account.html`) ne portent pas le Premium acheté avec le compte du site. ⚠️ **`profiles.is_premium` est
 auto-attribuable** : la policy `Users can update own profile` (`auth.uid() = id`, sans
 restriction de colonne) et le `GRANT UPDATE` sur toutes les colonnes laissent un compte
 EN écrire `is_premium = true` depuis le navigateur. Correctif = migration (révoquer
 l'UPDATE sur les colonnes premium/Stripe) → `db-guardian` + GO de Pierre. Garde-fou : `npm run audit:stripe-webhook`,
-28 contrôles, dans `audit:all`.
+de 25 à 31 contrôles selon les fichiers présents (29 une fois `premium.html` supprimée et
+`/en/pricing` en place), dans `audit:all`.
 
-✅ **Le paiement est ouvert** depuis le 13/09/2026 — les deux drapeaux
-`CHECKOUT_DISPONIBLE` sont à `true` (`pricing/page.tsx`, `en/premium.html`).
+✅ **Le paiement est ouvert** depuis le 13/09/2026 — le drapeau
+`CHECKOUT_DISPONIBLE` de `pricing/page.tsx` est à `true` ; il vaut pour `/pricing` et `/en/pricing`.
 L'endpoint est déclaré dans Stripe sur six événements et les deux secrets sont dans
 Netlify ; la preuve est que `POST /api/stripe/webhook` en production répond **400
 « Signature absente »** et non plus 500. **Aucun paiement sans compte** : un visiteur
@@ -1326,9 +1558,9 @@ d'arrivée. Deux points non tranchés : la **limite de
 quantité** sur le lien à vie — `LIFETIME_SEATS` cesse d'afficher l'offre au 200ᵉ,
 mais ne protège rien, une URL connue restant ouvrable ; seule une limite posée
 dans Stripe l'empêche — et le fait que l'offre à vie, à 19,99 €, **rend les deux
-abonnements sans objet** tant qu'elle dure. Le Payment Link FR ne transporte pas `client_reference_id`, rien n'écrit `isPremium`. Et un **second circuit de paiement EN** existe en parallèle (`public/en/premium.html` : Supabase Auth direct, **2** Payment Links libellés en **€** — et non 3 en $ —, tarifs divergents ; l'offre « Lifetime 19,99 € » affichée sur `public/en/configurator.html` n'a **aucun Payment Link** : son lien mène à `premium.html`, qui vend un abonnement) — **4** Payment Links au total, chacun ouvert et vérifié le 13/09/2026, 2 systèmes d'identité, 0 consommateur serveur. | Un client qui paie reste plafonné à 3 configs. La page `payment-success` a été désamorcée (13/08) : elle annonce désormais une activation manuelle sous 24 h au lieu de mentir. |
-| 2 | **Affiliation câblée mais inactive.** `NEXT_PUBLIC_AWIN_ID` et `NEXT_PUBLIC_AWIN_TENNISPOINT_MID` vides → liens directs non rémunérés. ⚠️ Ces variables `NEXT_PUBLIC_*` sont inlinées au build : les renseigner dans Netlify **exige un redéploiement** (les commentaires « sans redéploiement » dans `affiliate.ts` et `.env.example` sont faux). | 0 € sur 100 % des clics. |
-| 3 | **Résolu depuis le 13/08** (`15c6649`), constaté dans le code le 31/08 : import `BuyButton` ligne 16 de `configurator/page.tsx`, trois instances (cordage principal, travers, raquette) sous « Acheter ce setup — liens partenaires », placées après le bloc RCS conformément à la règle 1. Vérifié **en exécution** le 31/08 par `tsa-revenue` (Playwright, stub gtag) : liens `rel="sponsored"` vers tennis-point.fr en HTTP 200, alertes bras `role="alert"` affichées AVANT les liens (règle 2), séquence `configurator_step` → `arm_warning_shown` → `configurator_result_view` → `configurator_complete` → `affiliate_click` complète, bascule Awin vérifiée en dev ET sur build de production (`npm run build` exit 0 dans les deux cas ; sans variables : lien tennis-point.fr direct, `link_type: direct` ; avec `NEXT_PUBLIC_AWIN_ID`/`_TENNISPOINT_MID` factices : lien `awin1.com/cread.php?awinmid=…&awinaffid=…&ued=…`, `link_type: awin` — zéro changement de code entre les deux builds). L'entrée du 13/08 était périmée le jour même de sa rédaction. | Le moment de plus forte intention est équipé. Ces clics restent non rémunérés tant que le point 2 (AWIN) tient — c'est le point 2, pas celui-ci. Verrou `configurator/page.tsx` rendu par `tsa-revenue` le 31/08 (surface d'émission `location` propagée sur les 6 appelants, merge `c93ef38`). Procédure d'activation et de vérification : `reports/r2-activation-awin.md`. |
+abonnements sans objet** tant qu'elle dure. Le Payment Link FR ne transporte pas `client_reference_id`, rien n'écrit `isPremium`. Et un **second circuit de paiement EN** existe en parallèle (`public/en/premium.html` : Supabase Auth direct, **2** Payment Links libellés en **€** — et non 3 en $ —, tarifs divergents ; l'offre « Lifetime 19,99 € » affichée sur `public/en/configurator.html` n'a **aucun Payment Link** : son lien mène à `premium.html`, qui vend un abonnement) — **4** Payment Links au total, chacun ouvert et vérifié le 13/09/2026, 2 systèmes d'identité, 0 consommateur serveur. | Un client qui paie reste plafonné à 3 configs. La page `payment-success` a été désamorcée (13/08) : elle annonçait une activation manuelle sous 24 h ; depuis le 21/11/2026, elle annonce l'activation automatique par le webhook dès l'encaissement, sans promettre d'e-mail (le site n'en envoie aucun ; ceux de Stripe dépendent de réglages non vérifiés). |
+| 2 | **Affiliation câblée mais inactive.** `NEXT_PUBLIC_AWIN_ID` et `NEXT_PUBLIC_AWIN_TENNISPOINT_MID` vides → liens directs non rémunérés. **Aucun accord d'affiliation n'existe** (Pierre, 20/11/2026). Depuis le 21/11/2026, la mention du pied de page, les libellés (« liens directs, sans commission », fiches et configurateur FR/EN, `aria-label` du bouton) et l'attribut `rel` (`nofollow`, `sponsored` seulement si actif : `buyLinkRel`) suivent `isAffiliateEnabled()` ; ils basculent seuls au build qui renseignera les variables. ⚠️ Ces variables `NEXT_PUBLIC_*` sont inlinées au build : les renseigner dans Netlify **exige un redéploiement** (les commentaires « sans redéploiement » dans `affiliate.ts` et `.env.example` sont faux). | 0 € sur 100 % des clics. |
+| 3 | **Résolu depuis le 13/08** (`15c6649`), constaté dans le code le 31/08 : import `BuyButton` ligne 16 de `configurator/page.tsx`, trois instances (cordage principal, travers, raquette) sous « Acheter ce setup — liens partenaires », placées après le bloc RCS conformément à la règle 1. Vérifié **en exécution** le 31/08 par `tsa-revenue` (Playwright, stub gtag) : liens `rel="sponsored"` vers tennis-point.fr en HTTP 200, alertes bras `role="alert"` affichées AVANT les liens (règle 2 ; **plus vrai au 21/11/2026, voir la fin de ce point**), séquence `configurator_step` → `arm_warning_shown` → `configurator_result_view` → `configurator_complete` → `affiliate_click` complète, bascule Awin vérifiée en dev ET sur build de production (`npm run build` exit 0 dans les deux cas ; sans variables : lien tennis-point.fr direct, `link_type: direct` ; avec `NEXT_PUBLIC_AWIN_ID`/`_TENNISPOINT_MID` factices : lien `awin1.com/cread.php?awinmid=…&awinaffid=…&ued=…`, `link_type: awin` — zéro changement de code entre les deux builds). L'entrée du 13/08 était périmée le jour même de sa rédaction. ⚠️ **Règle 2 infirmée le 21/11/2026, en exécution** (`tsa-revenue`, Playwright, Chrome, 390 et 1440 px, Babolat Pure Aero Standard (2026) + Luxilon 4G, 24 / 22 kg, indice 38, avec et sans travers ALU Power, indice 36) : le code avait bougé depuis le 31/08 — le bloc d'achat fermait le panneau « Analyse RCS en temps réel », AVANT le bloc « Analyse RCS Avancée » qui porte les alertes ; **chaque lien d'achat s'affichait 100 à 200 px au-dessus de l'alerte bras** (2/2 et 3/3 liens, aux deux largeurs). Corrigé (`[verrou: configurator/page.tsx]`) : le bloc d'achat suit désormais le bloc « Analyse RCS Avancée », alertes comprises ; indice et palier → alerte → liens d'achat, premier lien 494 à 677 px sous le bas de l'alerte. | Le moment de plus forte intention est équipé. Ces clics restent non rémunérés tant que le point 2 (AWIN) tient — c'est le point 2, pas celui-ci. Verrou `configurator/page.tsx` rendu par `tsa-revenue` le 31/08 (surface d'émission `location` propagée sur les 6 appelants, merge `c93ef38`). Procédure d'activation et de vérification : `reports/r2-activation-awin.md`. |
 | 4 | **Incitation inversée du quota** (reformulé 13/08 — il n'existe **aucun mur d'authentification** : pas de middleware, configurateur 100 % public). L'anonyme sauvegarde en illimité dans `localStorage` ; se connecter impose le quota de 3 (`premium.ts` appliqué seulement dans `POST /api/configurations`). Créer un compte retire une capacité. Les chiffres (160 vues signin vs 45 configurateur, 39 `form_start` → 1 `form_submit`) décrivent un problème de navigation/attractivité, pas un blocage technique. | L'entonnoir compte → premium est à l'envers. Arbitrage A5 en attente. |
 | 5 | **Largement résorbé le 14/08** (`b227ba7`, vérifié dans le code le 31/08) : `calculateRCS` (`strings-database.ts`, gain 2 / offset −27) est l'unique source de vérité ; `rcsIndex` y **délègue** (plus une copie) ; `public/js/rcs-calculator*.js` en est un **miroir exact**, comparé valeur par valeur à chaque `audit:ratings` (le script charge les moteurs JS). Reste : le miroir est une duplication par convention (toute évolution se fait dans `strings-database.ts` PUIS dans les 2 JS), et `calculateCompatibility` (`racquets-database.ts`) demeure une échelle homonyme distincte, documentée dans `racquet-scoring.ts`. | Un même montage affiche le même RCS FR/EN. La dette restante (miroir manuel, homonyme) est contrôlée par script, plus silencieuse. |
 | 6 | **Résolu le 09/10/2026 (C3)** — la divergence FR/EN était structurelle : FR lisait `src/data/*.ts`, 7 pages EN lisaient les tables Supabase `racquets` (107) / `strings` (173) — 12 raquettes communes sur 129, 61 cordages communs en conflit hors description, 30 rigidités différentes (O-Toro 210 vs 165,7). **Le TypeScript fait foi** : `npm run build:catalog` (branché en `prebuild` et `predev`, donc exécuté par Netlify à chaque `npm run build`) sérialise `racquetsDatabase` / `stringsDatabase` au schéma snake_case que les pages EN consommaient, dans `public/data/catalog.json` (non versionné, `null` pour tout champ absent, aucune provenance testeurs) ; les pages le lisent via `public/js/catalog.js`. Le contrôle 15 de `audit:ratings` échoue si un fichier de `public/` relit le catalogue dans Supabase (`.from('racquets'|'strings')`, `/rest/v1/…`, jointure `racquets(*)`), si le JSON diffère du TS, s'il est versionné ou n'est plus généré au build. Les 95 raquettes et 17 cordages présents seulement dans Supabase disparaissent de l'EN ; aucune URL EN ne portait d'id produit. | Une correction de donnée se fait **une fois**, dans `src/data/`. Les tables Supabase `racquets` / `strings` sont orphelines : leur sort (miroir, archivage, suppression) relève de `deploy-captain` + GO de Pierre. |
@@ -1523,7 +1755,7 @@ sa partie du fichier.
 | `src/lib/product-images.ts`, `src/components/product/product-image.tsx`, `public/images/products/` | `tsa-core` |
 | `scripts/scraper/`, `scripts/qa-ratings.mts` | `tsa-core` |
 | `scripts/catalog/` (générateur), `public/js/catalog.js` (chargeur EN), `public/data/catalog.json` (généré, non versionné) | `tsa-core` |
-| `src/components/analytics/` | `tsa-measure` |
+| `src/components/analytics/`, `public/js/analytics.js` (désigné le 21/11/2026) | `tsa-measure` |
 | `scripts/qa-*` (hors `qa-ratings`), `reports/` | `tsa-measure` |
 
 ### Fichiers partagés (verrou explicite)
@@ -1542,12 +1774,12 @@ Le compte utilisateur héberge des agents transverses (`~/.claude/agents/`)
 antérieurs à cette équipe et qui mentionnent TSA. **Dans ce dépôt, l'équipe
 `tsa-*` fait foi** — les connaissances TSA des agents globaux datent d'un état
 antérieur du code (ils citent 104 raquettes / 165 cordages ; le réel vérifié
-est 129 / 179 (190 avant le nettoyage du 28/09/2026, 181 avant la fusion du 10/10/2026), formule TypeScript dans `advanced-rcs.ts` et
+est 129 / 180 (190 avant le nettoyage du 28/09/2026, 181 avant la fusion du 10/10/2026, 179 avant le Toroline A5 du 26/11/2026), formule TypeScript dans `advanced-rcs.ts` et
 `strings-database.ts`). Correction 13/08 : les pondérations RCS
 W_RA=0.28 / W_Cordage=0.42 / W_Tension=0.22 / W_Interaction=0.08 citées par
 `algorithm-validator` ne sont PAS introuvables — elles vivent dans
 `public/js/rcs-calculator*.js:10`, le moteur statique qui sert les 3 pages EN
-(`configurator.html`, `setups.html`, `rcs-calculator.html`). C'est une des 4
+(`setups.html`, `rcs-calculator.html` ; `configurator.html` retiré le 20/11/2026). C'est une des 4
 implémentations RCS du dépôt (cf. §2 point 5). Répartition :
 
 | Agent global | Statut sur TSA |
@@ -1655,8 +1887,10 @@ pas. Les modifications d'articles existants y restent soumises.
   npm run audit:rls           # si Supabase ou une route API est touchée
   npm run audit:contrast      # si un composant visuel est touché
   npm run audit:blog-funnel   # si public/blog ou public/en/blog est touché
+  npm run audit:configurator-en # si advanced-rcs.ts, getStringRecommendation, src/lib/i18n/configurator.ts ou configurator/page.tsx est touché
   npm run audit:blog-images   # idem (règle images, §5 ter)
   npm run audit:comptages     # si une page publique, un bloc metadata ou src/data change
+  npm run audit:analytics-url # si src/components/analytics/, public/js/analytics.js ou un appel gtag est touché
   ```
 - **Pas de suite de tests dans le dépôt.** Tout agent qui modifie une fonction de
   calcul ou une règle métier **ajoute un contrôle** dans le script `qa-*`
@@ -1736,4 +1970,4 @@ modèle par agent, éditer la frontmatter du fichier concerné.
 
 ---
 
-*CLAUDE.md v2.3.33 — Tennis String Advisor — « Mesurer avant d'affirmer. »*
+*CLAUDE.md v2.3.45 — Tennis String Advisor — « Mesurer avant d'affirmer. »*

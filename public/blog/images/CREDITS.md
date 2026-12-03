@@ -35,7 +35,7 @@ recadrées en 1200 × 630 et converties en WebP. Aucun hotlink.
 | en-tete-balle-court-bleu.webp | Unsplash | Lutfan Yazid | Unsplash License | https://unsplash.com/photos/a-bright-yellow-tennis-ball-rests-on-a-blue-court-Fvi8pTLXPfU | 29/09/2026 | actualite-materiel-tennis-2026-guerre-du-spin (FR) | Recadrage |
 | en-tete-filet-court-sombre.webp | Unsplash | Alex Viau | Unsplash License | https://unsplash.com/photos/a-blue-tennis-court-with-a-white-line-on-it-5mMXcMWjZ4k | 29/09/2026 | analyse-setups-atp-top-20 (FR) | Recadrage |
 | en-tete-bras-coude.webp | Pexels | Kevin Malik | Pexels License | https://www.pexels.com/photo/woman-in-black-crew-neck-t-shirt-9017032/ | 29/09/2026 | cordage-tennis-elbow (FR) | Recadrage (visage hors champ) |
-| en-tete-lignes-terre-battue.webp | Unsplash | Andrea Caligiuri | Unsplash License | https://unsplash.com/photos/tennis-court-lines-on-clay-surface-QK1mXce30bQ | 29/09/2026 | cordage-terre-battue (FR) | Recadrage |
+| en-tete-lignes-terre-battue.webp | Unsplash | Andrea Caligiuri | Unsplash License | https://unsplash.com/photos/tennis-court-lines-on-clay-surface-QK1mXce30bQ | 29/09/2026 | cordage-terre-battue (FR), tennis-strings-for-clay-courts (EN) | Recadrage |
 | en-tete-raquette-balles-court.webp | Unsplash | Kingsley Mkpandiok | Unsplash License | https://unsplash.com/photos/tennis-racket-and-balls-on-court-ItkYtYu9m30 | 29/09/2026 | guide-materiel-tennis (FR) | Recadrage (image de synthèse, sans marque) |
 | en-tete-filet-court-bleu.webp | Unsplash | Isaac E. Quezada | Unsplash License | https://unsplash.com/photos/white-and-red-tennis-net-D3Vu3v3BYXQ | 29/09/2026 | nouveautes-equipement-tennis-2025-2026 (FR) | Recadrage |
 | en-tete-cordage-use-effiloche.webp | Wikimedia Commons | Jeuwre | CC0 (domaine public) | https://commons.wikimedia.org/wiki/File:Tennis_strings_ruined_001.jpg | 09/10/2026 | combien-de-temps-dure-un-cordage (FR), how-long-do-tennis-strings-last (EN) | Recadrage 1200 × 630 sur le centre du tamis ; l'inscription du cadre est hors champ |
@@ -57,7 +57,6 @@ page.
 
 | Fichier | Source | Auteur | Licence | Données reprises de | Date |
 |---|---|---|---|---|---|
-| schema-perte-tension-24h-fr.svg / -en.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Tableau « perte de tension 24 h » du guide des tensions (TWU, Human Kinetics, The Racquet Man) | 29/09/2026 |
 | schema-snapback-fr.svg / -en.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Aucune donnée chiffrée (principe du snapback) | 29/09/2026 |
 | schema-jauge-diametres-fr.svg / -en.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Tableau jauge ↔ millimètres de l'article sur la jauge | 29/09/2026 |
 | schema-plan-16x19-18x20-fr.svg / -en.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Nombre de montants et de travers ; espacements non à l'échelle | 29/09/2026 |
@@ -69,6 +68,9 @@ page.
 | schema-tennis-elbow-hierarchie-confort-fr.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Classement et étoiles du tableau 2.1 de l'article tennis elbow | 29/09/2026 |
 | schema-tennis-elbow-zones-tension-fr.svg | Schéma maison | Tennis String Advisor | Propriété TSA | 20–24 kg, 2–4 kg, > 26 kg de la section 2.2 de l'article tennis elbow | 29/09/2026 |
 | schema-profils-cordage-fr.svg | Schéma maison | Tennis String Advisor | Propriété TSA | Aucune donnée chiffrée (profils cités dans les articles terre battue et nouveautés) | 29/09/2026 |
+| schema-raideur-tamis-trois-cordages-fr.svg / -en.svg | Schéma maison, généré par `scripts/blog-covers/build-schemas-comparer-montages.py` | Tennis String Advisor | Propriété TSA | Raideur du tamis de trois cordages sur un même cadre à 60 lb, à la pose (69, 78, 80 unités RDC) et 24 h après (65, 71, 73) : essais de cordage USRSA repris par Tennis Warehouse, non datés (dossier `comparer-deux-montages-cordage-tension`, F4 et F6) | 13/11/2026 |
+| schema-meme-consigne-deux-tamis-fr.svg / -en.svg | Schéma maison, généré par le même script | Tennis String Advisor | Propriété TSA | Aucune donnée chiffrée : schéma de principe, non à l'échelle (aucune mesure n'isole l'effet de la taille du tamis, F18) | 13/11/2026 |
+| schema-detente-cordage-neuf-fr.svg / -en.svg | Schéma maison, généré par `scripts/blog-covers/build-schema-detente-cordage-neuf.py` | Tennis String Advisor | Propriété TSA | Tension d'une corde seule serrée à longueur fixe sur un banc : 28,0 → 24,8 kg après 1 000 s → 21,9 kg après 72 h, et 18,0 → 15,86 → 14 kg ; seuls les trois points écrits dans le texte de R. Cross et R. Bower, *Sports Engineering* 4, 2001 (figure 3 non numérisée), départ placé à 10 s ; trait plein entre 1 000 s et 72 h (décroissance linéaire en log du temps selon la source), pointillé avant (dossier `combien-de-temps-dure-un-cordage`, F5) | 21/11/2026 |
 
 ## Graphiques générés depuis la base
 
@@ -78,6 +80,8 @@ Graphiques SVG **en ligne** dans les articles (aucun fichier dans ce dossier, do
 |---|---|---|---|---|
 | Répartition de la rigidité des polyesters : un point par fiche (cerclé si alignée sur une mesure TWU), zones à 200 et 240 lb/in, médiane, seuils d'alerte du montage d'exemple (RA 65, 22 kg) | `scripts/blog-covers/build-rigidite-figures.mts` | `stringsDatabase` (polyesters), `string-stiffness-provenance.ts`, `calculateRCS`, seuils de `advanced-rcs.ts` | cordage-polyester-tennis-elbow (FR), polyester-strings-tennis-elbow (EN) | 10/10/2026 |
 | Rigidité par famille de cordage (minimum, médiane, maximum) avec la bande d'indice RCS du montage d'exemple | `scripts/blog-covers/build-rigidite-figures.mts` | `stringsDatabase` (cinq familles), `calculateRCS`, `getStringRecommendation` | cordage-tennis-elbow (FR), best-tennis-strings-for-tennis-elbow (EN) | 10/10/2026 |
+| Schéma montants / travers d'un hybride (Tecnifibre Ice Code en montants, Tecnifibre NRG2 en travers) : cordage, tension et indice de chaque sens monté seul, estimation de l'hybride | `scripts/blog-covers/build-hybride-figures.mts` | `stringsDatabase`, `string-stiffness-provenance.ts`, `setupFirmnessIndex` et `ARM_ALERT_RCS` (`src/lib/advanced-rcs.ts`), paliers de `getStringRecommendation`, `DEFAULT_RACQUET_RA`, `REF_TENSION` ; exemples du dossier `montage-hybride-cordage-tennis` (F10 à F15) | montage-hybride-cordage-tennis (FR), hybrid-tennis-string-setup (EN) | 23/11/2026 |
+| « Où tombe l'indice d'un hybride » : montants seuls, travers seuls et estimation de l'hybride pour six couples de cordages alignés sur une mesure TWU, bandes des paliers publiés, seuils d'alerte 32 et 35 (même script, qui génère aussi le tableau des exemples) | `scripts/blog-covers/build-hybride-figures.mts` | mêmes sources ; montage de référence RA 64, 24 kg dans les deux sens | montage-hybride-cordage-tennis (FR), hybrid-tennis-string-setup (EN) | 23/11/2026 |
 
 ## Couvertures illustrées
 
@@ -95,6 +99,8 @@ image).
 | couverture-meilleur-cordage-polyester-2026-fr.webp / -en.webp | Générée | Tennis String Advisor | Propriété TSA | Coupe de principe d'un faisceau de monofilaments | meilleur-cordage-polyester-2026 (FR), best-polyester-tennis-strings-2026 (EN) | 09/10/2026 |
 | couverture-polyester-tennis-elbow-fr.webp / -en.webp | Générée | Tennis String Advisor | Propriété TSA | Jauge de fermeté en cinq zones, sans graduation chiffrée | cordage-polyester-tennis-elbow (FR), polyester-strings-tennis-elbow (EN) | 09/10/2026 |
 | couverture-blog-fr.webp / -en.webp | Générée | Tennis String Advisor | Propriété TSA | Tamis de cordage et balle | og:image de /blog/ et /en/blog/ | 09/10/2026 |
+| couverture-comparer-deux-montages-fr.webp / -en.webp | Générée le 13/11/2026 par le même script (`--only couverture-comparer-deux-montages`), sous Linux : police DejaVu Sans, et non Segoe UI | Tennis String Advisor | Propriété TSA | Deux tamis génériques de tailles différentes, corde centrale soulignée ; aucun chiffre | comparer-deux-montages-cordage-tension (FR), compare-two-string-setups-same-tension (EN) | 13/11/2026 |
+| couverture-montage-hybride-fr.webp / -en.webp | Générée le 23/11/2026 par le même script (`--only couverture-montage-hybride`), sous Windows : police Segoe UI | Tennis String Advisor | Propriété TSA | Tamis générique cordé en hybride, montants blancs et travers vert-jaune ; aucun chiffre | montage-hybride-cordage-tennis (FR), hybrid-tennis-string-setup (EN) | 23/11/2026 |
 
 ## Illustrations générées
 

@@ -95,8 +95,9 @@ const ok = (msg: string) => notes.push(`  ok   ${msg}`);
   const median = published[Math.floor(published.length / 2)];
 
   // Le RA par défaut est une CONVENTION du site (64, non mesurée), choisie le 08/08/2026 comme médiane des RA publiés. Elle doit
-  // rester à ±1 de la médiane mesurée : la médiane oscille entre 64 et 65 au gré des corrections de RA sur mesure L1 (65 depuis les
-  // hausses V8 Pro et Ripstick du 23/10/2026 ; deux baisses en attente la ramèneraient à 64). Au-delà d'un point, l'arbitrage est
+  // rester à ±1 de la médiane mesurée : la médiane oscille entre 64 et 65 au gré des corrections de RA sur mesure L1. Le contrôle lit la
+  // médiane HAUTE (`published[floor(n/2)]`, la 51e des 100 valeurs) : 65 depuis les hausses V8 Pro et Ripstick du 23/10/2026, toujours 65
+  // après les baisses CX 200 et Pure Strike du 26/10/2026, qui portent la 50e valeur à 64 (médiane usuelle 64,5). Au-delà d'un point, l'arbitrage est
   // rouvert (avis d'Opus 5.5 du 26/10/2026, R4 de la revue de #152). Recaler à 65 élèverait l'indice des 29 raquettes sans RA, toutes
   // juniors (+319 alertes standard, +841 bras sensible, +377 compatibilité sur 31 146 montages), sans rien savoir de nouveau sur elles.
   const DEFAULT_RA_BAND = 1;
@@ -116,7 +117,7 @@ const ok = (msg: string) => notes.push(`  ok   ${msg}`);
     fail(verdict);
   } else {
     ok(
-      `RA par défaut ${DEFAULT_RACQUET_RA} (convention du site), médiane mesurée ${median} sur ${published.length} raquettes : ` +
+      `RA par défaut ${DEFAULT_RACQUET_RA} (convention du site), médiane haute mesurée ${median} (valeur n° ${Math.floor(published.length / 2) + 1} sur ${published.length} raquettes ; médiane usuelle ${(published[published.length / 2 - 1] + published[published.length / 2]) / 2}) : ` +
         `écart ${Math.abs(DEFAULT_RACQUET_RA - median)}, dans la bande ±${DEFAULT_RA_BAND}`
     );
   }
@@ -701,6 +702,29 @@ const ARM_ALERT_SENSITIVE = probeArmAlert(true);
 const ARM_ALERT_STANDARD = probeArmAlert(false);
 
 // ---------------------------------------------------------------------------
+// CONFIGURATEUR EN STATIQUE RETIRÉ (20/11/2026, demande de Pierre ; tsa-acquisition, à revoir par tsa-core)
+// `public/en/configurator.html` (questionnaire qui proposait une raquette, moteur `public/js/rcs-calculator-en.js`) est retiré :
+// le configurateur EN est la route Next `/en/configurator`, qui rend le MÊME composant que `/configurator`. Ses alertes, son indice
+// et son profil « bras sensible » sont donc ceux que les contrôles 21, 21 bis et 21 ter vérifient sur `configurator/page.tsx`.
+// Les parties des contrôles 9 (c), 21 quater et 21 quinquies qui lisaient la page statique ne s'appliquent plus ; elles ne sont
+// sautées QUE si la page statique est absente ET que la route EN rend bien le composant FR (sinon : échec). Le reste de ces
+// contrôles (catalogue EN, balayage de public/en et public/js) tourne comme avant.
+// ---------------------------------------------------------------------------
+const EN_STATIC_CONFIGURATOR = 'public/en/configurator.html';
+const EN_CONFIGURATOR_ROUTE = 'src/app/en/configurator/page.tsx';
+const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
+  if (existsSync(EN_STATIC_CONFIGURATOR)) return false;
+  const route = existsSync(EN_CONFIGURATOR_ROUTE) ? readFileSync(EN_CONFIGURATOR_ROUTE, 'utf8') : '';
+  const reuses = /import\s+ConfiguratorPage\s+from\s+'@\/app\/configurator\/page'/.test(route) && /<ConfiguratorPage\s*\/>/.test(route);
+  if (!reuses) {
+    fail(`${EN_STATIC_CONFIGURATOR} absent et ${EN_CONFIGURATOR_ROUTE} ne rend pas le composant FR : le configurateur EN n'est plus vérifié par aucun contrôle`);
+    return false;
+  }
+  ok(`${EN_STATIC_CONFIGURATOR} retiré ; ${EN_CONFIGURATOR_ROUTE} rend le composant de configurator/page.tsx (contrôles 21, 21 bis, 21 ter) : contrôles de la page statique sans objet`);
+  return true;
+})();
+
+// ---------------------------------------------------------------------------
 // 9. ALERTE SANTÉ — aucun profil ne peut la désactiver, aucune surface ne
 //    peut afficher un RCS sans chemin vers un avertissement
 // ---------------------------------------------------------------------------
@@ -814,7 +838,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 
   // Les surfaces qui affichent un RCS doivent avoir un chemin vers une alerte.
   const SURFACES = [
-    'public/en/configurator.html',
+    ...(EN_STATIC_CONFIGURATOR_RETIRED ? [] : [EN_STATIC_CONFIGURATOR]),
     'public/en/rcs-calculator.html',
   ];
   for (const surface of SURFACES) {
@@ -837,7 +861,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 
   // (c) Le profil que le configurateur EN pose quand le visiteur déclare une douleur (« Sensitive arm », « Fragile shoulder »)
   //     doit être un profil à bras sensible : sinon l'alerte dès le seuil « bras sensible » ne s'appliquerait à personne.
-  if (S9 !== null) {
+  if (S9 !== null && !EN_STATIC_CONFIGURATOR_RETIRED) {
     const declared = (html: string): { profile: string | null; shoulderSharesBranch: boolean } => {
       const m = /currentSelections\.physical === 'bras'[\s\S]{0,1500}?rcsProfile = '([a-z_]+)'/.exec(html);
       return {
@@ -1105,9 +1129,20 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 // provenance (page et image servies par l'hôte de SA source) et un crédit
 // affichable. Aucune URL de source ne doit servir une image (hotlink), et aucune
 // page ne doit propager ces photos (JSON-LD, og:image).
+//
+// Crédit : chaque source a un libellé non vide, SAUF Tennis Warehouse et Tennis Warehouse
+// Europe, dont les photos s'affichent sans crédit. Décision de Pierre du 24/11/2026, mot pour
+// mot : « Toute les photos "marquée" avec la mention tennis warehouse n'ont qu'à être retouchée
+// et basta ». Aucune de ces images ne porte de filigrane ni de texte Tennis Warehouse : la seule
+// mention était la légende « Photo : Tennis Warehouse » (FR) / « Photo: Tennis Warehouse » (EN),
+// retirée ; la provenance (page, image, date, intitulé) reste au manifeste. Pour ces deux sources,
+// un libellé NON vide fait échouer le contrôle ; pour toute autre, un libellé vide ou absent aussi.
+// Les légendes rendues (FR et EN) sont relues en exécution : jamais Tennis Warehouse, ni
+// « Photo : » sans crédit, ni séparateur « · » orphelin, ni légende vide.
 {
   const before = failures.length;
   const { PRODUCT_IMAGES, PRODUCT_IMAGE_CREDITS } = await import('../src/data/product-images');
+  const UNCREDITED_SOURCES = new Set(['tennis-warehouse', 'tennis-warehouse-europe']);
   // Liste blanche : pour chaque source, les préfixes de page et d'image admis. Une source absente
   // (Head et Luxilon, fermés au robot, ou tout revendeur sans décision de Pierre) est refusée.
   // Babolat : site FR et, depuis le 22/10/2026, site US (produit absent du site FR).
@@ -1142,7 +1177,9 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     const issues: string[] = [];
     const hosts = SOURCE_HOSTS[e.source];
     if (!hosts) return [`photo ${id} : source inattendue ${e.source}`];
-    if (!credits[e.source]) issues.push(`photo ${id} : aucun libellé de crédit pour la source ${e.source}`);
+    if (UNCREDITED_SOURCES.has(e.source)) {
+      if (credits[e.source]) issues.push(`photo ${id} : crédit « ${credits[e.source]} » rétabli pour la source ${e.source} (sans crédit, décision du 24/11/2026)`);
+    } else if (!credits[e.source]?.trim()) issues.push(`photo ${id} : aucun libellé de crédit pour la source ${e.source}`);
     if (!hosts.pages.some((h) => e.sourcePageUrl.startsWith(h))) issues.push(`photo ${id} : page source invalide pour ${e.source}`);
     if (!hosts.images.some((h) => e.sourceImageUrl.startsWith(h))) issues.push(`photo ${id} : image source invalide pour ${e.source}`);
     if (!e.twProduct) issues.push(`photo ${id} : intitulé du produit source absent (association non auditable)`);
@@ -1175,6 +1212,38 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     }
     return issues;
   };
+  // Table des crédits générée avec le manifeste : libellé vide seulement pour les deux sources sans crédit.
+  const creditTableIssues = (credits: Readonly<Record<string, string>>): string[] =>
+    Object.entries(credits).flatMap(([source, label]) =>
+      UNCREDITED_SOURCES.has(source)
+        ? (label ? [`crédits : la source ${source} est créditée « ${label} » (sans crédit, décision du 24/11/2026)`] : [])
+        : (label.trim() ? [] : [`crédits : libellé vide pour la source ${source}`]));
+  creditTableIssues(PRODUCT_IMAGE_CREDITS).forEach(fail);
+  // Légende attendue d'une photo (même règle FR et EN) : crédit s'il y en a un, puis jauge ou coloris présentés,
+  // séparés par « · », première lettre en capitale ; '' = pas de légende.
+  const expectedCaption = (e: PhotoEntry, lang: 'fr' | 'en'): string => {
+    const credit = e.credit ?? (PRODUCT_IMAGE_CREDITS as Record<string, string>)[e.source] ?? '';
+    const parts = lang === 'fr'
+      ? [credit && `Photo : ${credit}`, e.shownGauge && `jauge présentée : ${e.shownGauge.replace('.', ',')} mm`, e.shownColour && `coloris présenté : ${e.shownColour}`]
+      : [credit && `Photo: ${credit}`, e.shownGauge && `gauge shown: ${e.shownGauge} mm`, e.shownColour && `colour shown: ${e.shownColour}`];
+    const text = parts.filter(Boolean).join(' · ');
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  };
+  // Invariants d'une légende rendue (texte de la figcaption, null sans figcaption).
+  const captionDefects = (text: string | null): string[] => {
+    if (text === null) return [];
+    const d: string[] = [];
+    if (!text.trim()) d.push('légende vide');
+    if (/tennis\s*-?\s*warehouse/i.test(text)) d.push('Tennis Warehouse nommé');
+    if (/Photo\s*:\s*(·|$)/i.test(text)) d.push('« Photo : » sans crédit');
+    if (/^\s*·|·\s*$|·\s*·/.test(text)) d.push('séparateur « · » orphelin');
+    return d;
+  };
+  const decode = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+  const figcaptionText = (html: string): string | null => {
+    const m = html.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/);
+    return m ? decode(m[1]) : null;
+  };
   let bytes = 0;
   const listed = new Set<string>();
   for (const [id, e] of Object.entries(PRODUCT_IMAGES)) {
@@ -1206,11 +1275,27 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     for (const source of Object.keys(SOURCE_HOSTS)) {
       const real = Object.entries(PRODUCT_IMAGES).find(([, e]) => e.source === source);
       const [id, base] = real ?? [multiGauge.id, synthetic(source, multiGauge.id)];
-      const credits: Record<string, string> = { ...PRODUCT_IMAGE_CREDITS, [source]: PRODUCT_IMAGE_CREDITS[source] ?? 'Témoin' };
+      const uncredited = UNCREDITED_SOURCES.has(source);
+      const credits: Record<string, string> = { ...PRODUCT_IMAGE_CREDITS, [source]: uncredited ? '' : PRODUCT_IMAGE_CREDITS[source] ?? 'Témoin' };
       const witness = entryIssues(id, base, credits);
       if (witness.length) fail(`photos produit : témoin de la source ${source} refusé (${witness.join(' ; ')})`);
       else witnesses++;
       const noCredit = Object.fromEntries(Object.entries(credits).filter(([k]) => k !== source));
+      // Sans crédit (Tennis Warehouse, Tennis Warehouse Europe) : libellé absent ou vide admis, libellé rétabli refusé.
+      // Toute autre source : libellé absent ou vide refusé.
+      const creditNegatives: Array<[string, string[], string]> = uncredited
+        ? [
+            [`${source} : crédit Tennis Warehouse rétabli`, entryIssues(id, base, { ...credits, [source]: 'Tennis Warehouse' }), 'rétabli pour la source'],
+            [`${source} : crédit rétabli dans la table`, creditTableIssues({ ...credits, [source]: 'Tennis Warehouse' }), 'est créditée'],
+          ]
+        : [
+            [`${source} : libellé vide`, entryIssues(id, base, { ...credits, [source]: '' }), 'aucun libellé de crédit'],
+            [`${source} : libellé vide dans la table`, creditTableIssues({ ...credits, [source]: ' ' }), 'libellé vide pour la source'],
+          ];
+      if (uncredited) {
+        if (entryIssues(id, base, noCredit).length) fail(`photos produit : témoin de la source ${source} sans libellé refusé`);
+        else witnesses++;
+      }
       if (source === 'upload:pierre') {
         // Toute page https est admise : les négatifs portent sur le crédit, les moteurs et le filigrane.
         negatives.push(
@@ -1219,14 +1304,16 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
           [`${source} : page de moteur de recherche`, entryIssues(id, { ...base, sourcePageUrl: 'https://www.google.com/imgres?x' }, credits), 'moteur de recherche'],
           [`${source} : image filigranée annoncée`, entryIssues(id, { ...base, sourceImageUrl: 'https://img.exemple.test/watermark/x.jpg' }, credits), 'filigrane'],
           [`${source} : marque créditée pour une image de tiers`, entryIssues(id, { ...base, credit: 'Head', sourcePageUrl: 'https://www.exemple-revendeur.test/head-speed' }, credits), 'pour une image prise sur'],
+          ...creditNegatives,
         );
         continue;
       }
       negatives.push(
         [`${source} : page hors liste blanche`, entryIssues(id, { ...base, sourcePageUrl: 'https://www.exemple-revendeur.test/produit' }, credits), 'page source invalide'],
         [`${source} : image hors liste blanche`, entryIssues(id, { ...base, sourceImageUrl: 'https://cdn.exemple-revendeur.test/image.jpg' }, credits), 'image source invalide'],
-        [`${source} : crédit manquant`, entryIssues(id, base, noCredit), 'aucun libellé de crédit'],
+        ...(uncredited ? [] : [[`${source} : crédit manquant`, entryIssues(id, base, noCredit), 'aucun libellé de crédit'] as [string, string[], string]]),
         [`${source} : crédit propre hors envoi manuel`, entryIssues(id, { ...base, credit: 'Quelqu’un' }, credits), 'hors envoi manuel'],
+        ...creditNegatives,
       );
     }
     const bId = multiGauge.id;
@@ -1254,21 +1341,65 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     stringById.delete(blank);
     if (accepted.length) fail(`photos produit : témoin « coloris présenté sur une fiche sans coloris » refusé (${accepted.join(' ; ')})`);
     else witnesses++;
+    // Invariants des légendes, rejoués sur des textes altérés, et témoins admis.
+    negatives.push(
+      ['légende FR « Photo : Tennis Warehouse »', captionDefects('Photo : Tennis Warehouse'), 'Tennis Warehouse nommé'],
+      ['légende EN « Photo: Tennis Warehouse Europe » et jauge', captionDefects('Photo: Tennis Warehouse Europe · gauge shown: 1.25 mm'), 'Tennis Warehouse nommé'],
+      ['légende « Photo : » vide suivie de la jauge', captionDefects('Photo : · jauge présentée : 1,25 mm'), 'sans crédit'],
+      ['légende « Photo: » seule', captionDefects('Photo:'), 'sans crédit'],
+      ['légende ouverte par « · »', captionDefects(' · coloris présenté : Black'), 'orphelin'],
+      ['légende close par « · »', captionDefects('Photo : Wilson ·'), 'orphelin'],
+      ['légende vide', captionDefects(' '), 'légende vide'],
+    );
+    for (const good of ['Jauge présentée : 1,25 mm', 'Photo : Wilson · jauge présentée : 1,25 mm', 'Colour shown: Espresso Brown']) {
+      if (captionDefects(good).length) fail(`photos produit : témoin de légende « ${good} » refusé`);
+      else witnesses++;
+    }
     for (const [name, found, needle] of negatives) {
       if (!found.some((i) => i.includes(needle))) fail(`photos produit : garde-fou muet sur « ${name} » (${needle})`);
     }
-    // Légende FR : le composant lit les deux champs et les annonce tels quels.
-    const captionIssues = (src: string): string[] => [
-      ...(/Photo : \{image\.credit \?\? productImageCredit\(image\.source\)\}/.test(src) ? [] : ['crédit propre à l\'image non lu par le composant FR']),
-      ...(/image\.shownGauge\s*&&[^\n]*jauge présentée : \{image\.shownGauge/.test(src) ? [] : ['légende « jauge présentée » absente du composant FR']),
-      ...(/image\.shownColour\s*&&[^\n]*coloris présenté : \{image\.shownColour\}/.test(src) ? [] : ['légende « coloris présenté » absente du composant FR']),
+    // Légende FR, source : le composant demande le texte à productImageCaption, qui lit le crédit (propre à
+    // l'image, sinon celui de la source), puis la jauge et le coloris présentés.
+    const captionIssues = (fig: string, lib: string): string[] => [
+      ...(/productImageCaption\(image\)/.test(fig) && /<figcaption[^>]*>\{caption\}<\/figcaption>/.test(fig) ? [] : ['légende non rendue par le composant FR']),
+      ...(/image\.credit \?\? productImageCredit\(image\.source\)/.test(lib) && /credit && `Photo : \$\{credit\}`/.test(lib) ? [] : ['crédit (propre à l\'image ou de la source) non lu pour la légende FR']),
+      ...(/image\.shownGauge && `jauge présentée : \$\{image\.shownGauge/.test(lib) ? [] : ['légende « jauge présentée » absente (FR)']),
+      ...(/image\.shownColour && `coloris présenté : \$\{image\.shownColour\}`/.test(lib) ? [] : ['légende « coloris présenté » absente (FR)']),
     ];
     const fig = readFileSync('src/components/product/product-image.tsx', 'utf8');
-    captionIssues(fig).forEach((i) => fail(`photos produit : ${i}`));
-    if (!captionIssues(fig.replace('jauge présentée', 'jauge')).length) fail('photos produit : garde-fou muet sur la légende FR retirée');
+    const lib = readFileSync('src/lib/product-images.ts', 'utf8');
+    captionIssues(fig, lib).forEach((i) => fail(`photos produit : ${i}`));
+    if (!captionIssues(fig, lib.replace(/`jauge présentée : \$\{image\.shownGauge/, '`jauge : ${image.shownGauge')).length) fail('photos produit : garde-fou muet sur la légende FR retirée');
+    if (!captionIssues(fig.replace('>{caption}</figcaption>', '></figcaption>'), lib).length) fail('photos produit : garde-fou muet sur la légende FR non rendue');
     if (failures.length === before) {
       ok(`photos produit : ${Object.keys(SOURCE_HOSTS).length} sources en liste blanche, ${witnesses} témoins acceptés, ${negatives.length + 1} tests négatifs détectés ` +
-        '(page ou image hors liste et crédit manquant pour chaque source, envois manuels : crédit propre, moteur, filigrane, marque créditée à tort ; Head et Luxilon, Babolat hors FR/US, jauge ou coloris présentés hors règle ou vides, légende et crédit FR)');
+        '(page ou image hors liste pour chaque source ; libellé de crédit vide ou absent pour chaque source créditée, crédit rétabli pour Tennis Warehouse et Tennis Warehouse Europe ; envois manuels : crédit propre, moteur, filigrane, marque créditée à tort ; Head et Luxilon, Babolat hors FR/US, jauge ou coloris présentés hors règle ou vides ; légendes nommant Tennis Warehouse, « Photo : » vide, « · » orphelin, légende vide ; légende FR)');
+    }
+  }
+  // Légendes FR rendues (exécution) : chaque photo du manifeste, rendue comme sur la fiche détail.
+  {
+    const { PRODUCT_IMAGES_ENABLED } = await import('../src/lib/product-images');
+    const { ProductImage } = await import('../src/components/product/product-image');
+    const { default: React } = await import('react');
+    (globalThis as { React?: unknown }).React ??= React; // JSX « classique » sous tsx (Next : runtime automatique)
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    if (!PRODUCT_IMAGES_ENABLED) ok('légendes FR : drapeau coupé, aucune photo rendue');
+    else {
+      const bad: string[] = [];
+      const tally = { credited: 0, none: 0, reduced: 0 };
+      for (const [id, e] of Object.entries(PRODUCT_IMAGES)) {
+        const kind = racquetIds.has(id) ? 'racquet' : 'string';
+        const got = figcaptionText(renderToStaticMarkup(React.createElement(ProductImage, { kind, id, alt: id, size: 'detail', credit: true })));
+        const want = expectedCaption(e, 'fr') || null;
+        if (got !== want) bad.push(`${id} : « ${got ?? '(aucune)'} » au lieu de « ${want ?? '(aucune)'} »`);
+        captionDefects(got).forEach((d) => bad.push(`${id} : ${d}`));
+        if (got === null) tally.none++;
+        else if (got.startsWith('Photo : ')) tally.credited++;
+        else tally.reduced++;
+      }
+      if (bad.length) fail(`légendes FR : ${bad.length} défaut(s), par exemple : ${bad.slice(0, 3).join(' | ')}`);
+      else ok(`légendes FR (rendu serveur, ${Object.keys(PRODUCT_IMAGES).length} photos) : ${tally.credited} avec crédit, ${tally.none} sans légende, ` +
+        `${tally.reduced} réduite(s) à la jauge ou au coloris présentés ; aucune ne nomme Tennis Warehouse`);
     }
   }
   for (const folder of ['racquets', 'strings']) {
@@ -1289,7 +1420,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     readdirSync(d).flatMap((n) => (statSync(`${d}/${n}`).isDirectory() ? walk(`${d}/${n}`) : [`${d}/${n}`]));
   for (const file of walk('src').filter((f) => /\.(tsx?|mts)$/.test(f) && !allowed.has(f))) {
     const src = readFileSync(file, 'utf8');
-    if (IMAGE_HOSTS_RE.test(src) || /\/images\/products\/|PRODUCT_IMAGES|getProductImage|productImageCredit/.test(src)) {
+    if (IMAGE_HOSTS_RE.test(src) || /\/images\/products\/|PRODUCT_IMAGES|getProductImage|productImageCredit|productImageCaption/.test(src)) {
       fail(`${file} : référence directe aux photos (hotlink ou propagation hors du composant)`);
     }
   }
@@ -1303,29 +1434,38 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     const { racquets: enR, strings: enS } = buildCatalog(racquetsDatabase, stringsDatabase);
     let shown = 0;
     let captioned = 0;
+    let uncaptioned = 0;
+    let reduced = 0;
     let illustrated = 0;
     for (const [kind, list, render] of [['racquets', enR, racquetPage], ['strings', enS, stringPage]] as const) {
       for (const item of list as Array<{ id: string }>) {
         const html: string = (render as (x: unknown, i: unknown) => string)(item, images);
-        const expected = (images as Record<string, { file: string; shownGauge?: string; shownColour?: string }>)[item.id];
+        const expected = (images as Record<string, PhotoEntry>)[item.id];
         const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
         if (/"image"|\/images\/products\//.test(ld)) fail(`fiche EN ${kind}/${item.id} : photo propagée dans le JSON-LD`);
         if (/og:image/.test(html)) fail(`fiche EN ${kind}/${item.id} : og:image présent`);
         if (IMAGE_HOSTS_RE.test(html)) fail(`fiche EN ${kind}/${item.id} : hotlink vers la source`);
+        if (/Photo\s*:\s*Tennis\s*-?\s*Warehouse/i.test(html)) fail(`fiche EN ${kind}/${item.id} : crédit Tennis Warehouse affiché`);
         if (expected) {
-          const credit = (expected as unknown as { credit?: string }).credit
-            ?? (PRODUCT_IMAGE_CREDITS as Record<string, string>)[(expected as unknown as { source: string }).source];
+          // Crédit déjà résolu par loadProductImages (propre à l'image, sinon libellé de la source, '' sans crédit).
+          const got = figcaptionText(html.match(/<figure[^>]*data-product-image="photo">[\s\S]*?<\/figure>/)?.[0] ?? '');
+          const want = expectedCaption(expected, 'en') || null;
+          const defects = captionDefects(got);
           if (!html.includes(`<img src="${expected.file}"`)) fail(`fiche EN ${kind}/${item.id} : photo validée non affichée`);
-          else if (!credit || !html.includes(`Photo: ${credit}`)) fail(`fiche EN ${kind}/${item.id} : crédit « Photo: ${credit} » absent`);
-          else if (expected.shownGauge && !html.includes(`gauge shown: ${expected.shownGauge} mm`)) fail(`fiche EN ${kind}/${item.id} : légende « gauge shown » absente`);
-          else if (expected.shownColour && !html.includes(`colour shown: ${expected.shownColour}`)) fail(`fiche EN ${kind}/${item.id} : légende « colour shown » absente`);
-          else { shown++; if (expected.shownGauge || expected.shownColour) captioned++; }
+          else if (got !== want) fail(`fiche EN ${kind}/${item.id} : légende « ${got ?? '(aucune)'} » au lieu de « ${want ?? '(aucune)'} »`);
+          else if (defects.length) fail(`fiche EN ${kind}/${item.id} : ${defects.join(', ')}`);
+          else {
+            shown++;
+            if (got === null) uncaptioned++;
+            if (expected.shownGauge || expected.shownColour) { captioned++; if (got && !got.startsWith('Photo: ')) reduced++; }
+          }
         } else if (!html.includes('data-product-image="illustration"')) {
           fail(`fiche EN ${kind}/${item.id} : ni photo ni illustration`);
         } else illustrated++;
       }
     }
-    ok(`fiches EN : ${shown} photo(s) affichée(s) dont ${captioned} avec la légende du produit voisin, ${illustrated} illustration(s), aucune photo en JSON-LD/og:image`);
+    ok(`fiches EN : ${shown} photo(s) affichée(s), dont ${uncaptioned} sans légende et ${captioned} avec la légende du produit voisin (${reduced} réduite(s) à elle seule), ` +
+      `${illustrated} illustration(s), aucune photo en JSON-LD/og:image, aucun crédit Tennis Warehouse`);
   }
   if (failures.length === before) {
     const n = Object.keys(PRODUCT_IMAGES).length;
@@ -1980,6 +2120,102 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 }
 
 // ---------------------------------------------------------------------------
+// 13 quinquies. MESURES TWU POSTÉRIEURES AU RELEVÉ DE RÉFÉRENCE (Toroline A5, 26/11/2026)
+// ---------------------------------------------------------------------------
+// Une fiche dont la mesure TWU n'existait pas au protocole de la base lors du relevé complet de référence (D0, 29/09/2026) peut
+// s'appuyer sur un EXTRAIT daté, versionné à part (`data/reference/twu-releve-AAAA-MM-JJ-<objet>.json`) : la référence n'est pas
+// refaite pour une ligne. Échoue si : (a) l'en-tête n'a pas l'URL, les conditions (51 lbs / Fast), une date postérieure à la
+// référence, un sha256 et un nombre d'enregistrements bruts ; (b) une ligne n'est pas au schéma du relevé (8 champs bruts puis 4
+// dérivés de l'intitulé), ou hors 51 lbs / Fast ; (c) une ligne figure déjà dans la référence (extrait devenu inutile : la table
+// par jauge de D1 doit la reprendre) ; (d) une ligne n'est citée par aucune fiche, ou une citation vise une ligne absente ; (e) la
+// fiche citante est absente, d'un autre modèle, d'une autre matière, ou la jauge citée n'est ni sa jauge ni la jauge nominale TWU ;
+// (f) sa rigidité n'est pas la mesure (règle C : la plus rigide des jauges citées). Chaque garde est rejouée sur une copie altérée.
+{
+  const before = failures.length;
+  const SP = await import('../src/data/string-stiffness-provenance');
+  const RV = await import('./scraper/twu-releve.mts');
+  type Row = Record<string, unknown> & { name: string; refTensionLbs: number; swingSpeed: string; material: string | null; gaugeNominalMm: number | null; stiffnessLbIn: number; model: string };
+  type Extract = { file: string; url?: unknown; retrieved?: unknown; conditions?: { refTensionLbs?: unknown; swingSpeed?: unknown }; rawSha256?: unknown; rawRecords?: unknown; cited?: { id: string; twu: string; gauge: string }[]; records?: Row[] };
+  const DIR = 'data/reference';
+  const EXTRACT_FILE = /^twu-releve-\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.json$/;
+  const extracts: Extract[] = readdirSync(DIR).filter((n) => EXTRACT_FILE.test(n))
+    .map((n) => ({ ...(JSON.parse(readFileSync(`${DIR}/${n}`, 'utf8')) as Omit<Extract, 'file'>), file: `${DIR}/${n}` }));
+  const SV = SP.STIFFNESS_SOURCE.fullSurvey;
+  const referenceNames = new Set((JSON.parse(readFileSync(SV.file, 'utf8')).records as { name: string }[]).map((r) => r.name));
+  const FAMILY: Record<string, RegExp> = { Polyester: /^Polyester$/, 'Natural Gut': /^Gut$/, Multifilament: /^(Nylon|Polyolefin)/, Synthetic: /^(Nylon|Polyolefin)/ };
+  const fold = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const SHAPE = [...RV.RAW_KEYS, ...RV.DERIVED_KEYS].join();
+  type Str = (typeof stringsDatabase)[number];
+  const checkExtracts = (strings: readonly Str[], list: readonly Extract[], reference: ReadonlySet<string>): string[] => {
+    const out: string[] = [];
+    const measuresByFiche = new Map<string, number[]>();
+    for (const e of list) {
+      const where = e.file;
+      if (e.url !== SP.STIFFNESS_SOURCE.url) out.push(`${where} : URL ≠ ${SP.STIFFNESS_SOURCE.url}`);
+      if (e.conditions?.refTensionLbs !== SP.STIFFNESS_SOURCE.referenceTensionLbs || e.conditions?.swingSpeed !== SP.STIFFNESS_SOURCE.swingSpeed) out.push(`${where} : conditions de l'en-tête ≠ 51 lbs / Fast`);
+      if (typeof e.retrieved !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.retrieved) || e.retrieved <= SV.retrieved) out.push(`${where} : date de relevé absente ou non postérieure à la référence (${SV.retrieved})`);
+      if (typeof e.rawSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(e.rawSha256) || !Number.isInteger(e.rawRecords) || (e.rawRecords as number) <= 0) out.push(`${where} : sha256 ou nombre d'enregistrements bruts absent`);
+      const rows = Array.isArray(e.records) ? e.records : [];
+      const cited = Array.isArray(e.cited) ? e.cited : [];
+      if (rows.length === 0 || cited.length === 0) out.push(`${where} : extrait sans ligne ou sans citation`);
+      for (const r of rows) {
+        if (Object.keys(r).join() !== SHAPE) out.push(`${where} « ${r.name} » : champs ≠ schéma du relevé (8 bruts puis 4 dérivés)`);
+        else if (JSON.stringify(RV.DERIVED_KEYS.map((k) => r[k])) !== JSON.stringify(RV.DERIVED_KEYS.map((k) => RV.splitName(r.name)[k]))) out.push(`${where} « ${r.name} » : champs dérivés ≠ intitulé`);
+        if (r.refTensionLbs !== SP.STIFFNESS_SOURCE.referenceTensionLbs || r.swingSpeed !== SP.STIFFNESS_SOURCE.swingSpeed) out.push(`${where} « ${r.name} » : hors 51 lbs / Fast (${r.refTensionLbs} lbs, ${r.swingSpeed})`);
+        if (!(typeof r.stiffnessLbIn === 'number' && r.stiffnessLbIn > 0)) out.push(`${where} « ${r.name} » : rigidité invalide`);
+        if (reference.has(r.name)) out.push(`${where} « ${r.name} » : extrait inutile, la ligne est dans le relevé de référence (${SV.file}) : à reprendre par la table par jauge (D1)`);
+        if (!cited.some((c) => c.twu === r.name)) out.push(`${where} « ${r.name} » : ligne citée par aucune fiche`);
+      }
+      for (const c of cited) {
+        const r = rows.find((x) => x.name === c.twu);
+        if (!r) { out.push(`${where} : ${c.id} cite « ${c.twu} », absente de l'extrait`); continue; }
+        const s = strings.find((x) => x.id === c.id);
+        if (!s) { out.push(`${where} : ${c.id} absente du catalogue`); continue; }
+        if (fold(r.model) !== fold(`${s.brand} ${s.model}`)) out.push(`${c.id} : « ${c.twu} » d'un autre modèle que ${s.brand} ${s.model}`);
+        if (!FAMILY[s.type]?.test(r.material ?? '')) out.push(`${c.id} : matière TWU « ${r.material} » incompatible avec le type ${s.type}`);
+        if (!s.gauges.includes(c.gauge)) out.push(`${c.id} : jauge citée ${c.gauge} absente de la fiche (${s.gauges.join(', ')})`);
+        if (r.gaugeNominalMm == null || Math.abs(r.gaugeNominalMm - Number(c.gauge)) > 0.005) out.push(`${c.id} : jauge citée ${c.gauge} ≠ jauge nominale TWU ${r.gaugeNominalMm}`);
+        measuresByFiche.set(c.id, [...(measuresByFiche.get(c.id) ?? []), r.stiffnessLbIn]);
+      }
+    }
+    for (const [id, lbs] of measuresByFiche) {
+      const s = strings.find((x) => x.id === id);
+      if (s && s.stiffness !== Math.max(...lbs)) out.push(`${id} : rigidité ${s.stiffness} ≠ mesure TWU de l'extrait (${Math.max(...lbs)}, règle C)`);
+    }
+    return out;
+  };
+  checkExtracts(stringsDatabase, extracts, referenceNames).forEach((i) => fail(`mesures TWU postérieures : ${i}`));
+  // Tests négatifs : chaque altération doit être détectée.
+  const E0 = extracts.find((e) => e.cited?.some((c) => c.id === 'toroline-a5'));
+  if (!E0) fail('mesures TWU postérieures : extrait de toroline-a5 introuvable (data/reference/twu-releve-2026-11-26-toroline-a5.json)');
+  else {
+    const alt = (f: (e: Extract) => void): Extract[] => { const c = structuredClone(E0); f(c); return [c]; };
+    const r0 = () => E0.records![0];
+    const negatives: Array<[string, string[], string]> = [
+      ['rigidité de la fiche retouchée (+0,1)', checkExtracts(stringsDatabase.map((s) => (s.id === 'toroline-a5' ? { ...s, stiffness: s.stiffness + 0.1 } : s)), [E0], referenceNames), 'toroline-a5 : rigidité'],
+      ['ligne à 40 lbs', checkExtracts(stringsDatabase, alt((e) => { e.records![0].refTensionLbs = 40; }), referenceNames), 'hors 51 lbs / Fast'],
+      ["conditions d'en-tête à 40 lbs", checkExtracts(stringsDatabase, alt((e) => { e.conditions = { ...e.conditions, refTensionLbs: 40 }; }), referenceNames), "conditions de l'en-tête"],
+      ['date antérieure à la référence', checkExtracts(stringsDatabase, alt((e) => { e.retrieved = '2026-09-28'; }), referenceNames), 'non postérieure'],
+      ['ligne déjà dans la référence', checkExtracts(stringsDatabase, [E0], new Set([...referenceNames, r0().name])), 'extrait inutile'],
+      ['fiche citante absente', checkExtracts(stringsDatabase.filter((s) => s.id !== 'toroline-a5'), [E0], referenceNames), 'absente du catalogue'],
+      ["fiche d'un autre modèle", checkExtracts(stringsDatabase.map((s) => (s.id === 'toroline-a5' ? { ...s, model: 'A5 Tour' } : s)), [E0], referenceNames), "d'un autre modèle"],
+      ['jauge citée hors fiche', checkExtracts(stringsDatabase, alt((e) => { e.cited![0].gauge = '1.20'; }), referenceNames), 'absente de la fiche'],
+      ['ligne non citée', checkExtracts(stringsDatabase, alt((e) => { e.cited = [...e.cited!, { id: 'toroline-a5', twu: 'x', gauge: '1.25' }]; e.records = [...e.records!, { ...r0(), name: 'Toroline A5 17 (1.20)', suffix: '17 (1.20)', calibre: '17', gaugeNameMm: 1.2 }]; }), referenceNames), 'citée par aucune fiche'],
+      ['champ dérivé faux', checkExtracts(stringsDatabase, alt((e) => { e.records![0].model = 'Toroline A5X'; }), referenceNames), 'champs dérivés'],
+      ['matière incompatible', checkExtracts(stringsDatabase.map((s) => (s.id === 'toroline-a5' ? { ...s, type: 'Natural Gut' as const } : s)), [E0], referenceNames), 'matière TWU'],
+    ];
+    for (const [name, found, needle] of negatives) {
+      if (!found.some((i) => i.includes(needle))) fail(`mesures TWU postérieures : garde-fou muet sur « ${name} » (${needle})`);
+    }
+    if (failures.length === before) {
+      const lines = extracts.flatMap((e) => (e.records ?? []).map((r) => `« ${r.name} » ${r.stiffnessLbIn} lb/in (${e.retrieved})`));
+      ok(`mesures TWU postérieures : ${extracts.length} extrait(s) daté(s) hors référence, ${lines.length} ligne(s) (${lines.join(', ')}), 51 lbs / Fast, ` +
+        `absentes de ${SV.file}, chacune citée par sa fiche (modèle exact, matière, jauge nominale), rigidité = mesure ; ${negatives.length} tests négatifs détectés`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 14. RAQUETTES — AVIS DE TESTEURS (09/10/2026 ; affiché seul depuis le 10/10/2026)
 // ---------------------------------------------------------------------------
 // Garde trois choses : (a) aucun avis n'est appliqué à une fiche dont les specs
@@ -2071,7 +2307,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
   const before = failures.length;
   const AP = await import('../src/data/racquet-alignment-provenance');
   type AProv = Readonly<Record<string, (typeof AP.RACQUET_ALIGNMENT)[string]>>;
-  type Row = { level: string; status: string; text: string; instrument: string; extract: string };
+  type Row = { level: string; status: string; text: string; instrument: string; extract: string; value: string };
   type AItem = { id: string; variant?: string; gauges?: string[] } & Record<string, unknown>;
   const norm = (x: string) => x.toLowerCase().replace(/[\s ]/g, '').replace(/×/g, 'x');
   const readRows = (md: string): Map<string, Row> => {
@@ -2081,7 +2317,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       rows.set(m[1], {
         level: cells[2].split(/[\s(]/)[0], status: cells[cells.length - 1].replace(/\*/g, ''),
         text: norm([cells[0], cells[1], cells[5]].join(' ')), // énoncé, valeur, extrait : ni « Recoupement » ni « Base TSA »
-        instrument: (/\((RDC|TWU)\)/.exec(cells[2]) ?? ['', ''])[1], extract: cells[5] ?? '',
+        instrument: (/\((RDC|TWU)\)/.exec(cells[2]) ?? ['', ''])[1], extract: cells[5] ?? '', value: cells[1] ?? '',
       });
     }
     return rows;
@@ -2111,6 +2347,11 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     return issues;
   };
   checkInstruments(dossierRows).forEach((i) => fail(`fiches alignées : ${i}`));
+  const measuredRa = (r: Row): number[] => [
+    ...[...r.extract.matchAll(/Flex Rating(?: Test)? (\d{2})\b/g)].map((m) => Number(m[1])),
+    ...[...r.value.matchAll(/\bRA (\d{2})\b/g)].map((m) => Number(m[1])),
+    ...(/^\d{2}$/.test(r.value.trim()) ? [Number(r.value.trim())] : []),
+  ];
   const checkAlignment = (items: readonly AItem[], prov: AProv, rows: Map<string, Row> = dossierRows): string[] => {
     const issues: string[] = [];
     const val = (it: AItem, f: string) => (f === 'gauges' ? it.gauges?.join(',') : it[f]);
@@ -2133,6 +2374,12 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
         if (f === 'stiffness' && !c.facts.some(([, level]) => level === 'L1')) issues.push(`${id}.stiffness : RA changé sans mesure L1 (Q-1 : un RA que TW US seul établit reste un signal)`);
         if (f === 'stiffness' && (c.after as number) < (c.before as number) && !a.loweringReview) {
           issues.push(`${id}.stiffness : baisse de RA ${c.before} -> ${c.after} sans mesure exacte, série non suspecte ni revue tsa-measure`);
+        }
+        // Une BAISSE exige la mesure L1 de la génération exacte (règle du 26/10/2026) : un fait L1 dont le RA MESURÉ est la valeur écrite. Le RA mesuré
+        // se lit dans l'extrait, après « Flex Rating » (TWU : « Flex Rating Test 61 » ; RDC : « Flex Rating 64 »), ou dans la colonne « Valeur »
+        // (« RA 61 », ou un nombre seul) ; jamais comme sous-chaîne de la ligne (« Balance Point 12.59 » ne dit pas 59 : revue de #154, défaut 1).
+        if (f === 'stiffness' && (c.after as number) < (c.before as number) && !c.facts.some(([v, level]) => level === 'L1' && rows.get(v) !== undefined && measuredRa(rows.get(v)!).includes(c.after as number))) {
+          issues.push(`${id}.stiffness : baisse de RA ${c.before} -> ${c.after} sans mesure L1 de cette valeur`);
         }
       }
       for (const [f, h] of Object.entries(a.held)) {
@@ -2177,7 +2424,10 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     ['id public perdu (Clash 100 Pro)', checkAlignment(races.filter((x) => x.id !== 'wilson-clash-100-pro-v2'), R0), 'fiche absente du catalogue'],
     ['dossier absent du dépôt', checkAlignment(races, R0, new Map()), 'absent du dossier'],
     ['fait numéroté dans deux dossiers', mergeDossiers(['| V01 | a | b | L0 | u | d | e | r | x | **confirmé** |', '| V01 | a | b | L0 | u | d | e | r | x | **confirmé** |']).dup, 'V01'],
-    ['RA tenu remis à la valeur du constructeur (CX 200 -> 65)', checkAlignment(setItem(races, 'dunlop-cx-200', { stiffness: 65 }), R0), 'dunlop-cx-200.stiffness : 65 ≠ 66'],
+    ['RA abaissé sur mesure remis à la valeur du constructeur (CX 200 -> 65)', checkAlignment(setItem(races, 'dunlop-cx-200', { stiffness: 65 }), R0), 'dunlop-cx-200.stiffness : 65 ≠ 64'],
+    ['baisse de RA sans mesure L1 de la valeur écrite (CX 200 -> 63)', checkAlignment(setItem(races, 'dunlop-cx-200', { stiffness: 63 }), { ...R0, 'dunlop-cx-200': { ...R0['dunlop-cx-200'], changes: { stiffness: { before: 66, after: 63, facts: [['V121', 'L1', '64']] } } } }), 'sans mesure L1 de cette valeur'],
+    ['baisse à une valeur que la ligne ne mesure pas (Pure Strike 64 -> 59, « 12.59 » du point d\'équilibre de V138)', checkAlignment(setItem(races, 'babolat-pure-strike-100-16x20', { stiffness: 59 }), { ...R0, 'babolat-pure-strike-100-16x20': { ...R0['babolat-pure-strike-100-16x20'], changes: { stiffness: { before: 64, after: 59, facts: [['V138', 'L1', '59']] } } } }), 'babolat-pure-strike-100-16x20.stiffness : baisse de RA 64 -> 59 sans mesure L1 de cette valeur'],
+    ['baisse de RA sans GO ni revue (Pure Strike 100 16x20)', checkAlignment(races, { ...R0, 'babolat-pure-strike-100-16x20': { ...R0['babolat-pure-strike-100-16x20'], loweringReview: undefined } }), 'babolat-pure-strike-100-16x20.stiffness : baisse de RA 64 -> 61 sans mesure exacte'],
     ['nom du cordage ramené à son ancienne graphie (Touch Multifiber)', checkAlignment(setItem(strs, 'kirschbaum-touch-multifiber', { model: 'Touch Multifiber' }), S0), 'kirschbaum-touch-multifiber.model'],
     ['1.30 retirée de la Poly Tour Strike', checkAlignment(setItem(strs, 'yonex-poly-tour-strike', { gauges: ['1.20', '1.25'] }), S0), 'yonex-poly-tour-strike.gauges'],
     ['1.35 réintroduite sur la RPM Team', checkAlignment(setItem(strs, 'babolat-rpm-team', { gauges: ['1.25', '1.30', '1.35'] }), S0), 'babolat-rpm-team.gauges'],
@@ -2196,9 +2446,10 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     const nFacts = [...Object.values(R0), ...Object.values(S0)].reduce(
       (n, a) => n + Object.values(a.changes).reduce((m, c) => m + c.facts.length, 0) + Object.values(a.held).reduce((m, h) => m + h.facts.length, 0), 0);
     const nRa = Object.values(R0).filter((a) => a.changes.stiffness).length;
+    const nLow = Object.values(R0).filter((a) => a.changes.stiffness && (a.changes.stiffness.after as number) < (a.changes.stiffness.before as number)).length;
     const l1 = [...dossierRows].filter(([k, r]) => Number(k.slice(1)) >= 117 && r.level === 'L1').map(([, r]) => r.instrument);
     ok(`fiches alignées : ${nR} raquettes en provenance (${changed} modifiées, ${nR - changed} tenues faute de preuve), ${Object.keys(S0).length} cordages (nom, jauges, coloris), ` +
-      `${nFacts} faits retrouvés dans ${AP.ALIGNMENT_DOSSIERS.length} dossiers (niveau, valeur, statut ; ${dossierRows.size} faits, aucun numéro en double), ${nRa} RA changés tous sur mesure L1, aucune baisse de RA, instrument dit pour les ${l1.length} mesures L1 du 23/10 (${l1.filter((i) => i === 'RDC').length} RDC, ${l1.filter((i) => i === 'TWU').length} TWU), aucune surface ne lit la provenance, ${negatives.length} tests négatifs détectés`);
+      `${nFacts} faits retrouvés dans ${AP.ALIGNMENT_DOSSIERS.length} dossiers (niveau, valeur, statut ; ${dossierRows.size} faits, aucun numéro en double), ${nRa} RA changés tous sur mesure L1 (dont ${nLow} baisse(s), chacune sur la mesure L1 de la valeur écrite, avec GO et revue consignés), instrument dit pour les ${l1.length} mesures L1 du 23/10 (${l1.filter((i) => i === 'RDC').length} RDC, ${l1.filter((i) => i === 'TWU').length} TWU), aucune surface ne lit la provenance, ${negatives.length} tests négatifs détectés`);
   }
 }
 
@@ -4193,7 +4444,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 //     cordage le moins rigide, contrôle 21 quater).
 // (d) Catalogue EN : tris par prix et par note avec les fiches sans prix ou sans note en fin de liste dans les deux sens ;
 //     prix maximal : un prix absent ne passe pas (comme filterStrings en FR) ; phrase des filtres « … the ratings out of 10
-//     shown on each card (not measured). ».
+//     shown on each card (not measured). », qui nomme power depuis la PR #162 (filtre, tri power-desc et barre Power).
 {
   const beforeQ5 = failures.length;
   const CONFQ5 = 'public/en/configurator.html';
@@ -4201,16 +4452,16 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
   const NUM_FALLBACK = /(?:\|\||\?\?)\s*-?\d/;
   const FIELD_FALLBACK = /\b(?:comfort|spin|control|durability|power)\b\)?\s*(?:\|\||\?\?)\s*-?\d/;
   const NO_RATED = 'No rated string matches these criteria.';
-  const CARD_SENTENCE = 'The spin, control, comfort and durability filters and sort options use the ratings out of 10 shown on each card (not measured). ';
+  const CARD_SENTENCE = 'The spin, control, comfort, durability and power filters and sort options use the ratings out of 10 shown on each card (not measured). ';
   let confQ5 = '';
   let catQ5 = '';
   try {
-    confQ5 = readFileSync(CONFQ5, 'utf8').replace(/\r\n/g, '\n');
+    confQ5 = EN_STATIC_CONFIGURATOR_RETIRED ? '' : readFileSync(CONFQ5, 'utf8').replace(/\r\n/g, '\n');
     catQ5 = readFileSync(CATQ5, 'utf8').replace(/\r\n/g, '\n');
   } catch (e) {
     fail(`notes sans valeur comblée (EN) : fichier illisible (${(e as Error).message})`);
   }
-  if (confQ5 && catQ5) {
+  if ((confQ5 || EN_STATIC_CONFIGURATOR_RETIRED) && catQ5) {
     const stringsQ5: any[] = buildCatalog(racquetsDatabase, stringsDatabase).strings;
     const sliceQ5 = (src: string, start: string, end: string): string | null => {
       const i = src.indexOf(start);
@@ -4244,7 +4495,8 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       const out: string[] = [];
       const picker = pickerOf(html);
       const bar = barOf(catHtml);
-      if (picker === null) out.push(`${CONFQ5} : pickBestString introuvable, relire le contrôle 21 quinquies`);
+      if (EN_STATIC_CONFIGURATOR_RETIRED && html === '') { /* page retirée : seule la barre du catalogue est lue */ }
+      else if (picker === null) out.push(`${CONFQ5} : pickBestString introuvable, relire le contrôle 21 quinquies`);
       else if (NUM_FALLBACK.test(picker)) out.push(`${CONFQ5} : pickBestString remplace une valeur absente par un nombre`);
       if (bar === null) out.push(`${CATQ5} : ratingBar introuvable, relire le contrôle 21 quinquies`);
       else if (NUM_FALLBACK.test(bar)) out.push(`${CATQ5} : ratingBar remplace une note absente par un nombre`);
@@ -4329,6 +4581,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       const SORTS: Array<[string, string, number]> = [
         ['price-asc', 'price_eur', 1], ['price-desc', 'price_eur', -1], ['spin-desc', 'spin', -1],
         ['control-desc', 'control', -1], ['comfort-desc', 'comfort', -1], ['durability-desc', 'durability', -1],
+        ['power-desc', 'power', -1],
       ];
       for (const [sort, field, dir] of SORTS) {
         sortsQ5++;
@@ -4345,7 +4598,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     };
 
     bodyIssues(confQ5, catQ5).forEach((m) => fail(m));
-    pickerIssues(confQ5).forEach((m) => fail(m));
+    if (!EN_STATIC_CONFIGURATOR_RETIRED) pickerIssues(confQ5).forEach((m) => fail(m));
     catalogIssues(catQ5).forEach((m) => fail(m));
     const realPicks = picksQ5;
     const realSorts = sortsQ5;
@@ -4368,11 +4621,15 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       ['cordage choisi par une note sans ratedStringView', 'conf', [["string = ratedStringView(pickBestString(stringCriteria), 'One of the polyester strings with the highest control rating in the catalog');", "string = stringView(pickBestString(stringCriteria), 'One of the polyester strings with the highest control rating in the catalog.');"]]],
       ['tri prix croissant : prix absent lu comme 0', 'cat', [["case 'price-asc': return absentLast(a.price_eur, b.price_eur, 1);", "case 'price-asc': return a.price_eur - b.price_eur;"]]],
       ['tri confort : note absente lue comme 0 (en tête si croissant)', 'cat', [["case 'comfort-desc': return absentLast(a.comfort, b.comfort, -1);", "case 'comfort-desc': return (a.comfort ?? 0) - (b.comfort ?? 0);"]]],
+      ['tri puissance : note absente lue comme 0 (en tête si croissant)', 'cat', [["case 'power-desc': return absentLast(a.power, b.power, -1);", "case 'power-desc': return (a.power ?? 0) - (b.power ?? 0);"]]],
+      ['tri puissance : ordre croissant au lieu de décroissant', 'cat', [["case 'power-desc': return absentLast(a.power, b.power, -1);", "case 'power-desc': return absentLast(a.power, b.power, 1);"]]],
       ['prix maximal : prix absent accepté', 'cat', [["if (maxPrice && !(typeof string.price_eur === 'number' && string.price_eur <= parseInt(maxPrice))) return false;", 'if (maxPrice && string.price_eur > parseInt(maxPrice)) return false;']]],
       ['barre de note : note absente comblée à 0', 'cat', [["${typeof value === 'number' ? `<div class=\"rating-fill ${getRatingColor(value)}\" style=\"width: ${value * 10}%\"></div>` : ''}", '<div class="rating-fill ${getRatingColor(value)}" style="width: ${(value ?? 0) * 10}%"></div>']]],
       ['phrase « TSA editorial ratings » rétablie', 'cat', [[CARD_SENTENCE, 'The spin, control, comfort and durability filters and sort options use TSA editorial ratings out of 10. ']]],
+      ['phrase des filtres sans power (version d\'avant la PR #162)', 'cat', [[CARD_SENTENCE, 'The spin, control, comfort and durability filters and sort options use the ratings out of 10 shown on each card (not measured). ']]],
     ];
     for (const [name, target, edits] of NEG) {
+      if (target === 'conf' && EN_STATIC_CONFIGURATOR_RETIRED) continue;
       let m: string | null = target === 'conf' ? confQ5 : catQ5;
       for (const [find, rep] of edits) m = m === null ? null : once(m, find, rep);
       if (m === null) { fail(`notes sans valeur comblée : prémisse du test négatif « ${name} » fausse (motif absent)`); continue; }
@@ -4391,6 +4648,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       ['comparateur « absent en fin » écrit autrement', 'cat', 'if (!hasX || !hasY) return hasX === hasY ? 0 : (hasX ? -1 : 1);', 'if (!hasX || !hasY) return Number(hasY) - Number(hasX);'],
     ];
     for (const [name, target, find, rep] of POS) {
+      if (target === 'conf' && EN_STATIC_CONFIGURATOR_RETIRED) continue;
       const m = once(target === 'conf' ? confQ5 : catQ5, find, rep);
       if (m === null) { fail(`notes sans valeur comblée : prémisse du témoin positif « ${name} » fausse (motif absent)`); continue; }
       const found = target === 'conf' ? [...bodyIssues(m, catQ5), ...pickerIssues(m)] : [...bodyIssues(confQ5, m), ...catalogIssues(m)];
@@ -4401,8 +4659,10 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     if (failures.length === beforeQ5) {
       ok(
         `notes sans valeur comblée (EN) : aucun repli numérique sur une note dans ${publicFiles.length} fichiers de public/, ni dans pickBestString ni ratingBar ; ` +
-          `configurateur : pickBestString évalué tel quel (${ratedCriteria} critères de la page triés par une note, ${realPicks} tirages forcés sur le catalogue), cordage sans note injecté en tête jamais choisi, ` +
-          `choix parmi les trois meilleures notes, « ${NO_RATED} » sans candidat noté, raison avec la nature de la note ; ` +
+          (EN_STATIC_CONFIGURATOR_RETIRED
+            ? 'configurateur EN statique retiré (le composant FR rendu en EN ne choisit aucun cordage par une note) ; '
+            : `configurateur : pickBestString évalué tel quel (${ratedCriteria} critères de la page triés par une note, ${realPicks} tirages forcés sur le catalogue), cordage sans note injecté en tête jamais choisi, ` +
+              `choix parmi les trois meilleures notes, « ${NO_RATED} » sans candidat noté, raison avec la nature de la note ; `) +
           `catalogue : ${realSorts} tris évalués tels quels sur ${stringsQ5.length} fiches, ${absentPrices} fiches sans prix et ${absentRatings} sans note en fin de liste, prix maximal sans fiche non chiffrée, phrase des filtres à jour ; ` +
           `${detectedQ5} tests négatifs détectés, ${acceptedQ5} témoins positifs acceptés`
       );
@@ -4825,13 +5085,13 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
   let engineSrcQ21 = '';
   let calcHtmlQ21 = '';
   try {
-    pageQ21 = readFileSync(PAGEQ21, 'utf8').replace(/\r\n/g, '\n');
+    pageQ21 = EN_STATIC_CONFIGURATOR_RETIRED ? '' : readFileSync(PAGEQ21, 'utf8').replace(/\r\n/g, '\n');
     engineSrcQ21 = readFileSync(ENGINEQ21, 'utf8').replace(/\r\n/g, '\n');
     calcHtmlQ21 = readFileSync(CALCQ21, 'utf8');
   } catch (e) {
     fail(`seuil bras sensible (configurateur EN) : fichier illisible (${(e as Error).message})`);
   }
-  if (pageQ21 && engineSrcQ21 && calcHtmlQ21) {
+  if ((pageQ21 || EN_STATIC_CONFIGURATOR_RETIRED) && engineSrcQ21 && calcHtmlQ21) {
     const loadEngineQ21 = (src: string): any =>
       new Function('window', 'document', `${src}; return typeof RCS !== 'undefined' ? RCS : window.RCS;`)({}, { addEventListener() {} });
     const OPENQ21 = '// <seuil-bras-sensible>';
@@ -4986,9 +5246,13 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     ];
 
     const engineQ21 = loadEngineQ21(engineSrcQ21);
-    const realIssues = checkPageQ21(pageQ21, engineQ21, true);
-    realIssues.forEach((i) => fail(`${PAGEQ21} : ${i}`));
-    branchIssuesQ21(pageQ21).forEach((i) => fail(`${PAGEQ21} : ${i}`));
+    // Page statique retirée (20/11/2026) : seuls le balayage de public/en et public/js et les tests du moteur EN tournent ; les tests
+    // négatifs du balayage s'appliquent alors à une page témoin (rcs-calculator.html, qui charge le même moteur).
+    const PAGE_RETIRED_Q21 = EN_STATIC_CONFIGURATOR_RETIRED;
+    if (!PAGE_RETIRED_Q21) {
+      checkPageQ21(pageQ21, engineQ21, true).forEach((i) => fail(`${PAGEQ21} : ${i}`));
+      branchIssuesQ21(pageQ21).forEach((i) => fail(`${PAGEQ21} : ${i}`));
+    }
     let scanned = 0;
     for (const f of SCANQ21) {
       scanned++;
@@ -5021,13 +5285,13 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       ['phrase de fin reformulée', "' Each kg changes the index by 0.5 point.", "' One kg of tension moves the index by half a point."],
       ['titre reformulé, seuil cité', "const title = 'Tension and the alert threshold (' + L.threshold + ')';", "const title = 'Tension below the alert threshold (' + L.threshold + ')';"],
     ];
-    for (const [name, find, rep] of PAGE_NEG) {
+    for (const [name, find, rep] of PAGE_RETIRED_Q21 ? [] : PAGE_NEG) {
       const m = replaceOnceQ21(pageQ21, find, rep);
       if (m === null) { fail(`${PAGEQ21} : prémisse du test négatif « ${name} » fausse (motif absent)`); continue; }
       if (checkPageQ21(m, engineQ21).length > 0) detectedQ21++;
       else fail(`${PAGEQ21} : garde-fou muet sur « ${name} »`);
     }
-    for (const [name, find, rep] of BRANCH_NEG) {
+    for (const [name, find, rep] of PAGE_RETIRED_Q21 ? [] : BRANCH_NEG) {
       const m = replaceOnceQ21(pageQ21, find, rep);
       if (m === null) { fail(`${PAGEQ21} : prémisse du test négatif « ${name} » fausse (motif absent)`); continue; }
       if (branchIssuesQ21(m).length > 0) detectedQ21++;
@@ -5036,6 +5300,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     // Moteur : seuil bras sensible changé (31) sans toucher à la page : la page doit diverger du recalcul.
     const engMut = replaceOnceQ21(engineSrcQ21, 'HEALTH_ALERT_SENSITIVE_RCS: 32,', 'HEALTH_ALERT_SENSITIVE_RCS: 31,');
     if (engMut === null) fail(`${ENGINEQ21} : prémisse du test négatif « seuil du moteur à 31 » fausse (motif absent)`);
+    else if (PAGE_RETIRED_Q21) { if (loadEngineQ21(engMut).HEALTH_ALERT_SENSITIVE_RCS !== SQ21) detectedQ21++; else fail(`${ENGINEQ21} : garde-fou muet sur « seuil du moteur à 31 »`); }
     else if (checkPageQ21(pageQ21, loadEngineQ21(engMut)).length > 0) detectedQ21++;
     else fail(`${ENGINEQ21} : garde-fou muet sur « seuil du moteur à 31 »`);
     // Balayage : une tension fixe pour un bras sensible ajoutée au moteur EN doit être vue ; un levier « 1 kg » ne l'est pas.
@@ -5050,16 +5315,18 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       ['chaîne d\'un script', OPENQ21, `const adviceQ21 = 'Elbow pain? String at 22 kg.';\n    ${OPENQ21}`],
       ['attribut', '</body>', '<meta name="description" content="Tennis elbow: string at 21 kg">\n</body>'],
     ];
+    // Page témoin du balayage : la page statique si elle existe, sinon rcs-calculator.html (même moteur, même structure de scripts).
+    const scanBaseQ21 = PAGE_RETIRED_Q21 ? calcHtmlQ21.replace(/\r\n/g, '\n').replace('<script src="/js/rcs-calculator-en.js"></script>', () => `<script src="/js/rcs-calculator-en.js"></script>\n  <script>\n    ${OPENQ21}\n    ${CLOSEQ21}\n  </script>`) : pageQ21;
     for (const [name, find, rep] of SCAN_NEGQ21) {
-      const m = replaceOnceQ21(pageQ21, find, rep);
+      const m = replaceOnceQ21(scanBaseQ21, find, rep);
       if (m === null) { fail(`${PAGEQ21} : prémisse du test négatif « balayage, ${name} » fausse (motif absent)`); continue; }
       if (scanFixedQ21(PAGEQ21, m).length > 0) detectedQ21++;
       else fail(`${PAGEQ21} : garde-fou muet sur « tension fixe pour une douleur, ${name} »`);
     }
-    const commentedQ21 = replaceOnceQ21(pageQ21, OPENQ21, `// ancien conseil « 21-23 kg » pour un bras sensible, retiré\n    ${OPENQ21}`);
+    const commentedQ21 = replaceOnceQ21(scanBaseQ21, OPENQ21, `// ancien conseil « 21-23 kg » pour un bras sensible, retiré\n    ${OPENQ21}`);
     if (commentedQ21 !== null && scanFixedQ21(PAGEQ21, commentedQ21).length === 0) acceptedQ21++;
     else fail(`${PAGEQ21} : témoin positif « tension citée dans un commentaire de script » rejeté à tort`);
-    for (const [name, find, rep] of POSITIVES) {
+    for (const [name, find, rep] of PAGE_RETIRED_Q21 ? [] : POSITIVES) {
       const m = replaceOnceQ21(pageQ21, find, rep);
       if (m === null) { fail(`${PAGEQ21} : prémisse du témoin positif « ${name} » fausse (motif absent)`); continue; }
       const found = [...checkPageQ21(m, engineQ21), ...branchIssuesQ21(m)];
@@ -5069,11 +5336,14 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 
     if (failures.length === beforeQ21) {
       ok(
-        `configurateur EN, douleur déclarée : tension calculée sous le seuil d'alerte bras sensible (${SQ21} = seuil bras sensible sondé dans calculateAdvancedRcs = HEALTH_ALERT_SENSITIVE_RCS du moteur EN) ; ` +
+        (PAGE_RETIRED_Q21 ? 'configurateur EN statique retiré (le composant FR rendu en EN ne propose aucune tension) ; ' : '') +
+        (PAGE_RETIRED_Q21
+          ? `seuil bras sensible du moteur EN = ${SQ21} = seuil sondé dans calculateAdvancedRcs ; `
+          : `configurateur EN, douleur déclarée : tension calculée sous le seuil d'alerte bras sensible (${SQ21} = seuil bras sensible sondé dans calculateAdvancedRcs = HEALTH_ALERT_SENSITIVE_RCS du moteur EN) ; ` +
           `bloc de la page évalué tel quel avec le moteur EN sur ${tallyQ21.combos} montages (${racqQ21.length} raquettes à RA connu × ${strQ21.length} cordages), ` +
           `plage du curseur ${RANGEQ21?.min}-${RANGEQ21?.max} kg par ${RANGEQ21?.step} : N identique au recalcul par calculateRCS (« jusqu'à N kg » ${tallyQ21.mid}, ` +
           `toute la plage ${tallyQ21.whole}, aucune tension ${tallyQ21.none}), indice à N sous ${SQ21} et à N + ${RANGEQ21?.step} kg au seuil ou au-dessus, valeur et phrase ` +
-          `affichées exactes ; cordage proposé = le moins rigide du catalogue, rigidité de fiche citée ; ${tallyQ21.proposals} raquettes proposables sous le seuil ; ` +
+          `affichées exactes ; cordage proposé = le moins rigide du catalogue, rigidité de fiche citée ; ${tallyQ21.proposals} raquettes proposables sous le seuil ; `) +
           `aucune tension fixe dans la branche ni à côté d'un bras sensible dans ${scanned} fichiers (public/en hors blog, public/js) ; ` +
           `${detectedQ21} tests négatifs détectés, ${acceptedQ21} témoins positifs acceptés`
       );
@@ -5546,11 +5816,35 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
 // échoue si, par rapport à la référence : une note de confort monte, disparaît, ou apparaît sur une fiche « Non publié » (valeur
 // comblée) ; une fiche ou une raquette disparaît ; ou une alerte bras de la grille du contrôle 5 disparaît (moteur réel, deux
 // profils, mêmes entrées que la référence sauf les données changées). Exceptions : liste explicite, datée, motivée, avec le GO de
-// Pierre ; vide à ce jour ; une exception inutilisée échoue. Tests négatifs sur des copies altérées du catalogue.
+// Pierre ; 12 au 26/10/2026 (10 cordages du lot P6, 2 RA abaissés sur mesure L1 de la génération exacte) ; une exception inutilisée
+// échoue. Tests négatifs sur des copies altérées du catalogue.
 {
   const before23 = failures.length;
   const REF23 = 'data/reference/second-filet-2026-10-23.json';
-  const EXCEPTIONS23: ReadonlyArray<{ id: string; date: string; motive: string; go: string }> = [];
+  // P6 (26/10/2026) : rigidités abaissées à leur mesure TWU (règle C, trois critères de la mesure AD de tsa-measure), GO explicite de Pierre.
+  // Head Reflex MLT, Head RIP Control et Isospeed Control Classic baissent aussi, sans alerte à retirer sur cette grille : pas d'exception.
+  const P6_GO = "Pierre, GO explicite du 26/10/2026 (transmis par l'orchestrateur) : baisses P6";
+  const P6_MOTIVE = 'rigidité abaissée à la mesure TWU de la fiche (règle C ; mesure AD de tsa-measure du 23/10/2026 ; provenance string-stiffness-provenance.ts)';
+  // 26/10/2026 : RA abaissés sur mesure L1 de la génération exacte (provenance racquet-alignment-provenance.ts, loweringReview), GO explicite de Pierre.
+  const RA_GO = "Pierre, GO explicite du 26/10/2026 (transmis par l'orchestrateur) : baisses de RA mesurées par TWU";
+  // Une exception est BORNÉE : elle n'excuse que la disparition d'une alerte due à la baisse de la valeur écrite (`ra` d'une raquette,
+  // `stiffness` d'un cordage), quand l'alerte existe encore avec la valeur d'avant et que rien d'autre n'a bougé (poids de la raquette ;
+  // type et note de confort du cordage). Une valeur plus basse, une note de confort relevée, retirée ou créée, un retrait de fiche restent
+  // détectés (revues indépendantes de #153 et #154). Date, motif et GO sont exigés.
+  const EXCEPTIONS23: ReadonlyArray<{ id: string; ra?: number; stiffness?: number; date: string; motive: string; go: string }> = [
+    { id: 'solinco-tour-bite-diamond-rough', stiffness: 192.6, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'yonex-poly-tour-tough', stiffness: 193.7, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'luxilon-4g-soft', stiffness: 217.2, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'luxilon-4g-rough', stiffness: 216, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'head-lynx', stiffness: 185.7, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'luxilon-alu-power-soft', stiffness: 197.7, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'luxilon-adrenaline-rough', stiffness: 202.9, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'head-hawk-rough', stiffness: 201.2, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'tecnifibre-ruff-code', stiffness: 207.5, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'yonex-poly-tour-air', stiffness: 154.9, date: '2026-10-26', motive: P6_MOTIVE, go: P6_GO },
+    { id: 'dunlop-cx-200', ra: 64, date: '2026-10-26', motive: 'RA 66 -> 64, mesure TWU de la CX 200 2024 (V121), génération nommée par la fiche', go: RA_GO },
+    { id: 'babolat-pure-strike-100-16x20', ra: 61, date: '2026-10-26', motive: 'RA 64 -> 61, mesure TWU de la Pure Strike 100 16x20 2024 (V138), seule génération en 16x20', go: RA_GO },
+  ];
   type RefS = { type: string; stiffness: number; twu: number | null; comfort: number | null };
   type RefR = { ra: number; weight: number | null };
   let ref: { strings: Record<string, RefS>; racquets: Record<string, RefR> } | null = null;
@@ -5562,20 +5856,36 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
   type CurS = { id: string; type: string; stiffness: number; comfort: number | null };
   type CurR = { id: string; ra: number; weight: number | null };
   const isArm23 = (w: string) => /bras|elbow/i.test(w);
-  const check23 = (strings: readonly CurS[], racquets: readonly CurR[]) => {
+  const check23 = (strings: readonly CurS[], racquets: readonly CurR[], exceptions: typeof EXCEPTIONS23 = EXCEPTIONS23) => {
     const issues: string[] = [];
     const used = new Set<string>();
-    const excepted = (id: string) => { const hit = EXCEPTIONS23.some((x) => x.id === id); if (hit) used.add(id); return hit; };
+    for (const x of exceptions) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date) || x.motive.trim().length < 20 || !x.go.trim()) issues.push(`exception ${x.id} : date, motif ou GO absent`);
+      if ((x.ra === undefined) === (x.stiffness === undefined)) issues.push(`exception ${x.id} : ni RA ni rigidité bornés (un seul des deux)`);
+    }
+    // `armWith(r, s)` : l'alerte existe-t-elle pour ce montage ? Sert à vérifier que la valeur d'avant, seule, la portait encore.
+    const excused = (rid: string, sid: string, r0: RefR, r1: CurR, s0: RefS, s1: CurS, armWith: (r: RefR | CurR, s: RefS | CurS) => boolean) => {
+      const xr = exceptions.find((e) => e.id === rid && e.ra !== undefined);
+      const xs = exceptions.find((e) => e.id === sid && e.stiffness !== undefined);
+      const okR = xr !== undefined && r1.ra === xr.ra && r1.ra < r0.ra && r0.weight === r1.weight;
+      const okS = xs !== undefined && s0.type === s1.type && s0.comfort === s1.comfort && s1.stiffness === xs.stiffness && s1.stiffness < s0.stiffness;
+      if (okR && armWith({ ...r1, ra: r0.ra }, s1)) { used.add(rid); return true; }
+      if (okS && armWith(r1, { ...s1, stiffness: s0.stiffness })) { used.add(sid); return true; }
+      // Les deux baisses autorisées ensemble (raquette ET cordage exemptés, rien d'autre de changé) : le montage ne diffère de la référence
+      // que par elles.
+      if (okR && okS) { used.add(rid); used.add(sid); return true; }
+      return false;
+    };
     const sById = new Map(strings.map((s) => [s.id, s]));
     const rById = new Map(racquets.map((r) => [r.id, r]));
     for (const [id, r] of Object.entries(ref!.strings)) {
       const s = sById.get(id);
-      if (!s) { if (!excepted(id)) issues.push(`${id} : fiche retirée depuis la référence (ses alertes disparaissent)`); continue; }
-      if (r.comfort !== null && s.comfort === null && !excepted(id)) issues.push(`${id} : note de confort retirée (${r.comfort} -> non publiée) : le second filet de la fiche disparaît`);
-      if (r.comfort !== null && s.comfort !== null && s.comfort > r.comfort + 1e-9 && !excepted(id)) issues.push(`${id} : note de confort relevée (${r.comfort} -> ${s.comfort}) sans mesure ni GO`);
-      if (r.comfort === null && s.comfort !== null && !excepted(id)) issues.push(`${id} : note de confort créée (${s.comfort}) sur une fiche « Non publié » : valeur comblée`);
+      if (!s) { issues.push(`${id} : fiche retirée depuis la référence (ses alertes disparaissent)`); continue; }
+      if (r.comfort !== null && s.comfort === null) issues.push(`${id} : note de confort retirée (${r.comfort} -> non publiée) : le second filet de la fiche disparaît`);
+      if (r.comfort !== null && s.comfort !== null && s.comfort > r.comfort + 1e-9) issues.push(`${id} : note de confort relevée (${r.comfort} -> ${s.comfort}) sans mesure ni GO`);
+      if (r.comfort === null && s.comfort !== null) issues.push(`${id} : note de confort créée (${s.comfort}) sur une fiche « Non publié » : valeur comblée`);
     }
-    for (const id of Object.keys(ref!.racquets)) if (!rById.has(id) && !excepted(id)) issues.push(`${id} : raquette retirée depuis la référence (ses alertes disparaissent)`);
+    for (const id of Object.keys(ref!.racquets)) if (!rById.has(id)) issues.push(`${id} : raquette retirée depuis la référence (ses alertes disparaissent)`);
     let gone = 0;
     let added = 0;
     let example = '';
@@ -5594,14 +5904,15 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
             });
             const a0 = calculateAdvancedRcs(inp(r0, s0)).warnings.some(isArm23);
             const a1 = calculateAdvancedRcs(inp(r1, s1)).warnings.some(isArm23);
-            if (a0 && !a1 && !excepted(sid) && !excepted(rid)) { gone++; if (!example) example = `${rid} + ${sid} à ${t} kg (${armSensitive ? 'bras sensible' : 'standard'})`; }
+            const armWith = (r: RefR | CurR, s: RefS | CurS) => calculateAdvancedRcs(inp(r, s)).warnings.some(isArm23);
+            if (a0 && !a1 && !excused(rid, sid, r0, r1, s0, s1, armWith)) { gone++; if (!example) example = `${rid} + ${sid} à ${t} kg (${armSensitive ? 'bras sensible' : 'standard'})`; }
             if (!a0 && a1) added++;
           }
         }
       }
     }
     if (gone > 0) issues.push(`${gone} alerte(s) bras disparue(s) depuis la référence, par exemple ${example}`);
-    for (const x of EXCEPTIONS23) if (!used.has(x.id)) issues.push(`exception inutilisée : ${x.id} (${x.date})`);
+    for (const x of exceptions) if (!used.has(x.id)) issues.push(`exception inutilisée : ${x.id} (${x.date})`);
     return { issues, gone, added };
   };
   if (ref) {
@@ -5620,6 +5931,18 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       ['fiche retirée (4G)', () => check23(curS.filter((s) => s.id !== 'luxilon-4g'), curR).issues, 'fiche retirée'],
       [`RA baissé (${aRacquet.id} 66 -> 60)`, () => check23(curS, curR.map((r) => (r.id === aRacquet.id ? { ...r, ra: 60 } : r))).issues, 'alerte(s) bras disparue(s)'],
       ['raquette retirée', () => check23(curS, curR.filter((r) => r.id !== aRacquet.id)).issues, 'raquette retirée'],
+      ['fiche exemptée : note de confort relevée (Poly Tour Tough 6 -> 9)', () => check23(mod('yonex-poly-tour-tough', { comfort: 9 }), curR).issues, 'yonex-poly-tour-tough : note de confort relevée'],
+      ['fiche exemptée : note relevée, alertes disparues (Poly Tour Tough 6 -> 9)', () => check23(mod('yonex-poly-tour-tough', { comfort: 9 }), curR).issues, 'alerte(s) bras disparue(s)'],
+      ['fiche exemptée : note de confort retirée (Head Lynx)', () => check23(mod('head-lynx', { comfort: null }), curR).issues, 'head-lynx : note de confort retirée'],
+      ['fiche exemptée : retirée du catalogue (4G Rough)', () => check23(curS.filter((s) => s.id !== 'luxilon-4g-rough'), curR).issues, 'luxilon-4g-rough : fiche retirée'],
+      ['fiche exemptée : rigidité abaissée sous la valeur écrite (4G Rough 216 -> 200)', () => check23(mod('luxilon-4g-rough', { stiffness: 200 }), curR).issues, 'alerte(s) bras disparue(s)'],
+      ['fiche exemptée : RA d\'une raquette abaissé en même temps', () => check23(curS, curR.map((r) => (r.id === aRacquet.id ? { ...r, ra: 60 } : r))).issues, 'alerte(s) bras disparue(s)'],
+      ['exception sans GO', () => check23(curS, curR, EXCEPTIONS23.map((x, i) => (i === 0 ? { ...x, go: '' } : x))).issues, 'date, motif ou GO absent'],
+      ['raquette exemptée : RA abaissé sous la valeur écrite (CX 200 64 -> 62)', () => check23(curS, curR.map((r) => (r.id === 'dunlop-cx-200' ? { ...r, ra: 62 } : r))).issues, 'alerte(s) bras disparue(s)'],
+      ['raquette exemptée : retirée du catalogue (Pure Strike 100 16x20)', () => check23(curS, curR.filter((r) => r.id !== 'babolat-pure-strike-100-16x20')).issues, 'babolat-pure-strike-100-16x20 : raquette retirée'],
+      ['raquette exemptée : poids changé en même temps (CX 200 à 340 g)', () => check23(curS, curR.map((r) => (r.id === 'dunlop-cx-200' ? { ...r, weight: 340 } : r))).issues, 'exception inutilisée : dunlop-cx-200'],
+      ['exception sans date, motif ni GO', () => check23(curS, curR, EXCEPTIONS23.map((x, i) => (i === 0 ? { ...x, date: '', motive: '', go: '' } : x))).issues, 'date, motif ou GO absent'],
+      ['exception sans valeur bornée', () => check23(curS, curR, EXCEPTIONS23.map((x, i) => (i === 0 ? { ...x, ra: undefined, stiffness: undefined } : x))).issues, 'ni RA ni rigidité bornés'],
     ];
     let detected = 0;
     for (const [name, run, needle] of negatives) {
@@ -5638,7 +5961,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     if (failures.length === before23) {
       ok(
         `second filet : par rapport à la référence du 23/10/2026 (${Object.keys(ref.strings).length} cordages, ${Object.keys(ref.racquets).length} raquettes), aucune note de confort ` +
-          `relevée, retirée ni créée, aucune fiche ni raquette retirée, 0 alerte bras disparue (${real.added} ajoutée(s)) ; aucune exception ; ` +
+          `relevée, retirée ni créée, aucune fiche ni raquette retirée, 0 alerte bras disparue hors exceptions (${real.added} ajoutée(s)) ; ${EXCEPTIONS23.length} exception(s) datée(s), motivée(s), avec le GO de Pierre (${[...new Set(EXCEPTIONS23.map((x) => x.date))].join(', ')}), bornées à la seule baisse de la valeur écrite ; ` +
           `${detected} tests négatifs détectés, ${accepted} témoins positifs acceptés`
       );
     }
@@ -5701,7 +6024,16 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
       if (a === b) issues.push(`${id} : deux fois le même composant`);
       if (ca.type === 'Hybrid' || cb.type === 'Hybrid') issues.push(`${id} : un composant est lui-même un hybride`);
       const derived = PH.prepackedHybridStiffness(ca.stiffness, cb.stiffness, e.orderFixed);
-      const expected = Math.max(e.before, derived);
+      // Tenue (règle 2) : un composant a baissé sur mesure, le set garde sa valeur jusqu'à un GO ; une tenue inutile, sans date ou sans motif échoue.
+      const expected = e.held ? e.held.value : Math.max(e.before, derived);
+      if (e.held && !(e.held.value > Math.max(e.before, derived))) issues.push(`${id} : tenue inutile (${e.held.value} ≤ ${Math.max(e.before, derived)}, plus haut de la valeur d'avant et de la valeur dérivée)`);
+      if (e.held && (!/^\d{4}-\d{2}-\d{2}$/.test(e.held.date) || e.held.why.trim().length < 60)) issues.push(`${id} : tenue sans date ou sans motif`);
+      // La tenue nomme le composant abaissé (sa valeur d'aujourd'hui = la fiche) et la valeur dérivée non appliquée (recalculée), que la mention affiche.
+      if (e.held && (![a, b].includes(e.held.lowered.id) || byId.get(e.held.lowered.id)?.stiffness !== e.held.lowered.after || !(e.held.lowered.before > e.held.lowered.after))) {
+        issues.push(`${id} : tenue : composant abaissé ${e.held.lowered.id} mal consigné (composant du set, valeur d'aujourd'hui, baisse)`);
+      }
+      if (e.held && Math.abs(e.held.derived - Math.max(e.before, derived)) > 1e-9) issues.push(`${id} : tenue : valeur dérivée consignée ${e.held.derived} ≠ ${Math.max(e.before, derived)} recalculée`);
+      if (e.held && (!notice.includes(String(e.held.derived).replace('.', ',')) || !notice.includes(label(e.held.lowered.id)))) issues.push(`${id} : tenue : la mention ne nomme pas le cordage abaissé ou la valeur dérivée`);
       if (Math.abs(s.stiffness - expected) > 1e-9) issues.push(`${id} : rigidité ${s.stiffness} ≠ ${expected} (plus haut de ${e.before} et de la valeur dérivée de ${a} ${ca.stiffness} et ${b} ${cb.stiffness})`);
       const orders: [number, number][] = e.orderFixed ? [[ca.stiffness, cb.stiffness]] : [[ca.stiffness, cb.stiffness], [cb.stiffness, ca.stiffness]];
       grid: for (const ra of RAS_22) for (const t of TENS_22) {
@@ -5741,6 +6073,11 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     ['composition de fiche qui cite une source', checkPrepacked(items22, with22('tecnifibre-hybrid-ice-code-nrg2', { sources: [src22] }), page22), 'composition « fiche » qui cite'],
     ['jauges ramenées à 1.25/1.25 (Duo Power)', checkPrepacked(set22('wilson-duo-power', { gauges: ['1.25/1.25'] }), T0, page22), 'wilson-duo-power : jauges'],
     ['fiche FR sans mention', checkPrepacked(items22, T0, page22.replace(/data-testid="prepacked-hybrid-notice"/g, '')), 'mention des hybrides prémontés n\'est pas affichée'],
+    ['tenue inutile (Duo Control tenu à 190, sous la valeur dérivée)', checkPrepacked(set22('wilson-duo-control', { stiffness: 190 }), with22('wilson-duo-control', { held: { ...T0['wilson-duo-control'].held!, value: 190 } }), page22), 'wilson-duo-control : tenue inutile'],
+    ['tenue sans motif', checkPrepacked(items22, with22('wilson-duo-control', { held: { ...T0['wilson-duo-control'].held!, why: '' } }), page22), 'tenue sans date ou sans motif'],
+    ['tenue : valeur dérivée consignée fausse (190)', checkPrepacked(items22, with22('wilson-duo-control', { held: { ...T0['wilson-duo-control'].held!, derived: 190 } }), page22), 'valeur dérivée consignée 190'],
+    ['tenue : composant abaissé hors du set', checkPrepacked(items22, with22('wilson-duo-control', { held: { ...T0['wilson-duo-control'].held!, lowered: { id: 'luxilon-4g', before: 300, after: 286.9 } } }), page22), 'composant abaissé luxilon-4g mal consigné'],
+    ['tenue retirée en silence (Duo Control laissé à 222)', checkPrepacked(items22, with22('wilson-duo-control', { held: undefined }), page22), 'wilson-duo-control : rigidité 222 ≠ 194.4'],
     ['fiche FR sans « estimé »', checkPrepacked(items22, T0, page22.replace(/estimated:\s*Boolean\(PREPACKED_HYBRIDS\[string\.id\]\?\.components\)/, 'estimated: false')), 'non marquée « estimé »'],
   ];
   for (const [name, found, needle] of neg24) {
@@ -5750,7 +6087,7 @@ const ARM_ALERT_STANDARD = probeArmAlert(false);
     const v = Object.values(T0);
     const n = (c: string) => v.filter((e) => e.composition === c).length;
     ok(`hybrides prémontés : ${v.length} fiches « Hybrid » consignées (${n('publiee')} à composition publiée, ${n('fiche')} à composition de fiche, set introuvable, ${n('non-publiee')} non publiée : valeur conservée, hors classements) ; ` +
-      `rigidité = plus haut de la valeur d'avant et de la valeur dérivée des deux cordages, recalculée ; indice de la fiche jamais sous celui du moteur pour les deux cordages à la même tension (${RAS_22.length} RA × ${TENS_22.length} tensions ; ${nAbove} montage(s) au-dessus, par l'arrondi au dixième supérieur) ; ` +
+      `rigidité = plus haut de la valeur d'avant et de la valeur dérivée des deux cordages, recalculée, sauf ${v.filter((e) => e.held).length} tenue(s) datée(s) au-dessus (règle 2 : ${Object.keys(T0).filter((k) => T0[k].held).join(', ')}) ; indice de la fiche jamais sous celui du moteur pour les deux cordages à la même tension (${RAS_22.length} RA × ${TENS_22.length} tensions ; ${nAbove} montage(s) au-dessus, par l'arrondi au dixième supérieur) ; ` +
       `sources (URL, niveau, date, extrait), jauges et mention de la fiche FR vérifiées ; ${neg24.length} tests négatifs détectés`);
   }
 }

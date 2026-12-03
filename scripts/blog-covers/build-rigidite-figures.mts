@@ -66,7 +66,7 @@ type Lang = 'fr' | 'en';
 const EXAMPLE = { ra: 64, kg: 24 };
 const SOFT_N = 15; // « les plus souples » (section 2) : les 15 plus souples des polyesters dont la rigidité de la fiche est une mesure TWU (P4)
 const ZONE_FIRM_MIN = 240; // « les plus fermes » : 240 lb/in ou plus (section 3)
-const AS_OF = { fr: '26 octobre 2026', en: 'October 26, 2026' }; // date de relevé affichée (F11) : à mettre à jour avec la base
+const AS_OF = { fr: '26 novembre 2026', en: 'November 26, 2026' }; // date de relevé affichée (F11) : à mettre à jour avec la base
 
 const NB = '&nbsp;';
 const TARGETS = [
@@ -132,13 +132,14 @@ function stiffnessReaching(target: number): number {
   throw new Error(`indice ${target} inatteignable`);
 }
 
+// enCount du polyester : « polyesters », pas « strings » — un effectif de famille à 3 chiffres suivi de « strings » se lit comme le total du catalogue (audit:comptages).
 // frOne/frMany, enOne/enMany : nom de la famille au singulier / pluriel, pour dénombrer les fiches alignées sur TWU dans la légende
 const FAMILY_ORDER: { type: TennisString['type']; fr: string; en: string; frCount: string; enCount: string; frOne: string; frMany: string; enOne: string; enMany: string }[] = [
   { type: 'Natural Gut', fr: 'Boyau naturel', en: 'Natural gut', frCount: 'fiches', enCount: 'strings', frOne: 'boyau', frMany: 'boyaux', enOne: 'natural gut', enMany: 'natural guts' },
   { type: 'Multifilament', fr: 'Multifilament', en: 'Multifilament', frCount: 'fiches', enCount: 'strings', frOne: 'multifilament', frMany: 'multifilaments', enOne: 'multifilament', enMany: 'multifilaments' },
   { type: 'Hybrid', fr: 'Hybride', en: 'Hybrid', frCount: 'sets prémontés', enCount: 'pre-packed sets', frOne: 'set prémonté', frMany: 'sets prémontés', enOne: 'pre-packed set', enMany: 'pre-packed sets' },
   { type: 'Synthetic', fr: 'Synthétique', en: 'Synthetic gut', frCount: 'fiches', enCount: 'strings', frOne: 'synthétique', frMany: 'synthétiques', enOne: 'synthetic gut', enMany: 'synthetic guts' },
-  { type: 'Polyester', fr: 'Polyester', en: 'Polyester', frCount: 'fiches', enCount: 'strings', frOne: 'polyester', frMany: 'polyesters', enOne: 'polyester', enMany: 'polyesters' },
+  { type: 'Polyester', fr: 'Polyester', en: 'Polyester', frCount: 'fiches', enCount: 'polyesters', frOne: 'polyester', frMany: 'polyesters', enOne: 'polyester', enMany: 'polyesters' },
 ];
 
 export function computeFacts() {
@@ -240,7 +241,7 @@ function swarm(items: { x: number; s: TennisString }[], r: number, gap: number):
 // ---------------------------------------------------------------------------------------------
 function polyestersFigure(fa: Facts, lang: Lang): string {
   const W = 640;
-  const X0 = 44, X1 = 616, D0 = 160, D1 = 290; // axe 160-290 : le polyester le plus rigide (Luxilon 4G) est à 286,9 lb/in depuis le lot 3
+  const X0 = 44, X1 = 616, D0 = 150, D1 = 290; // axe 150-290 : le plus rigide (Luxilon 4G) est à 286,9 lb/in depuis le lot 3, le plus souple (Yonex Poly Tour Air) à 154,9 depuis P6 (26/10/2026)
   const kx = (X1 - X0) / (D1 - D0);
   const X = (v: number) => X0 + (v - D0) * kx;
   const Y_AXIS = 222;
