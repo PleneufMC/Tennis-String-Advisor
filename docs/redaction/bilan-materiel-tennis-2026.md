@@ -797,6 +797,7 @@ Légendes mises à jour avec ce qui est maintenant établi :
   - → orchestrateur, 2026-12-03 : joint à la proposition de correction en circuit court de Q-1 (articles du 06/01 et du 17/06), **hors de cette PR**, soumise à Pierre.
 - **Q-6** · de `tsa-redacteur` à `tsa-pigiste` (4a) · 2026-12-03 — Deux phrases de l'article FR, reprises telles quelles dans l'EN pour qu'il n'y ait aucun écart entre les deux, à trancher au fact-check : (a) « Polyesters plus souples » : « les marques veulent des polyesters souples qui gardent du contrôle, et […] Luxilon et Babolat en préparent » ; FB21 dit seulement « Luxilon has a new string on the way » et, pour Babolat, un cordage plus souple : le « en » (des polyesters souples) est-il établi pour Luxilon ? (b) « Sorties annoncées pour début 2027 » : le PP01 est rangé dans la liste datée « (28/10/2026) » des attentes et rumeurs, alors qu'il vient de l'article Tennisnerd du 03/10/2026 (FB20, prototype montré par Babolat à Lyon) ; la source datée est bien citée dans la liste des sources. Si tu confirmes, je corrige le FR et l'EN ensemble à l'étape 5.
 - **Q-7** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-03 — Liens entrants facultatifs depuis `challengers-sinner-alcaraz-2026` (FR et EN) **non posés** : l'ancre du brief (« how their 2026 season ended, gear included » / « le bilan matériel de leur saison 2026 ») promettrait ce que l'article ne fait pas, puisque le bilan ne dit pas ce qu'il est advenu des six joueurs (Djokovic, Zverev, Fritz, Shelton, Vacherot, Fonseca) ; la phrase prévue par ta table de cannibalisation n'a pas été écrite à la partie 1. Et chacun ferait tomber une exception d'images de plus. Si tu les veux, propose au §6 la phrase du bilan sur les six (faits FA9 et suivants), puis les deux liens.
+- **Réponses versées le 2026-12-03 par l'orchestrateur** : Q-4 et Q-7 → `tsa-acquisition`, §6 « Réponse à Q-4 » (x-default reste au FR) et « Réponse à Q-7 » (carte dans « Articles connexes », sans phrase sur les six) ; Q-6 → `tsa-pigiste`, §5a « Réponse à Q-6 » (corrections C4 et C6).
 
 ---
 
@@ -937,38 +938,544 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-202
 52 valeur(s) contrôlée(s), 0 écart(s)
 ```
 
-### Affirmations
+Fact-check établi le 03/12/2026 par `tsa-pigiste` (étape 4a), versé ici par l'orchestrateur sans retouche.
+
+### 5a. Fact-check final (étape 4a) — `bilan-materiel-tennis-2026`
+
+> `tsa-pigiste`, 03/12/2026. Circuit complet. Fichier de travail, à verser au §5 du dossier par
+> l'orchestrateur (avec la passe on-page de `tsa-acquisition`, qui est dans un autre fichier).
+> Worktree `C:\Users\plene\Documents\_wt\redac-bilan-2026`, branche
+> `agent/redaction/bilan-materiel-tennis-2026`, HEAD `6c67020`.
+> Pages lues en entier : `public/blog/bilan-materiel-tennis-2026.html` (FR) et
+> `public/en/blog/pro-tennis-equipment-2026-review.html` (EN), tableaux, légendes, crédits, FAQ,
+> JSON-LD, figure SVG FR et EN, cartes d'index ; six phrases de liens entrants
+> (`git diff b358472..HEAD`). Aucune page ni le dossier n'ont été modifiés ; rien n'est commité.
+>
+> Pages rouvertes le 03/12/2026 pour trancher (WebFetch) : Tennisnerd `?p=70210` (28/10/2026),
+> `?p=69758` (03/10/2026), `?p=68882` (25/08/2026), `?p=70689` (16/11/2026) ; Punto de Break
+> (22/07/2026, Rune). API Wikimedia Commons (User-Agent générique) pour les cinq photos.
+> Code relu : `calculateRCS` et `getStringRecommendation` (`src/data/strings-database.ts`),
+> `ARM_ALERT_RCS` et `setupFirmnessIndex` (`src/lib/advanced-rcs.ts`), `REF_TENSION`
+> (`scripts/qa-ratings.mts`), `string-stiffness-provenance.ts`, ids de `racquets-database.ts`.
+
+**Conclusion : 8 corrections (C1 à C8), dont 3 sans défense au test de glissance (C4, C6, C8) et
+une rendue nécessaire par une source que l'article cite déjà (C5).** Valeurs produit : 52
+contrôlées, 0 écart ; figure et tableau générés : `--check` exit 0. Aucune allégation de santé,
+aucune statistique de cordeurs 2026, aucun « +2 kg », aucun « 75 % », aucun joueur présenté comme
+recommandant (sauf la formulation FR de C8, qui affirme au lieu de présenter).
+
+---
+
+#### 1. Valeurs produit (contrôle automatique)
+
+Le bloc `valeurs-produit` du §5 (rédacteur, 52 lignes : 26 FR, 26 EN) couvre **toutes** les valeurs
+produit affichées : RA des cinq cadres du commerce (66, 61, 63, 63, 60), tamis de la Gravity Tour
+(98), rigidités des sept cordages (280,6 ; 240 ; 215 ; 228,6 ; 205 ; 220 ; 212, écrites au point
+dans l'EN), les 13 indices du tableau « Du court au commerce » et les deux bornes de l'hybride de
+Shelton (29 et 32). L'indice de l'hybride lui-même (30 à 54/57 lb et 30 à 24 kg) est hors de portée
+de l'outil (un cordage par ligne) : il est vérifié par `EXPECTED.shelton` de
+`build-bilan-2026-figures.mts --check`.
+
+Relancé le 03/12/2026 par `tsa-pigiste` :
+
+```
+> tennis-string-advisor@2.10.0 redaction:valeurs
+> npx --yes tsx scripts/redaction/verifier-valeurs.mts docs/redaction/bilan-materiel-tennis-2026.md
+
+  OK    raquette babolat-pure-aero-98 | ra | 66
+  OK    raquette head-speed-mp | ra | 61
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    raquette tecnifibre-tfight-305s-id | ra | 63
+  OK    raquette yonex-percept-97 | ra | 60
+  OK    raquette head-gravity-tour | tamis | 98
+  OK    cordage babolat-rpm-team | rigidite | 280,6
+  OK    cordage babolat-rpm-blast | rigidite | 240
+  OK    cordage head-hawk-touch | rigidite | 215
+  OK    cordage head-lynx-tour | rigidite | 228,6
+  OK    cordage yonex-poly-tour-rev | rigidite | 205
+  OK    cordage yonex-poly-tour-pro | rigidite | 220
+  OK    cordage tecnifibre-razor-soft | rigidite | 212
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-team @ 24 | rcs | 38
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23 | rcs | 33
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24 | rcs | 34
+  OK    rcs head-speed-mp + head-hawk-touch @ 28 | rcs | 31
+  OK    rcs head-speed-mp + head-hawk-touch @ 24 | rcs | 29
+  OK    rcs head-speed-mp + head-lynx-tour @ 23 | rcs | 30
+  OK    rcs head-speed-mp + head-lynx-tour @ 24 | rcs | 31
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 19 | rcs | 27
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 24 | rcs | 30
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49 | rcs | 29
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
+  OK    raquette babolat-pure-aero-98 | ra | 66
+  OK    raquette head-speed-mp | ra | 61
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    raquette tecnifibre-tfight-305s-id | ra | 63
+  OK    raquette yonex-percept-97 | ra | 60
+  OK    raquette head-gravity-tour | tamis | 98
+  OK    cordage babolat-rpm-team | rigidite | 280.6
+  OK    cordage babolat-rpm-blast | rigidite | 240
+  OK    cordage head-hawk-touch | rigidite | 215
+  OK    cordage head-lynx-tour | rigidite | 228.6
+  OK    cordage yonex-poly-tour-rev | rigidite | 205
+  OK    cordage yonex-poly-tour-pro | rigidite | 220
+  OK    cordage tecnifibre-razor-soft | rigidite | 212
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-team @ 24 | rcs | 38
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23 | rcs | 33
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24 | rcs | 34
+  OK    rcs head-speed-mp + head-hawk-touch @ 28 | rcs | 31
+  OK    rcs head-speed-mp + head-hawk-touch @ 24 | rcs | 29
+  OK    rcs head-speed-mp + head-lynx-tour @ 23 | rcs | 30
+  OK    rcs head-speed-mp + head-lynx-tour @ 24 | rcs | 31
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 19 | rcs | 27
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 24 | rcs | 30
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49 | rcs | 29
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
+
+52 valeur(s) contrôlée(s), 0 écart(s)
+```
+Exit 0.
+
+`npx --yes tsx scripts/blog-covers/build-bilan-2026-figures.mts --check` (03/12/2026) :
+
+```
+  OK    public/blog/images/figure-bilan-2026-court-commerce-fr.svg : conforme à la base
+  OK    public/blog/images/figure-bilan-2026-court-commerce-en.svg : conforme à la base
+  OK    public/blog/bilan-materiel-tennis-2026.html : bloc « figure » conforme à la base
+  OK    public/blog/bilan-materiel-tennis-2026.html : bloc « tableau » conforme à la base
+  OK    public/en/blog/pro-tennis-equipment-2026-review.html : bloc « figure » conforme à la base
+  OK    public/en/blog/pro-tennis-equipment-2026-review.html : bloc « tableau » conforme à la base
+```
+Exit 0. Les sept joueurs du script (`PLAYERS`) portent les cordages, tensions et dates de FA13-FA29
+(Sinner : 25/08/2026 ; les six autres : 12/11/2026), conformes au dossier.
+
+**Ce que le script ne voit pas, vérifié à la main dans le code le 03/12/2026 :**
+
+| Affirmation de l'article | Vérification | Résultat |
+|---|---|---|
+| Paliers « confortable de 20 à 24, standard de 25 à 29, ferme de 30 à 34, très ferme dès 35 » | `getStringRecommendation` : `< 20` Très confortable, `< 25` Confortable, `< 30` Standard, `< 35` Ferme, sinon Très ferme | conforme |
+| Seuils 32 (« bras sensible ») et 35 ; SVG : « 35 : seuil d'alerte pour tous » / "alert threshold for everyone" | `ARM_ALERT_RCS = { sensitive: 32, standard: 35 }` ; 35 déclenche aussi pour le profil sensible | conforme, écrits en constat |
+| « chaque kilo de moins retire un demi-point avant arrondi » ; « La tension, un demi-point par kilo » | `calculateRCS` : `(… + tension/24 × 0,2) × 30`, puis `× 2 − 27` → 0,5 point par kg exactement avant `Math.round` | conforme |
+| « 24 kg, la tension de référence du site » | `REF_TENSION = 24` (`scripts/qa-ratings.mts`) | conforme |
+| † sur RPM Team, Lynx Tour, Razor Soft (« alignée sur une mesure du laboratoire TWU ») | `string-stiffness-provenance.ts` : `status: 'appliquee'` pour les trois (280,6 ; 228,6 ; 212) ; aucune entrée pour RPM Blast, Hawk Touch, Poly Tour Rev, Poly Tour Pro | conforme |
+| « Son RPM Team est le plus rigide des sept cordages (280,6 lb/in) » | 280,6 > 240 > 228,6 > 220 > 215 > 212 > 205 ; valeur † | conforme (avis dans le sens prudent, F7) |
+| « Notre base a les onze Blade v10 … et les quatre Defyer » | 11 ids `wilson-blade-*-v10` ; 4 ids `wilson-defyer-*` | conforme |
+| Solinco Confidential Soft « absente de notre base » | seul `solinco-confidential` existe | conforme |
+| « notre base n'a que la génération précédente, la CX 200 » | `dunlop-cx-200`, `dunlop-cx-200-tour-18x20` (génération 2024, FB14) | conforme |
+| Liens produit FR `/racquets/<id>`, `/tennis-strings/<id>` ; EN `/en/racquets/<id>.html`, `/en/strings/<id>.html` | les 9 ids de raquette et 7 ids de cordage cités existent dans la base | conforme |
+| FAQPage JSON-LD = FAQ visible | comparaison texte normalisé, 5 questions sur 5, FR et EN | identiques |
+
+---
+
+#### 2. Affirmations
+
+FR · EN : la phrase EN n'est citée que lorsqu'elle diffère en substance ; sinon « id. ».
+« relu » = page rouverte le 03/12/2026 pour ce fact-check.
 
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | Chapeau : « Les vainqueurs de Grand Chelem de 2026 jouent Babolat, HEAD, Yonex et Wilson » · id. | FA13, FA15, FA17, FA18, FA19, FA23 | oui | — |
+| A2 | « souvent sur des cadres pro stock peints aux couleurs du modèle courant » · id. | F4 ; FA15, FA17, FA19 | oui | — |
+| A3 | « les montages publiés sont en polyester, en hybride avec du boyau pour Zverev » · id. | FA13, FA14, FA16, FA17 | oui | — |
+| A4 | « La nouvelle ligne qui a gagné des joueurs en cours de saison est la Wilson Defyer, sortie en juillet » · id. | FB6, FA32, FA33, FA39 | oui | — |
+| A5 | « 2027 commence le 1er janvier avec la United Cup, et l'Open d'Australie se joue du 11 au 31 janvier » · id. | FB31, FB37 | oui (qualifications comprises ; le tableau précise « tableau final dès le 17 ») | — |
+| A6 | « Faits relevés le 3 décembre 2026 ; le matériel de chaque joueur porte la date de sa source » · id. | §2 | oui, sauf A35 | voir C2 |
+| A7 | Réserve pro stock en ouverture (« Nous ne lui prêtons jamais les caractéristiques de notre fiche du commerce ») · id. | F4 | oui | — |
+| A8 | « Zverev finit l'année n° 1 mondial, rang qu'il occupe depuis le 2 novembre (ATP) » · id. | FA9, FA46 | oui | — |
+| A9 | « Rybakina, n° 1 mondiale (WTA, 19/11/2026) » · id. | FA11 | oui | — |
+| A10 | Tableau, Alcaraz : Open d'Australie, Finales ATP ; Pure Aero 98 ; RPM Team 1,30, 25 kg / 23 kg ; Tennisnerd, 12/11/2026 · EN 55.1/50.7 lb (25/23 kg) | FA1, FA10, FA13, FA14 | oui (conversion exacte) | — |
+| A11 | Tableau, Zverev : Roland-Garros, US Open ; « moule HEAD Gravity Tour de 100 in² » ; Hawk Touch / « Babolat VS Touch (boyau) » ; tensions variables ; 12/11/2026 · id. | FA3, FA7, FA17 ; BASE `babolat-touch-vs` | oui (la source écrit « VS Touch » ; la marque Babolat est celle du produit de la base) | — |
+| A12 | Tableau, Sinner : Wimbledon ; pro stock HEAD TGT 301.4 ; Hawk Touch, environ 28 kg ; Tennisnerd, 25/08 et 16/11/2026 · EN « about 62 lb (28 kg) » | FA5, FA15, FA16 | oui (61,7 lb arrondi à « about 62 ») | — |
+| A13 | Tableau, Rybakina : Open d'Australie, US Open ; « Yonex VCORE (VCORE 100 selon un revendeur) » ; non publiés ; Yonex, 03/02/2026 · id. | FA2, FA8, FA18 | oui (« 100 » attribué au revendeur) | — |
+| A14 | Tableau, Andreeva : Roland-Garros, Finales WTA ; Wilson Blade ; Tennis365, 07/06/2026 · id. | FA4, FA12, FA19 | oui (moule Steam, signal, non écrit) | — |
+| A15 | Tableau, Nosková : Wimbledon ; « Yonex EZONE 98, selon un revendeur seulement » ; Do It Tennis, octobre 2026 · id. | FA6, FA23 (signal) | oui : signal écrit comme tel | — (voir glissance G3) |
+| A16 | « Les Finales ATP se sont jouées à Turin, les Finales WTA à Indian Wells » · id. | FA10, FA12 | oui | — |
+| A17 | « à l'Open d'Australie 2026, il a joué un ancien cadre plutôt que la nouvelle Speed, qui selon HEAD n'avait pas encore servi en match de tournoi (Sports Illustrated, 03/02/2026) » · id. | FA15 | oui | — |
+| A18 | « Son TGT 301.4 est bâti sur l'ancienne Graphene Touch Speed MP » · id. | FA15 ; relu `?p=70689` : « based on the older Graphene Touch Speed MP rather than the current retail Speed » | oui | — |
+| A19 | Légende : « Carlos Alcaraz au service en finale de la Coupe Davis, Italie–Espagne, à Bologne, le 29 novembre 2026 » · id. | §3 I4 et recoupement (Al Jazeera, 30/11/2026) ; Commons : 2026-11-29 18:51 | oui | — |
+| A20 | Légende : « Jannik Sinner avec le trophée de Wimbledon, le 12 juillet 2026 » · id. | §3 I8 ; FA5 ; Commons : 2026-07-12 20:12 | oui | — |
+| A21 | « Au 13/08/2026, selon Tennisnerd, qui a compté à la main, le top 100 ATP jouait Wilson (25), Yonex (25), HEAD (21), Babolat (17), Tecnifibre (7), Dunlop (4) et Diadem (1) ; par famille, Blade 14, Pure Aero 13, VCORE 12, EZONE 8, Defyer 6, Speed 3 » · id. | FA39 | oui (somme 100) | — |
+| A22 | « Côté WTA (décompte du 19/08/2026), Wilson 35, Yonex 33, Babolat 13, HEAD 11, et la Blade en tête (24) » · EN « count published Aug. 19, 2026 » | FA40 (date du classement compté : introuvable) | **non (FR)** : « décompte du 19/08 » se lit comme la date du classement ; l'EN est juste | **C1** |
+| A23 | « Aux Finales ATP de Turin, aucune Wilson : HEAD 3, Babolat 2, Yonex 2, Tecnifibre 1 (12/11/2026) » · id. | FA39 | oui | — |
+| A24 | « L'auteur le dit : une photographie, pas un recensement » · id. | FA39 | oui | — |
+| A25 | Top 50 ATP (Tennisnerd, 25/08/2026) : ALU Power 8 (une dizaine avec la Rough), 4G 7, Hawk Touch et Poly Tour Pro 6, RPM Blast 5 ; 10 sur 50 en hybride boyau ; moyenne « autour de 23,5 kg » · EN « around 52 lb (23.5 kg) » | FA41 | oui (52 lb donné par la source) | — |
+| A26 | « environ 28 kg pour Sinner en Hawk Touch et pour Djokovic en hybride boyau et ALU Power Rough (25/08/2026) » · id. | FA16, FA30 ; relu `?p=68882` : « up at 28 kg », « roughly 28 kg » | oui | — |
+| A27 | « 25/23 kg pour Alcaraz, qui a quitté le RPM Blast pour le RPM Team à une date inconnue » · id. | FA13, FA14 | oui | — |
+| A28 | Cobolli 25 kg, Fils 24/22, Jódar 23, Medvedev 21, Tiafoe 19, Shelton 54/57 lb (24,5/25,9 kg) (12/11/2026) · EN lb puis kg | FA24-FA29 | oui (conversions EN exactes à 0,1 lb) | — |
+| A29 | « Pour Cobolli, notre article d'octobre citait environ 26 kg, d'une source antérieure : deux relevés, deux chiffres » · EN « our next-gen gear article gave about 57 lb (26 kg) » | FA26 ; article FR du 01/10 relu (« environ 26 kg selon une seule source ») | oui | — |
+| A30 | « Tennisnerd prévient lui-même : ne cordez pas à 28 kg parce que Sinner le fait » · EN « not to string with Hawk Touch at 28 kg just because Sinner does » | relu `?p=68882` : « Please don't read this and go string your racquet with Hawk Touch at 28 kg because Sinner does it. » | oui | — |
+| A31 | Légende : « Novak Djokovic face à Jan-Lennard Struff en huitième de finale des Swiss Indoors de Bâle, le 29 octobre 2026 » · id. | §3 I3 ; Commons : description et date identiques | oui | — |
+| A32 | « La « Python » est devenue la Wilson Defyer : c'était le nom du prototype (Tennisnerd), et Wilson a annoncé la Defyer le 9 juillet 2026 » · id. | FB6, FB7 | oui | — |
+| A33 | « Holger Rune a quitté Babolat pour Wilson et la Defyer (Punto de Break, 22/07/2026), avec un retour annoncé pour le Canada ou Cincinnati, après une rupture du tendon d'Achille en octobre 2025 » · id. | FA33 ; relu : « switch from Babolat, where he used the Pure Aero model, to Wilson », « out of action since late October when he ruptured his Achilles tendon » (tweet du 18/10/2025 dans la page), « postponed until Canada or Cincinnati » | oui | — |
+| A34 | « Karen Khachanov est revenu à son ancien cadre. … un pro stock H22 selon Tennisnerd (22/10 et 22/11/2026) : deux observations d'une même source, pas une annonce » · id. | FA32, FA34 | oui (une source datée suffit, F4 ; la nature est dite) | — |
+| A35 | « Le reste de l'automne, ce sont des essais vus par Tennisnerd : Virtanen revenu à son pro stock Wilson H22, Corentin Moutet et Medjedovic avec une HEAD Speed, Cruz Hewitt, Victoria Mboko et S. Zhang avec la Defyer » · id. | FA34, FA35, FB30 (signaux) | **non** : signaux bien attribués, mais **sans date de source** (F4, F11) ; Virtanen est un retour, pas un essai | **C2** |
+| A36 | Légende : « Holger Rune aux Swiss Indoors de Bâle, le 30 octobre 2026 » · id. | §3 I10 ; Commons : 2026-10-30 15:48 | oui | — |
+| A37 | Définition de l'indice RCS et des paliers · id. | code (§1 ci-dessus) | oui | — |
+| A38 | « Faute de caractéristiques publiées pour la raquette d'un pro, nous transposons … » · EN « Since the specs of a pro's racquet are not published » | FA15, FA17 ; relu `?p=70689` : « Tennis Warehouse claims the Speed Sinner has the same specs and mold as the racquet Sinner currently uses » | **non** (absolu contestable : un revendeur affirme publier l'équivalent pour Sinner) | **C3** |
+| A39 | « puis nous recalculons à 24 kg, la tension de référence du site » · EN « 52.9 lb (24 kg) » | `REF_TENSION` | oui | — |
+| A40 | Figure et tableau « Du court au commerce » : 7 joueurs, version du commerce et RA, cordage et rigidité (†), tension relevée et sa source datée, indice à sa tension et à 24 kg, palier · id. | valeurs-produit (52 OK), `--check` 0, FA13-FA29 | oui ; légende : « ce n'est pas l'indice de sa propre raquette » (F4) | — |
+| A41 | « Seuils d'alerte du configurateur : 32 (bras sensible) et 35 » (titre de la figure) ; SVG « 35 : seuil d'alerte pour tous » · id. | `ARM_ALERT_RCS` ; F7 (formule de la charte) | oui, constat | — |
+| A42 | « Hybride de Shelton : estimation, entre 29 (montants seuls) et 32 (travers seuls) » · id. | valeurs-produit ; `EXPECTED.shelton` | oui | — |
+| A43 | « Le montage d'Alcaraz, sur la Pure Aero 98 du commerce (RA 66), donne 38 : palier très ferme, au-dessus des deux seuils d'alerte du configurateur, 32 et 35 » · id. | valeurs-produit ; `ARM_ALERT_RCS` | oui (constat, montage nommé, sans public ni conseil de santé) | — |
+| A44 | « Sur la même raquette, à la même tension moyenne, le RPM Blast de Fils donne 34 : quatre points de moins, par le seul cordage » · id. | valeurs-produit (38 et 34 à 24 kg) | oui | — |
+| A45 | « Medvedev et Tiafoe, à 21 et 19 kg, donnent 28 et 27, palier standard ; à 24 kg, 30, palier ferme. Sinner fait l'inverse : 31 à 28 kg, 29 à 24 kg » · id. | valeurs-produit | oui | — |
+| A46 | « Absents faute de données : Zverev (… 98 in², son moule un 100), Cobolli (cordage absent de la base), Djokovic (moule et boyau non établis) et les joueuses (cordage et tension non publiés) » · id. | FA17, FA26, FA30 ; 2a « Introuvable » | oui (voir R2 pour « les joueuses ») | — |
+| A47 | « Pour Tennisnerd (22/10/2026), 24 à 25 kg semblaient la norme … pas mal de joueurs entre 20 et 22 kg » · id. | FB22 (avis), FA38 | oui (titre : « Un avis, pas une mesure » ; « C'est un signal ») | — |
+| A48 | Almaty : Khachanov 22,5/20,5 ; Tsitsipas 22/21 ; Rublev 26/25 ; « environ 10 kg rapportés pour Mannarino » ; « transmis par une lectrice » · EN « around 22 lb (10 kg) reported » | FB23, FB24, FB25 | oui (Mannarino attribué et « rapporté ») | — |
+| A49 | « L'explication avancée (courts intérieurs plus lents, balles plus lourdes) n'est pas mesurée. C'est un signal. » · id. | FB26 | oui | — |
+| A50 | « Sur notre indice, chaque kilo de moins retire un demi-point avant arrondi » · EN « each kg (about 2.2 lb) less » | `calculateRCS` | oui | — |
+| A51 | « Le même site écrit (28/10/2026) que les marques veulent des polyesters souples qui gardent du contrôle » · id. | FB29 ; relu : « Brands want players on soft polys that still give good control without feeling mushy or losing tension too quickly. » | oui | — |
+| A52 | « … et que Luxilon et Babolat en préparent » · EN « and that Luxilon and Babolat have some in the works » | FB21 ; relu (voir §3, Q-6 a) | **non** : rien n'établit que le cordage Luxilon soit souple | **C4** (Q-6 a) |
+| A53 | « La seule nouveauté « Soft » datée de 2026 que nous ayons trouvée est la Solinco Confidential Soft (17 février), absente de notre base » · id. | FB12 ; BASE | oui | — |
+| A54 | « Wilson a lancé la Blade v10 le 15 avril, en citant Aryna Sabalenka, Amanda Anisimova, Mirra Andreeva, Victoria Mboko et Jakub Menšík » · id. | FB1, FB2 | oui | — |
+| A55 | « puis la Defyer, nouvelle ligne orientée effet : quatre modèles, la 98 Pro livrée le 23 juillet, les 100 à partir du 21 août » · id. | FB6, FB8 | oui (« orientée effet » = positionnement déclaré par Wilson) | — |
+| A56 | « HEAD a renouvelé l'Extreme (16 juillet), Yonex a lancé la gamme MUSE (fin avril), Prince ses nouvelles Tour (autour de Roland-Garros) » · id. | FB10, FB4, FB5 | oui | — |
+| A57 | « Notre base a les onze Blade v10, dont la Blade 98 16 × 19 v10, et les quatre Defyer, pas encore les autres » · id. | BASE ; FB « Absents » | oui | — |
+| A58 | Calendrier de janvier 2027 (United Cup 1er-10, Perth et Sydney ; Hong Kong 2-10 « selon un calendrier tiers » ; Brisbane 3-10, WTA 500 et ATP 250, Queensland Tennis Centre ; Auckland WTA 4-10, ATP 11-16, Manuka Doctor Arena ; Adélaïde et Hobart semaine du 11 ; Open d'Australie 11-31, tableau final dès le 17, finales les 30 et 31) · id. | FB31-FB37 | oui (Hong Kong : signal attribué) | — |
+| A59 | « Calendriers au 3 décembre 2026 ; celui de la WTA, arrêté au 1er octobre, est « sujet à changement » » · id. | FB32 | oui | — |
+| A60 | « À Brisbane, la WTA annonce Rybakina, Iga Świątek et Naomi Osaka (20/11/2026), et Tennis Uptodate y annonce Zverev (17/10/2026) » · id. | FB33, FB34 | oui (le « n° 1 » prématuré de Tennis Uptodate n'est pas repris) | — |
+| A61 | « La balle de l'Open d'Australie reste une Dunlop, sous contrat jusqu'en 2028 au moins, sans changement annoncé pour 2027 » · id. | FB40 | oui (absence datée par le contexte ; voir G21) | — |
+| A62 | « le tournoi a confirmé en septembre que le format en cinq sets reste » · id. | FB39 | oui | — |
+| A63 | « la nouvelle gamme Dunlop CX, annoncée pour début janvier 2027 (Tennisnerd, 27/10/2026, d'après Dunlop et les revendeurs), dont les caractéristiques ne sont pas toutes définitives ; notre base n'a que la génération précédente, la CX 200 » · id. | FB14, FB15 ; BASE | oui | — |
+| A64 | Attentes et rumeurs (Tennisnerd, 28/10/2026) : HEAD Radical au premier trimestre ; Percept de 97 à 98 in² ; TFight renouvelée ; Wilson RF mise à jour · id. | FB16, FB17, FB18, FB19 | oui | — |
+| A65 | … « un moule signature Sinner chez HEAD » rangé parmi les rumeurs du 28/10 · EN « a Jannik Sinner signature mould from HEAD » | FB19 ; 2a §6 (Q15) ; relu `?p=70689` (16/11/2026) : « HEAD has launched the Speed Sinner, a special edition of its Speed racquet built around Jannik Sinner. » | **non** : la source du 16/11, déjà citée par l'article, rapporte un lancement par HEAD | **C5** |
+| A66 | … « un prototype Babolat de 100 in² en 18 × 18, le PP01 » rangé parmi les attentes et rumeurs « (28/10/2026) » · id. | FB20 (03/10/2026) ; relu (voir §3, Q-6 b) | **non** : date et nature fausses (prototype déjà en main de joueurs, source du 03/10) | **C6** (Q-6 b) |
+| A67 | « Pour l'auteur, 2027 sera « une année de raquettes de contrôle » : une prévision » · id. | FB28 | oui | — |
+| A68 | « Sinner, absent des Finales ATP sur blessure » · id. | FA10 | oui | — |
+| A69 | « Aucune source ne dit s'il a joué la Speed 2026 en tournoi depuis janvier » · EN « No source says whether … » | FA15 (« peinture de fin de saison : introuvable » ; head.com refusé, 429) ; relu `?p=70689` : ne dit pas la peinture | **non** : un « introuvable » écrit comme un fait négatif absolu | **C7** |
+| A70 | « au 3 décembre 2026, aucun changement de marque de raquette n'est annoncé officiellement pour 2027 » · id. | FB44 | oui (absence datée ; voir G22) | — |
+| A71 | « En janvier 2026, 40 °C étaient annoncés le jour du quart de finale Zverev–Learner Tien, joué toit fermé » · EN « 40 °C (104 °F) » | FB43 | oui | — |
+| A72 | Échelle de stress thermique de 1 à 5 ; « à 5, le jeu s'arrête sur les courts extérieurs et les toits des trois arènes se ferment (protocole 2026, celui de 2027 n'est pas publié) » · id. | FB42 | oui (l'AO-HSS n'est pas mêlée au WBGT de l'ATP) | — |
+| A73 | « sur une Pure Aero 98 à 24 kg, 38 avec le RPM Team, 34 avec le RPM Blast. La tension, un demi-point par kilo » · id. | valeurs-produit ; `calculateRCS` | oui | — |
+| A74 | « Se transpose / Ne se transpose pas » ; « changez de cordage avant de jouer sur la tension si l'indice dépasse la fermeté que vous cherchez » · id. | F4 ; F7 (condition = préférence de fermeté, pas un état de santé) | oui | — |
+| A75 | FAQ 1 (visible et JSON-LD) : « Souvent non : Sinner joue un pro stock HEAD TGT 301.4 (Tennisnerd, 16/11/2026), Zverev un moule Gravity Tour de 100 in² quand la Gravity Tour de notre base est un 98 in² (12/11/2026). Les caractéristiques de ces cadres ne sont pas publiées. » · id. | FA15, FA17 | oui, sauf la dernière phrase | **C3** |
+| A76 | FAQ 2 : « Dans les relevés de Tennisnerd d'août et de novembre 2026, de 19 kg (Tiafoe) à environ 28 kg (Sinner, Djokovic) ; moyenne du top 50 ATP autour de 23,5 kg (25/08/2026). Ce sont des réglages de pros, pas des conseils. » · EN lb puis kg | FA16, FA28, FA30, FA41 ; relu `?p=68882` : minimum 19 kg (Tiafoe), maximum 28 kg (Sinner, Djokovic) ; relevé du 12/11 : de 19 à 25,9 kg | oui (portée bornée aux relevés d'août et de novembre) | — (R1) |
+| A77 | FAQ 3 : « Un pro stock HEAD TGT 301.4, bâti sur l'ancienne Graphene Touch Speed MP (Tennisnerd, 16/11/2026), cordé en Hawk Touch autour de 28 kg (25/08/2026). HEAD vend au public la Speed MP : ce n'est pas son cadre. » · id. | FA15, FA16 | oui | — (R4, suite de C5) |
+| A78 | FAQ 4 : saison 2027 (United Cup le 1er, Brisbane dès le 3, Auckland dès le 4 ; Open d'Australie du 11 au 31) · id. | FB31, FB33, FB35, FB37 | oui | — |
+| A79 | FAQ 5 : « Au 3 décembre 2026, seule la nouvelle gamme Dunlop CX a une date, début janvier. Une HEAD Radical, une Yonex Percept de 98 in² et une Tecnifibre TFight renouvelée sont attendues selon Tennisnerd, sans annonce de la marque. » · id. | FB14, FB16, FB17, FB18 | oui (la Speed Sinner, « coming soon », n'a pas de date : la phrase reste vraie après C5) | — |
+| A80 | Transparence FR : « aucun joueur cité ne recommande Tennis String Advisor ni un produit » · EN « no player named here is presented as recommending Tennis String Advisor or any product » | charte §1 ; FA32 (Rune et Kouamé « new ambassadors » de Wilson), FB2 (joueurs cités par Wilson au lancement de la Blade v10) | **non (FR)** : affirme un fait faux (des joueurs cités sont ambassadeurs de marque) ; l'EN est juste ; FR ≠ EN | **C8** |
+| A81 | « Décomptes et relevés : des photographies à une date, pas des statistiques officielles » · id. | FA39-FA41 | oui | — |
+| A82 | « Il décrit la fermeté d'un montage, pas son effet sur un bras ; si une douleur persiste, consultez un professionnel de santé » · id. | F7 (négation, renvoi au professionnel) | oui | — |
+| A83 | Sources consultées : URL, dates de page, « Pages consultées le 3 décembre 2026 » · id. | §2a, §2b | oui | — (R3) |
+| A84 | Meta, og et twitter : « Montages du commerce chiffrés » / "with the RCS index of their retail setups" ; `og:image:alt` « Elena Rybakina … sur le gazon de Wimbledon, en juillet 2026 » | tableau publié ; §3 I1 | oui | — |
+| A85 | Carte d'index FR : « Ce que les vainqueurs ont joué, qui a changé de cadre, les tendances datées et le calendrier de janvier 2027 ; sept montages de pros transposés … » · carte EN id. | article | oui | — |
+| A86 | Lien entrant FR `actualite-materiel-tennis-2026-guerre-du-spin` : « La suite, pour Rune, Khachanov et la « Python » : notre bilan matériel de la saison 2026. » | A32-A34 | oui | — |
+| A87 | Lien entrant FR `nouveautes-equipement-tennis-2025-2026` : « Ce qu'il en est resté pour Alcaraz, Sinner et Rune, et ce qu'annonce l'Open d'Australie 2027 : … » (après les cartes Alcaraz, Sinner, Raducanu, Rune) | A10, A12, A17, A33, A58 | oui (Raducanu non nommée : Q-5) | — |
+| A88 | Lien entrant FR `analyse-setups-atp-top-20` : « Ce qui a changé dans les sacs en 2026, des vainqueurs aux changements de cadre de la saison : … » ; FR `materiel-next-gen-…` : « Des vainqueurs aux changements de cadre, le matériel de toute la saison est dans notre bilan … » | article | oui | — |
+| A89 | Lien entrant EN `next-gen-tennis-racquets-…` : « from the Grand Slam champions' setups to the year's racquet switches » ; EN `tennis-strings-heat-tension` : « Next up is Melbourne in January, with its own heat scale: what to expect from the 2027 Australian swing. » | A10-A15, A32-A35 ; FB42 | oui | — |
 
-### Test de glissance
+**89 affirmations vérifiées (FR et EN), dont 81 conformes et 8 à corriger.** Aucune spec de fiche
+n'est prêtée à un cadre joué ; chaque cadre porte la réserve pro stock (ouverture, légende de la
+figure, « Transparence et limites ») ; les décomptes sont écrits « au JJ/MM/2026, selon Tennisnerd »
+(sauf la nuance de C1) ; aucun signal n'est écrit comme un fait (sauf A65 et A66, qui inversent le
+problème : un fait et un prototype rangés parmi les rumeurs) ; F5, F6 et F7 respectés.
 
-| Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
-|---|---|---|
+##### Corrections demandées
+
+Chaque correction vaut pour le FR **et** l'EN quand les deux portent la phrase, JSON-LD compris.
+
+- **C1** (FR seulement) — « Côté WTA (décompte du 19/08/2026) » → « Côté WTA (décompte publié le
+  19/08/2026) ». Fait : FA40 (la page ne date pas le classement compté). L'EN dit déjà « count
+  published Aug. 19, 2026 ».
+- **C2** — « Le reste de l'automne, ce sont des essais vus par Tennisnerd : » → « Le reste de
+  l'automne, ce sont des essais et des retours vus par Tennisnerd (22/10 et 22/11/2026) : ». EN :
+  « The rest of the autumn was testing, as spotted by Tennisnerd: » → « The rest of the autumn
+  brought tests and returns, as spotted by Tennisnerd (Oct. 22 and Nov. 22, 2026): ». Faits : FA34,
+  FA35, FB30 ; règles F4 et F11 (une date de source par matériel de joueur).
+- **C3** — (a) « Faute de caractéristiques publiées pour la raquette d'un pro » → « Faute de
+  caractéristiques publiées par les marques pour la raquette d'un pro » ; EN « Since the specs of a
+  pro's racquet are not published » → « Since brands do not publish the specs of a pro's racquet ».
+  (b) FAQ 1, visible **et** JSON-LD : « Les caractéristiques de ces cadres ne sont pas publiées. » →
+  « Les marques ne publient pas les caractéristiques de ces cadres. » ; EN « The specs of these
+  frames are not published. » → « Brands do not publish the specs of these frames. » Motif :
+  Tennisnerd (16/11/2026, relu) rapporte que Tennis Warehouse affirme que la Speed Sinner a « the
+  same specs and mold as the racquet Sinner currently uses » ; HEAD ne le dit pas (« as close as
+  possible »). Faits : FA15, FA17, 2a §6 (Q15).
+- **C4 (Q-6 a)** — « … que les marques veulent des polyesters souples qui gardent du contrôle, et
+  que Luxilon et Babolat en préparent. » → « … que les marques veulent des polyesters souples qui
+  gardent du contrôle, que Babolat prépare un cordage plus souple et que Luxilon a un nouveau
+  cordage en route, sans en dire la nature. » EN : « … and that Luxilon and Babolat have some in
+  the works. » → « …, that Babolat has a softer string in the works, and that Luxilon has a new
+  string on the way, without saying what kind. » Faits : FB21, FB29 (relus). Ne pas reprendre la
+  suite de la phrase Babolat (« should be more arm-friendly ») : F7.
+- **C5** — Retirer « un moule signature Sinner chez HEAD » de la liste des attentes et rumeurs du
+  28/10, et écrire à la place, à part : « Le 28/10, Tennisnerd évoquait un « moule signature
+  Sinner » chez HEAD ; le 16/11, il rapporte que HEAD a lancé la Speed Sinner, une édition spéciale
+  de la Speed, affichée à 299 $ et « bientôt disponible » aux États-Unis, sans date : la marque
+  promet d'approcher le montage du joueur « d'aussi près que possible », sans dire que c'est son
+  cadre. Notre base ne l'a pas encore. » EN : « On Oct. 28, Tennisnerd mentioned a "Jannik Sinner
+  signature mould" from HEAD; on Nov. 16, it reported that HEAD has launched the Speed Sinner, a
+  special edition of the Speed, listed at $299 and "coming soon" in the US, with no date: the brand
+  promises to get you "as close as possible" to his setup, without saying it is his frame. It is not
+  in our database yet. » Faits : FB19 ; 2a §6 (Q15, Tennisnerd 16/11/2026 : 299 USD, « coming
+  soon ») ; extraits relus le 03/12 (§3 ci-dessous). Aucune spec de la Speed Sinner (304 g, 324 mm,
+  22 mm) ne doit être prêtée au cadre de Sinner (F4) ; le « même moule » est une affirmation de
+  revendeur, à ne pas écrire comme un fait. La FAQ 5 reste vraie (la Speed Sinner n'a pas de date).
+- **C6 (Q-6 b)** — Retirer « un prototype Babolat de 100 in² en 18 × 18, le PP01 » de la liste
+  « attente ou rumeur (28/10/2026) », et écrire à part : « Babolat, lui, a déjà un prototype entre
+  les mains de joueurs comme Diego Dedura-Palomero et Hugo Blanchet : le PP01, 100 in² en
+  18 × 18, sans date de sortie (Tennisnerd, 03/10/2026). » EN : « Babolat already has a prototype in
+  the hands of players such as Diego Dedura-Palomero and Hugo Blanchet: the PP01, a 100 sq in, 18x18
+  frame, with no release date (Tennisnerd, Oct. 3, 2026). » Fait : FB20 (relu).
+- **C7** — « Aucune source ne dit s'il a joué la Speed 2026 en tournoi depuis janvier. » → « Nous
+  n'avons trouvé aucune source qui dise s'il a joué la Speed 2026 en tournoi depuis janvier. » EN :
+  « No source says whether he has played the Speed 2026 in a tournament since January. » → « We
+  found no source saying whether he has played the Speed 2026 in a tournament since January. »
+  Fait : FA15 (introuvable ; head.com refusé, 429).
+- **C8** (FR seulement) — « Aucun lien rémunéré, et aucun joueur cité ne recommande Tennis String
+  Advisor ni un produit. » → « Aucun lien rémunéré, et aucun joueur cité n'est présenté comme
+  recommandant Tennis String Advisor ni un produit. » Faits : charte §1 ; FA32 (« new ambassadors
+  for the brand »), FB2. Aligne le FR sur l'EN.
+
+##### Recommandations (non bloquantes)
+
+- **R1** — FAQ 2 : la fourchette « de 19 à 28 kg » est juste pour les relevés d'août et de novembre,
+  mais l'article cite plus haut « environ 10 kg rapportés pour Mannarino » (Almaty, 22/10). Un lecteur
+  peut y voir une contradiction ; ajouter, si la longueur le permet : « (un relevé d'Almaty, en
+  octobre, rapporte environ 10 kg pour Mannarino) ».
+- **R2** — « et les joueuses (cordage et tension non publiés) » → « et les trois lauréates
+  (cordage et tension non publiés) » : le cordage de Sabalenka à Roland-Garros 2026 est publié par
+  Luxilon (FA20), même si elle n'est pas dans le tableau.
+- **R3** — Trois sources de la liste ne soutiennent aucune phrase : Tennis Connected, « atelier de
+  cordage de Wimbledon » (FA43, volontairement non repris, et le seul lien qui renvoie à des
+  chiffres de cordeurs 2026) ; ausopen.com, « les courts » (FB41) ; Tennisnerd `?p=70289`, « Blade
+  100 Pro v10 » (moule d'Andreeva, signal non écrit). Je recommande de retirer au moins la première.
+- **R4** — Après C5, la FAQ « Quelle raquette joue Jannik Sinner ? » peut ajouter une phrase sur la
+  Speed Sinner, dans les mêmes termes (attribuée, sans spec prêtée au cadre du joueur), visible et
+  JSON-LD ensemble.
+- **R5** (dossier, pour l'orchestrateur) — FB20 du §2b dit « prototype montré par Babolat à Lyon » :
+  la page du 03/10/2026 ne parle pas de Lyon ; Lyon vient de la page du 28/10/2026. Sans effet sur
+  l'article, qui ne dit pas « Lyon ». FB19 (rumeur d'un « moule signature Sinner ») et la ligne
+  Sinner du tableau Q15 du §2a (Speed Sinner, 16/11) décrivent probablement le même produit sans
+  que le dossier les relie.
+
+---
+
+#### 3. Réponse à Q-6 (de `tsa-redacteur`)
+
+Pages rouvertes le 03/12/2026 ; extraits tels que l'outil de lecture les a restitués de la page.
+
+**(a) « Luxilon et Babolat en préparent » (des polyesters souples) : non établi pour Luxilon.**
+
+Tennisnerd, « Tennis Racquets in 2027 and Beyond », https://www.tennisnerd.net/?p=70210, daté du
+28/10/2026 :
+- dans la liste « The Big Trends: Comfort, Softer Polys and Staying Injury-Free », point « Softer
+  polyester strings. » : « Brands want players on soft polys that still give good control without
+  feeling mushy or losing tension too quickly. » ;
+- sous « New Strings and Shoes for 2027 », rubrique « Luxilon » : « Luxilon has a new string on the
+  way, and I'm curious about it. » ; « When Luxilon releases a new string, it's a big deal, because
+  they don't release many. » L'auteur dit en avoir essayé un prototype ; **la page ne dit pas que ce
+  cordage est souple** ;
+- pour Babolat : « Babolat already has RPM Blast and RPM Team as firmer control strings, … » puis
+  « It's softer and should be more arm-friendly. » : seul le cordage Babolat est dit plus souple.
+
+Verdict : le « en » est faux pour Luxilon. Correction **C4**. La seconde moitié de la phrase Babolat
+(« arm-friendly ») est une allégation de tiers : elle ne s'écrit pas (F7).
+
+**(b) PP01 rangé sous « (28/10/2026) » parmi les attentes et rumeurs : date et nature à corriger.**
+
+- Tennisnerd, https://www.tennisnerd.net/?p=69758, daté du 03/10/2026 (J. Eriksson) : « The prototype
+  is currently called the Babolat PP01 » ; « The PP01 has a 100 sq inch head and an 18×18 string
+  pattern » ; « You might already have spotted this unusual-looking racquet in the hands of players
+  such as Diego Dedura-Palomero and Hugo Blanchet ». Aucune date de sortie ; Lyon n'est pas nommé.
+- L'article du 28/10/2026 (`?p=70210`) parle bien du PP01 (rubrique « The Babolat PP01 » sous
+  « Where Is Pro Tennis Heading? »), comme « a future-looking racquet », avec « a bit more power from
+  its 100 sq. in. head », au retour d'un séjour au siège de Babolat à Lyon ; il **ne l'appelle pas
+  prototype et ne donne pas le plan 18 × 18**.
+
+Verdict : « prototype » et « 18 × 18 » viennent de la page du 03/10/2026 ; et le PP01 n'est ni une
+attente ni une rumeur, puisque des joueurs le jouent déjà. Il sort de la liste datée du 28/10 et
+reçoit sa propre phrase datée du 03/10/2026 : correction **C6**. La liste des sources porte déjà
+« Babolat PP01 (03/10/2026) ».
+
+---
+
+#### 4. Crédits photo
+
+Comparaison, pour chaque photo, de la légende et du crédit affichés (FR, EN), de la ligne de
+`public/blog/images/CREDITS.md` et du §3 du dossier ; champs relus par l'API Commons le 03/12/2026.
+
+| Fichier | Légende FR / EN | Crédit affiché (FR · EN) | `CREDITS.md` | Page Commons (API, 03/12/2026) | §3 | Conforme |
+|---|---|---|---|---|---|---|
+| `couverture-bilan-materiel-2026.webp` (1200 × 630) | « Photo : Elena Rybakina aux Championnats de Wimbledon, le 4 juillet 2026. » / « Photo: … July 4, 2026. » (commence par « Photo », charte §4) | « danielcooper850 (Daniel Cooper) / Wikimedia Commons, licence CC BY-SA 4.0 [lien deed.fr], recadrée » · « … licensed CC BY-SA 4.0 [lien], cropped » ; lien vers la page du fichier | auteur « danielcooper850 (Daniel Cooper, Flickr ; champ auteur … « danielcooper850 ») », CC BY-SA 4.0, page, recadrage 1200 × 630 | Artist « danielcooper850 » ; CC BY-SA 4.0 ; 2026-07-04 13:24:15 ; FlickreviewR passé le 06/07/2026 | I1 | oui |
+| `bilan-2026-alcaraz-coupe-davis.webp` (800 × 1333) | « … au service en finale de la Coupe Davis, Italie–Espagne, à Bologne, le 29 novembre 2026 » / « … Davis Cup final between Italy and Spain, Bologna, November 29, 2026 » | « Asdalol / Wikimedia Commons, CC0, recadrée » · « … CC0, cropped » (CC0 : aucun lien exigé) | Asdalol, CC0, page, recadrage portrait, lieu recoupé | Artist « Asdalol » ; CC0 ; 2026-11-29 18:51:26 ; lieu absent de la page (recoupé : Al Jazeera, 30/11/2026) | I4 + recoupement | oui |
+| `bilan-2026-sinner-wimbledon.webp` (800 × 1333) | « … avec le trophée de Wimbledon, le 12 juillet 2026 » / « … July 12, 2026 » | « Daniel Cooper / Wikimedia Commons, licence CC BY-SA 4.0 [lien], recadrée » · « … cropped » | « Daniel Cooper (Flickr) », CC BY-SA 4.0, fichier déjà recadré sur Commons (« Cropped »), recadrage léger 823 × 1372 puis 800 × 1333 | Artist « Daniel Cooper » (lien vers le compte Flickr 203620772@N07, le même que « danielcooper850 » de la couverture) ; CC BY-SA 4.0 ; 2026-07-12 20:12 ; modèle `{{Cropped}}` | I8 | oui. Les deux crédits du même photographe diffèrent de forme, mais chacun reprend le champ auteur de sa page |
+| `bilan-2026-djokovic-bale.webp` (1200 × 800) | « … face à Jan-Lennard Struff en huitième de finale des Swiss Indoors de Bâle, le 29 octobre 2026 » / id. | « Peter Arnold / Wikimedia Commons, licence CC BY-SA 4.0 [lien], recadrée » · « … cropped » | Peter Arnold (`attribution=Peter Arnold`), CC BY-SA 4.0, page, recadrage 1200 × 800 | Artist « Skyscraper2010 », Attribution « Peter Arnold » ; CC BY-SA 4.0 ; description « … in the round of 16 at Swiss Indoors Basel on 29 October 2026 » | I3 | oui |
+| `bilan-2026-rune-bale.webp` (1200 × 800) | « Holger Rune aux Swiss Indoors de Bâle, le 30 octobre 2026 » / id. | « Peter Arnold / Wikimedia Commons, licence CC BY-SA 4.0 [lien], recadrée » · « … cropped » | Peter Arnold (`author=Peter Arnold`), CC BY-SA 4.0, page, recadrage 1200 × 800 | Artist « Skyscraper2010 », Attribution « Peter Arnold » ; CC BY-SA 4.0 ; 2026-10-30 15:48:12 | I10 | oui |
+
+Les `alt` décrivent ce que montrent les images (couverture et Rune regardées : raquette rouge,
+tenue blanche et visière ; tenue bleu clair, bandeau blanc). Aucun joueur n'est présenté comme
+recommandant un produit ; aucune marque de raquette lisible sur la photo de Rune. Le graphique a sa
+ligne dans `CREDITS.md`.
+
+---
+
+#### 5. Test de glissance
+
+| # | Affirmation contestable | Par qui | Défense (fait n°) ou « sans défense » |
+|---|---|---|---|
+| G1 | Les vainqueurs jouent « souvent » des pro stock peints aux couleurs du modèle courant | fabricant | F4 ; FA15 (Sinner), FA17 (Zverev), FA19 (Andreeva, signal) |
+| G2 | Sinner n'a pas joué la Speed 2026 à l'Open d'Australie ; son cadre est un TGT 301.4 | fabricant (HEAD) | FA15 : HEAD cité par SI (03/02/2026) ; Tennisnerd (16/11/2026, relu) |
+| G3 | Nosková en EZONE 98 | fabricant, lecteur | FA23 : revendeur seul, écrit « selon un revendeur seulement » ; défense faible mais honnête |
+| G4 | Zverev joue un moule de 100 in², pas la Gravity Tour 98 de la base | fabricant, lecteur | FA17 (Tennisnerd, 12/11/2026) |
+| G5 | Khachanov est revenu à son ancien cadre après la Defyer | fabricant (Wilson), joueur | FA34 : deux observations datées, nature dite (« pas une annonce ») |
+| G6 | Moutet et Medjedovic avec une HEAD Speed ; essais Defyer | fabricants | FA35, FB30 : signaux attribués ; **dates à ajouter (C2)** |
+| G7 | Aux Finales ATP, aucune Wilson | fabricant (Wilson) | FA39 (décompte daté du 12/11/2026) |
+| G8 | Tensions des pros (19 à 28 kg ; Cobolli 25 ou 26) | cordeur, joueur | FA14-FA30, FA41 ; les deux chiffres de Cobolli sont dits |
+| G9 | Mannarino à environ 10 kg | cordeur | FB25 : une source, « rapportés » |
+| G10 | « Chaque kilo de moins retire un demi-point » | lecteur | `calculateRCS` (exact avant arrondi) |
+| G11 | Montage d'Alcaraz transposé : 38, très ferme, au-dessus des deux seuils | fabricant (Babolat), cordeur | valeurs-produit, `ARM_ALERT_RCS` ; la légende dit que ce n'est pas l'indice de sa raquette ; constat sans conseil (F7) |
+| G12 | RPM Team « le plus rigide des sept cordages » (280,6 lb/in) | fabricant (Babolat) | BASE, valeur † alignée sur TWU ; avis dans le sens prudent (F7) |
+| G13 | « Quatre points de moins, par le seul cordage » | cordeur | valeurs-produit (38 et 34, même raquette, 24 kg) |
+| G14 | Tensions plus basses chez les pros | cordeur | FB22, FB26 : écrit comme un avis et un signal |
+| G15 | « Luxilon et Babolat en préparent » (des polyesters souples) | fabricant (Luxilon) | **sans défense** → C4 |
+| G16 | Defyer « nouvelle ligne orientée effet » | fabricant | FB6, FB8 : positionnement déclaré par Wilson |
+| G17 | « Un moule signature Sinner » rangé parmi les rumeurs | fabricant (HEAD) | **sans défense** au 03/12 : Tennisnerd (16/11) rapporte le lancement de la Speed Sinner → C5 |
+| G18 | PP01 rangé parmi les rumeurs du 28/10 | fabricant (Babolat) | **sans défense** tel qu'écrit → C6 |
+| G19 | « Faute de caractéristiques publiées » ; « ne sont pas publiées » | revendeur, lecteur | défense partielle (FA15, FA17) : vraie pour les marques, contestée par un revendeur pour Sinner → C3 |
+| G20 | « Aucune source ne dit » si Sinner a joué la Speed 2026 | lecteur, fabricant | défense partielle (FA15, introuvable) ; absolu → C7 |
+| G21 | Balle Dunlop « sans changement annoncé pour 2027 » | fabricant | FB40 : rien trouvé ; contrat jusqu'en 2028 au moins (source de 2023, datée dans les sources) |
+| G22 | « Au 3 décembre 2026, aucun changement de marque de raquette n'est annoncé officiellement pour 2027 » | joueur, fabricant | FB44 : rien trouvé ; absence datée |
+| G23 | « Aucun joueur cité ne recommande … un produit » (FR) | fabricant, lecteur | **sans défense** : des joueurs cités sont ambassadeurs (FA32, FB2) → C8 |
+| G24 | Identité d'Alcaraz sur la photo de Bologne | lecteur | §3, recoupement de présence et de coiffure (Al Jazeera, ATP, Punto de Break), pas du visage ; légende sans barbe ni match précis |
+| G25 | Rupture du tendon d'Achille de Rune, octobre 2025 | médecin, lecteur | FA33, relu (« out of action since late October when he ruptured his Achilles tendon » ; tweet du 18/10/2025) ; fait sur le joueur, aucun lien avec le matériel |
+| G26 | « Il décrit la fermeté d'un montage, pas son effet sur un bras » ; « bras sensible » dans la légende des seuils | médecin | F7 : négation, seuil en constat (formule de la charte), renvoi au professionnel de santé ; aucun « arm-friendly », aucun « injury-free », aucun effet du palier sur le bras |
+
+**26 affirmations contestables, 4 sans défense (G15, G17, G18, G23), 2 à défense partielle
+(G19, G20) ; toutes ont leur correction (C3 à C8).**
+
+---
+
+#### 6. Ce qui n'est pas vérifié, et pourquoi
+
+- Le visage des joueurs sur les photos n'est pas identifié : seules la page Commons et les
+  recoupements de présence du §3 tiennent les légendes.
+- head.com, Dunlop et usopen.org restent fermés (429, 403, ECONNRESET au 03/12) : les faits qui en
+  dépendent viennent de la presse, comme l'écrit le dossier.
+- Les autres faits du §2 n'ont pas été rouverts : ils l'ont été le jour même par les pigistes A et B,
+  avec extraits ; seuls les cinq points de doute ci-dessus ont justifié une nouvelle lecture.
 
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
 
+Revue établie le 03/12/2026 par `tsa-acquisition` (étape 4b), versée ici par l'orchestrateur sans retouche.
+
 ### Contrôle on-page
 
-- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
-- [ ] canonical ; hreflang réciproques sur la paire FR/EN
-- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
-- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
-- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
-- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
-- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+- [x] **title, meta, H1 et slug FR et EN conformes au brief** (§1 « Balises proposées »), sans écart.
+  - FR : title « Bilan matériel tennis 2026&nbsp;: choix des pros et cap sur 2027 » (59 caractères, `&nbsp;` compté 1) ; meta (152) ; H1 unique, identique au brief ; slug `bilan-materiel-tennis-2026`.
+  - EN : title « Pro Tennis Gear 2026: Season Review and What 2027 Brings » (56) ; meta (147) ; H1 unique, identique au brief ; slug `pro-tennis-equipment-2026-review`.
+  - La fin de meta « Montages du commerce chiffrés » / « with the RCS index of their retail setups » est tenue : le tableau et la figure « Du court au commerce » sont publiés (sept montages).
+  - Aucun title en double sur le blog (`<title>` des 43 pages FR et EN comparés).
+  - **Nom d'un vainqueur dans le title** (laissé ouvert au brief) : **non**. Les vainqueurs sont six, trois hommes et trois femmes ; deux noms d'hommes dans 60 caractères écarteraient Rybakina, Andreeva et Nosková, que l'article traite. Les noms portent déjà le tableau, la FAQ (« Quelle raquette joue Jannik Sinner&nbsp;? ») et `about` du JSON-LD.
+  - **Un écart proposé pour le title EN** (P6, dans mon périmètre) : y mettre « Racquets & Strings ». C'est le mot de la requête principale EN et de toutes les secondaires, et c'est le titre de la page EN la plus lue sur les pros.
+- [x] **canonical** : FR → `https://tennisstringadvisor.org/blog/bilan-materiel-tennis-2026.html`, EN → `https://tennisstringadvisor.org/en/blog/pro-tennis-equipment-2026-review.html` ; `og:url` et `mainEntityOfPage` identiques à la canonical.
+- [x] **hreflang réciproques sur la paire FR/EN** : les deux pages portent le même trio `fr` → FR, `en` → EN, `x-default` → FR. Les deux URL existent dans `public/`. Valeurs `fr` / `en` et non `fr-FR` / `en-US` : c'est la convention de tout le blog (45 `hreflang="en"`, 43 `hreflang="fr"`, aucune variante régionale). Elle est valide, et je ne la change pas pour une seule paire. Le lien visible « 🇫🇷 FR » de l'en-tête EN porte `hreflang="fr" lang="fr"`. La page FR n'a pas de lien visible vers l'EN (P3). x-default : voir Q-4.
+- [x] **JSON-LD** : un `@graph` par page, à la structure de la paire `montage-hybride-cordage-tennis` / `hybrid-tennis-string-setup` :
+  - `Article` porte `image` (couverture), `datePublished` et `dateModified` (2026-12-03, égaux à `article:published_time` et `article:modified_time`). Auteur : `#pierre-fermanian`, comme sur le blog. Éditeur : `#organization`. `isPartOf` : `#website` (FR) ou `#website-en` (EN). `inLanguage` : `fr-FR` ou `en`.
+  - `BreadcrumbList` : Accueil › Blog › page, et Home › Blog › page en EN, aligné sur le fil d'Ariane visible.
+  - `FAQPage` : cinq questions en FR et en EN. `audit:jsonld` établit que chaque question et chaque réponse figurent en entier dans le texte visible.
+  - Observation sans suite : l'`Organization` n'a pas de `logo`. C'est le cas de `montage-hybride` ; le guide du matériel (#182) en a un. Le blog est partagé (14 pages sur 43 en ont un), et ce n'est pas bloquant.
+- [x] **og:image et twitter:image** : `https://tennisstringadvisor.org/blog/images/couverture-bilan-materiel-2026.webp` sur les deux pages.
+  - Taille réelle **1200 × 630** (en-tête VP8 lu, 207 310 octets), égale à `og:image:width` et `og:image:height`.
+  - `og:image:alt` et `twitter:image:alt` présents : FR 87 caractères, EN 77.
+  - `twitter:card` = `summary_large_image` ; `og:locale` `fr_FR` / `en_US`.
+  - La couverture montre une vainqueure de 2026 (Rybakina, Wimbledon, 04/07/2026), comme le brief le voulait.
+- [x] **index du blog FR et EN** ; [ ] **placement EN à corriger** (P5).
+  - FR : carte en tête de « Tous nos articles » (`public/blog/index.html`, l. 646), comme `montage-hybride` en novembre. Titre = H1, « 11 min », « Décembre 2026 ».
+  - EN : la carte existe (`public/en/blog/index.html`, l. 524), mais elle est rangée dans la grille « **More Articles (French)** », sous quatre articles français. Un article anglais sous une étiquette « French », en bas de page, alors que les EN récents ouvrent la page en grandes cartes : P5. `how-to-choose-tennis-equipment` (#182) a le même défaut.
+- [x] **sitemap** : `src/app/sitemap.ts` n'a plus `BLOG_SLUGS` / `EN_BLOG_SLUGS` (libellés périmés de la liste de contrôle) mais `BLOG_ARTICLES` / `EN_BLOG_ARTICLES`. Les deux slugs y sont, avec `modified: '2026-12-03'` = `dateModified`. Le sitemap construit (`.next/server/app/sitemap.xml.body`, build de 22 h 33) contient les deux URL avec `<lastmod>2026-12-03</lastmod>`.
+- [x] **maillage**
+  - **Entrants posés** (six, une phrase chacun, `dateModified` des pages d'accueil inchangé) :
+    - FR `actualite-materiel-tennis-2026-guerre-du-spin` ;
+    - FR `nouveautes-equipement-tennis-2025-2026` ;
+    - FR `analyse-setups-atp-top-20` ;
+    - FR `materiel-next-gen-fonseca-mensik-cobolli-jodar` ;
+    - EN `next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar`, le lien prioritaire du brief, posé ;
+    - EN `tennis-strings-heat-tension` (« its own heat scale » : FB42, AO-HSS).
+    Les quatre FR ont la même ancre, « bilan matériel de la saison 2026 » (P4). `challengers-sinner-alcaraz-2026` FR et EN : à poser (Q-7, P1).
+  - **Sortants FR** : les dix articles du brief (neuf de la table de cannibalisation et le guide des tensions), dans le corps ou dans « À lire aussi ». S'y ajoutent 15 liens produit `/racquets/<id>` et `/tennis-strings/<id>` ; les 15 id existent dans `racquets-database.ts` et `strings-database.ts`, et les routes `[slug]` résolvent par `id`.
+  - **Sortants EN** : sept articles EN. Les trois FR sans EN (guerre du spin, top 20, nouveautés) sont retirés à bon droit. Les liens produit `/en/racquets/<id>.html` et `/en/strings/<id>.html` existent tous comme fichiers.
+  - **Configurateur dans le corps (A3)** : FR `href="/configurator"` deux fois dans le corps, à l'encadré « Et votre montage&nbsp;? », qui clôt « Du court au commerce » (« Calculer l'indice de mon montage »), et dans « Ce qui se transpose ». S'y ajoutent l'en-tête et le pied de page. EN : `href="/en/configurator"` aux mêmes endroits. Aucune ancienne URL `/en/configurator.html`.
+  - **Attributs des liens** : aucun `rel="noreferrer"` ni `referrerpolicy` sur aucun lien, configurateur compris. 59 liens externes par page : 50 en `rel="noopener"` (sources), 9 sans `rel` (crédits Commons et licences, sans `target="_blank"`). Rien à ajouter.
+- [x] **audits verts** (lancés le 03/12/2026 sur `6c67020` + fichiers non suivis de `scripts/redaction/tmp-bilan-2026/`) :
+
+```
+npm run audit:blog-funnel   → sortie 0
+  OK    public/blog : 23 pages contrôlées (GA4 unique, referrer intact)
+  AVERT public/en/blog/next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar.html : aucun lien vers le configurateur EN — l'article est hors entonnoir A3 (à traiter par tsa-acquisition)
+  OK    public/en/blog : 20 pages contrôlées (GA4 unique, referrer intact)
+  OK    public/js/analytics.js : un seul gtag('config')
+  OK    src/app/layout.tsx : send_page_view:false + <Analytics> montés
+  OK    /en/configurator : route Next sous le layout mesuré (point 5), ancienne URL redirigée
+  1 avertissement(s) — instrument A3 intact
+
+npm run audit:blog-images   → sortie 0
+  OK    public/blog : 22 articles FR + index — couverture, partage, JSON-LD et provenance conformes ; 6 en exception (visuel de corps)
+  OK    public/en/blog : 19 articles EN + index — couverture, partage, JSON-LD et provenance conformes ; 5 en exception (visuel de corps)
+  11 avertissement(s) — exceptions en cours (dont trois renouvelées le 2026-12-03 pour les liens entrants) ; aucune ne vise le bilan
+
+npm run audit:jsonld        → sortie 0
+  OK    JSON-LD : 704 blocs lisibles dans 373 pages
+  OK    FAQPage : 37 FAQ, 179 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  OK    sitemap : 41 articles, chaque date `modified` est le dateModified de l'article
+  OK    sitemap construit : 41 <lastmod>, tous sur des articles et à leur vraie date
+  OK    tests négatifs : 27 altérations détectées, 16 témoins acceptés, 1 cas en AVERT
+  Conforme — 0 échec(s), 0 avertissement(s)
+```
+
+  L'AVERT du funnel est antérieur à cette PR. Il vise l'EN next-gen, que la PR touche déjà : P2.
+
+### Réponse à Q-4 — x-default de la paire
+
+**Tranché : x-default vers le FR, sur les deux pages (état actuel, rien à changer).**
+
+Motifs :
+1. **Convention dominante du blog.** Sur les 14 paires qui déclarent un x-default (le bilan exclu), 12 le pointent vers le FR, dont `montage-hybride`, `guide-materiel-tennis` / `how-to-choose-tennis-equipment` (#182), `cordage-tennis-chaleur` et les deux classements 2026. Deux le pointent vers l'EN :
+   - la paire next-gen, **née en anglais** (EN du 18/06/2026, FR adapté le 01/10/2026). Le x-default y suit la langue d'origine ;
+   - `raquette-point-fort-ou-point-faible` / `racquet-strengths-or-weaknesses`, dont l'EN est pourtant « adapté du FR » selon le commentaire de `sitemap.ts`. C'est une **incohérence à relever hors de cette PR** (chantier A4), pas un précédent.
+2. **Langue d'origine** : le bilan naît d'une demande en français de Pierre ; le FR est écrit d'abord, l'EN « adapté du FR » (commentaire du sitemap). Règle de mon rôle : x-default vers le FR.
+3. Argument contraire, pesé : un visiteur ni francophone ni anglophone comprendrait plus souvent l'EN. Il vaut pour tout le site ou pour rien. Basculer une paire isolée rendrait la règle illisible ; si on le veut, c'est une décision d'ensemble à proposer à Pierre (A4), pas un choix d'article.
+
+### Réponse à Q-7 — liens entrants depuis `challengers-sinner-alcaraz-2026`
+
+**Tranché : poser les deux liens, FR et EN, sous forme de carte dans « Articles connexes » / « Related Articles ». Pas de phrase de conclusion, et pas de phrase sur les six ajoutée au bilan.**
+
+Motifs :
+1. **Le lecteur de janvier a une suite à lire.** L'article du 07/01/2026 parle de ceux qui chassaient Sinner et Alcaraz. Le bilan dit qui a gagné en 2026 (Alcaraz, Zverev, Sinner), que **Zverev, l'un des six, finit l'année n°&nbsp;1 mondial**, et donne le matériel de 2026 de Djokovic (tensions, photo) et de Shelton (tableau « Du court au commerce »). Il ne dit rien de Fritz ni de Vacherot, et seulement un lien pour Fonseca.
+2. **Une ancre qui ne promet que ce que le bilan contient.** Le rédacteur a raison : « how their 2026 season ended » promettrait le sort des six. Une carte « Articles connexes » porte le **titre du bilan** et une description de son contenu réel : les vainqueurs et leur matériel, les changements de cadre, 2027. Elle ne promet rien sur les six.
+3. **Pas de nouveau fait dans un article daté du 07/01/2026.** Une phrase de conclusion du type « Zverev a fini n°&nbsp;1 » ajouterait un fait, donc une date de modification et un fact-check. La carte n'en ajoute aucun : `dateModified` inchangé, comme pour les six liens déjà posés.
+4. **Pas de phrase sur les six dans le bilan.** Elle demanderait des faits à établir pour Fritz, Vacherot et Fonseca (FA9 ne donne que des rangs) et allongerait un article déjà au-dessus de la cible.
+5. **Coût** : deux exceptions d'images à renouveler (FR et EN, empreinte et motif daté), comme les trois de la seconde passe. Côté EN, la carte remplace une fausse carte (voir P1) : le lien sert le lecteur au-delà du bilan.
+
+Réciprocité : le bilan renvoie déjà à `challengers-sinner-alcaraz-2026` dans « À lire aussi », en FR et en EN.
 
 ### Propositions au rédacteur
 
+P1 à P4 relèvent du corps : le rédacteur les accepte ou les refuse. P5 et P6 relèvent de mon périmètre (index EN, `<head>`) : je les signale ici parce que ma consigne de cette étape est de n'écrire que dans ce fichier. Elles sont à appliquer par l'orchestrateur, ou par moi sur relais.
+
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
+| P1 | `public/blog/challengers-sinner-alcaraz-2026.html`, « 📚 Articles Connexes » (l. 538 et suivantes) ; `public/en/blog/challengers-sinner-alcaraz-2026.html`, « 📚 Related Articles » (l. 505 et suivantes) | **FR** : ajouter en **première** carte `<a href="/blog/bilan-materiel-tennis-2026.html">` avec `<h3>` « Bilan matériel de la saison 2026 » et `<p>` « Les vainqueurs de la saison et leur matériel, les changements de cadre, et ce qu'annonce la tournée australienne 2027. » (même gabarit que les deux cartes voisines). **EN** : remplacer la première carte, « ATP Top 20 Setup Analysis », qui pointe vers `/en/blog/` faute d'EN, par `<a href="/en/blog/pro-tennis-equipment-2026-review.html">`, `<h3>` = titre EN retenu (P6, ou l'actuel « Pro Tennis Gear 2026: Season Review »), `<p>` « The season's champions and their gear, the frame switches, and what the 2027 Australian swing should bring. ». Dans la même grille, corriger le `href` de la seconde carte, « Complete Guide: String Tension » : `/en/blog/` → `/en/blog/tennis-string-tension-guide.html` (l'article existe). Renouveler les deux exceptions de `scripts/qa-blog-images.exceptions.json` (empreinte, motif daté « lien entrant du bilan 2026, carte Articles connexes, aucun chiffre changé, dateModified inchangé »). | Q-7 : lien entrant depuis l'article qui précède le bilan dans le temps, sans promesse sur le sort des six. Côté EN, deux cartes annoncent un article et mènent à l'index : la correction donne au lecteur ce que la carte promet. | |
+| P2 | `public/en/blog/next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar.html`, conclusion, l. 548 (« …run the retail version of any of these setups through the RCS calculator… ») — **dans cette PR** | Remplacer ce second lien `href="/en/rcs-calculator.html"` (« RCS calculator ») par `href="/en/configurator"` (« configurator »), sans `rel` ; garder le premier lien vers le calculateur (l. 519). La phrase reste vraie : le configurateur EN donne l'indice RCS du montage. Mettre à jour l'empreinte de l'exception de cette page (renouvelée ce jour) ; `dateModified` inchangé (aucun fait changé). | C'est la page la plus lue sur les pros (32 utilisateurs de juillet à septembre). Elle est hors entonnoir A3 : un passage par `/en/rcs-calculator.html` puis le configurateur arrive avec le calculateur comme referrer, invisible pour A3. Le fichier est déjà touché et son exception renouvelée dans cette PR : le coût marginal est nul, et le seul AVERT de `audit:blog-funnel` tombe. | |
+| P3 | `public/blog/bilan-materiel-tennis-2026.html`, en-tête, `<nav>` (entre « Configurateur » et le bouton de thème) | Ajouter `<a href="/en/blog/pro-tennis-equipment-2026-review.html" hreflang="en" lang="en" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 transition">🇬🇧 EN</a>`, sur le modèle de `cordage-tennis-chaleur.html` (l. 168). Il fait pendant au « 🇫🇷 FR » de l'en-tête EN. | Réciprocité visible de la paire : le lecteur anglophone qui arrive sur le FR trouve l'EN. Bing, notre moteur, découvre surtout par les liens : il voit l'EN depuis le FR par un vrai lien, pas seulement par la balise `hreflang`. | |
+| P4 | Ancres des liens entrants FR posés : `nouveautes-equipement-tennis-2025-2026` et `analyse-setups-atp-top-20` | Varier deux des quatre ancres identiques (« bilan matériel de la saison 2026 »), phrases inchangées hors ancre. **nouveautés** : « Ce qu'il en est resté pour Alcaraz, Sinner et Rune, et <a…>ce qu'annonce l'Open d'Australie 2027</a>&nbsp;: notre bilan matériel de la saison 2026. » **top 20** : « <a…>Ce qui a changé dans les sacs en 2026</a>, des vainqueurs aux changements de cadre de la saison&nbsp;: notre bilan matériel de la saison 2026. » Garder l'ancre actuelle dans la guerre du spin et dans le next-gen FR. Si le placement du lien en début de phrase déplaît, garder l'actuel : la proposition est mineure. | Quatre fois la même ancre ne donne qu'un signal. Deux ancres sur les requêtes secondaires du brief (« Open d'Australie 2027 matériel », « joueurs qui ont changé de raquette 2026 ») disent aux moteurs ce que couvrent les volets 3 et 1, et au lecteur ce qu'il trouvera. | |
+| P5 | `public/en/blog/index.html` — **périmètre `tsa-acquisition`** | Sortir la carte « Article 6 » (bilan) de la grille « More Articles (French) ». La placer **en tête** de la liste des articles EN, sous « 🆕 Featured Article », au gabarit des grandes cartes (`border-2`, date « December 3, 2026 »), avant `hybrid-tennis-string-setup` (23/11). Faire de même pour « Article 5 » (`how-to-choose-tennis-equipment`, même date, même défaut depuis #182), juste après. | Un article anglais rangé sous l'étiquette « French », en bas de page, sous quatre articles français : le lecteur EN ne le voit pas comme une nouveauté, et le lien interne le plus fort vers la page vient de l'index EN. Le bilan prolonge la veine qui tire le blog EN. | |
+| P6 | `public/en/blog/pro-tennis-equipment-2026-review.html`, `<title>`, `og:title`, `twitter:title` (et l'`<h3>` de la carte d'index EN, P5) — **périmètre `tsa-acquisition`**, écart au brief motivé | Remplacer « Pro Tennis Gear 2026: Season Review and What 2027 Brings » (56) par **« Pro Tennis Racquets & Strings 2026: Review and 2027 Preview »** (59 ; `&amp;` dans le HTML). Rien d'autre ne change : H1, meta, slug et JSON-LD `headline` (= H1) restent. Carte d'index : « Pro Tennis Racquets & Strings 2026: Season Review » (49). | La requête principale EN du brief (« what racquets do the pros use 2026 ») et presque toutes les secondaires (« Grand Slam winners racquets », « new tennis racquets 2027 », « Australian Open 2027 racquets ») portent « racquets ». Le title actuel ne contient ni « racquets » ni « strings ». La page EN la plus lue sur les pros a pour title « What Racquets & Strings Do Fonseca, Mensík, Cobolli & Jódar Use? ». C'est un indice faible (32 utilisateurs), mais le seul dont on dispose. La promesse reste tenue : cadres et cordages de 2026, puis ce qui s'annonce pour 2027. | |
+
+### Hors de cette PR (pour mémoire, à proposer à Pierre ou à l'orchestrateur)
+
+- **`/en/configurator.html` encore écrit dans 13 articles EN** (3 à 7 occurrences chacun : en-tête, CTA, pied de page, dont `challengers-sinner-alcaraz-2026`, `tennis-strings-heat-tension`, les deux classements 2026). L'URL redirige en 301 depuis #160 et le funnel reste valide. Mais la règle A3 dit de ne plus l'écrire, et chaque passage coûte un saut de redirection. À balayer en une PR dédiée, pas article par article.
+- **x-default de `racquet-strengths-or-weaknesses` / `raquette-point-fort-ou-point-faible`** vers l'EN alors que le FR est l'original (Q-4, motif 1) : à aligner dans le chantier A4.
+- **Date de publication** : `datePublished`, `article:published_time`, la date visible, les cartes d'index et le `modified` du sitemap disent tous 03/12/2026. Si le GO de Pierre tombe un autre jour, les déplacer **ensemble** ou les laisser **ensemble** (`audit:jsonld` contrôle l'égalité sitemap = `dateModified`). « Faits relevés le 3 décembre 2026 » reste vrai dans les deux cas.
 
 ### Vérification en production (après fusion)
 
-- …
+- À faire à l'étape 8 : URL FR et EN en 200, images en 200 (`node scripts/qa-blog-images.mjs --url https://tennisstringadvisor.org`), canonical et hreflang servis, les deux URL dans `/sitemap.xml`. Aucune soumission à Bing Webmaster Tools ni à Search Console sans le consentement explicite de Pierre (charte §6).
 
 ---
 
@@ -979,3 +1486,11 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-202
 - 2026-12-03 · orchestrateur — versé au §2 les faits des deux passes parallèles de `tsa-pigiste` (2a : FA1-FA46 ; 2b : FB1-FB44) et au §3 les candidats photo du volet C (I1-I12, réserve R1-R10, recoupement d'identité d'Alcaraz) ; questions Q-1 à Q-3 tranchées au §4 (correction de l'article du 17/06 hors PR, proposée à Pierre). Statut : rédaction. RELAIS → tsa-redacteur.
 - 2026-12-03 · `tsa-redacteur` — étape (3), partie 1 : visuels et article FR. **Photos** : cinq retenues (I1 couverture ; I4 + I8 en diptyque ; I3 ; I10), décisions et motifs au §3, lignes dans `public/blog/images/CREDITS.md` ; I11 écartée (panneaux d'annonceurs lisibles), le volet 3 n'a donc pas de photo. **G1** : `scripts/blog-covers/build-bilan-2026-figures.mts` (modes écriture, `--check`, `--facts`, `--preview`) écrit `figure-bilan-2026-court-commerce-fr.svg` / `-en.svg` et génère la figure et le tableau de l'article entre repères ; sept joueurs, `setupFirmnessIndex`, seuils 32 et 35 en constat. **G2** : non produit, F2 ne tient pas (§3). **Article** `public/blog/bilan-materiel-tennis-2026.html` : 2 073 mots de texte courant, 2 616 avec tableaux, légendes et FAQ (hors sources) ; configurateur dans le corps (encadré et « Ce qui se transpose ») ; aucun marqueur `À SOURCER`. **Écarts au plan du brief** : H3 « Des cadres du commerce plus souples ? » supprimé (G2) ; H3 facultatif « Ce qui n'a pas bougé » retiré pour tenir la longueur (sa phrase utile est dans « Polyesters » et le tableau des familles) ; « Cordages et tensions » sans aucune statistique de cordeur 2026 (consigne ; la déclaration Babolat de Wimbledon, FA43, n'est pas reprise) ; Raducanu et Humbert non cités (seules les suites Rune, Khachanov, Defyer, Q-1) ; Tien non cité (rien trouvé) ; intitulés de H2 « Volet 1 · Ce que les joueurs ont préféré en 2026 » et « Volet 3 · 2027 : ce qu'annonce la tournée australienne » (même contenu). **Contrôles** : `build-bilan-2026-figures.mts --check` 0 ; `audit:blog-images` et `audit:blog-funnel` verts ; `redaction:valeurs` 26 valeurs, 0 écart (§5) ; rendu Playwright (chrome, interception des requêtes vers `public/`, aucun serveur) FR à 1280 et 390 px, clair et sombre : aucun débordement, toutes les images chargées. Rien n'est commité. RELAIS → seconde passe (adaptation EN, index, sitemap, liens entrants), puis `tsa-pigiste` (4a) et `tsa-acquisition` (4b).
 - 2026-12-03 · `tsa-redacteur` — étape (3), partie 2 : adaptation EN, index, sitemap, liens entrants. **Page EN** `public/en/blog/pro-tennis-equipment-2026-review.html` : balises EN du §1 sans écart (title, meta, H1, slug) ; `<head>` complet sur délégation de l'orchestrateur (Q-4) ; mêmes faits, mêmes réserves, même plan que le FR ; 1 902 mots de texte courant, 2 767 avec tableaux, légendes et FAQ (hors sources), contre 1 831 et 2 630 pour le FR au même compteur (l'écart vient des tensions écrites en lb puis kg). Mêmes cinq photos, `alt` et légendes en anglais, crédits et licences identiques, « cropped » partout où le FR dit « recadrée » ; la figure et le tableau « From court to shop » sont générés entre repères par le même script (`--check` : 0). Configurateur EN dans le corps (encadré, « What transfers »), liens produit EN seulement (`/en/racquets/…`, `/en/strings/…`, générés au build pour chaque id de la base). **Adaptations** : tensions en lb, kg entre parenthèses (lb convertis par nous, sauf quand la source les donne : 52 lb du top 50, 22 lb de Mannarino, 54/57 lb de Shelton) ; « sq in » ; 40 °C suivi de 104 °F (donné par la source, FB43) ; H3 « la suite des dossiers de juin » devenu « Who switched during the season, and who switched back » (le lecteur EN ne connaît pas l'article FR du 17/06) ; liens vers des pages FR sans EN retirés (point du 17/06, top 20 sous le tableau, nouveautés 2025-2026 dans « À lire aussi », remplacé par `how-to-choose-tennis-equipment`) ; en-tête EN (Blog, FR, Configurator), sans le bouton de thème du FR, qui n'est relié à aucun script ; thème sombre conservé (système), rendu vérifié. Aucun fait ajouté ni retiré. **Index** : carte FR en tête de « Tous nos articles » (`public/blog/index.html`), carte EN « Article 6 » après `how-to-choose-tennis-equipment` (`public/en/blog/index.html`). **Sitemap** : `src/app/sitemap.ts` n'a pas de `BLOG_SLUGS` / `EN_BLOG_SLUGS` mais `BLOG_ARTICLES` / `EN_BLOG_ARTICLES` (`{ slug, modified }`) : FR et EN ajoutés avec `modified: '2026-12-03'` (= `dateModified`). **Liens entrants** (une phrase chacun, rien d'autre de modifié) : FR `actualite-materiel-tennis-2026-guerre-du-spin` (fin de « Les mouvements du circuit » : la suite pour Rune, Khachanov et la « Python ») ; FR `nouveautes-equipement-tennis-2025-2026` (fin de « Équipements à surveiller pour l'Open d'Australie 2026 » : Alcaraz, Sinner, Rune et l'Open d'Australie 2027) ; FR `analyse-setups-atp-top-20` (conclusion) ; FR `materiel-next-gen-fonseca-mensik-cobolli-jodar` (conclusion) ; EN `next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar` (conclusion) ; EN `tennis-strings-heat-tension` (fin de « What the Pros Do at Flushing Meadows »). Facultatifs `challengers-sinner-alcaraz-2026` FR et EN non posés (Q-7). **Exceptions d'images renouvelées** (motif daté « renouvelée le 03/12/2026, lien entrant du bilan 2026 ») : `actualite-materiel-tennis-2026-guerre-du-spin`, `materiel-next-gen-fonseca-mensik-cobolli-jodar` (FR), `next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar` (EN). **Contrôles** : `build-bilan-2026-figures.mts` puis `--check` 0 ; `audit:blog-images` conforme (0 manquement, 11 exceptions en AVERT) ; `audit:blog-funnel` intact (1 AVERT antérieur : l'EN next-gen ne renvoie qu'au calculateur RCS, pas au configurateur EN, pour `tsa-acquisition`) ; `audit:jsonld` 0 échec (41 articles au sitemap, dates justes ; FAQ EN conforme ; AVERT : build absent) ; `redaction:valeurs` 52 valeurs (26 FR, 26 EN), 0 écart (§5) ; rendu Playwright (chrome, requêtes servies depuis `public/`, aucun serveur) EN à 1280 et 390 px, clair et sombre, plus les deux index à 390 px : aucun débordement, toutes les images chargées, figure lisible en sombre. Questions ouvertes : Q-5 (orchestrateur), Q-6 (`tsa-pigiste`), Q-7 et suite de Q-4 (`tsa-acquisition`). Rien n'est commité. RELAIS → `tsa-pigiste` (4a), puis `tsa-acquisition` (4b).
+- 2026-12-03 · `tsa-pigiste` — étape (4a), fact-check final FR et EN : 89 affirmations rattachées au
+  §2 (81 conformes, 8 corrections C1-C8) ; Q-6 tranchée (a : Luxilon non établi ; b : PP01 daté du
+  03/10/2026, prototype déjà joué, hors des rumeurs) ; `redaction:valeurs` 52 valeurs, 0 écart ;
+  `build-bilan-2026-figures.mts --check` 0 ; crédits des cinq photos conformes (API Commons) ;
+  glissance : 26 affirmations, 4 sans défense. Pages rouvertes : Tennisnerd `?p=70210`,
+  `?p=69758`, `?p=68882`, `?p=70689`, Punto de Break (Rune). Aucune page modifiée, rien de commité.
+  RELAIS → `tsa-redacteur` (passe finale, C1-C8 sur FR et EN).
+- 2026-12-03 · `tsa-acquisition` — étape (4b), passe on-page FR et EN. Contrôles : balises conformes au brief ; canonical et hreflang réciproques (`fr` / `en` / x-default FR, convention du blog) ; JSON-LD `Article` (image, dates), `BreadcrumbList`, `FAQPage` alignée (audit) ; og et twitter en 1200 × 630 avec `alt` ; carte d'index FR en place, carte EN mal rangée (P5) ; sitemap source et construit à jour ; six liens entrants posés ; sortants du brief présents, 15 id produit vérifiés ; configurateur deux fois dans le corps de chaque page, aucun `noreferrer`. `audit:blog-funnel` 0 (1 AVERT antérieur, traité par P2), `audit:blog-images` 0 (11 exceptions en AVERT), `audit:jsonld` 0 échec. Q-4 : x-default reste au FR. Q-7 : liens posés en carte « Articles connexes », sans phrase sur les six. Propositions P1 à P6 (P5 et P6 dans mon périmètre). Hors PR : balayage de `/en/configurator.html` (13 articles EN), x-default de la paire « point fort ou point faible ». Aucun fichier du dépôt modifié, rien commité. RELAIS → `tsa-redacteur` (passe finale).
