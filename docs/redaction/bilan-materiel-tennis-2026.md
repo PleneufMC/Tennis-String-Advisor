@@ -572,18 +572,18 @@ Emplacements du brief (§1, « Visuels suggérés ») : **E1** couverture 1200 �
 
 | # | Emplacement suggéré | Voie | Page de l'image | Auteur | Licence (lue le 03/12/2026) | Obligations | Risques | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | **E1 couverture, choix 1** ; sinon E2 | 1 | https://commons.wikimedia.org/wiki/File:Elena_Rybakina_at_the_2026_Wimbledon_Championships_(4).jpg | danielcooper850 (Daniel Cooper, Flickr) | CC BY-SA 4.0 (FlickreviewR : passé, 06/07/2026) | crédit, lien de licence, « recadrée », partage à l'identique | aucun logo au centre ; petit logo du fabricant sur le tamis et les chaussures (incident) ; jambes de spectateurs au bord haut, retirées par le recadrage ; visage de trois quarts dos, peu visible ; photo prise à Wimbledon, pas sur un tournoi gagné en 2026 selon FA2/FA8 | |
-| I2 | E1 couverture, réserve ; ou E2 | 1 | https://commons.wikimedia.org/wiki/File:Jesper_de_Jong_vs_Alexander_Zverev_at_the_2026_Roland_Garros_(37).jpg | Like tears in rain | CC BY-SA 4.0 | idem I1 | **grand nom d'annonceur (compagnie aérienne) en lettres blanches derrière la tête, au centre** : contraire au critère « sans logo au centre » ; spectateurs assis en haut (corps, visages surtout hors champ) ; logos de l'équipementier sur le vêtement (incidents) | |
-| I3 | E2 ou volet 1 (Djokovic) ; couverture de repli seulement si l'exigence « vainqueur de 2026 » est levée | 1 | https://commons.wikimedia.org/wiki/File:Novak_Djokovic_in_action_against_Jan-Lennard_Struff_DSC05049.jpg | Peter Arnold (compte Skyscraper2010 ; licence `attribution=Peter Arnold`) | CC BY-SA 4.0 | crédit **« Peter Arnold »**, idem I1 | aucun ; inscription de poitrine illisible à 1200 px ; aucune autre personne ; photo la plus propre de la sélection | |
-| I4 | **E2, choix 1** (Alcaraz) | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Coppa_Davis_2026.jpg | Asdalol | CC0 1.0 | aucune | logo de l'équipementier sur le maillot de l'équipe (incident) ; **lieu absent de la page** (page sans catégorie) ; identité : joueur aux cheveux longs et barbe, même physionomie que sur I5 et I6, nommé Alcaraz par trois téléverseurs indépendants — à recouper par une photo de presse datée avant publication | |
-| I5 | E2 (Alcaraz, en match) | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_(2026_US_Open)_-_05.jpg | Oleg Yunakov | CC BY-SA 4.0 | idem I1 | photo prise des tribunes, accentuation de téléphone visible ; mains et pieds d'un ramasseur en haut à gauche ; logo d'un constructeur automobile sur le poteau du filet, en haut à droite (recadrable) ; identité : voir I4 | |
-| I6 | E2 (Alcaraz, entraînement, raquette et balle) | 1 | https://commons.wikimedia.org/wiki/File:Alcaraz_-_US_Open_2026.jpg | Nrbelex | CC BY-SA 4.0 | idem I1 | grands panneaux d'annonceurs en fond (nom du tournoi, compagnie aérienne, horloge d'un horloger) ; public en arrière-plan ; identité : voir I4 | |
-| I7 | E2 (Zverev, raquette de face) | 1 | https://commons.wikimedia.org/wiki/File:Zverev_BMW_Open_2026.jpg | Partynia | CC BY 4.0 | crédit, lien de licence, « recadrée » | **logo du fabricant peint sur le tamis, lisible** (raquette en jeu, pas un gros plan, mais au centre de l'image) ; panneaux d'annonceurs en haut à gauche ; arrière de la tête d'un spectateur en bas ; photo de téléphone, un peu douce | |
-| I8 | E2 (Sinner avec le trophée) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_Wimbledon_2026_trophy_(cropped).jpg | Daniel Cooper | CC BY-SA 4.0 (source Flickr) | idem I1 | **remise du trophée : ni match, ni entraînement, ni conférence** (les trois cas de la charte) ; 826 × 1372 seulement, image douce ; pas de raquette ; la page ne nomme le joueur que par son titre et ses catégories (description « DSC04571 ») | |
-| I9 | E2 ou volet 1 (Sinner en match, 2025) | 1 | https://commons.wikimedia.org/wiki/File:P20250907DT-0877_President_Donald_Trump_attends_the_U.S._Open_Men%E2%80%99s_Championship.jpg | Daniel Torok, The White House | Domaine public (PD-USGov ; FlickreviewR passé le 09/09/2025) | aucune ; créditer « Daniel Torok / The White House » | **page et titre politiques** (la description ne nomme que le président, absent de l'image ; seul le recadrage dérivé nomme Sinner) ; restriction non liée au droit d'auteur habituelle des photos de la Maison-Blanche (pas d'usage suggérant un soutien) **non vérifiée sur Flickr** ; horloge floue d'un horloger au centre ; 2025. **Ne jamais prendre le recadrage Commons « Jannik Sinner US Open 2025 (cropped).jpg » : modèle `RetouchedPicture` (fond repeint), interdit par la charte** | |
-| I10 | **E3 « Ils ont changé », choix 1** (Rune) | 1 | https://commons.wikimedia.org/wiki/File:Holger_Rune_in_action_at_Swiss_Indoors_Basel_2026_DSC07140.jpg | Peter Arnold (Skyscraper2010 ; licence `author=Peter Arnold`) | CC BY-SA 4.0 | crédit « Peter Arnold », idem I1 | aucun ; marque de la raquette non lisible sur cette vue (sur DSC07048, en réserve, le sigle du fabricant se lit sur le tamis : à éviter pour ce H3) | |
-| I11 | **E4, choix 1** (Rod Laver Arena, Melbourne Park) | 1 | https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_before_the_2025_Australian_Open_Women%27s_Doubles_Final_-_26_January_2025.jpg | CityBoy777 | CC BY-SA 4.0 | idem I1 | **janvier 2025**, à légender avec l'année ; panneaux d'annonceurs autour du court (petits) ; quelques silhouettes de personnel, non identifiables | |
-| I12 | volet 2 (jeune joueur : Jódar) ; E2 si un 10e mondial convient | 1 | https://commons.wikimedia.org/wiki/File:Rafa-jodar-roland-garros-2026-profile.jpg | Crosscourt View | CC BY-SA 4.0 | idem I1 | **très grandes lettres du sponsor bancaire du tournoi en fond** ; nom du fabricant lisible sur le haut du cadre ; logo de l'équipementier sur la casquette ; aucune autre personne | |
+| I1 | **E1 couverture, choix 1** ; sinon E2 | 1 | https://commons.wikimedia.org/wiki/File:Elena_Rybakina_at_the_2026_Wimbledon_Championships_(4).jpg | danielcooper850 (Daniel Cooper, Flickr) | CC BY-SA 4.0 (FlickreviewR : passé, 06/07/2026) | crédit, lien de licence, « recadrée », partage à l'identique | aucun logo au centre ; petit logo du fabricant sur le tamis et les chaussures (incident) ; jambes de spectateurs au bord haut, retirées par le recadrage ; visage de trois quarts dos, peu visible ; photo prise à Wimbledon, pas sur un tournoi gagné en 2026 selon FA2/FA8 | **retenue, couverture** (FR et EN) : `couverture-bilan-materiel-2026.webp`, recadrée 1200 × 630 sur la joueuse (spectateurs hors champ) ; vainqueure de l'Open d'Australie et de l'US Open 2026 (FA2, FA8), photo de Wimbledon légendée comme telle ; crédit « danielcooper850 (Daniel Cooper) », champ auteur relu par l'API Commons |
+| I2 | E1 couverture, réserve ; ou E2 | 1 | https://commons.wikimedia.org/wiki/File:Jesper_de_Jong_vs_Alexander_Zverev_at_the_2026_Roland_Garros_(37).jpg | Like tears in rain | CC BY-SA 4.0 | idem I1 | **grand nom d'annonceur (compagnie aérienne) en lettres blanches derrière la tête, au centre** : contraire au critère « sans logo au centre » ; spectateurs assis en haut (corps, visages surtout hors champ) ; logos de l'équipementier sur le vêtement (incidents) | écartée : nom d'annonceur au centre ; le matériel de Zverev est dans le texte et le tableau |
+| I3 | E2 ou volet 1 (Djokovic) ; couverture de repli seulement si l'exigence « vainqueur de 2026 » est levée | 1 | https://commons.wikimedia.org/wiki/File:Novak_Djokovic_in_action_against_Jan-Lennard_Struff_DSC05049.jpg | Peter Arnold (compte Skyscraper2010 ; licence `attribution=Peter Arnold`) | CC BY-SA 4.0 | crédit **« Peter Arnold »**, idem I1 | aucun ; inscription de poitrine illisible à 1200 px ; aucune autre personne ; photo la plus propre de la sélection | **retenue, corps** (volet 1, « Cordages et tensions » : hybride boyau de Djokovic, FA30) : `bilan-2026-djokovic-bale.webp`, 1200 × 800 ; crédit « Peter Arnold » (`attribution=`) |
+| I4 | **E2, choix 1** (Alcaraz) | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Coppa_Davis_2026.jpg | Asdalol | CC0 1.0 | aucune | logo de l'équipementier sur le maillot de l'équipe (incident) ; **lieu absent de la page** (page sans catégorie) ; identité : joueur aux cheveux longs et barbe, même physionomie que sur I5 et I6, nommé Alcaraz par trois téléverseurs indépendants — à recouper par une photo de presse datée avant publication | **retenue, corps** (volet 1, diptyque avec I8, à gauche) : `bilan-2026-alcaraz-coupe-davis.webp`, 800 × 1333 ; légende recoupée (Bologne, 29/11/2026) ; la photo la plus récente de la saison, sans autre personne |
+| I5 | E2 (Alcaraz, en match) | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_(2026_US_Open)_-_05.jpg | Oleg Yunakov | CC BY-SA 4.0 | idem I1 | photo prise des tribunes, accentuation de téléphone visible ; mains et pieds d'un ramasseur en haut à gauche ; logo d'un constructeur automobile sur le poteau du filet, en haut à droite (recadrable) ; identité : voir I4 | écartée : même geste qu'I4, avec ramasseur et logo du poteau à recadrer |
+| I6 | E2 (Alcaraz, entraînement, raquette et balle) | 1 | https://commons.wikimedia.org/wiki/File:Alcaraz_-_US_Open_2026.jpg | Nrbelex | CC BY-SA 4.0 | idem I1 | grands panneaux d'annonceurs en fond (nom du tournoi, compagnie aérienne, horloge d'un horloger) ; public en arrière-plan ; identité : voir I4 | écartée : panneaux d'annonceurs en fond |
+| I7 | E2 (Zverev, raquette de face) | 1 | https://commons.wikimedia.org/wiki/File:Zverev_BMW_Open_2026.jpg | Partynia | CC BY 4.0 | crédit, lien de licence, « recadrée » | **logo du fabricant peint sur le tamis, lisible** (raquette en jeu, pas un gros plan, mais au centre de l'image) ; panneaux d'annonceurs en haut à gauche ; arrière de la tête d'un spectateur en bas ; photo de téléphone, un peu douce | écartée : sigle du fabricant lisible au centre |
+| I8 | E2 (Sinner avec le trophée) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_Wimbledon_2026_trophy_(cropped).jpg | Daniel Cooper | CC BY-SA 4.0 (source Flickr) | idem I1 | **remise du trophée : ni match, ni entraînement, ni conférence** (les trois cas de la charte) ; 826 × 1372 seulement, image douce ; pas de raquette ; la page ne nomme le joueur que par son titre et ses catégories (description « DSC04571 ») | **retenue, corps** (diptyque avec I4, à droite) : affichée en demi-largeur (≈ 400 px CSS sur ordinateur, 826 px de source, soit une densité de 2) : la largeur tient ; remise du trophée sur le court juste après la finale (FA5) ; `bilan-2026-sinner-wimbledon.webp`, 800 × 1333 |
+| I9 | E2 ou volet 1 (Sinner en match, 2025) | 1 | https://commons.wikimedia.org/wiki/File:P20250907DT-0877_President_Donald_Trump_attends_the_U.S._Open_Men%E2%80%99s_Championship.jpg | Daniel Torok, The White House | Domaine public (PD-USGov ; FlickreviewR passé le 09/09/2025) | aucune ; créditer « Daniel Torok / The White House » | **page et titre politiques** (la description ne nomme que le président, absent de l'image ; seul le recadrage dérivé nomme Sinner) ; restriction non liée au droit d'auteur habituelle des photos de la Maison-Blanche (pas d'usage suggérant un soutien) **non vérifiée sur Flickr** ; horloge floue d'un horloger au centre ; 2025. **Ne jamais prendre le recadrage Commons « Jannik Sinner US Open 2025 (cropped).jpg » : modèle `RetouchedPicture` (fond repeint), interdit par la charte** | écartée (décision de l'orchestrateur, §4 Q-2) |
+| I10 | **E3 « Ils ont changé », choix 1** (Rune) | 1 | https://commons.wikimedia.org/wiki/File:Holger_Rune_in_action_at_Swiss_Indoors_Basel_2026_DSC07140.jpg | Peter Arnold (Skyscraper2010 ; licence `author=Peter Arnold`) | CC BY-SA 4.0 | crédit « Peter Arnold », idem I1 | aucun ; marque de la raquette non lisible sur cette vue (sur DSC07048, en réserve, le sigle du fabricant se lit sur le tamis : à éviter pour ce H3) | **retenue, corps** (H3 « Ils ont changé de matériel ») : `bilan-2026-rune-bale.webp`, 1200 × 800 ; aucune marque de raquette lisible ; la légende ne nomme pas la raquette ; crédit « Peter Arnold » (`author=`) |
+| I11 | **E4, choix 1** (Rod Laver Arena, Melbourne Park) | 1 | https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_before_the_2025_Australian_Open_Women%27s_Doubles_Final_-_26_January_2025.jpg | CityBoy777 | CC BY-SA 4.0 | idem I1 | **janvier 2025**, à légender avec l'année ; panneaux d'annonceurs autour du court (petits) ; quelques silhouettes de personnel, non identifiables | écartée : panneaux d'annonceurs lisibles sur tout le pourtour du court (Kia, Emirates, Dunlop…), non recadrable sans perdre le court (charte §4, « un logo ou une marque lisible ») ; le volet 3 se passe de photo (R1 et R2, mêmes défauts) |
+| I12 | volet 2 (jeune joueur : Jódar) ; E2 si un 10e mondial convient | 1 | https://commons.wikimedia.org/wiki/File:Rafa-jodar-roland-garros-2026-profile.jpg | Crosscourt View | CC BY-SA 4.0 | idem I1 | **très grandes lettres du sponsor bancaire du tournoi en fond** ; nom du fabricant lisible sur le haut du cadre ; logo de l'équipementier sur la casquette ; aucune autre personne | écartée : grandes lettres du sponsor en fond et nom du fabricant lisible sur le cadre ; cinq photos de joueurs suffisent |
 
 #### Réserve (examinée, fichiers gardés dans `photos/`)
 
@@ -772,6 +772,13 @@ Légendes mises à jour avec ce qui est maintenant établi :
   tiré de la page ATP ; l'heure de la photo, 15:47, tombe dans l'après-midi du match)
 - I6 : inchangée.
 
+
+#### Décisions du rédacteur (03/12/2026)
+
+- **Photos retenues : cinq**, toutes en voie 1 : couverture I1 (Rybakina) ; corps I4 + I8 (Alcaraz et Sinner, diptyque sous le tableau des vainqueurs), I3 (Djokovic, cordages et tensions), I10 (Rune, changements de matériel). Fichiers WebP dans `public/blog/images/`, servis aux deux langues ; une ligne chacun dans `CREDITS.md`. Chaque WebP a été ouvert et regardé : joueur entier, aucun logo au centre, aucune coupe gênante.
+- **G1 « Du court au commerce » : produit.** `scripts/blog-covers/build-bilan-2026-figures.mts` écrit `figure-bilan-2026-court-commerce-fr.svg` et `-en.svg` (appelés par `<use>`, thème clair et sombre) et génère, entre des repères, la figure et le tableau des montages transposés dans l'article ; `--check` échoue si la base change. Sept joueurs : Alcaraz, Fils, Sinner, Jódar, Shelton, Medvedev, Tiafoe (cordage et tension relevés et datés, cadre du commerce et cordage présents dans la base). Tus : Zverev (fiche 98 in² contre moule 100), Cobolli (Signum Pro Firestorm absent), Djokovic (moule et boyau non établis), les joueuses (cordage et tension non publiés).
+- **G2 : non produit.** La vérification F2 ne tient pas : le « RA 72 -> 69 » de la Pure Drive est une révision du revendeur (TWE, 02/04/2025), pas un changement de génération ; le « 69 » remplacé de la Pure Aero 2026 n'a pas de provenance ; le RA 64 de la Blade 98 16 × 19 v9 n'a aucune entrée de provenance, quand le 61 de la v10 est une mesure TWU. Le H3 « Des cadres du commerce plus souples ? » est donc supprimé (§7).
+
 ---
 
 ## 4. Questions ouvertes
@@ -783,6 +790,8 @@ Légendes mises à jour avec ce qui est maintenant établi :
 - **Q-3** · de `tsa-pigiste` (C) à l'orchestrateur · 2026-12-03 — Identité d'Alcaraz sur I4, I5 et I6 (cheveux longs, barbe) à recouper avant usage.
   - → orchestrateur, 2026-12-03 : recoupement demandé au pigiste C (rubrique « Recoupement identité Alcaraz » du §3). Sans recoupement, ces photos ne s'emploient pas.
   - → `tsa-pigiste` (C), 2026-12-03 : **identité recoupée** pour I4 (finale de Coupe Davis Italie–Espagne, Bologne, 29/11/2026, Al Jazeera 30/11), I5 (3e tour de l'US Open contre Wu Yibing, 04/09/2026, ATP) et I6 (US Open 2026, cheveux longs, ATP 30/08). Recoupement de présence et de coiffure, pas du visage ; aucune source ne mentionne la barbe. Légendes mises à jour au §3.
+
+- **Q-4** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-03 — Le fichier FR étant nouveau, j'en ai écrit le `<head>` en recopiant tes balises du §1 sans écart (title, meta description, H1, slug, canonical, hreflang fr / en / x-default vers `/en/blog/pro-tennis-equipment-2026-review.html`, og et twitter avec `og:image:alt`, JSON-LD `@graph` Organization, Person, WebSite, BreadcrumbList, Article, FAQPage aligné mot pour mot sur les cinq questions visibles). La fin de la meta « Montages du commerce chiffrés » tient : le tableau « du court au commerce » est publié. C'est ton domaine : à revoir à la passe on-page (4b). x-default pointe vers le FR, comme `montage-hybride-cordage-tennis` ; à trancher si tu préfères l'EN, comme l'article next-gen.
 
 ---
 
@@ -796,12 +805,72 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 
 ```valeurs-produit
 # sujet                                   | champ           | valeur citée | où
+# Article FR (rédacteur, 03/12/2026). Tableau et graphique « Du court au commerce » générés par
+# scripts/blog-covers/build-bilan-2026-figures.mts (--check vérifie aussi les indices attendus).
+raquette babolat-pure-aero-98                  | ra       | 66    | tableau généré ; puces sous le tableau
+raquette head-speed-mp                         | ra       | 61    | tableau généré ; puces sous le tableau
+raquette yonex-ezone-98                        | ra       | 63    | tableau généré
+raquette tecnifibre-tfight-305s-id             | ra       | 63    | tableau généré
+raquette yonex-percept-97                      | ra       | 60    | tableau généré
+raquette head-gravity-tour                     | tamis    | 98    | « absents faute de données » ; FAQ 1
+cordage babolat-rpm-team                       | rigidite | 280,6 | tableau généré ; puces
+cordage babolat-rpm-blast                      | rigidite | 240   | tableau généré
+cordage head-hawk-touch                        | rigidite | 215   | tableau généré
+cordage head-lynx-tour                         | rigidite | 228,6 | tableau généré
+cordage yonex-poly-tour-rev                    | rigidite | 205   | tableau généré
+cordage yonex-poly-tour-pro                    | rigidite | 220   | tableau généré
+cordage tecnifibre-razor-soft                  | rigidite | 212   | tableau généré
+# Alcaraz 25/23 kg : le moteur prend la moyenne, 24 kg
+rcs babolat-pure-aero-98 + babolat-rpm-team @ 24        | rcs | 38 | figure, tableau, puces, « ce qui se transpose »
+# Fils 24/22 kg : moyenne 23 kg ; puis 24 kg
+rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23       | rcs | 33 | figure, tableau
+rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24       | rcs | 34 | figure, tableau, puces, « ce qui se transpose »
+rcs head-speed-mp + head-hawk-touch @ 28                | rcs | 31 | figure, tableau, puces
+rcs head-speed-mp + head-hawk-touch @ 24                | rcs | 29 | figure, tableau, puces
+rcs head-speed-mp + head-lynx-tour @ 23                 | rcs | 30 | figure, tableau
+rcs head-speed-mp + head-lynx-tour @ 24                 | rcs | 31 | figure, tableau
+rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28 | figure, tableau, puces
+rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30 | figure, tableau, puces
+rcs yonex-percept-97 + yonex-poly-tour-pro @ 19         | rcs | 27 | figure, tableau, puces
+rcs yonex-percept-97 + yonex-poly-tour-pro @ 24         | rcs | 30 | figure, tableau, puces
+# Shelton, hybride Poly Tour Rev / Poly Tour Pro à 54/57 lb (24,49/25,85 kg) : bornes de la note du tableau
+rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49        | rcs | 29 | note du tableau (montants seuls)
+rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85        | rcs | 32 | note du tableau (travers seuls)
+# Shelton, estimation de l'hybride (setupFirmnessIndex) : 30 à 54/57 lb et 30 à 24/24 kg — hors de portée de cet
+# outil (un seul cordage par ligne) ; vérifiée par build-bilan-2026-figures.mts --check (EXPECTED.shelton).
 ```
 
-Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
+Sortie de `npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md` (rédacteur, 03/12/2026, article FR seul ; l'EN viendra à la seconde passe) :
 
 ```
-(coller la sortie)
+  OK    raquette babolat-pure-aero-98 | ra | 66
+  OK    raquette head-speed-mp | ra | 61
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    raquette tecnifibre-tfight-305s-id | ra | 63
+  OK    raquette yonex-percept-97 | ra | 60
+  OK    raquette head-gravity-tour | tamis | 98
+  OK    cordage babolat-rpm-team | rigidite | 280,6
+  OK    cordage babolat-rpm-blast | rigidite | 240
+  OK    cordage head-hawk-touch | rigidite | 215
+  OK    cordage head-lynx-tour | rigidite | 228,6
+  OK    cordage yonex-poly-tour-rev | rigidite | 205
+  OK    cordage yonex-poly-tour-pro | rigidite | 220
+  OK    cordage tecnifibre-razor-soft | rigidite | 212
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-team @ 24 | rcs | 38
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 23 | rcs | 33
+  OK    rcs babolat-pure-aero-98 + babolat-rpm-blast @ 24 | rcs | 34
+  OK    rcs head-speed-mp + head-hawk-touch @ 28 | rcs | 31
+  OK    rcs head-speed-mp + head-hawk-touch @ 24 | rcs | 29
+  OK    rcs head-speed-mp + head-lynx-tour @ 23 | rcs | 30
+  OK    rcs head-speed-mp + head-lynx-tour @ 24 | rcs | 31
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 21 | rcs | 28
+  OK    rcs tecnifibre-tfight-305s-id + tecnifibre-razor-soft @ 24 | rcs | 30
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 19 | rcs | 27
+  OK    rcs yonex-percept-97 + yonex-poly-tour-pro @ 24 | rcs | 30
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-rev @ 24,49 | rcs | 29
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
+
+26 valeur(s) contrôlée(s), 0 écart(s)
 ```
 
 ### Affirmations
@@ -844,3 +913,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
 - 2026-12-03 · `tsa-acquisition` — brief SEO (§1) rempli ; en-tête : slugs FR/EN tranchés (`bilan-materiel-tennis-2026` / `pro-tennis-equipment-2026-review`), mise à jour planifiée au 03/02/2027. Bing et Google ont refusé l'accès automatisé (F9, arrêt au premier refus) : SERP relevée avec l'outil de recherche de l'agent seulement, à titre d'indice. Cannibalisation : neuf articles revus, aucune fusion ; risque principal `analyse-setups-atp-top-20` (pas de tableau du top 20 dans le bilan). Angle : « du court au commerce » à l'indice RCS, faisabilité vérifiée avec `calculateRCS` (aucun chiffre du brief à publier). Q1 à Q16 pour le pigiste ; quatre photos de joueurs (voie 1) et un ou deux graphiques. Aucun fichier de `scripts/redaction/tmp-bilan-2026/` lu ni modifié (un fichier vide créé par erreur dans ce dossier à 21 h 33, par une commande de l'agent, a été supprimé aussitôt ; rien d'autre n'y a été touché). RELAIS → `tsa-pigiste`.
 - 2026-12-03 · orchestrateur — versé au §2 les faits des deux passes parallèles de `tsa-pigiste` (2a : FA1-FA46 ; 2b : FB1-FB44) et au §3 les candidats photo du volet C (I1-I12, réserve R1-R10, recoupement d'identité d'Alcaraz) ; questions Q-1 à Q-3 tranchées au §4 (correction de l'article du 17/06 hors PR, proposée à Pierre). Statut : rédaction. RELAIS → tsa-redacteur.
+- 2026-12-03 · `tsa-redacteur` — étape (3), partie 1 : visuels et article FR. **Photos** : cinq retenues (I1 couverture ; I4 + I8 en diptyque ; I3 ; I10), décisions et motifs au §3, lignes dans `public/blog/images/CREDITS.md` ; I11 écartée (panneaux d'annonceurs lisibles), le volet 3 n'a donc pas de photo. **G1** : `scripts/blog-covers/build-bilan-2026-figures.mts` (modes écriture, `--check`, `--facts`, `--preview`) écrit `figure-bilan-2026-court-commerce-fr.svg` / `-en.svg` et génère la figure et le tableau de l'article entre repères ; sept joueurs, `setupFirmnessIndex`, seuils 32 et 35 en constat. **G2** : non produit, F2 ne tient pas (§3). **Article** `public/blog/bilan-materiel-tennis-2026.html` : 2 073 mots de texte courant, 2 616 avec tableaux, légendes et FAQ (hors sources) ; configurateur dans le corps (encadré et « Ce qui se transpose ») ; aucun marqueur `À SOURCER`. **Écarts au plan du brief** : H3 « Des cadres du commerce plus souples ? » supprimé (G2) ; H3 facultatif « Ce qui n'a pas bougé » retiré pour tenir la longueur (sa phrase utile est dans « Polyesters » et le tableau des familles) ; « Cordages et tensions » sans aucune statistique de cordeur 2026 (consigne ; la déclaration Babolat de Wimbledon, FA43, n'est pas reprise) ; Raducanu et Humbert non cités (seules les suites Rune, Khachanov, Defyer, Q-1) ; Tien non cité (rien trouvé) ; intitulés de H2 « Volet 1 · Ce que les joueurs ont préféré en 2026 » et « Volet 3 · 2027 : ce qu'annonce la tournée australienne » (même contenu). **Contrôles** : `build-bilan-2026-figures.mts --check` 0 ; `audit:blog-images` et `audit:blog-funnel` verts ; `redaction:valeurs` 26 valeurs, 0 écart (§5) ; rendu Playwright (chrome, interception des requêtes vers `public/`, aucun serveur) FR à 1280 et 390 px, clair et sombre : aucun débordement, toutes les images chargées. Rien n'est commité. RELAIS → seconde passe (adaptation EN, index, sitemap, liens entrants), puis `tsa-pigiste` (4a) et `tsa-acquisition` (4b).
