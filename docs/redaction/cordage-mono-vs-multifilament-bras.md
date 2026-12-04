@@ -103,64 +103,152 @@ Contradicteur 3/5, risque 3/5 — Comment choisir un cordage de référence et o
 
 ## 1. Brief SEO — `tsa-acquisition`
 
+> Rédigé le 2026-12-04. Matière première : la note de cadrage et les lignes W47-2 et W48-2 ci-dessus, l'article FR et sa jumelle EN tels qu'en ligne (`dateModified` 2026-11-26), les dix articles voisins, la base (`main` @ `b358472`, 180 cordages).
+
 ### Requête et intention
 
-- Requête principale FR : …
-- Requête principale EN : …
-- Requêtes secondaires : …
-- Intention, en une phrase (ce que le lecteur veut savoir ou décider) : …
+- Requête principale FR : **« cordage mono ou multifilament »** (forme exacte des questions associées relevées par le comité : « Quelle est la différence entre le monofilament et le multifilament ? »). Large, en appui : « quel cordage tennis choisir ».
+- Requête principale EN : **« polyester vs multifilament tennis strings »** (c'est la forme qu'emploie la SERP anglaise : « poly », pas « monofilament » ; voir la décision de slug).
+- Requêtes secondaires FR : « cordage synthétique ou multifilament », « passer du polyester au multifilament », « quel cordage pour un joueur intermédiaire », « cordage boyau synthétique », « différence mono multi cordage » ; EN : « synthetic gut vs multifilament », « switching from poly to multi », « what string should an intermediate player use », « best tennis strings » (seulement par le renvoi au classement polyester).
+- Intention, en une phrase : le lecteur veut savoir **quelle famille de cordage mettre sur sa raquette (polyester, multifilament ou synthétique), selon son jeu et la fermeté du montage qu'il accepte, et comment vérifier son choix sur le court sans tout changer à la fois.**
 
 ### Durée de vie (evergreen d'abord, charte §1)
 
-- Durée de vie attendue : … (des années · une saison · quelques semaines)
-- Pourquoi : … (intention durable, ou raison qui justifie l'exception d'actualité)
-- Année dans le titre ou le slug : non · oui, parce que … → date de mise à jour planifiée en en-tête
+- Durée de vie attendue : **des années.**
+- Pourquoi : les trois familles, leur construction et la logique de choix (geste, casse, fermeté) ne bougent pas d'une saison à l'autre ; les questions de forum relevées par le comité (W47-2 : 4 ; W48-2 : 21 signaux) reviennent chaque semaine sous la même forme. Ce qui vieillit : les médianes et les effectifs de la base (180 cordages au 04/12/2026 ; ils ont bougé le 26/11 avec le Toroline A5) et le renvoi au classement « 2026 ».
+- Année dans le titre ou le slug : **non.** Pas de date planifiée obligatoire ; je recommande une **relecture le 2027-06-01** et à chaque nouvelle édition du classement polyester (le renvoi changera d'URL), et l'écriture des comptages au format daté (« état de la base au … ») pour qu'ils restent vrais.
 
 ### SERP observée
 
-Un relevé est un indice (personnalisation, localisation), pas une mesure : moteur, date et requête exacte.
+Un relevé est un indice (personnalisation, localisation), pas une mesure.
 
-| Moteur | Date | Rang | Résultat | Ce qu'il couvre | Ce qu'il rate |
+- **Bing : non relevé.** Le 2026-12-04, `bing.com/search?q=cordage+mono+ou+multifilament&setlang=fr&cc=FR`, lu par client automatisé, renvoie « Aucun résultat pour cordage mono ou multifilament ». C'est la même page vide servie au robot que le 03/12 (dossier `guide-materiel-tennis-bras`), pas l'état de la SERP : on ne la contourne pas (charte F9). Bing reste le moteur qui compte pour TSA (environ 76 utilisateurs contre 2 par Google, 03/07 au 30/09/2026) : un relevé humain par Pierre, ou Bing Webmaster Tools, est la seule voie propre.
+- **Google : non relevé** (aucun accès automatisé autorisé).
+- **Indice de substitution** : outil de recherche de la session (WebSearch, moteur non identifié, résultats US), 2026-12-04. Titres, URL et résumés sont des **extraits de moteur**, pages non ouvertes (F10) : ils disent qui occupe la requête, pas ce que les pages affirment.
+
+| Moteur | Date | Rang | Résultat | Ce qu'il couvre (d'après l'extrait) | Ce qu'il rate |
 |---|---|---|---|---|---|
-| Bing | | | | | |
-| Google | | | | | |
+| WebSearch, « cordage tennis mono ou multifilament lequel choisir » | 2026-12-04 | 1 | Decathlon, « Comment bien choisir votre cordage ? » (decathlon.fr/c/htc/comment-choisir-son-cordage-de-tennis…) | familles, choix par niveau et par heures de jeu avant casse ; mono « réservé aux très bons joueurs » | aucune fermeté chiffrée du montage complet ; critère de niveau (celui que l'article TSA réfute) |
+| idem | 2026-12-04 | 2 | Decathlon, « Quelle tension choisir pour le cordage… » | tension par profil (débutant multifilament 22-23 kg, selon le résumé) | hors sujet du choix de famille ; aucune source primaire de la tension |
+| idem | 2026-12-04 | 3 | Decathlon BE, « Comment choisir un cordage de tennis ? » | doublon de marque | idem rang 1 |
+| idem | 2026-12-04 | 4 | Wilson, « Comment choisir un cordage de tennis » (wilson.com/fr-fr/blog/tennis/how-choose-tennis-string) | familles ; hybride conseillé aux intermédiaires | marque vendeuse ; aucune donnée par montage |
+| idem | 2026-12-04 | 5 | Tennis Warehouse Europe, « Tennis Strings Explained » (Learning Center, `lang=fr`) | les familles, dont le boyau synthétique | aucune fermeté du montage, aucun seuil |
+| WebSearch, « polyester vs multifilament tennis strings which to choose » | 2026-12-04 | 1 | Tennis Warehouse, « Pros and cons of polyester tennis string » (Learning Center) | avantages et limites du poly | pas de comparaison chiffrée avec le multi ni le synthétique |
+| idem | 2026-12-04 | 2 | Tennis Warehouse Europe, même page | doublon du groupe | idem |
+| idem | 2026-12-04 | 3 | The Tennis Bros, « Multifilament vs Polyester Tennis Strings » | contrôle et effet contre confort et puissance | « absorbe les vibrations », « pour le tennis elbow » : effet de santé prêté au cordage, sans mesure |
+| idem | 2026-12-04 | 4 | Tennis Companion, « Polyester strings guide » | guide du poly | idem |
+| idem | 2026-12-04 | 5 | Tennis Express, « How to choose the right strings » | choix par bénéfice | revendeur ; aucune donnée de fermeté |
+| WebSearch, « switching from poly to multifilament or synthetic gut tennis » | 2026-12-04 | 1-5 | Wikipédia « Strings (tennis) », tennis.com (Q&R matériel), Tennis Warehouse (Learning Center, String Reference), Tennis Express | le synthétique comme « marche économique », le multi comme « montée en gamme », l'effilochage, la tension à revoir au changement | aucun chiffre de ce que le passage change sur le montage du lecteur |
+
+**Lecture** : la requête FR est tenue par deux enseignes (Decathlon, Wilson) et un revendeur (TWE) ; l'anglaise par des revendeurs et des blogs. Tous trient par **niveau** et prêtent au multifilament un effet sur le bras (« absorbe les vibrations », « pour le tennis elbow ») ; aucun ne chiffre la fermeté d'un montage, aucun ne situe le synthétique autrement que comme « confort pas cher ».
 
 ### Angle différenciant
 
-Ce que TSA peut dire et que les résultats ci-dessus ne disent pas (le bras, l'indice RCS, les données de la base) : …
+1. **Une même raquette, cinq familles, un indice.** Sur le montage de référence de l'article (RA 64, 24 kg), la médiane de chaque famille dans la base donne : boyau 17 (« Très confortable »), multifilament 25 (« Standard »), **synthétique 27 (« Standard »)**, hybrides prémontés 28 (« Standard »), polyester 31 (« Ferme ») [calcul de l'acquisition avec `calculateRCS` sur les médianes : 95 / 162 / 180 / 196 / 216,6 lb/in ; à établir par le pigiste avec le moteur du configurateur, Q2]. Aucun résultat de la SERP ne le dit.
+2. **Le synthétique n'est pas « un multi moins cher »** : dans la base, sa médiane (180 lb/in, 16 fiches) est au-dessus de celle des multifilaments (162). Contre-pied utile au lecteur qui « passe au synthétique pour le confort ». À ne publier que si la comparaison tient sur des valeurs de même nature (Q3).
+3. **Ce que coûte le passage poly → multi, en points d'indice** : 31 → 25, soit 6 points, ce que 12 kg de tension en moins donneraient (levier de 0,5 point par kilo) ; changer de famille déplace plus l'indice qu'une baisse de tension réaliste. Chiffre parlant, tiré de la base (Q4).
+4. **Une méthode du cordage de référence** : fixer un montage noté, puis ne changer qu'une variable à la fois (famille, puis modèle, puis jauge, puis tension), en lisant l'indice avant de corder. La SERP donne des conseils ; aucune ne donne une marche à suivre. On renvoie la mesure au protocole de `comparer-deux-montages-cordage-tension` sans le recopier.
+5. **Aucun effet de santé** : là où la SERP promet que le multi « protège du tennis elbow », TSA qualifie franchement le montage par son indice et son palier, cite les seuils d'alerte (32 si bras sensible déclaré, 35 pour tous) et renvoie la douleur vers un professionnel de santé (charte §1, F7). C'est le différenciateur défendable (A6).
+6. **Joueurs en accroche** (décision de Pierre du 23/11/2026, charte §1 et F4) : les questions associées « Quel cordage utilise Sinner / Djokovic / Alcaraz ? » se servent en une ligne datée et sourcée par joueur, comme illustration des familles (poly, hybride boyau / poly), jamais comme recommandation.
 
 ### Cannibalisation
 
+L'article existe et a 8 liens entrants FR et 9 EN : **on met à jour, on ne crée rien.** Les voisins traitent des sous-questions ; la refonte doit **réduire** ce qui les double (tension, jauge, hybride, durée de vie) et y renvoyer.
+
 | Article existant | Requête proche | Décision (lier · fusionner · différencier) |
 |---|---|---|
-| | | |
+| `guide-materiel-tennis` / `how-to-choose-tennis-equipment` (#182) | « choisir son cordage » ; H3 « Les quatre familles, par leur fermeté », « Choisir sa famille : geste, casse, fermeté » | **Différencier et lier.** Le guide résume, cet article développe (profils, synthétique, passage, méthode d'essai). Ne pas recopier ses tableaux ni ses phrases ; le guide pointe déjà ici (« mono ou multifilament »). |
+| `cordage-tennis-elbow` / `best-tennis-strings-for-tennis-elbow` | « cordage tennis elbow » ; §2 « Les familles de cordage, de la plus souple à la plus rigide » | **Différencier et lier.** Lui : le bras et les leviers chiffrés ; celui-ci : le choix de famille selon le jeu. Un seul paragraphe de fermeté par famille ici, le détail par cordage là-bas. |
+| `cordage-polyester-tennis-elbow` / `polyester-strings-tennis-elbow` | « polyester souple » | **Lier** depuis la section « polyesters moins rigides ». |
+| `meilleur-cordage-polyester-2026` / `best-polyester-tennis-strings-2026` | « meilleur cordage polyester », « best tennis strings » | **Lier** : seul usage permis de « meilleur ». Aucun classement multi ou synthétique n'existe sur le site (Q19). |
+| `montage-hybride-cordage-tennis` / `hybrid-tennis-string-setup` | « cordage hybride » | **Lier et réduire** : la section 08 actuelle (avec son schéma) devient un paragraphe et un renvoi. |
+| `guide-tension-cordage-tennis` / `tennis-string-tension-guide` | « tension mono multi » | **Lier et réduire** : la H3 « La tension : l'erreur n°1 des amateurs » (chiffres non sourcés, Q5) devient une phrase et un renvoi. |
+| `jauge-cordage-tennis` / `tennis-string-gauge` | « jauge cordage » | **Lier et réduire** : H3 « La jauge » → une phrase. |
+| `combien-de-temps-dure-un-cordage` / `how-long-do-tennis-strings-last` | « polyester ou multifilament : lequel se détend le plus vite ? » (sa §6) | **Lier** pour la perte de tension et le recordage ; retirer ici les durées en heures non sourcées (Q6). |
+| `comparer-deux-montages-cordage-tension` / `compare-two-string-setups-same-tension` | « essayer un cordage », « une variable à la fois » (sa §6, protocole de mesure) | **Différencier et lier** : lui mesure un montage ; celui-ci dit dans quel ordre changer de cordage. |
+| `cordage-terre-battue` / `tennis-strings-for-clay-courts` | « cordage effet » | **Lier** (entrant et sortant facultatif). |
 
 ### Balises proposées
 
+Typographie de la charte (espace insécable avant « : » en FR, apostrophe typographique) à poser par le rédacteur ; comptes faits sans le suffixe de marque, que les articles révisés n'emploient plus.
+
 | | FR | EN |
 |---|---|---|
-| title (60 caractères au plus) | | |
-| meta description (155 au plus) | | |
-| H1 | | |
-| slug | | |
+| title (60 caractères au plus) | Mono, multifilament ou synthétique : quel cordage choisir ? (59) | Polyester vs Multifilament vs Synthetic Gut: Which String? (58) |
+| meta description (155 au plus) | Polyester, multifilament ou synthétique : la fermeté de chaque famille sur un même montage, un choix selon votre jeu et une méthode d'essai. (140) | Polyester, multifilament or synthetic gut: the firmness index of each family on one setup, a choice by game style and a method to test strings. (143) |
+| H1 | Mono, multifilament ou synthétique : choisir son cordage, puis l'essayer | Polyester, Multifilament or Synthetic Gut: Choosing Your String and Testing It |
+| slug | `cordage-mono-vs-multifilament` (inchangé) | `polyester-vs-multifilament-strings` (**inchangé**) |
+
+**Décision sur le slug EN : on garde `polyester-vs-multifilament-strings`.** (1) La requête anglaise dominante dit « polyester » ou « poly », pas « monofilament » (tous les titres anglais relevés ci-dessus) : les deux slugs du comité visent une forme moins cherchée. (2) L'URL est liée par 9 articles EN, déclarée en hreflang par la jumelle FR et au sitemap : un renommage coûte une 301, la reprise de 9 liens et un temps de réindexation, pour un gain nul (le synthétique se porte dans le title et le H1). (3) Un slug est un identifiant (avis Opus 5.5 du 23/10/2026, point 3). Aucune 301, aucune modification de `next.config.js`.
+
+Le title et la meta ne promettent rien que l'article ne tienne : si Q2 ou Q3 tombent, « la fermeté de chaque famille » se réduit aux familles établies, et la meta suit.
 
 ### Plan proposé (H2, H3)
 
-1. …
+Ce qui **reste** (réécrit) : définitions, tableau comparatif, critique du « mono réservé aux bons joueurs », la plage 30/1 → 15/2 (atout FR), le principe « essayez et notez », la conclusion « pas de seuil de niveau ». Ce qui **part** : la H3 « L'autre son de cloche : la voix du confort » (structure d'opinion), la FAQ « Pourquoi je n'aime pas le multifilament ? », les H3 tension et jauge (→ renvois), le schéma et la section hybride longue (→ renvoi), l'anecdote de forum si elle n'est pas datée et liée (L4), tout chiffre sans source (Q5 à Q9). Ce qui **s'ajoute** : synthétique, entrée par profil, passage poly → multi / synthétique, cordage de référence et essais, renvoi au classement.
+
+Introduction : les deux premières phrases donnent la réponse (le critère n'est pas le classement ; trois familles, trois paliers d'indice sur un même montage). Encadré « L'essentiel ».
+
+1. **H2 Trois familles, trois constructions** — H3 Le polyester (monofilament) · H3 Le multifilament · H3 Le synthétique (boyau synthétique, nylon) · H3 Le boyau naturel, repère. Vocabulaire mono = poly = polyester gardé.
+2. **H2 Ce que chaque famille donne au même montage : l'indice de fermeté** — tableau ou graphique : médiane et plage de rigidité par famille, indice et palier au montage de référence ; les deux seuils d'alerte ; lien vers le configurateur ici (premier lien A3, au moment où le lecteur veut son propre chiffre). Le tableau comparatif qualitatif actuel (contrôle, effet, durabilité…) le suit, chaque ligne sourcée ou présentée comme usage.
+3. **H2 Le mythe du « mono réservé aux très bons joueurs »** — conservé, resserré (Mauguin, FFT 2024, Q10).
+4. **H2 Quel cordage selon votre jeu** — H3 Vous débutez ou votre geste est court · H3 Vous jouez régulièrement, de 30/1 à 15/2 · H3 Vous liftez fort et cassez souvent · H3 Le confort passe avant le contrôle. Chaque profil : famille de départ, indice au montage de référence, ce qui fait changer d'avis. Verdicts selon le jeu et le montage, jamais selon un état de santé (charte F7) ; « débutant » est un profil de jeu, pas un palier.
+5. **H2 Passer du polyester au multifilament ou au synthétique** — H3 Ce que change le passage, en points d'indice (Q4) · H3 La tension au changement de famille (renvoi au guide de la tension ; seule règle sourcée, Q5) · H3 Ce qu'on perd, ce qu'on gagne (effilochage, perte de tension : renvoi à la durée de vie, Q11).
+6. **H2 Garder le polyester avec un indice plus bas** — tension, jauge, polyesters moins rigides : une phrase chacun et un renvoi (guide de la tension, jauge, « polyester et tennis elbow »), hybride en un paragraphe (renvoi à l'article hybride).
+7. **H2 Fixer un cordage de référence, puis essayer une variable à la fois** — H3 Choisir le montage de départ et le noter · H3 L'ordre des essais : famille, modèle, jauge, tension · H3 Mesurer avant de corder (configurateur, journal de cordage) et comparer sans se tromper (renvoi au protocole de `comparer-deux-montages`). Méthode présentée comme celle du site sauf source (Q14).
+8. **H2 Et le meilleur cordage ?** — court : « meilleur » n'a de sens que dans un classement ; renvoi au classement polyester 2026 et à son périmètre ; aucun classement multi ni synthétique sur le site.
+9. **H2 Ce que jouent les pros** (facultatif, si Q20 aboutit) — une ligne datée et sourcée par joueur (Sinner, Alcaraz, Djokovic ; Federer déjà sourcé), en illustration des familles.
+10. **H2 Conclusion** · **FAQ** (5 questions, `FAQPage` mot pour mot) : Quelle est la différence entre un cordage monofilament et un multifilament ? · Le monofilament est-il réservé aux très bons joueurs ? · Synthétique ou multifilament : lequel est le moins ferme ? · Faut-il changer de tension en passant du polyester au multifilament ? · Quel cordage utilisent les pros ? (ou, si Q20 échoue : Mono, hybride ou multi : lequel donne l'indice le plus bas ?) · **Sources** · **Ce que cet article ne dit pas** (comme les articles révisés).
 
 ### Maillage
 
-- Entrants (articles existants qui pointeront vers celui-ci, avec l'ancre envisagée) : …
-- Sortants (lien vers le configurateur dans le corps, obligatoire ; fiches produit ; articles) : …
+- **Entrants à poser par le rédacteur** (manquants aujourd'hui ; les 8 FR et 9 EN existants restent, ancres à revoir si elles disent seulement « mono ou multifilament ») :
+  - `guide-tension-cordage-tennis` §2.1 « Et par famille de cordage ? » → ancre « polyester, multifilament ou synthétique » ; EN `tennis-string-tension-guide`, même endroit → « polyester, multifilament or synthetic gut » ;
+  - `jauge-cordage-tennis` §5 « Quelle jauge choisir selon votre profil ? » → « choisir d'abord sa famille de cordage » ; EN `tennis-string-gauge` → « choose your string family first » ;
+  - `comparer-deux-montages-cordage-tension` §6 (protocole) → « fixer un cordage de référence » ; EN `compare-two-string-setups-same-tension` → « set a reference string » (drapeau du comité) ;
+  - `cordage-terre-battue` §2 « quel type de cordage choisir ? » → « mono, multifilament ou synthétique » ; EN `tennis-strings-for-clay-courts` (drapeau du comité) → « polyester vs multifilament » ;
+  - `hybrid-tennis-string-setup` (drapeau du comité) : le lien existe déjà, vérifier qu'il est dans le corps.
+- **Sortants** :
+  - configurateur **dans le corps**, au §2 (« calculez l'indice de votre montage ») et au §7 (mesurer avant de corder) : FR `href="/configurator"`, EN `href="/en/configurator"`. ⚠️ L'EN actuel écrit `/en/configurator.html` (4 occurrences, dont une dans le corps) : à remplacer (301 depuis le 20/11/2026, PR #160). Jamais `rel="noreferrer"` ni `referrerpolicy`. Le FR écrit l'URL absolue `https://tennisstringadvisor.org/configurator` : la forme relative est préférable (audit A3) ;
+  - articles : les dix de la table de cannibalisation, chacun une fois, à l'endroit du renvoi ;
+  - fiches produit : un cordage par famille, proche de la médiane, choisi par le pigiste dans la base (FR `/tennis-strings/<id>`, EN `/en/strings/<id>.html`) ; liens d'achat : aucun (pas d'affiliation, aucun accord avec Tennis-Point ; un lien marchand, s'il en faut un, est direct et signalé « sans commission », par `tsa-revenue`).
 
 ### Questions de faits pour le pigiste
 
-- Q1. …
+Valeurs de la base : niveau BASE, puis recoupement TWU (L1) quand la fiche est alignée. Les questions du comité sont reprises et numérotées ici.
+
+- **Q1.** Effectifs, plage et médiane de rigidité par famille (`type` de la base) au 04/12/2026 : relevé de l'acquisition, à confirmer — Polyester 103 (154,9 à 286,9 ; médiane 216,6), Multifilament 45 (136 à 178 ; 162), Synthetic 16 (165 à 185,2 ; 180), Natural Gut 7 (88 à 100 ; 95), Hybrid 9 (178 à 222 ; 196, rigidités dérivées et étiquetées, v2.3.31). Combien de fiches de chaque famille sont alignées sur une mesure TWU (†) ?
+- **Q2.** Indice et palier, au montage RA 64 et 24 kg, de la médiane de chaque famille, établis avec le moteur du configurateur (`setupFirmnessIndex`), pas recalculés à la main : 17 / 25 / 27 / 28 / 31 selon `calculateRCS`. Même calcul à 20 et 22 kg.
+- **Q3.** Le synthétique est-il plus ferme que le multifilament **sur des valeurs de même nature** ? Médianes des seules fiches alignées TWU (51 lbs, Fast) dans les deux familles ; si l'effectif aligné est trop faible, le dire, et l'article écrira « dans notre base » avec la réserve des valeurs non mesurées (comme les articles santé).
+- **Q4.** Écart d'indice entre la médiane polyester et la médiane multifilament (et synthétique) au même montage, et sa traduction en kilos de tension par le levier de 0,5 point par kilo (vérifier le levier sur la formule).
+- **Q5.** Source primaire pour les règles de tension de l'article actuel : « rendement optimal vers 16-18 kg », « tendre un mono environ 10 % plus bas qu'un multi », « au-delà de 24-25 kg le polyester perd ses qualités ». Et pour une **tension par défaut** d'un joueur intermédiaire (fédération, fabricant, étude) : à défaut, l'article renverra à la plage imprimée sur le cadre (guide de la tension).
+- **Q6.** Source des « 6 à 12 heures » après lesquelles un polyester « soft » se fige et des « ~15 heures » maximum de jeu ; sinon, retrait et renvoi à `combien-de-temps-dure-un-cordage` §7 (« personne ne peut vous donner un nombre d'heures »).
+- **Q7.** Source datée des tensions citées : Sinner « autour de 28 kg », Mannarino « parfois sous 10 kg ». Vérifier la cohérence avec `guide-tension-cordage-tennis` §5.5.
+- **Q8.** Source de « une raquette plutôt au-dessus de 285 g » comme condition du polyester ; sinon retrait.
+- **Q9.** Source datée de « le polyester est le matériau le plus utilisé sur les circuits ATP et WTA ».
+- **Q10.** Réouvrir l'article FFT de Benoît Mauguin (2024) : les deux paraphrases (« on ne devrait pas les tendre de la même manière » ; « des 15/4 qui cassent énormément et des joueurs de 2e série qui ne cassent presque jamais ») sont-elles fidèles ? URL exacte et date.
+- **Q11.** Perte de tension comparée polyester / multifilament : quelles mesures de même nature existent (celles de `combien-de-temps-dure-un-cordage` §6 sont-elles réutilisables telles quelles) ? Durabilité comparée (casse) d'un polyester et d'un multifilament : source primaire, ou à présenter comme usage.
+- **Q12.** Construction du synthétique (âme en nylon et enveloppes, ou monofilament nylon) : source fabricant ou Learning Center ; la SERP dit « nearly always composed of a single filament », à vérifier.
+- **Q13.** Angle de sortie de balle « bas » pour le poly, « haut » pour le multi ; « effet trampoline » ; « snapback » : source mesurée (étude, TWU) ou présenter comme ressenti rapporté.
+- **Q14.** Une méthode d'essai d'un cordage de référence est-elle documentée par une source (USRSA, cordeur FFT, Learning Center) : nombre de séances, tension fixe, critères notés ? Sinon l'article la présente comme la méthode du site.
+- **Q15.** L'anecdote du forum (joueur 15/4, monofilament 1,24 à 24-25 kg) : URL, date ; L4, signal seulement. Garder en témoignage daté et lié, ou retirer.
+- **Q16.** (Comité W48-2) Luxilon Red String (si présent dans la base), Solinco Confidential et un Tecnifibre multifilament : rigidité, alignement TWU, indice et palier au montage de référence. Utile si l'article les prend en exemples de famille.
+- **Q17.** Pour chaque famille, un cordage proche de la médiane, présent dans la base, à fiche alignée si possible, à citer en exemple et à lier.
+- **Q18.** (Comité W47-2) Polyesters ronds de 1,17 mm ou moins ayant une fiche et une mesure TWU : **hors périmètre** de cet article sauf deux ou trois exemples de la base ; la jauge relève de `jauge-cordage-tennis`.
+- **Q19.** Le site tient-il un classement daté autre que `meilleur-cordage-polyester-2026` (multifilament, synthétique) ? Je crois que non : à confirmer, pour borner l'usage de « meilleur ».
+- **Q20.** Cordage actuel de Sinner, Alcaraz et Djokovic : une source datée suffit (décision de Pierre du 23/11/2026, charte v1.3, F4 ; elle remplace la règle « deux sources » des garde-fous du comité). Reprendre celles déjà établies par `guide-tension-cordage-tennis` §5.5 et `analyse-setups-atp-top-20` si elles sont datées.
+- **Q21.** Phrases de santé de l'article actuel à juger au test de glissance (pas des faits à sourcer, des phrases à retirer ou réécrire, F7) : « le mono peut abîmer le bras quand il est tendu trop fort », « un tamis souple et tolérant protège votre apprentissage », « le boyau naturel reste la référence absolue en confort », « la seule vraie raison de vous en détourner serait une douleur au bras ».
 
 ### Visuels suggérés
 
-- Couverture : …
-- Corps : … (schéma, graphique tiré de la base, photo légendée)
+- **Couverture** : garder `en-tete-mono-multi.webp` (1200 × 630, `og:image:alt` en place) si elle convient ; sinon une photo à licence explicite de trois bobines ou d'un tamis en gros plan (voie 1). Photo de joueur possible (charte §4, v1.3) si la section « pros » est retenue.
+- **Corps, prioritaire** : **graphique tiré de la base** (voie 2, `scripts/blog-covers/`) — pour chaque famille, plage et médiane de rigidité, avec l'indice et le palier au montage de référence, et les deux seuils d'alerte ; régénérable à chaque changement de la base (comme les figures de rigidité des articles santé), pour que le chiffre et l'image ne divergent jamais.
+- **Corps** : schéma « cordage de référence » en étapes (montage noté → famille → modèle → jauge → tension, une flèche par essai), voie 2.
+- **Corps** : le schéma en coupe existant, complété du synthétique si sa construction est établie (Q12). Le schéma hybride peut partir avec la section hybride : il vit dans l'article hybride.
+
+### Remarques pour la passe on-page (à reprendre au §6)
+
+Constatées dans le `<head>` actuel, corrigées par l'acquisition à l'étape 4b : hreflang FR et EN en `fr` / `en` sans `x-default` (attendu `fr-FR`, `en-US`, `x-default` vers le FR) ; `BreadcrumbList` FR dont le dernier `item` pointe vers `/blog/cordage-mono-vs-multifilament/` (URL qui n'existe pas, attendu `.html`) ; aucune `BreadcrumbList` sur l'EN ; `author` de l'EN en `Organization` contre `Person` au FR (aligner sur l'auteur en vigueur au blog) ; `FAQPage` FR à refaire mot pour mot sur la nouvelle FAQ ; title FR avec suffixe de marque. Côté corps (propositions au rédacteur) : lien EN vers `/en/configurator.html`.
 
 ---
 
@@ -265,4 +353,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ## 7. Journal
 
-- AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
+- 2026-12-04 · `tsa-acquisition` — brief SEO (§1) : requêtes FR « cordage mono ou multifilament » et EN « polyester vs multifilament tennis strings », SERP (Bing sert une page vide au robot, non contournée ; indice de substitution WebSearch), angle (indice par famille au même montage, synthétique au-dessus du multifilament dans la base, passage poly → multi en points d'indice, méthode du cordage de référence), cannibalisation (10 voisins : lier, réduire tension, jauge et hybride), balises, slug EN conservé (aucune 301), plan, maillage (8 entrants à poser), Q1 à Q21, visuels. RELAIS → `tsa-pigiste`.
