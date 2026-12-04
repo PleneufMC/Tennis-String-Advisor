@@ -787,3 +787,31 @@ grep -rn "À SOURCER" public/blog public/en/blog -> vide (exit 1)
 
 Rendu Playwright (`chromium.launch({ channel: 'chrome' })`, `next start` sur le port 3217, lancé puis arrêté par son PID ; GA4 bloqué) : article FR et EN à 1280 et 390 px, thèmes clair et sombre (classe `html.dark` posée par le script : ces deux pages ne chargent pas `theme.js`, comme 30 autres articles) : **8/8 OK**, débordement 0 px, 2/2 images chargées (couverture, photo I4), 4 schémas `role="img"` avec `<title>`, texte des schémas `rgb(243, 244, 246)` sur fond `rgb(31, 41, 55)` en sombre ; aucune 4xx, aucune erreur JS. Les huit articles voisins (FR et EN) à 1280 et 390 px, clair : 16/16 OK, chacun porte un lien vers l'article avec l'ancre attendue. **Non vérifié** : thème sombre natif (ces pages n'en ont pas) ; validateur de données structurées en ligne ; production (étape 8). RELAIS → `tsa-pigiste` (circuit court, Q-6), puis PR (étape 7).
 - 2026-12-04 · `tsa-pigiste` — circuit court (Q-6), sur `eaeb0dd` : C-1 à C-11 présentes en FR et EN, rattachées à M21, M24, M30, M34, M45, M46, M48 à M51 ; `--check` des figures vert (24 à 38 conformes) ; `redaction:valeurs` 9 contrôlées, 0 écart ; liens entrants des huit voisins : aucun fait modifié ; `<head>` FR et EN relus (title, meta, og, JSON-LD). **Non soldé : C-12 à C-14** (formulation) : EN « and very durable » sans verbe ; EN « much stronger players » (résumé, FAQ affichée, `FAQPage`), même défaut que C-10 ; FR hybride de C-9 sans « avec polyester ». Signal non bloquant : `datePublished` FR 2026-06-01 non établi (premier commit du 23/06). RELAIS → `tsa-redacteur` (C-12 à C-14, puis `audit:jsonld`).
+- 2026-12-04 · `tsa-redacteur` — C-12 à C-14 appliquées (circuit court du pigiste, `1a64d09`) : EN §04 lifteur « …on the TWU survey, and it is very durable according to Tennis Warehouse. » ; EN « much stronger players » → « higher-ranked players » aux trois endroits (résumé l. 259, FAQ affichée l. 615, `FAQPage` l. 143, mot pour mot) ; FR §04 « Selon Tennis Warehouse, un hybride avec polyester garde le contrôle et l'effet du polyester ». Contrôles (sans rebuild ; le sitemap construit est celui du build de l'étape 6, `<head>` hors FAQPage inchangé) :
+
+```
+npm run audit:jsonld
+  OK    exceptions : 0 déclarée(s), toutes datées et motivées
+  OK    JSON-LD : 702 blocs lisibles dans 371 pages
+  OK    logo : 16 URL de logo, toutes celles du site pointent vers un fichier de public/
+  OK    FAQPage : 36 FAQ, 174 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  OK    sitemap : 39 articles, chaque date `modified` est le dateModified de l'article, aucun new Date() sans argument
+  OK    sitemap construit : 39 <lastmod>, tous sur des articles et à leur vraie date
+Conforme — 0 échec(s), 0 avertissement(s)
+EXIT 0
+
+npm run redaction:valeurs -- docs/redaction/cordage-mono-vs-multifilament-bras.md
+9 valeur(s) contrôlée(s), 0 écart(s)
+EXIT 0
+
+npx tsx scripts/blog-covers/build-mono-multi-figures.mts --check
+  OK    public/blog/cordage-mono-vs-multifilament.html : indices extrêmes des polyesters (24 à 38) conformes aux données
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « synthetique » conforme aux données
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « passage » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : indices extrêmes des polyesters (24 à 38) conformes aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « synthetique » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « passage » conforme aux données
+EXIT 0
+```
+
+RELAIS → orchestrateur : fact-check soldé, PR (étape 7).
