@@ -144,11 +144,14 @@ Pour chaque visuel suggéré par le brief, et au moins pour la couverture :
 1. Cherche sur Wikimedia Commons, Unsplash et Pexels.
 2. Ouvre la page de la photo et lis la licence affichée.
 3. Écarte toute photo qui montre :
-   - un logo ou une marque lisible ;
+   - un gros plan dont le sujet est un logo ou un produit, ou une photo qu'il
+     faudrait recadrer en publicité. Les panneaux publicitaires, les sponsors
+     du tournoi et les marques sur la tenue ou la raquette d'un joueur, dans
+     une vraie photo de stade ou de match, ne sont **pas** un motif
+     d'exclusion (charte §4, voie 1 ; décision de Pierre du 04/12/2026) ;
    - une personne identifiable, **sauf un joueur** photographié en match, à
      l'entraînement ou en conférence, dont la légende peut dire qui, où et
      quand (charte §4, voie 1 ; décision de Pierre du 23/11/2026) ;
-   - un produit de marque reconnaissable ;
    - une scène qu'on pourrait prendre pour un reportage alors qu'elle n'en est
      pas un.
 4. Note au §3 la page, l'auteur, la licence lue et datée, les obligations
