@@ -465,23 +465,163 @@ rcs head-boom-team-2024 + wilson-synthetic-gut-extreme @ 24 | rcs | 27     | §0
 cordage head-natural-gut                  | rigidite        | 95           | §02 exemples
 rcs head-boom-team-2024 + head-natural-gut @ 24 | rcs       | 17           | §02 exemples
 cordage babolat-rpm-team                  | rigidite        | 280,6        | §09 pros (Alcaraz)
+# Confirmé par tsa-pigiste le 2026-12-04 : relu FR et EN, aucune autre valeur produit affichée (Hawk Touch, ALU Power Rough,
+# 4G : nommés sans valeur). Valeurs de famille (médianes, effectifs, 20/22/24/26 kg, TWU 169,2 / 160,6, indices 25 / 24) :
+# EXPECTED de build-mono-multi-figures.mts, --check vert (sortie ci-dessous) ; 30 contre 25 (fiches alignées) : M13 ;
+# perte de tension et potentiel d'effet : M28, M29, M34 ; conversions kg → lb de l'EN refaites (×2,20462), toutes exactes au dixième.
 ```
 
-Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
+Sortie de `npm run redaction:valeurs -- docs/redaction/cordage-mono-vs-multifilament-bras.md` (2026-12-04, branche @ `1b0488c`) :
 
 ```
-(coller la sortie)
+> tennis-string-advisor@2.10.0 redaction:valeurs
+> npx --yes tsx scripts/redaction/verifier-valeurs.mts docs/redaction/cordage-mono-vs-multifilament-bras.md
+
+  OK    cordage toroline-o-toro-tour | rigidite | 216,6
+  OK    rcs head-boom-team-2024 + toroline-o-toro-tour @ 24 | rcs | 31
+  OK    cordage babolat-xcel-power | rigidite | 162,3
+  OK    rcs head-boom-team-2024 + babolat-xcel-power @ 24 | rcs | 25
+  OK    cordage wilson-synthetic-gut-extreme | rigidite | 185,2
+  OK    rcs head-boom-team-2024 + wilson-synthetic-gut-extreme @ 24 | rcs | 27
+  OK    cordage head-natural-gut | rigidite | 95
+  OK    rcs head-boom-team-2024 + head-natural-gut @ 24 | rcs | 17
+  OK    cordage babolat-rpm-team | rigidite | 280,6
+
+9 valeur(s) contrôlée(s), 0 écart(s)
 ```
+
+Sortie de `npx tsx scripts/blog-covers/build-mono-multi-figures.mts --check` (même état) :
+
+```
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « synthetique » conforme aux données
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « passage » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « synthetique » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « passage » conforme aux données
+```
+
+`node scripts/qa-claims.mjs --all` : aucun motif sur les deux articles.
+
+### Faits ajoutés au fact-check (pages ouvertes le 2026-12-04)
+
+| # | Énoncé | Niveau | Source (URL ouverte) | Extrait verbatim (25 mots au plus) | Statut |
+|---|---|---|---|---|---|
+| M43 | Mauguin : on peut monter la tension d'un multi | L3 (FFT, R. Bourrières, 24/07/2024) | URL de M14 ; titre H1 relu : « Quatre pistes de réflexion pour bien choisir son cordage (et sa tension) » | « En revanche, on peut largement augmenter la tension d'un "multi" qui, lui, se déforme naturellement à l'impact. » | confirmé |
+| M44 | TW : polyester déconseillé aux débutants, pour sa raideur et sa puissance relativement faible (la phrase ajoute « ou aux joueurs blessés au bras », que l'article ne reprend pas : à raison, F7) | L2 | https://www.tennis-warehouse.com/lc/stringreference.html | « Due to its high stiffness and relatively low power, polyester is not recommended for beginners or players with arm injuries. » | confirmé |
+| M45 | TW : le polyester est « very durable » ; pour TW, le cordage le plus durable est le Kevlar (aramide) | L2 | idem | « a very durable string designed to provide control and durability to players with long, fast strokes » · « The most durable string available. » (Kevlar) | confirmé : **« la plus durable » n'est pas dans la source** |
+| M46 | TW : un hybride à polyester garde la durabilité, le contrôle et l'effet du polyester | L2 | idem | « provides the durability, control and spin of polyester » | confirmé (description de revendeur) |
+| M47 | TW : la plupart des synthétiques sont en nylon (polyamide) | L2 | idem | « Truth be told, most synthetic guts are made with nylon (sometimes referred to as polyamides). » | confirmé |
+| M48 | 15/4 est un échelon de la 3e série ; la 2e série va de 15 à −15 | L2 (Decathlon, S. Laloyaux, non daté) | https://conseilsport.decathlon.fr/la-pyramide-des-classements-francais | « 3ème série = 30 ; 15/5 ; 15/4 ; 15/3 ; 15/2 ; 15/1 » | confirmé, une source (règlement FFT non ouvert) |
+| M49 | Photo I4 : description, date, auteur, licence, avertissement de droits de la personnalité ; aucun avertissement de marque | — (page de fichier Commons) | https://commons.wikimedia.org/wiki/File:Novak_Djokovic_at_2025_Miami_Open.jpg | « Novak Djokovic, Serbian tennis player, at the 2025 Miami Open in Miami Gardens, Florida. » · Source « Own work », auteur « Vbrunophotog », CC BY-SA 4.0 | confirmé ; **« Hard Rock Stadium » n'est pas sur la page** |
+| M50 | Écart d'indice À L'INTÉRIEUR des familles, RA 64, 24 kg (moteur `setupFirmnessIndex`) | BASE | `strings-database.ts`, `advanced-rcs.ts` | polyester : Yonex Poly Tour Air 154,9 → 24, Luxilon 4G 286,9 → 38 (14 points) ; multi : 136 → 22, 178 → 26 ; synthétique : 165 → 25, 185,2 → 27 | confirmé : **le choix du modèle de polyester déplace l'indice plus que le changement de famille aux médianes (6 points)** |
+| M51 | Puntodebreak, Sinner 29 kg à l'Open d'Australie 2026 | L3 relayant L4 (P. de Pablos, 02/02/2026, d'après un compte X) | https://www.puntodebreak.com/en/2026/02/02/this-is-the-tension-to-which-alcaraz-and-sinner-tighten (ouverte le 03/12/2026, dossier `guide-tension-cordage-tennis-depart` T24 ; non rouverte) | « The Italian player used a tension of 29 kg, while the world number one won the tournament with a tension of 25 kg. » | confirmé (repris) ; **absente des listes de sources FR et EN** |
+
+Image I4 relue (`photo-djokovic-miami-2025.webp`, 1200 × 900) : joueur seul, net, sur le court ; panneaux « miamiopen.com », « Protective » et un « E » coupé lisibles (admis : décision de Pierre du 04/12/2026) ; aucun adversaire, aucun tableau de score ; texte alternatif fidèle. `CREDITS.md` l. 43 conforme (auteur, licence, partage à l'identique, recadrage, date de lecture). Légendes FR et EN : crédit, lien de la page, lien de licence (FR `deed.fr`), « recadrée » / « cropped » : obligations CC BY-SA 4.0 remplies. La page porte l'avertissement « Personality rights warning » : usage admis (joueur en match, légende qui, où, quand, charte §4 voie 1). Couverture I1 inchangée (crédit en place).
 
 ### Affirmations
 
+Relu en entier : corps FR (l. 469-830), corps EN (l. 121-568 : article, FAQ, sources, encadrés). Le `<head>` n'est pas relu (passe on-page de `tsa-acquisition` en cours sur la branche).
+
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | Chapeau : polyester médian 31 (Ferme), synthétique 27, multi 25 (Standard), RA 64, 24 kg · « 52.9 lb (24 kg) » | M7 | oui | — |
+| A2 | « Le RA est la rigidité du cadre » ; « RA de référence du site » · idem EN | Q-4 (a) | oui | — |
+| A3 | L'essentiel : poly premier choix pro ; multi 25 / 24 à 22 kg ; synthétique +1 point TWU ; 15/4 et 2e série ; 6 points / 2 points | M7, M11, M23, M27 | oui | — |
+| A4 | §01 citation Mauguin « ne doivent pas être comparés » · EN traduite | M26 | oui | — |
+| A5 | §01 polyester : TW « number one choice on the pro tour », FFT « fait l'unanimité… (parfois en hybride avec un boyau) » ; 103, 154,9 à 286,9, médiane 216,6 | M1, M23, M24 | oui | — |
+| A6 | §01 TWU « tendent à être glissants », effet monte avec la raideur ; potentiel 5,3 / 3,9 / 2,5 | M33, M34 | oui | — |
+| A7 | §01 multi : faisceaux torsadés liés par des résines ; 45, 136 à 178, 162 ; s'effiloche (TW) | M2, M30, M32 | oui | — |
+| A8 | §01 synthétique : nylon, « solid core/single wrap » ; 16, 165 à 185,2, 180 | M3, M31, M47 | oui | — |
+| A9 | §01 synthétique « On le présente souvent comme un multifilament bon marché » · « It is often sold as a cheap multifilament » | aucun (extraits de moteur du §1, F10) | non | C-11 |
+| A10 | §01 boyau : 7, médiane 95, indice 17, perd le moins de tension ; « On le croise surtout aux travers d'un hybride » · « You mostly meet it in the crosses of a hybrid » | M4, M7, M28 ; M40, M41 contredisent « aux travers » | non (dernière phrase) | C-1 |
+| A11 | §02 tableau 20/22/24 kg, paliers, 26 kg → 32, seuils 32 / 35 | M7, M8 | oui | — |
+| A12 | §02 exemples O-Toro Tour, Xcel Power, Synthetic Gut Extreme (le plus rigide de sa famille), Head Natural Gut | M37, valeurs-produit | oui | — |
+| A13 | §02 synthétique contre multi : base 180/162 (27/25), 1 aligné sur 16, 15 sur 45 ; TWU 169,2/160,6 (25/24), 33 et 26 mesures ; « notre base surestime l'écart » ; graphique et légende | M6, M9-M11, D1-D8 | oui | — |
+| A14 | §02 tableau qualitatif (effet 5,3 / 3,5 / 4,2 ; perte 41,2 / 19,5 / 20,0 ; usure TW ; tension TW) et la phrase « aucune source ne mesure la casse » | M16, M28-M30, M34 | oui | — |
+| A15 | §03 TW ne recommande pas le polyester aux débutants (raideur, faible puissance) | M44 | oui | — |
+| A16 | §03 citation Mauguin 15/4 / 2e série, « Rémi Bourrières pour la FFT » | M27 | oui | — |
+| A17 | EN §03 « (15/4 is a solid French club ranking; the second series is well above it.) » | M48 | non | C-10 |
+| A18 | §04 débutant : 25 ou 27 à 24 kg, 23 ou 25 à 20 kg ; TW débutants ; « balle qui part trop long » (conseil d'usage) | M7, M44 | oui | — |
+| A19 | §04 régulier : 6 points de plus à 24 kg | M7 | oui | — |
+| A20 | §04 lifteur : potentiel d'effet le plus fort (TWU) ; « et la plus durable selon Tennis Warehouse » · « the most durable family according to Tennis Warehouse » ; 31 / 29 | M34 ; M45 contredit | non (durabilité) | C-2 |
+| A21 | §04 confort : multi 24 à 22 kg, boyau 17 ; « Un hybride … aux travers garde une partie du contrôle du polyester » | M7 ; M46 (non attribué) | à attribuer | C-9 |
+| A22 | §04 douleur persistante → professionnel de santé ; « 17 cordages comparés par leur indice » | `cordage-tennis-elbow` (tableau des dix-sept) | oui | — |
+| A23 | §05 31 → 25 et 27 ; 0,5 point par kg ; 12 et 8 kg (26.5 / 17.6 lb) ; « équivalence de calcul » ; 30 contre 25 sur fiches alignées | M7, M12, M13 | oui | — |
+| A24 | §05 Mauguin baisser le mono, monter le multi ; TW milieu de plage et 2 lb ; « Wilson donne le même écart » ; pas de tension par défaut | M15, M16, M17, M18, M43 | oui | — |
+| A25 | §05 perte de tension 41,2 / 20,5 / 14,95 %, protocole non publié ; multi et synthétique ≈ 20 % | M28, M29 | oui | — |
+| A26 | §05 « vous gagnez en tenue de tension et vous perdez en effet et en durée avant la casse » · « lose spin and time before breakage » | M28, M34 ; casse : aucune mesure (M30) | non (casse) | C-3 |
+| A27 | §06 31 → 29 ; Mauguin « trampoline » 16-18 kg (35.3-39.7 lb) attribué ; plage 154,9 à 286,9 | M7, M14, M1 | oui | — |
+| A28 | §07 « aucune source ne décrit de protocole » ; méthode du site | M35 | oui | — |
+| A29 | §07 « Changez d'abord de famille, puisque c'est elle qui déplace le plus l'indice » · « since it moves the index most » | M50 contredit | non | C-4 |
+| A30 | §07 « À tension égale, un cordage plus raide donne un tamis plus raide : c'est la base de comparaison que retient le laboratoire TWU » | M36 | oui | — |
+| A31 | §07 configurateur gratuit, journal de cordage | Q-4 (c) | oui | — |
+| A32 | §08 un seul classement, 18 polyesters, synthèse d'avis de testeurs | M38 | oui | — |
+| A33 | §09 « Le polyester domine le circuit, souvent en hybride avec un boyau » · « often in a hybrid with gut » (la FAQ dit « parfois ») | M21, M24 | non | C-5 |
+| A34 | §09 Tennisnerd 25/08/2026, « snapshot, not gospel », 10 des 50 | M21 | oui | — |
+| A35 | §09 Sinner Hawk Touch 1,30, ≈ 28 kg (61 lb), profil du 04/05/2026 ; FFT 2024 ; Puntodebreak 29 kg (63.9 lb) ; cadre de joueur peint (F4) | M14, M20, M51 | oui (fait) ; source absente des listes | C-6 |
+| A36 | §09 Alcaraz RPM Team 1,30, 25/23 kg (55.1/50.7 lb), ATP Finals 2026, 12/11/2026 ; RPM Team 280,6, « l'un des polyesters les plus rigides » (2e du catalogue) | M39, M37, M50 | oui | — |
+| A37 | §09 Djokovic hybride boyau / ALU Power Rough ≈ 28 kg (61.7 lb), 25/08/2026 ; Federer (Tennis.com 2009) | M40, M41 | oui | — |
+| A38 | Légende photo : « au Miami Open, Hard Rock Stadium, le 25 mars 2025 » · EN idem | M49 | lieu non sourcé | C-7 |
+| A39 | §09 Mannarino « parfois sous les 10 » (22 lb) | M14 | oui | — |
+| A40 | Conclusion : 6 points, 2 points ; synthétique juste au-dessus | M7, M11 | oui | — |
+| A41 | FAQ FR et EN (5 questions) | M7, M11, M16, M20, M27, M39, M40 | oui | — |
+| A42 | Sources : titre et auteur FFT, TWU, TW, Wilson, Tennisnerd, Tennis.com | M14, M16, M17, M19-M21, M23, M33, M36, M39, M41, M43 | oui ; Puntodebreak manque | C-6 |
+| A43 | « Ce que cet article ne dit pas » : « l'indice mesure la fermeté d'un montage » · « the index measures how firm a setup is » | nature (F2) : l'indice est calculé | non | C-8 |
+| A44 | EN CTA : alerte dès 32 si bras sensible déclaré, dès 35 pour tous | M8 | oui | — |
+
+### Corrections demandées
+
+- **C-1** (FR §01 « Le boyau naturel, en repère » ; EN « Natural gut, as a benchmark ») — « On le croise surtout aux travers d'un hybride. » · « You mostly meet it in the crosses of a hybrid. » **Problème** : aucune source ne dit « aux travers » ; les deux montages cités au §09 mettent le boyau **aux montants** (Federer, M41 ; Djokovic, M40). **Correction** : « On le croise surtout en hybride avec un polyester : 10 des 50 premiers joueurs ATP selon Tennisnerd (partie 09). » · « You mostly meet it in a hybrid with poly: 10 of the top 50 ATP players, per Tennisnerd (see below). » (M21)
+- **C-2** (FR §04 « Vous liftez fort » ; EN « You hit heavy topspin ») — « et la plus durable selon Tennis Warehouse » · « and it is the most durable family according to Tennis Warehouse ». **Problème** : TW écrit « a very durable string » ; le superlatif n'y est pas, et TW réserve « the most durable » au Kevlar (M45). **Correction** : « et très durable selon Tennis Warehouse » · « and very durable according to Tennis Warehouse ».
+- **C-3** (FR §05 « Ce qu'on gagne, ce qu'on perd » ; EN « What you gain, what you lose ») — « vous perdez en effet et en durée avant la casse » · « lose spin and time before breakage ». **Problème** : l'article dit deux fois qu'aucune mesure de casse n'existe (§02, « Ce que cet article ne dit pas ») ; la phrase affirme ce qu'il déclare inconnu. **Correction** : « vous perdez en potentiel d'effet (relevé TWU) ; Tennis Warehouse décrit aussi le multifilament comme moins durable : il s'effiloche à l'usage. » · « you lose spin potential (TWU survey); Tennis Warehouse also describes multifilament as less durable: it frays with use. » (M30, M34)
+- **C-4** (FR §07 « L'ordre des essais » ; EN « The order ») — « Changez d'abord de famille, puisque c'est elle qui déplace le plus l'indice. » · « Change the family first, since it moves the index most. » **Problème** : faux tel qu'écrit. Au même montage (RA 64, 24 kg), les polyesters de la base vont de l'indice 24 (Poly Tour Air, 154,9) à 38 (4G, 286,9) : 14 points, contre 6 entre les médianes polyester et multi (M50). La famille déplace plus l'indice **qu'une baisse de tension**, pas plus que le modèle. **Correction** : « Changez d'abord de famille : d'une médiane à l'autre, elle déplace l'indice plus qu'une baisse de tension réaliste. Le modèle compte aussi : nos polyesters vont de l'indice 24 à 38 au même montage. » · « Change the family first: from one median to the next, it moves the index more than a realistic tension drop. The model matters too: our polyesters run from index 24 to 38 on the same setup. » (À ajouter au `--check` du script si le rédacteur garde les chiffres 24 et 38 ; sinon les écrire sans chiffre et renvoyer à « polyester et tennis elbow ».)
+- **C-5** (FR §09, première phrase ; EN « What the pros play ») — « Le polyester domine le circuit, souvent en hybride avec un boyau. » · « often in a hybrid with gut ». **Problème** : les sources disent « parfois » (FFT, M24) et 10 sur 50 (M21) ; la FAQ du même article écrit « parfois ». **Correction** : « parfois en hybride avec un boyau » · « sometimes in a hybrid with gut ».
+- **C-6** (Sources FR et EN) — la phrase sur Sinner cite Puntodebreak (29 kg, Open d'Australie 2026), absente des deux listes. **Correction** : ajouter « Puntodebreak — P. de Pablos, 2 février 2026, d'après un message publié sur X (lien) » / « Puntodebreak — P. de Pablos, February 2, 2026, relaying a post on X (link) », URL de M51. Facultatif, dans le corps : « Puntodebreak, citant un compte X, donne 29 kg ».
+- **C-7** (légende de la photo, FR et EN) — « Hard Rock Stadium ». **Problème** : la page de la photo dit « Miami Gardens, Florida », pas le stade (M49). **Correction** : « Novak Djokovic au Miami Open, à Miami Gardens (Floride), le 25 mars 2025. » · « Novak Djokovic at the Miami Open, Miami Gardens, Florida, March 25, 2025. »
+- **C-8** (« Ce que cet article ne dit pas », FR et EN) — « l'indice mesure la fermeté d'un montage » · « the index measures how firm a setup is ». **Problème** : l'indice est calculé par une formule, il ne mesure rien (F2 : ne jamais présenter une valeur calculée comme mesurée ; l'article distingue ailleurs, avec soin, fiches et mesures). **Correction** : « l'indice chiffre la fermeté d'un montage, pas son effet sur le bras » · « the index puts a number on how firm a setup is, not on what it does to your arm ».
+- **C-9** (FR §04 « Le confort passe avant le contrôle » ; EN « Comfort comes before control ») — « Un hybride boyau ou multifilament aux travers garde une partie du contrôle du polyester » · « keeps some of poly's control ». **Problème** : affirmation de performance sans attribution. **Correction** : l'attribuer : « Selon Tennis Warehouse, un hybride garde le contrôle et l'effet du polyester » · « According to Tennis Warehouse, a poly hybrid keeps poly's control and spin » (M46, description de revendeur).
+- **C-10** (EN §03, glose) — « (15/4 is a solid French club ranking; the second series is well above it.) » **Problème** : « solid » est un jugement, « well above » exagère (M48). **Correction** : « (15/4 sits in the French federation's third series; the second series is the level above.) »
+- **C-11** (FR §01 « Le synthétique » ; EN « Synthetic gut ») — « On le présente souvent comme un multifilament bon marché » · « It is often sold as a cheap multifilament ». **Problème** : aucune page ouverte ne le dit (seuls des extraits de moteur du §1, F10). **Correction** : « Ce n'est pas un multifilament bon marché : la partie 02 montre qu'il est un peu plus ferme. » · « It is not a cheap multifilament: the next section shows it is a little firmer. »
+
+### Règles que le script ne voit pas
+
+- **F5** : aucune chaîne présentée comme auteur d'une note du site ; le classement polyester est dit « synthèse d'avis de testeurs », sans chaîne nommée ; Tennisnerd est source de montages datés, pas d'une note. Conforme.
+- **F6** : aucune métadonnée interne (aucun n° de fait, « BASE », « † », nom d'agent) dans le texte visible FR et EN. Conforme.
+- **F7** : aucune promesse de santé ; paliers dits avec indice et montage ; seuils 32 et 35 écrits comme constats de l'outil ; douleur persistante renvoyée vers un professionnel de santé (FR §04, avertissement final ; EN idem) ; les quatre phrases de Q21 ont disparu ; TW « or players with arm injuries » (M44) non repris, à raison. `qa-claims` : rien. Conforme. Seule réserve : C-8 (nature).
+- **F4** : Sinner, cadre de joueur dit tel ; chaque montage daté ; une source par joueur (décision de Pierre du 23/11/2026) ; dissensus 28/29 dit. Conforme sous C-6.
+- **F11** : base « au 4 décembre 2026 », relevé TWU du 29/09/2026, dates de chaque montage, « Mis à jour le 4 décembre 2026 ». Conforme.
+- **Traductions EN** : les citations françaises (FFT) sont rendues en anglais entre guillemets ; la source dit « (in French) ». Acceptable.
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| Le synthétique est un peu plus ferme que le multifilament | fabricant de synthétique | M9-M11 : mesures TWU de même protocole, sélection dite, écart d'un point ; la base est donnée à part avec sa réserve (M6) |
+| Polyester médian 31 « Ferme », multi 25, synthétique 27 | fabricant de polyester | M7 ; valeurs de fiche étiquetées « toutes ne sont pas des mesures » ; alignées seules : 30 contre 25 (M13) |
+| « Notre base surestime l'écart » | `tsa-core`, fabricant | D1-D8 : 7 fiches synthétiques au-dessus de leur ligne TWU |
+| TW ne recommande pas le polyester aux débutants | TW, cordeur | M44, attribué, cité sans la partie santé |
+| Aucune règle de niveau | cordeur, Decathlon | M27, citation exacte et attribuée à Mauguin ; M27b (position adverse) |
+| Polyester 2 lb (≈ 1 kg) sous le milieu de plage ; Mauguin « 16 à 18 kg » | cordeur | M14, M16, M17 : dits comme usages et attribués, jamais en règle |
+| Perte de tension 41,2 % contre ≈ 20 % | fabricant de polyester | M28, M29 : relevé TWU, protocole non publié dit |
+| Potentiel d'effet 5,3 / 3,9 / 2,5 | fabricant | M34 : grandeur TWU nommée telle quelle |
+| « La plus durable selon Tennis Warehouse » | TW, fabricant de Kevlar | **sans défense** (M45) → C-2 |
+| « Vous perdez … en durée avant la casse » | fabricant de multifilament | **sans défense** comme fait (M30 : aucune mesure) → C-3 |
+| « C'est la famille qui déplace le plus l'indice » | tout lecteur du configurateur | **sans défense** (M50 : 14 points dans les polyesters) → C-4 |
+| Boyau « surtout aux travers » | cordeur | **sans défense** (M40, M41) → C-1 |
+| Un hybride garde le contrôle du polyester | cordeur | défendable une fois attribué (M46) → C-9 |
+| Sinner 28 kg, cadre de joueur peint | Head, média | M20 (Tennisnerd, daté), M14 ; dissensus 29 kg dit (M51) |
+| Alcaraz RPM Team, « l'un des polyesters les plus rigides » (280,6) | Babolat | M39 daté ; base 280,6 mesure TWU, 2e du catalogue (M37, M50) |
+| Djokovic hybride boyau / ALU Power Rough | Luxilon, média | M40 daté |
+| « Un cordage ne la traite pas » ; douleur → professionnel de santé | médecin | négation et renvoi, aucune allégation (F7) |
+| Alerte bras dès 32 (bras sensible déclaré), dès 35 | médecin | constat de l'outil (`ARM_ALERT_RCS`, M8), pas un conseil médical ; aucun public de santé |
+| Boyau 17, « Très confortable » ; « le confort passe avant le contrôle » → multi | médecin | palier F7 ; condition = préférence de jeu, pas un état de santé |
+| L'indice « pas son effet sur le bras » | médecin | défendable ; « mesure » → « chiffre » (C-8) |
+| « Tennis Warehouse … the number one choice on the pro tour » ; FFT « fait l'unanimité » | presse | M23, M24, citations exactes |
+
+**Bilan** : 21 affirmations contestables, 4 sans défense (C-1 à C-4), 1 défendable après attribution (C-9). Aucune phrase de santé sans défense.
+
+### Conclusion du fact-check
+
+**Non conforme en l'état : 11 corrections (C-1 à C-11)**, dont 4 de fond (C-1 à C-4, affirmations fausses ou sans source), 3 d'attribution ou de source (C-6, C-7, C-9) et 4 de formulation (C-5, C-8, C-10, C-11). Valeurs produit : 9 contrôlées, 0 écart ; graphiques conformes ; aucune règle de santé enfreinte. Circuit court après correction : je ne revérifie que les phrases touchées (et le `--check` si C-4 introduit les chiffres 24 et 38).
 
 ---
 
@@ -550,3 +690,4 @@ Non vérifié : sortie de `npm run build` (sitemap construit, `<lastmod>`) ; ren
 - 2026-12-04 · `tsa-pigiste` — dossier de faits (§2 : synthèse Q1-Q21 ; faits M1-M42 et M27b ; introuvables ; divergences D1-D11 pour `tsa-core` ; points glissants, dont les quatre phrases de santé de Q21) et iconographie (§3, I1-I9). Pages ouvertes : FFT (article de R. Bourrières avec B. Mauguin, 24/07/2024), Tennisnerd (×3), Tennis Warehouse (tension ; « All About Strings & Stringing »), TWU (×3 : effet, cordage mort, raideur), Decathlon, Wikimedia Commons (×3 pages et l'API). robots.txt de fft.fr et tennisnerd.net lus ; wilson.com non requêté (hôte consigné, fait repris d'un dossier antérieur). Calculs BASE et relevé TWU versionné par scripts jetables hors dépôt. Aucun refus d'accès rencontré. Q-1 à Q-3 au §4. RELAIS → `tsa-redacteur`.
 - 2026-12-04 · `tsa-redacteur` — étape 3 : corps FR refondu (H1 du brief, réponse dans les deux premières phrases, 10 parties du plan, FAQ de 5 questions, sources réattribuées : FFT = R. Bourrières avec B. Mauguin, 24/07/2024 ; « Ce que cet article ne dit pas ») et adaptation EN (slug conservé, lb puis kg). Retirés : 10 %, 24-25 kg, 6-12 h et 15 h, 285 g, WTA, angle de sortie, « trampoline » du multi, anecdote du 15/4, cadres « plus tolérants », prix, The New Yorker ; les quatre phrases de Q21 réécrites (aucun effet de santé, confort par l'indice et son palier, douleur persistante → professionnel de santé) ; « l'état de votre bras » remplacé par la fermeté acceptée ; « meilleur » seulement au renvoi du classement polyester. Plan du brief suivi, à un écart près : la section « pros » (9) précède la conclusion, sans H2 séparé pour les sources. Visuels : couverture I1 conservée, I4 (photo, CC BY-SA), deux graphiques tirés de la base et du relevé TWU (`build-mono-multi-figures.mts`, nouveau), schéma du cordage de référence, coupe existante ; schéma hybride retiré. `dateModified` 2026-12-04 FR et EN. Q-1 tranchée, Q-4 et Q-5 ouvertes. Contrôles : `redaction:valeurs` 9/9, `audit:blog-images` vert, `audit:blog-funnel` vert, `--check` des graphiques vert ; `audit:jsonld` en échec sur la FAQPage FR et le sitemap (Q-5). RELAIS → `tsa-pigiste` (fact-check §5) et `tsa-acquisition` (passe on-page §6).
 - 2026-12-04 · `tsa-acquisition` — étape 4b, passe on-page (§6) : `<head>` FR et EN réécrits (title, meta, og, twitter, canonical, hreflang avec `x-default`, JSON-LD en `@graph` avec `BreadcrumbList` corrigée en FR et créée en EN, `FAQPage` FR refait et EN créé, extraits par script de la FAQ affichée), `sitemap.ts` à 2026-12-04, cartes des index FR et EN. Aucun fait, chiffre ni phrase de santé touché ; corps non modifié. `audit:jsonld`, `audit:blog-funnel`, `audit:comptages`, `audit:blog-images` verts. Q-5 répondue. Propositions P-1 à P-6. RELAIS → `tsa-redacteur`.
+- 2026-12-04 · `tsa-pigiste` — étape 4a, fact-check final (§5) : corps FR et EN relus en entier (le `<head>`, en cours de passe on-page, non relu) ; 44 affirmations rattachées (A1-A44) ; `redaction:valeurs` 9 contrôlées, 0 écart, `--check` des graphiques vert, `qa-claims` muet ; faits ajoutés M43-M51 (pages FFT, Tennis Warehouse « All About Strings », Decathlon « pyramide des classements », Commons I4 rouvertes ; échelle d'indice dans les familles calculée avec le moteur) ; photo I4 relue (licence, auteur, obligations CC BY-SA remplies ; lieu « Hard Rock Stadium » non sourcé) ; test de glissance : 21 affirmations, 4 sans défense ; aucune phrase de santé fautive. **Non conforme : 11 corrections C-1 à C-11** (dont 4 de fond : boyau « aux travers », « la plus durable », « durée avant la casse », « la famille déplace le plus l'indice »). Q-4 répondue au §4. RELAIS → `tsa-redacteur` (C-1 à C-11 dans les deux langues), puis circuit court pour `tsa-pigiste`.
