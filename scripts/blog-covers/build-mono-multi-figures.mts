@@ -59,7 +59,10 @@ const EXPECTED = {
     'Natural Gut': { 24: 17 },
   } as Record<string, Record<number, number>>,
   twu: { synN: 33, synMed: 169.2, synIdx: 25, multiLines: 26, multiMed: 160.6, multiIdx: 24 },
+  // indices extrêmes des polyesters au RA 64 et 24 kg (partie 07, « L'ordre des essais »), et leur phrase dans chaque article
+  polyRange: { min: 24, max: 38 },
 };
+const POLY_RANGE_TEXT = { fr: "nos polyesters vont de l'indice 24 à 38 au même montage", en: 'our polyesters run from index 24 to 38 on the same setup' };
 
 const DB_SOURCE = readFileSync(join(ROOT, 'src/data/strings-database.ts'), 'utf8').replace(/\r\n/g, '\n');
 const reEscape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -104,6 +107,11 @@ function facts() {
     multiLines: multiLines.length, multiMed: r1(median(multiLines)), multiIdx: idx(median(multiLines), REF_KG),
   };
   if (JSON.stringify(twu) !== JSON.stringify(EXPECTED.twu)) throw new Error(`TWU : ${JSON.stringify(twu)} au lieu de ${JSON.stringify(EXPECTED.twu)}`);
+  // écart d'indice à l'intérieur des polyesters, même montage
+  const polyIdx = stringsDatabase.filter((s) => s.type === 'Polyester').map((s) => idx(s.stiffness, REF_KG));
+  const polyRange = { min: Math.min(...polyIdx), max: Math.max(...polyIdx) };
+  if (JSON.stringify(polyRange) !== JSON.stringify(EXPECTED.polyRange))
+    throw new Error(`polyesters à ${REF_KG} kg : indices ${polyRange.min} à ${polyRange.max} au lieu de ${EXPECTED.polyRange.min} à ${EXPECTED.polyRange.max}`);
   return { fam, twu };
 }
 type Facts = ReturnType<typeof facts>;
@@ -288,6 +296,8 @@ function main() {
     const raw = readFileSync(path, 'utf8');
     const crlf = raw.includes('\r\n');
     let html = raw.replace(/\r\n/g, '\n');
+    if (!html.includes(POLY_RANGE_TEXT[t.lang])) { console.log(`  ECHEC ${t.file} : phrase « ${POLY_RANGE_TEXT[t.lang]} » absente`); problems++; }
+    else console.log(`  OK    ${t.file} : indices extrêmes des polyesters (${EXPECTED.polyRange.min} à ${EXPECTED.polyRange.max}) conformes aux données`);
     for (const k of KINDS) {
       const a = html.indexOf(START(k)), b = html.indexOf(END(k));
       if (a < 0 || b < a) { console.log(`  ECHEC ${t.file} : repères « ${k} » absents`); problems++; continue; }
