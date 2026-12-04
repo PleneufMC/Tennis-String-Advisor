@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/cordage-mono-vs-multifilament-bras`, partie de `main` @ `b358472` |
 | Ouvert le | 2026-12-04, par l'orchestrateur (passage planifié « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Lignes `2026-W48-2` (score 3,67) et `2026-W47-2` (score 3,35) de « TSA · Idées d'articles », regroupées parce qu'elles visent toutes deux `cordage-mono-vs-multifilament`. Consigne de Pierre du 03/12/2026, mot pour mot : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brief |
+| Statut | PR ouverte le 2026-12-04, en attente du GO de Pierre (fact-check soldé : C-1 à C-14 appliquées ; C-12 à C-14 vérifiées dans les fichiers par l'orchestrateur) |
 | Mise à jour planifiée | sans objet (pas d'année dans le titre ni le slug) ; `tsa-acquisition` peut fixer une date si l'article cite des modèles ou des comptages datés |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
