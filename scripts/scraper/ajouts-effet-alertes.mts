@@ -1,6 +1,8 @@
 /**
  * Effet des fiches raquettes AJOUTÉES (`RACQUET_ADDITIONS`) sur les alertes bras. Rejouable :
- *   npx tsx scripts/scraper/ajouts-effet-alertes.mts
+ *   npx tsx scripts/scraper/ajouts-effet-alertes.mts                    (toutes les fiches ajoutées)
+ *   npx tsx scripts/scraper/ajouts-effet-alertes.mts --lot=2026-12-04    (un lot : fiches dont `addedOn` vaut cette date ;
+ *                                                                          les lots antérieurs comptent alors dans AVANT)
  *
  * Grille du contrôle 5 de `audit:ratings` (raquettes × cordages × 6 tensions, 18 à 28 kg) : alerte bras avancée (profils
  * standard et sensible) et verdict de `calculateCompatibility`. AVANT = catalogue sans les fiches ajoutées ; APRÈS = catalogue.
@@ -37,7 +39,10 @@ function measure(r: TennisRacquet): C {
 const sum = (list: C[]): C => list.reduce((a, c) => ({ combos: a.combos + c.combos, standard: a.standard + c.standard, sensitive: a.sensitive + c.sensitive, compat: a.compat + c.compat }), { combos: 0, standard: 0, sensitive: 0, compat: 0 });
 const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(2)} %`;
 
-const added = new Set(Object.keys(RACQUET_ADDITIONS));
+const lot = process.argv.find((a) => a.startsWith('--lot='))?.slice('--lot='.length);
+const added = new Set(Object.entries(RACQUET_ADDITIONS).filter(([, a]) => !lot || a.addedOn === lot).map(([id]) => id));
+if (added.size === 0) throw new Error(`aucune fiche ajoutée${lot ? ` le ${lot}` : ''}`);
+if (lot) console.log(`Lot du ${lot} : ${added.size} fiches ; AVANT = catalogue sans ce lot`);
 const old = racquetsDatabase.filter((r) => !added.has(r.id));
 const neu = racquetsDatabase.filter((r) => added.has(r.id));
 const OLD = sum(old.map(measure));
@@ -47,7 +52,7 @@ console.log(`AVANT  ${old.length} raquettes, ${OLD.combos} montages : standard $
 console.log(`APRÈS  ${racquetsDatabase.length} raquettes, ${T1.combos} montages : standard ${T1.standard} (${pct(T1.standard, T1.combos)})  sensible ${T1.sensitive} (${pct(T1.sensitive, T1.combos)})  compatibilité ${T1.compat} (${pct(T1.compat, T1.combos)})`);
 console.log(`Alertes des ${old.length} raquettes existantes : inchangées par construction (aucune donnée partagée modifiée) ; ajoutées par les ${neu.length} fiches :`);
 for (const [r, c] of NEW) {
-  console.log(`  ${r.id.padEnd(32)} RA ${String(r.stiffness ?? `${effectiveRacquetRA(r)} (défaut)`).padEnd(12)} standard +${c.standard}  sensible +${c.sensitive}  compatibilité +${c.compat}  (${c.combos} montages)`);
+  console.log(`  ${r.id.padEnd(34)} RA ${String(r.stiffness ?? `${effectiveRacquetRA(r)} (défaut)`).padEnd(12)} standard +${c.standard}  sensible +${c.sensitive}  compatibilité +${c.compat}  (${c.combos} montages)`);
 }
 const N = sum(NEW.map(([, c]) => c));
 console.log(`  TOTAL ajouté : standard +${N.standard}  sensible +${N.sensitive}  compatibilité +${N.compat} ; disparues : 0`);

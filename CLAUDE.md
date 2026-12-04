@@ -1,7 +1,7 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.46
-> **Date** : 3 décembre 2026
+> **Version** : 2.3.47
+> **Date** : 4 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
 > **Branche de référence** : `main` (seule branche longue ; la production Netlify en déploie)
@@ -399,6 +399,37 @@ haute des RA publiés passe de 65 à 64 (109 RA, 55e valeur), écart 0 avec la c
 nombre impair de RA (il affichait NaN). **Comptages** : `audit:comptages` conforme (bornes « more than 120 racquets » vraies, sortie
 du build lue) ; 2 avertissements « 129 raquettes » dans `guide-materiel-tennis.html` (lignes 707, datée, et 915, sans date) pour
 `tsa-redacteur`.
+
+**Changelog v2.3.46 → v2.3.47** — **Absents du bilan 2026 ajoutés : 140 → 162 raquettes (Yonex MUSE, Prince Tour 2026, HEAD
+Extreme 2026, Dunlop CX 2027) ; contrôle 25 étendu** (demande de Pierre du 04/12/2026, transmise par l'orchestrateur, mot pour mot :
+« tu vas commencer par rajouter les raquettes manquantes à la base de donnée » : celles que l'article bilan de la saison 2026, PR #183,
+a trouvées absentes ; `tsa-core`). **22 fiches**, une par modèle en vente : MUSE 98, 100, 100L, 100SL, 107 (`yonex-muse-<modèle>`) ;
+Prince Tour 98, 100 310g, 100 290g, 100P (`prince-tour-<modèle>-2026`) ; HEAD Extreme Pro, MP, MP XL, MP L, MP UL, Team, Elite
+(`head-extreme-<modèle>-2026`) ; Dunlop CX 200 16x19, 200 18x20, 200 LS, 200 Tour, 400, 400 Tour (`dunlop-cx-<modèle>-2027`, en stock
+chez TW US et TWE le 04/12/2026, sortie mondiale annoncée début janvier 2027). Les fiches sans millésime (`head-extreme-standard`,
+`head-extreme-tour-mp`) et les CX 200 de 2024 restent (ni retrait ni redirection). **Sources** (lues le 04/12/2026, une requête par
+page, robot nommé, agents.md, llms.txt et robots.txt de chaque hôte lus avant) : fiches produit TW US et TWE (L2, même groupe : deux
+extraits concordants ne valent pas deux sources indépendantes) ; pages d'essai TWU (L1) des quatre Tour et des Extreme Pro, MP et MP
+XL ; pages produit Yonex (L0, www.yonex.com) ; us.yonex.com exige Web Bot Auth, aucune page lue. **RA** : 7 mesurés par TWU (Tour 98
+64, 100 310g 63, 100 290g 64, 100P 61 ; Extreme Pro 64, MP 67, MP XL 63), 15 de revendeur (MUSE 57, 55, 56, 56, 56 ; Extreme MP L 64,
+MP UL 65, Team 62, Elite 61 ; CX 2027 66, 66, 67, 66, 69, 67) ; nature consignée par fiche (`notes`, nouveau champ facultatif de la
+provenance). Poids et équilibre non cordés (TWE ; Yonex pour les MUSE, qui écrit « Weight » sans dire non cordé : sur les quatre MUSE
+vendues par TWE, la même ligne égale l'« Unstrung Weight » ; la 100SL, absente de TWE, repose sur Yonex seul), swingweight cordé.
+**Absent motivé** : swingweight de la MUSE 100L (TW US : 310 au tableau, 303 dans le texte). Aucun prix, aucun `proUsage`. **Non
+créées** : HEAD Speed Sinner (en vente chez TW US, mais poids non cordé publié seulement par head.com, refusé (429) depuis le
+10/10/2026, et Merchant of Tennis, 429 le 04/12/2026 ; champ obligatoire, rien de deviné) ; Dunlop CX 200 OS 2027 (TW US seul, poids
+cordé seulement) ; Wilson Pro Staff Classic (TWU : « cosmetic only update to the v14 generation » ; 97L et Team Classic : « same specs
+and playability » que la v14 : même cadre que `wilson-pro-staff-97-v14`, précédent des coloris « Fall Layers ») ; Babolat PP01
+(prototype). **Contrôle 25** : équilibre constructeur en mm, tamis en « sq.in » et plan « 16 x 18 » admis ; un poids ou un équilibre de
+revendeur doit dire « Unstrung », une valeur constructeur qui ne le dit pas exige une note ; note jamais vide ; 15 tests négatifs (10
+avant). **Contrôle 1** : `RA_RANGE.min` 57 → 55 (MUSE 100) ; médiane haute des RA publiés 64 (131 RA, 66e valeur), convention
+inchangée. **Effet** (grille du contrôle 5, `ajouts-effet-alertes.mts --lot=2026-12-04`, option nouvelle) : AVANT, les 140 raquettes
+donnent les valeurs de main (9 660 standard, 34 260 sensible, 21 975 `calculateCompatibility` : aucune alerte existante ne bouge) ;
+ajoutées +1 292, +4 741 et +3 007 ; taux 6,39 → 6,26 % (standard) et 22,66 → 22,29 % (sensible) par le dénominateur ; **0 alerte
+disparue**. Photos : 22 quarantaines « fiche créée sans photo ». **À reprendre par `tsa-redacteur`** : `audit:comptages` relève 12
+phrases « 140 raquettes » / « 140 racquets » dans `guide-materiel-tennis.html` et `how-to-choose-tennis-equipment.html` (base « au 3
+décembre 2026 », dont 3 sans date : FR 518, EN 289 et 375) ; `build-guide-materiel-figures.mts --check` échoue sur ses faits attendus
+(RA publié pour 131 des 162, de 55 à 72, médiane 64).
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
@@ -1459,10 +1490,11 @@ configurateur EN (`/en/configurator`, 20/11/2026) et la page Premium EN (`/en/pr
 22/11/2026), routes Next qui rendent les composants FR. Le
 `route-map.ts` fait le pont entre les deux univers.
 
-**Base** : 140 raquettes, 180 cordages (`src/data/*.ts` ; 190 avant le
+**Base** : 162 raquettes, 180 cordages (`src/data/*.ts` ; 190 avant le
 nettoyage du 28/09/2026, 174 après, 181 depuis le lot 3 Toroline du 29/09/2026,
 179 depuis la fusion de deux doublons le 10/10/2026, 180 depuis l'ajout du
-Toroline A5 le 26/11/2026 ; raquettes : 129, puis 140 depuis la gamme Wilson Blade v10 le 03/12/2026).
+Toroline A5 le 26/11/2026 ; raquettes : 129, puis 140 depuis la gamme Wilson Blade v10 le 03/12/2026, 162 depuis les absents du
+bilan 2026 le 04/12/2026).
 
 **Écosystème** : tennismatchfinder.net (même propriétaire) référence TSA.
 ⚠️ **Corrigé le 31/08/2026** — ce site était présenté ici comme « un canal de
@@ -1508,8 +1540,8 @@ corrigé dans la même PR.
   GA4 (lit la barre d'adresse et double le page_view de chaque navigation interne ; réglage d'administration).
 - Export PDF, thème sombre, i18n FR/EN livrés.
 - Photos produit Tennis Warehouse (29/09/2026), Tennis Warehouse Europe et
-  sites officiels des fabricants (10/10 et 22/10/2026) : 75/140 raquettes, 65/180
-  cordages, hébergées chez nous, FR (140 fiches EN sur 309 comprises) ; légende
+  sites officiels des fabricants (10/10 et 22/10/2026) : 75/162 raquettes, 65/180
+  cordages, hébergées chez nous, FR (140 fiches EN sur 342 comprises) ; légende
   « Photo : <Marque> » sous les photos de fabricants, **aucun crédit** sous les photos
   Tennis Warehouse et TWE (décision de Pierre du 24/11/2026 ; provenance gardée au
   manifeste ; contrôle 12 : libellé vide pour ces deux sources seulement) ; envois
