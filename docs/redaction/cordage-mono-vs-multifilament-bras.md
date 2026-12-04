@@ -648,6 +648,58 @@ La FAQ affichée (FR et EN) n'est touchée par aucune correction : les `FAQPage`
 
 **Non conforme en l'état : 11 corrections (C-1 à C-11)**, dont 4 de fond (C-1 à C-4, affirmations fausses ou sans source), 3 d'attribution ou de source (C-6, C-7, C-9) et 4 de formulation (C-5, C-8, C-10, C-11). Valeurs produit : 9 contrôlées, 0 écart ; graphiques conformes ; aucune règle de santé enfreinte. Circuit court après correction : je ne revérifie que les phrases touchées (et le `--check` si C-4 introduit les chiffres 24 et 38).
 
+### Fact-check court (Q-6, 2026-12-04, sur `eaeb0dd`)
+
+Périmètre : phrases touchées par `38ef95d` (diff `90aa913..HEAD`), liens entrants des huit voisins (`git diff b358472...HEAD -- public/blog public/en/blog`), `<head>` FR et EN (non lu au fact-check initial).
+
+**C-1 à C-11** : présentes en FR et en EN, texte conforme à la « Réponse du rédacteur ».
+
+| # | Vérification | Résultat |
+|---|---|---|
+| C-1 | M21 (« 10 of the 50 players on this list are playing natural gut in a hybrid ») | conforme FR et EN |
+| C-2 | M45 (« a very durable string ») | FR conforme ; **EN agrammatical** : « it has the highest spin potential…, and very durable according to Tennis Warehouse » → C-12 |
+| C-3 | M34 (potentiel d'effet, relevé TWU), M30 (« Normal use causes multifilament strings to fray ») | conforme FR et EN |
+| C-4 | M50 et `--check` : « indices extrêmes des polyesters (24 à 38) conformes aux données », FR et EN ; renvois « partie 06 » et « Keeping poly with a lower index » (h2 l. 522, avant la partie 07) existent | conforme |
+| C-5 | M24 (« parfois en hybride avec un boyau ») | conforme FR et EN |
+| C-6 | M51 : URL de la ligne de sources = URL du fait ; « citant un compte X » / « relaying a post on X » = « d'après un compte X » | conforme |
+| C-7 | M49 (« at the 2025 Miami Open in Miami Gardens, Florida ») | conforme FR et EN |
+| C-8 | F2 | conforme FR et EN |
+| C-9 | M46 (« provides the durability, control and spin of polyester », à propos d'un hybride **à polyester**) | EN conforme (« a poly hybrid ») ; **FR élargit la portée** : « un hybride garde le contrôle et l'effet du polyester » → C-14 |
+| C-10 | M48 | conforme ; mais la même glose survit ailleurs en EN → C-13 |
+| C-11 | §2 partie 02 (synthétique 180 contre multi 162) | conforme FR et EN |
+
+**Contrôles** (worktree sur `eaeb0dd`) :
+
+```
+npx tsx scripts/blog-covers/build-mono-multi-figures.mts --check
+  OK    public/blog/cordage-mono-vs-multifilament.html : indices extrêmes des polyesters (24 à 38) conformes aux données
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « synthetique » conforme aux données
+  OK    public/blog/cordage-mono-vs-multifilament.html : graphique « passage » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : indices extrêmes des polyesters (24 à 38) conformes aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « synthetique » conforme aux données
+  OK    public/en/blog/polyester-vs-multifilament-strings.html : graphique « passage » conforme aux données
+
+npm run redaction:valeurs -- docs/redaction/cordage-mono-vs-multifilament-bras.md
+  …
+  OK    cordage babolat-rpm-team | rigidite | 280,6
+
+9 valeur(s) contrôlée(s), 0 écart(s)
+```
+
+**Liens entrants (P-1 à P-4)** : huit voisins, lignes ajoutées ou modifiées relues une à une. Seuls un lien ou une phrase de renvoi sans chiffre sont ajoutés (« fixer un cordage de référence, puis ne changer qu'une variable à la fois » / « set a reference string, then change one variable at a time » : méthode de la partie 07, schéma déclaré « d'après la méthode du site ») ; **aucun fait des voisins modifié**, aucune date à changer.
+
+**`<head>` FR et EN** : title, meta description, og, twitter : aucun chiffre, aucune affirmation hors de l'article. JSON-LD `Article` : `dateModified` 2026-12-04 = `sitemap.ts` (l. 71 et 116). `FAQPage` : chiffres 216,6 / 31 / 162 / 25 ; 169,2 / 160,6 / 25 / 24 / 27 ; 6 points ; 28 kg, 25/23 kg, dates Tennisnerd : rattachés au §2 au fact-check initial (A-n), inchangés. Une phrase non soutenue, la même dans le corps EN : C-13.
+
+**Signal, non bloquant** (hors circuit court, préexistant) : `datePublished` FR « 2026-06-01 » ; le premier commit du fichier est du 23/06/2026 (`1bf5dff`), qui déclarait déjà 06-01. Date non établie par une pièce ; à garder ou non par `tsa-acquisition`.
+
+**Corrections demandées (circuit court)**
+
+- **C-12** (EN §04 « You hit heavy topspin ») — « it has the highest spin potential on the TWU survey, and very durable according to Tennis Warehouse. » **Problème** : phrase sans verbe après « and » (introduite par C-2). **Correction** : « …on the TWU survey, and it is very durable according to Tennis Warehouse. » (M45)
+- **C-13** (EN, trois endroits : résumé l. 259, FAQ affichée l. 615, `FAQPage` l. 143) — « club players who break a lot and much stronger players who almost never break/do ». **Problème** : même défaut que C-10 : « much stronger » exagère l'écart entre 15/4 (3e série) et la 2e série, le niveau au-dessus (M48 ; la source dit « 15/4 » et « deuxième série », M14). **Correction** : « club players who break a lot and higher-ranked players who almost never break » (résumé : « …who almost never do »). Le `FAQPage` suit le texte affiché, mot pour mot (`audit:jsonld`).
+- **C-14** (FR §04 « Le confort passe avant le contrôle ») — « Selon Tennis Warehouse, un hybride garde le contrôle et l'effet du polyester ». **Problème** : TW parle d'un hybride à polyester (M46), la phrase FR suit « Le boyau naturel va plus loin » et peut se lire de tout hybride. **Correction** : « Selon Tennis Warehouse, un hybride avec polyester garde le contrôle et l'effet du polyester ; » (EN déjà conforme).
+
+**Verdict du circuit court : non soldé, 3 corrections de formulation (C-12 à C-14)**, aucune de fond ni de santé. Après application, rien d'autre à revérifier que ces trois phrases ; C-13 touche un `FAQPage` : `npm run audit:jsonld` à relancer.
+
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
@@ -734,3 +786,4 @@ grep -rn "À SOURCER" public/blog public/en/blog -> vide (exit 1)
 ```
 
 Rendu Playwright (`chromium.launch({ channel: 'chrome' })`, `next start` sur le port 3217, lancé puis arrêté par son PID ; GA4 bloqué) : article FR et EN à 1280 et 390 px, thèmes clair et sombre (classe `html.dark` posée par le script : ces deux pages ne chargent pas `theme.js`, comme 30 autres articles) : **8/8 OK**, débordement 0 px, 2/2 images chargées (couverture, photo I4), 4 schémas `role="img"` avec `<title>`, texte des schémas `rgb(243, 244, 246)` sur fond `rgb(31, 41, 55)` en sombre ; aucune 4xx, aucune erreur JS. Les huit articles voisins (FR et EN) à 1280 et 390 px, clair : 16/16 OK, chacun porte un lien vers l'article avec l'ancre attendue. **Non vérifié** : thème sombre natif (ces pages n'en ont pas) ; validateur de données structurées en ligne ; production (étape 8). RELAIS → `tsa-pigiste` (circuit court, Q-6), puis PR (étape 7).
+- 2026-12-04 · `tsa-pigiste` — circuit court (Q-6), sur `eaeb0dd` : C-1 à C-11 présentes en FR et EN, rattachées à M21, M24, M30, M34, M45, M46, M48 à M51 ; `--check` des figures vert (24 à 38 conformes) ; `redaction:valeurs` 9 contrôlées, 0 écart ; liens entrants des huit voisins : aucun fait modifié ; `<head>` FR et EN relus (title, meta, og, JSON-LD). **Non soldé : C-12 à C-14** (formulation) : EN « and very durable » sans verbe ; EN « much stronger players » (résumé, FAQ affichée, `FAQPage`), même défaut que C-10 ; FR hybride de C-9 sans « avec polyester ». Signal non bloquant : `datePublished` FR 2026-06-01 non établi (premier commit du 23/06). RELAIS → `tsa-redacteur` (C-12 à C-14, puis `audit:jsonld`).
