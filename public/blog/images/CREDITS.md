@@ -45,6 +45,8 @@ recadrées en 1200 × 630 et converties en WebP. Aucun hotlink.
 | bilan-2026-sinner-wimbledon.webp | Wikimedia Commons | Daniel Cooper (Flickr) | CC BY-SA 4.0 — l'image recadrée est diffusée sous la même licence | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_Wimbledon_2026_trophy_(cropped).jpg | 03/12/2026 | bilan-materiel-tennis-2026 (FR), pro-tennis-equipment-2026-review (EN) | Fichier déjà recadré sur Commons (modèle « Cropped », sans retouche) ; recadrage léger à 823 × 1372 puis 800 × 1333, affiché en demi-largeur |
 | bilan-2026-djokovic-bale.webp | Wikimedia Commons | Peter Arnold (compte Commons Skyscraper2010 ; licence `attribution=Peter Arnold`) | CC BY-SA 4.0 — l'image recadrée est diffusée sous la même licence | https://commons.wikimedia.org/wiki/File:Novak_Djokovic_in_action_against_Jan-Lennard_Struff_DSC05049.jpg | 03/12/2026 | bilan-materiel-tennis-2026 (FR), pro-tennis-equipment-2026-review (EN) | Recadrage 1200 × 800 sur le joueur (bande sombre du haut hors champ) |
 | bilan-2026-rune-bale.webp | Wikimedia Commons | Peter Arnold (compte Commons Skyscraper2010 ; licence `author=Peter Arnold`) | CC BY-SA 4.0 — l'image recadrée est diffusée sous la même licence | https://commons.wikimedia.org/wiki/File:Holger_Rune_in_action_at_Swiss_Indoors_Basel_2026_DSC07140.jpg | 03/12/2026 | bilan-materiel-tennis-2026 (FR), pro-tennis-equipment-2026-review (EN) | Recadrage 1200 × 800 sur le joueur et la balle ; aucune marque de raquette lisible |
+| bilan-2026-zverev-roland-garros.webp | Wikimedia Commons | Like tears in rain | CC BY-SA 4.0 — l'image recadrée est diffusée sous la même licence | https://commons.wikimedia.org/wiki/File:Jesper_de_Jong_vs_Alexander_Zverev_at_the_2026_Roland_Garros_(37).jpg | 04/12/2026 | bilan-materiel-tennis-2026 (FR), pro-tennis-equipment-2026-review (EN) | Recadrage 1200 × 800 sur le joueur (spectateurs du bord haut hors champ) ; aucune marque de raquette lisible ; bâche d'un annonceur du tournoi en fond, conservée (décision de Pierre du 04/12/2026, PR #184) |
+| bilan-2026-rod-laver-arena.webp | Wikimedia Commons | CityBoy777 | CC BY-SA 4.0 — l'image recadrée est diffusée sous la même licence | https://commons.wikimedia.org/wiki/File:Rod_Laver_Arena_before_the_2025_Australian_Open_Women%27s_Doubles_Final_-_26_January_2025.jpg | 04/12/2026 | bilan-materiel-tennis-2026 (FR), pro-tennis-equipment-2026-review (EN) | Recadrage 1200 × 800 (bord gauche et équipe de télévision hors champ) ; panneaux d'annonceurs du pourtour du court conservés (décision de Pierre du 04/12/2026, PR #184) |
 
 Photos de joueurs du bilan 2026 (lignes ci-dessus datées du 03/12/2026) : licence et
 wikitexte de chaque page lus par `tsa-pigiste` le 03/12/2026 (aucun modèle « Personality
@@ -53,8 +55,13 @@ Commons ; vignettes de 1920 px servies par Wikimedia (originaux sur
 `upload.wikimedia.org`), recadrées et converties en WebP par Pillow, métadonnées
 retirées. Photos documentaires de match ou de remise de trophée : légende « qui, où,
 quand » tirée de la page et des recoupements du dossier, aucun joueur présenté comme
-recommandant Tennis String Advisor ou un produit. Écartée à l'examen : la vue de la Rod
-Laver Arena (Open d'Australie 2025), couverte de panneaux d'annonceurs lisibles.
+recommandant Tennis String Advisor ou un produit. Ajoutées le 04/12/2026 : la vue de la
+Rod Laver Arena (Open d'Australie 2025) et Zverev à Roland-Garros 2026, écartées le 03/12
+pour leurs panneaux d'annonceurs, retenues après la décision de Pierre du 04/12/2026
+(PR #184) : panneaux et sponsors d'un stade font partie d'une vraie photo de stade ou de
+match. Licence et auteur relus par `tsa-redacteur` le 04/12/2026 par l'API Commons ;
+originaux téléchargés sur `upload.wikimedia.org` (SHA-1 identique à celle de l'API),
+recadrés et convertis en WebP par Pillow, sans métadonnées.
 
 Photos écartées à l'examen, pour mémoire : ballon portant un logo lisible
 (article sur la « guerre du spin », qui parle de cette marque), raquettes et
