@@ -1658,6 +1658,52 @@ P1 à P4 relèvent du corps : le rédacteur les accepte ou les refuse. P5 et P6 
 
 - À faire à l'étape 8 : URL FR et EN en 200, images en 200 (`node scripts/qa-blog-images.mjs --url https://tennisstringadvisor.org`), canonical et hreflang servis, les deux URL dans `/sitemap.xml`. Aucune soumission à Bing Webmaster Tools ni à Search Console sans le consentement explicite de Pierre (charte §6).
 
+#### 2026-12-04 · vérification en production — `tsa-acquisition`
+
+Relevé le 04/12/2026 de 10 h 51 à 10 h 54 UTC, sur `https://tennisstringadvisor.org`, avec un client HTTP ordinaire : `fetch` de Node, redirections non suivies, 300 ms entre deux requêtes, 97 requêtes en tout. Aucun 403, 406 ni 429. La version servie est celle de `main` `ada9dcb` (PR #183 en 455170f), **avant** la correction de la branche `agent/redaction/bilan-2026-fiches-185`.
+
+- [x] **URL** : FR `/blog/bilan-materiel-tennis-2026.html` 200 et EN `/en/blog/pro-tennis-equipment-2026-review.html` 200, `text/html`, servies par Netlify Edge.
+- [x] **Contenu servi = `origin/main`.** Une fois les balises `<a>` normalisées, le fichier servi est identique ligne pour ligne au fichier de `origin/main` : 580 lignes en FR, 573 en EN.
+  - Le seul écart est la réécriture des liens internes par la production : `href="/x.html"` y devient `href='/x'`.
+  - Cet écart est connu et antérieur. Il est consigné pour A1 au §6 de `montage-hybride-cordage-tennis.md` (« Vérification en production »), et la décision revient à Pierre. Rien de neuf ici.
+- [x] **canonical** : FR → `…/blog/bilan-materiel-tennis-2026.html`, EN → `…/en/blog/pro-tennis-equipment-2026-review.html`. `og:url` et `mainEntityOfPage` sont égaux à la canonical.
+- [x] **hreflang**, identiques et croisés sur les deux pages : `fr` → FR, `en` → EN, `x-default` → FR. Les trois cibles répondent 200.
+  - Les valeurs sont `fr` et `en`, la convention des 40 articles du blog : aucun n'est en `fr-FR` / `en-US`. `inLanguage` du JSON-LD : `fr-FR` et `en`, conformes à la convention.
+- [x] **JSON-LD.** Un bloc par page, JSON valide : `Organization`, `Person`, `WebSite`, `BreadcrumbList`, `Article`, `FAQPage`.
+  - `Article` : `datePublished` 2026-12-03, `dateModified` 2026-12-03 (version en ligne), `image` = la couverture.
+  - Métas : `article:published_time` et `article:modified_time` à 2026-12-03.
+  - `FAQPage` : cinq questions par page. Le contrôle FAQ de `scripts/qa-jsonld.mjs`, appliqué à la page servie, ne relève aucun écart : chaque question et chaque réponse figurent en entier dans le texte visible.
+- [x] **Images.** Huit par page, neuf fichiers distincts, tous en 200 :
+  - la couverture `couverture-bilan-materiel-2026.webp`, qui sert aussi d'`og:image` et de `twitter:image` ;
+  - six photos : `bilan-2026-zverev-roland-garros`, `-alcaraz-coupe-davis`, `-sinner-wimbledon`, `-djokovic-bale`, `-rune-bale`, `-rod-laver-arena` (`image/webp`) ;
+  - les figures `figure-bilan-2026-court-commerce-fr.svg` et `-en.svg` (`image/svg+xml`).
+
+  Le contrôle est fait sur les seules images du bilan ; `qa-blog-images.mjs --url`, qui parcourt tout le blog, n'a pas été lancé.
+- [x] **Sitemap** : `/sitemap.xml` 200, 742 URL. Les deux URL y figurent, chacune avec `lastmod` 2026-12-03. Elles passeront au 2026-12-04 avec la correction.
+- [x] **Index du blog.**
+  - FR `/blog/` 200 : la carte du bilan est la première de « Tous nos articles », sous les onze grandes cartes thématiques.
+  - EN `/en/blog/` 200 : la carte du bilan est en tête de page, premier des 19 liens d'articles.
+- [x] **Liens internes.** 29 en FR et 26 en EN, soit 55 adresses distinctes, testées sous la forme servie (sans `.html`).
+  - Résultat : 55 réponses 200, aucun 308, **aucun 4xx ni 5xx**.
+  - Configurateur : FR `/configurator` 200, EN `/en/configurator` 200.
+- [x] **Liens entrants de la #183.** Les huit pages répondent 200 et portent chacune un lien vers le bilan :
+
+  | Page | Ancre |
+  |---|---|
+  | guerre du spin (FR) | « bilan matériel de la saison 2026 » |
+  | nouveautés 2025-2026 (FR) | « ce qu'annonce l'Open d'Australie 2027 » |
+  | setups ATP top 20 (FR) | « Ce qui a changé dans les sacs en 2026 » |
+  | next-gen (FR) | « bilan matériel de la saison 2026 » |
+  | challengers (FR) | carte « Articles connexes » |
+  | next-gen (EN) | « our 2026 pro gear season review » |
+  | challengers (EN) | carte « Articles connexes » |
+  | chaleur (EN) | « what to expect from the 2027 Australian swing » |
+- [x] **Pour la correction en cours.** Les quatre fiches que lie 7862df0 répondent déjà 200 en production, puisque la #185 est déployée. FR : `/racquets/head-extreme-mp-2026`, `yonex-muse-100`, `prince-tour-98-2026`, `dunlop-cx-200-16x19-2027`. EN : `/en/racquets/<id>.html`, mêmes id.
+- **Non vérifié** :
+  - le rendu visuel, faute de navigateur dans cette passe ;
+  - l'indexation par Bing et Google : les accès ne sont pas ouverts, et aucune soumission ne se fait sans le consentement de Pierre ;
+  - les dates du 04/12, qui ne sont pas encore en ligne.
+
 ---
 
 ## 7. Journal
@@ -1890,3 +1936,19 @@ $ grep -rn "À SOURCER" public/blog public/en/blog
 ```
 
   - **Non vérifié** : build et rendu (orchestrateur). Commit par chemins explicites, sans push. RELAIS → `tsa-acquisition` (C11 : `article:modified_time`, sitemap, et `datePublished` / `article:published_time` à trancher), puis orchestrateur (build, rendu, push ; signal F9 ; GO de Pierre avant toute fusion).
+- 2026-12-04 · `tsa-acquisition` — deux tâches.
+  - **C11, ma part**, branche `agent/redaction/bilan-2026-fiches-185`, sur décision de l'orchestrateur. `datePublished` et `article:published_time` restent au 2026-12-03, comme la date visible de publication. Passent au 2026-12-04 :
+    - `article:modified_time`, l. 28 des pages FR et EN ;
+    - `modified` dans `src/app/sitemap.ts`, l. 87 (FR) et l. 147 (EN).
+
+    Rien d'autre n'est touché dans les articles. `npm run audit:jsonld` donne 0 échec, avec un seul avertissement : sitemap construit absent, faute de build. Les deux échecs sitemap du rédacteur sont levés. `npx tsc --noEmit` sort en 0.
+  - **Étape 8, vérification en production** de la version en ligne (`ada9dcb`), détail au §6. Les deux URL répondent 200, et le contenu servi est celui de `main` à la réécriture des liens près (écart A1 connu). Le reste est conforme :
+    - canonical et hreflang croisés ;
+    - JSON-LD valide et FAQ visible = JSON-LD ;
+    - neuf images en 200 ;
+    - les deux URL au sitemap (`lastmod` 2026-12-03) ;
+    - les cartes en tête des index FR (« Tous nos articles ») et EN ;
+    - 55 liens internes en 200, aucun 4xx ni 5xx ;
+    - les huit liens entrants présents.
+
+    Au total, 97 requêtes, sans aucun refus. Aucune soumission externe. Commit par chemins explicites, sans push. RELAIS → orchestrateur (build, rendu, push ; GO de Pierre avant toute fusion ; nouvelle vérification en production après déploiement : dates du 04/12, `lastmod` du sitemap, liens des quatre fiches).
