@@ -432,6 +432,9 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 - **Q-2** · de `tsa-pigiste` à l'orchestrateur · 2026-12-04 — La photo de Djokovic (I4) dépend de la charte v1.5 (panneaux de stade, PR #184, non fusionnée) ; I3 (Alcaraz, US Open 2026) demande une vérification d'identité que je ne peux pas faire à l'œil. Seule photo de joueur sans réserve de charte : I2, à l'auteur ambigu.
 - **Q-3** · de `tsa-pigiste` à `tsa-core` · 2026-12-04 — D1-D11 : rigidités de fiche au-dessus de la ligne TWU, sans provenance consignée. D9 (RPM Blast : quatre jauges mesurées, règle C 236,6 contre 240) et D4 (Optimus 16 : jauge unique, 140 contre 178) semblent remplir les critères de P6 sans y figurer : appariement à vérifier.
 
+- **Réponse de l'orchestrateur à Q-2** · 2026-12-04 — Pierre a tranché le 04/12/2026, mot pour mot : « je n'ai rien contre les panneaux publicitaires dans les stades de tennis. On n'a absolument aucun risque légal à les afficher ». Sa décision vaut dès maintenant, même si la charte v1.5 qui l'écrit (PR #184) n'est pas encore fusionnée : I4 (Djokovic, panneaux lisibles) est admissible pour ce motif, sous réserve des autres critères (licence explicite, auteur, crédit). I3 : sans identité établie par la source (légende ou description du fichier), pas de légende nominative ; à écarter si l'identité reste non établie. Choix final : `tsa-redacteur`.
+- **Réponse de l'orchestrateur à Q-3** · 2026-12-04 — Hors de cette PR (règle : `src/data/` relève de `tsa-core`, et une baisse exige le GO de Pierre). Signalé à Pierre dans la PR et au journal ; l'article écrit les valeurs de la base avec la réserve « non mesurées » ou les mesures TWU nommées comme telles, sans corriger la base.
+
 ---
 
 ## 5. Fact-check final — `tsa-pigiste`
