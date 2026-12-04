@@ -6093,13 +6093,16 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
 }
 
 // ---------------------------------------------------------------------------
-// 25. FICHES RAQUETTES AJOUTÉES : chaque valeur a sa source (gamme Wilson Blade v10, 03/12/2026)
+// 25. FICHES RAQUETTES AJOUTÉES : chaque valeur a sa source (gamme Wilson Blade v10, 03/12/2026 ; absents du bilan 2026, 04/12/2026)
 // ---------------------------------------------------------------------------
 // Une fiche ajoutée n'a pas de valeur « avant » : la provenance (`racquet-additions-provenance.ts`) porte, champ par champ,
 // la valeur, l'URL https, le niveau et l'extrait de la page qui l'écrit. Échoue si une fiche consignée manque au catalogue,
 // si un champ chiffré présent sur la fiche n'a pas de source, si la valeur consignée diffère de la fiche, si l'extrait ne
-// porte pas la valeur (équilibre : en cm ; plan : « 16 Mains / 19 Crosses » ou « 16x19 » ; tamis : « 98 in »), si un champ
-// absent n'a pas de motif ou si un motif d'absence couvre un champ renseigné (une valeur devinée ne passe pas en silence).
+// porte pas la valeur (équilibre : en cm, ou en mm chez le constructeur ; plan : « 16 Mains / 19 Crosses », « 16x19 » ou
+// « 16 x 19 » ; tamis : « 98 in » ou « 98 sq.in »), si un champ absent n'a pas de motif ou si un motif d'absence couvre un champ
+// renseigné (une valeur devinée ne passe pas en silence). Poids et équilibre sont NON cordés dans la base : un extrait de
+// revendeur (L2) doit dire « Unstrung » ; une valeur de constructeur (L0) qui ne le dit pas exige une note qui établit sa nature
+// (lot du 04/12/2026 : Yonex écrit « Weight » seul). Une note, si présente, n'est jamais vide.
 {
   const before25 = failures.length;
   const { RACQUET_ADDITIONS } = await import('../src/data/racquet-additions-provenance');
@@ -6109,13 +6112,13 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
   const variants25 = (field: string, v: number | string): string[] => {
     if (field === 'stringPattern') {
       const [m, c] = String(v).split('x');
-      return [`${m} Mains / ${c} Crosses`, `${m}x${c}`];
+      return [`${m} Mains / ${c} Crosses`, `${m}x${c}`, `${m} x ${c}`];
     }
     if (field === 'balance') {
       const cm = Number(v) / 10;
-      return [`${String(cm).replace('.', ',')}cm`, `${String(cm).replace('.', ',')} cm`, `${cm}cm`, `${cm} cm`];
+      return [`${String(cm).replace('.', ',')}cm`, `${String(cm).replace('.', ',')} cm`, `${cm}cm`, `${cm} cm`, `${v} mm`];
     }
-    if (field === 'headSize') return [`${v} in`, `Blade ${v} `];
+    if (field === 'headSize') return [`${v} in`, `${v} sq.in`, `Blade ${v} `];
     return [String(v)];
   };
   const check25 = (db: readonly R[], adds: Readonly<Record<string, Add>>): string[] => {
@@ -6124,6 +6127,7 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
       const r = db.find((x) => x.id === id) as unknown as Record<string, unknown> | undefined;
       if (!r) { out.push(`${id} : fiche consignée absente du catalogue`); continue; }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(a.addedOn) || a.request.trim() === '') out.push(`${id} : date d'ajout ou demande manquante`);
+      if (a.notes && a.notes.some((n) => n.trim() === '')) out.push(`${id} : note vide`);
       for (const field of FIELDS25) {
         const val = r[field];
         const present = val !== null && val !== undefined;
@@ -6142,6 +6146,10 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
           if (!['L0', 'L1', 'L2'].includes(s.level)) out.push(`${id} : ${field} : niveau inconnu (${s.level})`);
           if (s.extract.trim().split(/\s+/).length > 40) out.push(`${id} : ${field} : extrait de plus de 40 mots`);
           if (!variants25(field, prov.value).some((needle) => s.extract.includes(needle))) out.push(`${id} : ${field} : l'extrait « ${s.extract} » ne porte pas ${prov.value}`);
+          if ((field === 'weight' || field === 'balance') && !/unstrung/i.test(s.extract)) {
+            if (s.level === 'L2') out.push(`${id} : ${field} : extrait de revendeur sans « Unstrung » (« ${s.extract} ») : la base est non cordée`);
+            if (s.level === 'L0' && !(a.notes && a.notes.length > 0)) out.push(`${id} : ${field} : valeur constructeur sans nature cordé / non cordé ni note (« ${s.extract} »)`);
+          }
         }
       }
     }
@@ -6153,6 +6161,7 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
   const setR = (id: string, patch: Record<string, unknown>) => racquetsDatabase.map((r) => (r.id === id ? ({ ...r, ...patch } as R) : r));
   const setA = (id: string, patch: Partial<Add>) => ({ ...RACQUET_ADDITIONS, [id]: { ...RACQUET_ADDITIONS[id], ...patch } });
   const A0 = RACQUET_ADDITIONS[id0], AN = RACQUET_ADDITIONS[idN];
+  const idY = 'yonex-muse-98', AY = RACQUET_ADDITIONS[idY];
   const neg25: Array<[string, string[], string]> = [
     ['fiche retirée', check25(racquetsDatabase.filter((r) => r.id !== id0), RACQUET_ADDITIONS), 'absente du catalogue'],
     ['RA retouché sur la fiche (61 → 63)', check25(setR(id0, { stiffness: 63 }), RACQUET_ADDITIONS), 'stiffness de la fiche 63'],
@@ -6164,6 +6173,12 @@ const EN_STATIC_CONFIGURATOR_RETIRED: boolean = (() => {
     ['niveau inconnu', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, length: { value: 27, sources: [{ level: 'L9' as 'L2', url: 'https://www.tennis-warehouse.com/x', extract: 'Length: 27in' }] } } })), 'niveau inconnu'],
     ['plan de cordage changé (16x19 → 18x20)', check25(setR(id0, { stringPattern: '18x20' }), RACQUET_ADDITIONS), 'stringPattern de la fiche 18x20'],
     ['extrait de plus de 40 mots', check25(racquetsDatabase, setA(id0, { fields: { ...A0.fields, weight: { value: 305, sources: [{ level: 'L2', url: 'https://www.tennis-warehouse.com/x', extract: '305 ' + 'mot '.repeat(41) }] } } })), 'plus de 40 mots'],
+    // Lot du 04/12/2026 : équilibre constructeur en mm, tamis en « sq.in », poids cordé, nature non établie, note vide.
+    ['équilibre constructeur en mm qui ne porte pas la valeur', check25(racquetsDatabase, setA(idY, { fields: { ...AY.fields, balance: { value: 315, sources: [{ level: 'L0', url: 'https://www.yonex.com/x', extract: 'Balance Point 325 mm' }] } } })), 'ne porte pas 315'],
+    ['tamis constructeur qui ne porte pas la valeur', check25(racquetsDatabase, setA(idY, { fields: { ...AY.fields, headSize: { value: 98, sources: [{ level: 'L0', url: 'https://www.yonex.com/x', extract: 'Head Size 100 sq.in.' }] } } })), 'ne porte pas 98'],
+    ['poids cordé de revendeur', check25(setR(idY, { weight: 320 }), setA(idY, { fields: { ...AY.fields, weight: { value: 320, sources: [{ level: 'L2', url: 'https://www.tennis-warehouse.com/x', extract: 'Strung Weight: 11.3oz / 320g' }] } } })), 'sans « Unstrung »'],
+    ['poids constructeur sans nature ni note', check25(racquetsDatabase, setA(idY, { notes: undefined })), 'ni note'],
+    ['note vide', check25(racquetsDatabase, setA(idY, { notes: [' '] })), 'note vide'],
   ];
   for (const [name, found, needle] of neg25) {
     if (!found.some((i) => i.includes(needle))) fail(`fiches ajoutées : garde-fou muet sur « ${name} » (${needle})`);
