@@ -1,6 +1,6 @@
 # Charte éditoriale — Tennis String Advisor
 
-> **Version 1.4 — 3 décembre 2026.** Règles communes à la chaîne éditoriale :
+> **Version 1.5 — 4 décembre 2026.** Règles communes à la chaîne éditoriale :
 > `tsa-pigiste`, `tsa-redacteur`, `tsa-acquisition` et l'orchestrateur. Elles
 > sont écrites **ici, une seule fois** ; les prompts des agents y renvoient sans
 > les recopier. Le déroulé du travail (qui fait quoi, dans quel ordre) est dans
@@ -15,6 +15,11 @@
 > La v1.4 réécrit le premier paragraphe du §1 (avis Opus 5.5 du 23/10/2026,
 > point 8) : le site ne promet aucun effet du matériel sur la santé, ni « la
 > prévention du tennis elbow ».
+> La v1.5 applique au §4 deux décisions de Pierre sur les vraies photos. Le
+> 03/12/2026, les photos de joueurs deviennent attendues dans un article qui
+> parle de joueurs. Le 04/12/2026, les panneaux publicitaires et les marques
+> visibles dans une photo de stade ou de match cessent d'être un motif
+> d'exclusion.
 >
 > **Rang.** Les neuf règles non négociables de `CLAUDE.md` §4 passent avant
 > tout ; cette charte les applique au contenu. En cas de conflit, `CLAUDE.md`
@@ -275,7 +280,19 @@ décorative. À service égal, on suit cet ordre.
    Page de la photo ouverte, licence lue et datée dans le dossier. Une photo
    de **joueur** en match, à l'entraînement ou en conférence est permise
    (décision de Pierre du 23/11/2026, §1), avec une légende factuelle : qui,
-   où, quand.
+   où, quand. Dans un article qui parle de joueurs, ces photos sont
+   **attendues**. Un schéma ou une couverture générée ne les remplace pas
+   (décision de Pierre du 03/12/2026 : « on ne peut pas constamment s'en
+   dispenser. On ne peut pas trop "site IA"… »).
+
+   **Marques dans une vraie photo.** Panneaux publicitaires, sponsors du
+   tournoi, marques sur la tenue ou la raquette d'un joueur : ils font partie
+   d'une photo de stade ou de match et ne sont pas un motif d'exclusion.
+   Décision de Pierre du 04/12/2026 : « je n'ai rien contre les panneaux
+   publicitaires dans les stades de tennis. On n'a absolument aucun risque
+   légal à les afficher ». Deux cas restent écartés :
+   - une photo dont le sujet est un logo ou un produit (gros plan) ;
+   - un recadrage qui fait de la photo une publicité.
 2. **Visuels générés par script**, produits par le rédacteur : couvertures,
    schémas de principe, graphiques dont **chaque chiffre vient de la base ou du
    dossier**. Ils passent par `scripts/blog-covers/` ou sont dessinés à la main
@@ -325,7 +342,9 @@ décorative. À service égal, on suit cet ordre.
   joueur compris (une vraie photo sous licence relève de la voie 1) ;
 - une image qui présente un joueur comme recommandant TSA ou un produit vendu
   par nos liens ;
-- un **logo** ou une marque lisible ;
+- un **logo** ou une marque lisible dans une image générée ou un visuel par
+  script ; dans une vraie photo, seuls le gros plan de logo ou de produit et
+  le recadrage publicitaire sont exclus (voie 1, décision du 04/12/2026) ;
 - une fausse scène présentée comme un reportage ;
 - une photo de produit prise sur un site marchand. Seules les photos du
   manifeste `public/images/products/`, déjà associées et vérifiées par
