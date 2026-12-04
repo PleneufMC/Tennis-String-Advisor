@@ -1835,3 +1835,58 @@ $ grep -rn "À SOURCER" public/blog public/en/blog
 
   - **Non vérifié** : `npm run build` et rendu (à l'orchestrateur) ; en particulier, les quatre liens EN `/en/racquets/<id>.html` n'existent qu'après le prebuild. Commit par chemins explicites, sans push. RELAIS → `tsa-pigiste` (A-N1 à A-N6, Q-9), puis orchestrateur (Q-8, build, rendu, push ; GO de Pierre avant toute fusion).
 - 2026-12-04 · `tsa-pigiste` — fact-check de la passe post-#185 (circuit court, commit 7862df0), worktree `redac-bilan-2026-suite`. Verdicts au §5b : A-N1, A-N2, A-N3, A-N5, A-N6 conformes ; A-N4 conforme pour les États-Unis (six fiches CX 2027 de TW US en stock, 18 tailles sur 19, lues le 04/12/2026 entre 11 h 34 et 11 h 37), introuvable pour l'Europe (Tennis Warehouse Europe consigné refusé, 406, 10/10/2026 : aucune requête). Corrections C9 (retirer « et en Europe », corps, FAQ visible et JSON-LD, FR et EN), C10 (`</li>` manquant, ligne des sources EN), C11 (F11 : date de mise à jour visible, `dateModified`, `article:modified_time`, sitemap, l'article étant en ligne ; lié à Q-8). Réponse à Q-9 au §4 : Speed Sinner en stock chez deux revendeurs américains le 04/12/2026, pas chez TW US (aucune taille en stock) ; mise à jour facultative R-Q9. Faits FB51 à FB58 au §2b. Divergences pour `tsa-core` et signal F9 (pages TWE lues les 03 et 04/12 malgré le refus consigné) à l'orchestrateur, §5b point 4. Aucune page HTML ni `src/` modifiés ; `redaction:valeurs` 52/0. Commit du seul dossier, sans push. RELAIS → `tsa-redacteur` (C9, C10, C11 pour sa part, R-Q9 s'il la retient), `tsa-acquisition` (C11 : `article:modified_time`, sitemap), orchestrateur (Q-8, signal F9, GO de Pierre avant toute fusion).
+- 2026-12-04 · `tsa-redacteur` — corrections du fact-check post-#185 (§5b), worktree `redac-bilan-2026-suite`, branche `agent/redaction/bilan-2026-fiches-185`, sur e523edd. Contexte : la PR #183 a été fusionnée par Pierre à 10 h 26 UTC dans sa version 455170f, avant la passe du matin ; l'article est en ligne depuis le 04/12/2026 vers 10 h 27 UTC avec la phrase fausse sur la CX 200, que 7862df0 corrige. Texte du §5b appliqué tel quel, FR et EN ; FAQ visible et JSON-LD identiques mot pour mot.
+  - **C9 appliquée** (Europe retirée de la phrase de stock, trois endroits par langue) :
+    - corps FR : « en stock chez Tennis Warehouse, aux États-Unis et en Europe, le 4 décembre 2026 » → « en stock chez Tennis Warehouse aux États-Unis le 4 décembre 2026 » ; EN « at Tennis Warehouse, in the US and in Europe, on December 4, 2026 » → « at Tennis Warehouse in the US on December 4, 2026 » ;
+    - FAQ « Quelles raquettes sortent début 2027 ? », visible et JSON-LD : « chez Tennis Warehouse (États-Unis et Europe). » → « chez Tennis Warehouse aux États-Unis. » ; EN « at Tennis Warehouse (US and Europe). » → « at Tennis Warehouse in the US. ».
+    - **Gardée** : la ligne des sources de la base, « fiches produit de Tennis Warehouse (États-Unis et Europe) », qui décrit la provenance des fiches et non un stock (A-N6 jugée conforme au §5b ; le signal F9 sur les pages TWE reste à l'orchestrateur, §5b point 4). Si l'orchestrateur ou Pierre écarte les valeurs TWE, elle se corrige avec la base.
+  - **C10 appliquée** (EN) : `</li>` rétabli en fin de ligne des sources de la base, avant `</ul>`. Erreur de ma passe 7862df0 (le remplacement avait omis la balise).
+  - **R-Q9 retenue** (FB54, FB55 ; sans nom de revendeur ni lien, F8 ; constat Tennisnerd du 16/11/2026 gardé) :
+    - volet 3, FR : « … sans dire que c'est son cadre. Notre base ne l'a pas encore. » → « … sans dire que c'est son cadre. Le 4 décembre 2026, deux revendeurs américains l'affichaient en stock. Notre base ne l'a pas encore. » ; EN « … without saying it is his frame. It is not in our database yet. » → « … without saying it is his frame. On December 4, 2026, two US retailers listed it as in stock. It is not in our database yet. » ;
+    - FAQ « Quelle raquette joue Jannik Sinner ? », visible et JSON-LD : « La marque a aussi lancé une Speed Sinner, édition spéciale de la Speed « bientôt disponible » aux États-Unis (Tennisnerd, 16/11/2026), sans dire que c'est son cadre. » → « La marque a aussi lancé une Speed Sinner, édition spéciale de la Speed, sans dire que c'est son cadre : annoncée « bientôt disponible » aux États-Unis (Tennisnerd, 16/11/2026), elle y était en stock chez deux revendeurs le 4 décembre 2026. » ; EN, même changement (« announced as "coming soon" in the US (Tennisnerd, Nov. 16, 2026), it was in stock at two US retailers on December 4, 2026 »).
+  - **C11, ma part** (décision de l'orchestrateur sur Q-8 : article publié, chiffres changés) : date visible « 3 décembre 2026 » → « 3 décembre 2026 · mis à jour le 4 décembre 2026 » (EN « December 3, 2026 · updated December 4, 2026 », convention des articles mis à jour) ; `dateModified` 2026-12-03 → 2026-12-04, FR et EN. **Non touchés, à `tsa-acquisition`** : `datePublished` (l. 83 des deux pages), `article:published_time` (l. 27), `article:modified_time` (l. 28), et `modified` dans `src/app/sitemap.ts` (l. 87 pour le FR, l. 147 pour l'EN), tous au 2026-12-03.
+  - **Temps de lecture** : une vingtaine de mots de plus par langue, 11 et 12 min inchangés. Aucune valeur produit nouvelle ; aucun lien ajouté ; aucune allégation de santé.
+  - **Contrôles** (04/12/2026, sur e523edd plus les trois fichiers de cette passe) :
+
+```
+$ npx tsc --noEmit
+exit 0
+
+$ npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md
+52 valeur(s) contrôlée(s), 0 écart(s)
+exit 0
+
+$ npm run audit:blog-funnel
+instrument A3 intact : la lecture GA4 referrer -> configurateur reste valide
+exit 0
+
+$ npm run audit:blog-images
+11 avertissement(s) — exceptions en cours, à résorber   (aucune sur le bilan)
+images du blog conformes à la règle du 10/10/2026
+exit 0
+
+$ npm run audit:jsonld
+  OK    FAQPage : 37 FAQ, 179 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  ECHEC sitemap.ts:87 BLOG_ARTICLES : « bilan-materiel-tennis-2026.html » déclare modified 2026-12-03, son JSON-LD dit dateModified 2026-12-04
+  ECHEC sitemap.ts:147 EN_BLOG_ARTICLES : « pro-tennis-equipment-2026-review.html » déclare modified 2026-12-03, son JSON-LD dit dateModified 2026-12-04
+  AVERT .next/server/app/sitemap.xml.body absent (npm run build) : sitemap construit non vérifié
+NON CONFORME — 2 échec(s), 1 avertissement(s)
+exit 1        (attendu : le sitemap revient à tsa-acquisition, C11)
+
+$ npm run audit:claims
+Conforme — 0 échec(s), 10 avertissement(s)      (les 10 antérieurs, aucun sur le bilan)
+exit 0
+
+$ npm run audit:comptages
+Conforme — 0 échec(s), 14 avertissement(s)      (12 « 140 » des deux guides ; .next et catalog.json absents dans ce worktree)
+exit 0
+
+$ npx tsx scripts/blog-covers/build-bilan-2026-figures.mts --check
+  OK    (six lignes : deux SVG, blocs « figure » et « tableau » FR et EN conformes à la base)
+exit 0
+
+$ grep -rn "À SOURCER" public/blog public/en/blog
+(aucune ligne, exit 1)
+```
+
+  - **Non vérifié** : build et rendu (orchestrateur). Commit par chemins explicites, sans push. RELAIS → `tsa-acquisition` (C11 : `article:modified_time`, sitemap, et `datePublished` / `article:published_time` à trancher), puis orchestrateur (build, rendu, push ; signal F9 ; GO de Pierre avant toute fusion).
