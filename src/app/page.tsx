@@ -78,8 +78,58 @@ const FEATURES: { icon: (p: { className?: string }) => JSX.Element; titleKey: Tr
   { icon: IconDatabase, titleKey: 'home.feature.database.title', descKey: 'home.feature.database.desc' },
 ];
 
+// Bloc « Guides » (05/12/2026, diagnostic d'indexation, P6) : l'accueil est la page que Google relit le plus, et il ne liait
+// aucun article. Chaque lien vise l'URL canonique exacte de l'article (`.html`, celle du sitemap), par un `<a href>` simple :
+// ce sont des fichiers statiques de `public/`, et `next/link` y ajoute un préchargement RSC (`?_rsc=`) inutile.
+// Titres et accroches repris mot pour mot de `public/blog/index.html` : une carte retouchée dans l'index se retouche ici.
+const GUIDES: { href: string; title: string; desc: string }[] = [
+  {
+    href: '/blog/guide-tension-cordage-tennis.html',
+    title: 'Tension de cordage\u00a0: quelle tension de départ pour votre raquette',
+    desc: "Partir de la plage de votre cadre, lire la fermeté du montage, changer une chose à la fois\u00a0: la Blade 100 et la Pure Drive en exemple, et les tensions datées d'Alcaraz et de Sinner.",
+  },
+  {
+    href: '/blog/guide-materiel-tennis.html',
+    title: 'Comment choisir son matériel de tennis',
+    desc: "Raquette, cordage et tension dans le bon ordre, puis la fermeté du montage complet, lue avec l'indice RCS et son palier.",
+  },
+  {
+    href: '/blog/montage-hybride-cordage-tennis.html',
+    title: 'Cordage hybride\u00a0: que mettre en montants, que mettre en travers, et quelle fermeté attendre',
+    desc: "Aucune mesure ne dit quel cordage mettre en montants. Ce qui est mesuré, ce qui est un usage, et l'indice estimé de six hybrides dont les deux cordages ont une rigidité mesurée.",
+  },
+  {
+    href: '/blog/cordage-tennis-elbow.html',
+    title: 'Tennis elbow et cordage : du boyau très confortable (indice 17) au polyester ferme (31)',
+    desc: "17 cordages passés à l'indice RCS, du boyau (17) au polyester médian (31), et ce que cordage, tension et raquette y changent.",
+  },
+  {
+    href: '/blog/meilleures-raquettes-tennis-2026.html',
+    title: 'Meilleures raquettes de tennis 2026 selon votre profil de joueur',
+    desc: "18 raquettes classées par une synthèse d'avis de testeurs, la meilleure 98 et la meilleure 100 pour quatre profils, et l'effet de leur RA sur l'indice RCS.",
+  },
+];
+// Textes du bloc : les articles sont en français ; en anglais, le bloc le dit.
+const GUIDES_TEXT = {
+  fr: {
+    title: 'Guides',
+    desc: "Choisir une raquette, un cordage et une tension, puis lire la fermeté du montage avec l'indice RCS.",
+    all: 'Tous les guides',
+    allDesc: 'Tous les articles du blog\u00a0: cordages, tensions, raquettes.',
+    en: 'En anglais\u00a0:',
+  },
+  en: {
+    title: 'Guides',
+    desc: "Choosing a racquet, a string and a tension, then reading the setup's firmness with the RCS index. Articles in French.",
+    all: 'All guides',
+    allDesc: "All the blog's articles, in French: strings, tension, racquets.",
+    en: 'English catalogs:',
+  },
+} as const;
+
 export default function HomePage() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
+  const g = GUIDES_TEXT[locale];
   const racquetCount = racquetsDatabase.length;
   const stringCount = stringsDatabase.length;
   const brandCount = new Set(racquetsDatabase.map((r) => r.brand)).size;
@@ -302,6 +352,61 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* ===================== GUIDES ===================== */}
+      <section className="mx-auto max-w-6xl px-6 pt-20 lg:pt-24" aria-labelledby="home-guides">
+        <div className="max-w-2xl">
+          <h2 id="home-guides" className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            {g.title}
+          </h2>
+          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">{g.desc}</p>
+        </div>
+
+        <ul role="list" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDES.map((a) => (
+            <li key={a.href} lang="fr">
+              <a
+                href={a.href}
+                className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:border-tennis-green-200 hover:shadow-lg hover:shadow-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tennis-green-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-tennis-green-500/40 dark:hover:shadow-black/40"
+              >
+                <h3 className="text-lg font-semibold leading-snug text-slate-900 transition group-hover:text-tennis-green-700 dark:text-white dark:group-hover:text-tennis-green-400">
+                  {a.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{a.desc}</p>
+                <span aria-hidden="true" className="mt-auto flex justify-end pt-4 text-tennis-green-600 dark:text-tennis-green-400">
+                  <IconArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a
+              href="/blog/"
+              className="group flex h-full flex-col rounded-2xl border border-tennis-green-200 bg-tennis-green-50 p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-slate-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tennis-green-500 dark:border-tennis-green-500/30 dark:bg-tennis-green-500/10 dark:hover:shadow-black/40"
+            >
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white text-tennis-green-600 dark:bg-slate-900 dark:text-tennis-green-400">
+                <IconBook className="h-6 w-6" />
+              </span>
+              <span className="mt-5 text-lg font-semibold text-slate-900 dark:text-white">{g.all}</span>
+              <span className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{g.allDesc}</span>
+              <span aria-hidden="true" className="mt-auto flex justify-end pt-4 text-tennis-green-600 dark:text-tennis-green-400">
+                <IconArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <p className="mt-8 text-sm text-slate-500 dark:text-slate-400">
+          {g.en}{' '}
+          <a href="/en/racquets.html" hrefLang="en" lang="en" className="font-medium text-slate-700 underline underline-offset-2 hover:text-tennis-green-700 dark:text-slate-300 dark:hover:text-tennis-green-400">
+            Racquet Catalog
+          </a>
+          {' · '}
+          <a href="/en/strings.html" hrefLang="en" lang="en" className="font-medium text-slate-700 underline underline-offset-2 hover:text-tennis-green-700 dark:text-slate-300 dark:hover:text-tennis-green-400">
+            String Catalog
+          </a>
+        </p>
       </section>
 
       {/* ===================== CTA FINAL ===================== */}
