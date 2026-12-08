@@ -74,7 +74,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'raquette-point-fort-ou-point-faible.html', modified: '2026-10-23' },
   // Adapté de l'EN next-gen (01/10/2026), appairé en hreflang.
   { slug: 'materiel-next-gen-fonseca-mensik-cobolli-jodar.html', modified: '2026-10-23' },
-  { slug: 'combien-de-temps-dure-un-cordage.html', modified: '2026-11-21' },
+  { slug: 'combien-de-temps-dure-un-cordage.html', modified: '2026-12-08' },
   // Classement polyester 2026 (09/10/2026), appairé en hreflang.
   { slug: 'meilleur-cordage-polyester-2026.html', modified: '2026-12-08' },
   // Meilleures raquettes 2026 par profil (09/10/2026), appairé en hreflang.
@@ -126,7 +126,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'racquet-strengths-or-weaknesses.html', modified: '2026-10-23' },
   // Pilier durée de vie (01/10/2026), appairé en hreflang avec
   // /blog/combien-de-temps-dure-un-cordage.html.
-  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-11-21' },
+  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-12-08' },
   // Adapté du FR meilleur-cordage-polyester-2026 (09/10/2026), appairé en hreflang.
   { slug: 'best-polyester-tennis-strings-2026.html', modified: '2026-12-08' },
   // Adapté du FR tension-cordage-hiver (09/10/2026), appairé en hreflang.
