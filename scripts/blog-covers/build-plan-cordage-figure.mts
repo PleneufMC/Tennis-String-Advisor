@@ -30,6 +30,8 @@ import { racquetsDatabase } from '../../src/data/racquets-database';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 type Lang = 'fr' | 'en';
 const NB = '&nbsp;';
+// charte §5 : plan écrit « 16 × 19 » (espaces insécables) dans le texte français
+const P16 = `16${NB}×${NB}19`, P18 = `18${NB}×${NB}20`;
 const AS_OF = { fr: '11 décembre 2026', en: 'December 11, 2026' };
 
 const TARGETS = [
@@ -80,18 +82,18 @@ function render(fa: Facts, lang: Lang): string {
   const o: string[] = [];
   const nat = (m: boolean) => (m ? T('mesuré par TWU', 'measured by TWU') : T('déclaré par le revendeur', 'listed by the retailer'));
   const title = T(
-    `Même cadre, deux plans : RA et swingweight cordé des versions 16×19 et 18×20 de trois cadres, fiches du site. ` +
+    `Même cadre, deux plans : RA et swingweight cordé des versions ${P16} et ${P18} de trois cadres, fiches du site. ` +
       fa.map((p) => `${p.label} (${nat(p.measured)}) : RA ${p.v[0]} et ${p.v[1]}, swingweight ${p.v[2]} et ${p.v[3]}.`).join(' ') +
-      ` Le RA ne monte pas avec le 18×20 ; le swingweight gagne 3 à 4 points.`,
+      ` Sur ces trois cadres, le RA ne monte pas avec le ${P18} ; le swingweight gagne 3 à 4 points.`,
     `Same frame, two patterns: RA and strung swingweight of the 16×19 and 18×20 versions of three frames, site product pages. ` +
       fa.map((p) => `${p.label} (${nat(p.measured)}): RA ${p.v[0]} and ${p.v[1]}, swingweight ${p.v[2]} and ${p.v[3]}.`).join(' ') +
-      ` RA does not go up with the 18×20; swingweight gains 3 to 4 points.`,
+      ` On these three frames, RA does not go up with the 18×20; swingweight gains 3 to 4 points.`,
   );
   const H = 540;
   o.push(`<svg class="tsa-schema" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(title)}</title>`);
   o.push(`<g font-family="${FONT}">`);
   o.push(`<text x="${XL}" y="28" font-size="20" font-weight="600" fill="currentColor">${T('Même cadre, deux plans', 'Same frame, two patterns')}</text>`);
-  o.push(`<text x="${XL}" y="54" font-size="17" style="fill:var(--tsa-muted)">${T('16×19 contre 18×20, fiches du site', '16×19 against 18×20, site product pages')}</text>`);
+  o.push(`<text x="${XL}" y="54" font-size="17" style="fill:var(--tsa-muted)">${T(`${P16} contre ${P18}, fiches du site`, '16×19 against 18×20, site product pages')}</text>`);
 
   const panels = [
     { name: T('RA (rigidité du cadre)', 'RA (frame stiffness)'), k: [0, 1], d: [58, 68], ticks: [58, 60, 62, 64, 66, 68], top: 84 },
@@ -101,7 +103,7 @@ function render(fa: Facts, lang: Lang): string {
   for (const pn of panels) {
     const X = (v: number) => X0 + ((v - pn.d[0]) / (pn.d[1] - pn.d[0])) * (X1 - X0);
     o.push(`<text x="${XL}" y="${pn.top + 16}" font-size="17" font-weight="600" fill="currentColor">${esc(pn.name)}</text>`);
-    o.push(`<text x="${XV}" y="${pn.top + 16}" font-size="15" text-anchor="end" style="fill:var(--tsa-muted)">16×19 / 18×20</text>`);
+    o.push(`<text x="${XV}" y="${pn.top + 16}" font-size="15" text-anchor="end" style="fill:var(--tsa-muted)">${T(`${P16} / ${P18}`, '16×19 / 18×20')}</text>`);
     const y0 = pn.top + 30, yAxis = y0 + ROW * fa.length + 6;
     for (const t of pn.ticks) {
       o.push(`<line x1="${f1(X(t))}" y1="${y0}" x2="${f1(X(t))}" y2="${yAxis}" style="stroke:var(--tsa-grid);stroke-width:1;fill:none"/>`);
@@ -122,9 +124,9 @@ function render(fa: Facts, lang: Lang): string {
   // légende
   let ly = 470;
   o.push(`<circle cx="20" cy="${ly - 6}" r="7" style="fill:${C16};stroke:${C16};stroke-width:3"/>`);
-  o.push(`<text x="34" y="${ly}" font-size="16" fill="currentColor">16×19</text>`);
+  o.push(`<text x="34" y="${ly}" font-size="16" fill="currentColor">${T(P16, '16×19')}</text>`);
   o.push(`<rect x="100" y="${ly - 12.5}" width="13" height="13" style="fill:${C18};stroke:${C18};stroke-width:3"/>`);
-  o.push(`<text x="122" y="${ly}" font-size="16" fill="currentColor">18×20</text>`);
+  o.push(`<text x="122" y="${ly}" font-size="16" fill="currentColor">${T(P18, '18×20')}</text>`);
   ly += 30;
   o.push(`<circle cx="20" cy="${ly - 6}" r="7" style="fill:var(--tsa-muted);stroke:var(--tsa-muted);stroke-width:3"/>`);
   o.push(`<text x="34" y="${ly}" font-size="16" fill="currentColor">${T('plein : mesuré par TWU (juin 2026)', 'filled: measured by TWU (June 2026)')}</text>`);
@@ -135,7 +137,7 @@ function render(fa: Facts, lang: Lang): string {
   o.push(`</svg>`);
 
   const caption = T(
-    `RA et swingweight cordé des versions 16×19 et 18×20 de trois cadres, tels que les fiches du site les portent. Seule la paire Blade 98 v10 est mesurée par le laboratoire de Tennis Warehouse University (TWU, juin 2026)${NB}; les deux autres sont déclarées par Tennis Warehouse (fiches produit), sans mesure publiée. Le plan n'entre pas dans l'indice RCS, qui n'est donc pas tracé. Graphique Tennis String Advisor, d'après la base du site au ${AS_OF.fr}.`,
+    `RA et swingweight cordé des versions ${P16} et ${P18} de trois cadres, tels que les fiches du site les portent. Seule la paire Blade 98 v10 est mesurée par le laboratoire de Tennis Warehouse University (TWU, juin 2026)${NB}; les deux autres sont déclarées par Tennis Warehouse (fiches produit), sans mesure publiée. Le plan n'entre pas dans l'indice RCS, qui n'est donc pas tracé. Graphique Tennis String Advisor, d'après la base du site au ${AS_OF.fr}.`,
     `RA and strung swingweight of the 16×19 and 18×20 versions of three frames, as the site's product pages carry them. Only the Blade 98 v10 pair is measured by the Tennis Warehouse University lab (TWU, June 2026); the other two are listed by Tennis Warehouse on its product pages, with no published measurement. The pattern does not enter the RCS index, so the index is not plotted. Chart by Tennis String Advisor, from the site's database as of ${AS_OF.en}.`,
   );
   return `<figure class="tsa-fig">\n${o.join('\n')}\n<figcaption>${caption}</figcaption>\n</figure>`;
