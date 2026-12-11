@@ -1,0 +1,319 @@
+# Plan de cordage 16×19 ou 18×20 : ce que la densité change vraiment, à cadre comparable (mise à jour FR + EN)
+
+| Champ | Valeur |
+|---|---|
+| Slug FR / EN | `plan-de-cordage-tennis` / `tennis-string-pattern` (mise à jour, slugs inchangés) |
+| Circuit | complet, proportionné (ligne du comité : « court ») : l'ajout porte des faits nouveaux (comparaison chiffrée à cadre comparable), d'où brief, dossier de faits et fact-check ; profondeur d'une mise à jour, pas d'une refonte |
+| Branche | `agent/redaction/plan-de-cordage-tennis-16x19-18x20`, partie de `main` @ `5a4f4d1` |
+| Ouvert le | 2026-12-11, par l'orchestrateur (passage planifié `TSA_Idees_Bihebdo`) |
+| Demande d'origine | Ligne `2026-W47-3` (score 2,75) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; pour le premier sujet, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
+| Statut | brief |
+| Mise à jour planifiée | sans objet (aucune année dans le titre ni le slug) ; à confirmer par `tsa-acquisition` |
+
+### Note de l'orchestrateur (cadrage)
+
+- **Pourquoi cette ligne** (passage du 11/12/2026, export identique à celui du 08/12) : `W49-1` (3,95) reste bloquée, la PR #186 (ouverte le 04/12 à 09:24 UTC, en attente du GO de Pierre, moins de 7 jours) modifiant déjà `guide-tension-cordage-tennis` FR et EN ; `W46-3` : PR #194 ouverte le 08/12 ; `W48-2`/`W47-2` : PR #186 ; `W49-2`, `W49-3` : couvertes par le guide du matériel (#182) ; `W46-1`, `W45-2`, `W47-1`, `W48-1` : traitées (`combien-de-temps-dure-un-cordage` §5-6, guide des tensions). `W47-3` est la seule ligne libre.
+- **Ce qui manque à l'article en ligne** (`dateModified` 2026-10-22, ~1 060 mots) : le §3 « Ce que la densité change vraiment » est un tableau qualitatif (+/–) sans aucune source ; aucune comparaison chiffrée 16×19 contre 18×20 **à cadre comparable** (ex. Wilson Blade 98 v10 16×19 et 18×20, Pro 98 v10 16×19 et 18×20, fiches de la base avec RA et mesures TWU L1 du swingweight) ; le §5 dit déjà que le plan n'entre pas dans l'indice RCS. C'est le cœur de la mise à jour.
+- **Recouvrement avec la PR #191** (ouverte le 05/12) : elle ne change dans `public/en/blog/tennis-string-pattern.html` que les liens `/en/configurator.html` → `/en/configurator`. Le rédacteur applique la même substitution dans la version EN, à l'identique, pour que les deux PR fusionnent dans n'importe quel ordre. Les PR #186 et #194 modifient `public/blog/index.html` / `public/en/blog/index.html` : n'y toucher que si nécessaire, et le dire.
+- **Ne pas recopier** `jauge-cordage-tennis` (plan + jauge), `guide-materiel-tennis`, `guide-tension-cordage-tennis` : y renvoyer.
+- **Base** : 180 cordages, 162 raquettes. Toute fiche à créer ou corriger relève de `tsa-core`, pas de cette PR : la signaler au §2 « Divergences ».
+
+### Ligne du comité, recopiée : `2026-W47-3` (score 2,75, rang 3, semaine 2026-W47, proposée le 2026-11-22 18:49, type « Mise à jour d'un article existant », circuit « court »)
+
+- **Titre de travail** : Plan de cordage 16×19 ou 18×20 : ce que la densité change vraiment, à cadre comparable
+- **Question** : Entre un plan 16×19 et un plan 18×20, lequel choisir, et que change la densité sur l'effet, le contrôle, la durabilité et la fermeté ressentie ?
+- **Pourquoi** : Un seul signal de forum, sur la Head Reflex MLT 1,30. Les SERP FR et EN montrent pourtant une demande nette pour la comparaison 16×19 contre 18×20 (questions associées, recherches « 16x19 ou 18x20 », fils Reddit). plan-de-cordage-tennis couvre déjà le spectre du 16×15 au 18×20, la densité et les plans des pros : un nouvel article ferait doublon. On le complète donc par une réponse directe 16×19 contre 18×20. Audience Search Console et GA4 : NON DOCUMENTÉ.
+- **Signaux** (signaux, pas des sources) :
+  - • Quel plan de cordage (19/21 ou 20/19) choisir pour un cordage multifilament Head Reflex MLT 1,30 ? — https://forums.tennis-classim.net/profile/25091-lauprince/content/page/21/?type=forums_topic_post (classim-google)
+  - Google : Quelle est la différence entre un plan de cordage 16x19 et 18x20 ? ; Quel cordage pour faire plus de puissance ? ; Quel est le prix d'une pose de cordage ? ; Do most pros use 16x19 or 18x20? ; Should I get a 16x19 or 18x20? ; Which pros use 18x20?
+- **Avis du comité** (tels qu'exportés) : Acquisition 2/5, risque 4/5 — Requête : « plan de cordage 16x19 18x20 ». Mise à jour de plan-de-cordage-tennis (EN : tennis-string-pattern) : ajouter une réponse chiffrée 16x19 vs 18x20 sur l'indice RCS et le cas du multifilament (19/21 vs 20/19).
+Pigiste 4/5, risque 2/5 — 1) Que change la densité du plan (16×19 vs 18×20) sur fermeté et durabilité, d'après BASE ou TWU L1 ? 2) Quels plans sont déclarés par le constructeur (L0) pour les modèles cités ? 3) Comment adapter le plan à un multifilament fin sans sor…
+Contradicteur 2/5, risque 3/5 — La notation « 19/21 ou 20/19 » désigne-t-elle des tensions montants/travers ou des plans ? Demander clarification avant tout conseil sur le Head Reflex MLT 1,30. Pour comparer 16×19 et 18×20, considérer aussi tamis et espacement ; ne pas a…
+- **Garde-fous** : Le sens de « 19/21 ou 20/19 » est NON DOCUMENTÉ : il peut s'agir de tensions montants/travers et non de plans, donc aucun conseil sur la Reflex sans clarification. L'indice RCS de la Reflex est NON DOCUMENTÉ et les médianes 25 « standard » et 31 « ferme » ne lui sont pas transférables. Pour comparer, isoler l'effet du plan en tenant compte du tamis et de l'espacement, avec des données de même nature. Aucun effet sur la santé : le confort passe par l'indice de fermeté et son palier, et une douleur persistante renvoie vers un professionnel de santé. Plans des pros : deux sources indépendantes, réserve sur les pro stock. Pas de « meilleur » sans classement du site. Forums : signal seulement.
+- **Questions pour le pigiste** :
+  - • D'après BASE ou TWU (L1), quel écart de fermeté et de durabilité entre 16×19 et 18×20, à cadre, tamis et tension identiques ?
+  - • Quels plans les fiches constructeur (L0) déclarent-elles pour les cadres comparés (ex. Blade 16×19 et 18×20), avec tamis et espacement ?
+  - • Le configurateur permet-il de chiffrer l'indice RCS d'un même cadre en 16×19 puis en 18×20, et avec quels paliers ?
+  - • Dans la question de forum, « 19/21 » et « 20/19 » désignent-ils des tensions montants/travers en kg ou des plans ? Il faut une source vérifiable.
+  - • Quelles données publiées documentent un multifilament fin de 1,30 mm sur un plan dense, sans extrapoler la médiane du multifilament ?
+- **Durée de vie** : Longue : les plans 16×19 et 18×20 sont des standards stables et la question revient chaque saison. Il faudra revoir le complément si les fiches constructeur ou les plans des pros cités changent.
+- **Slugs proposés** : `plan-de-cordage-tennis` / `tennis-string-pattern`
+- **Drapeaux** : paires_a_mettre_a_jour:compare-two-string-setups-same-tension,tennis-strings-for-clay-courts ; search_console_ko:Client authentication failed (e.g., unknown client, no client authentication included, or unsupported authentication method). ; ga4_ko:Client authentication failed (e.g., unknown client, no client authentication included, or unsupported authentication method). ; ecartes:c3 (veto acquis…
+
+---
+
+## 1. Brief SEO — `tsa-acquisition`
+
+### Requête et intention
+
+- Requête principale FR : **« plan de cordage 16x19 ou 18x20 »** (variantes : « 16x19 ou 18x20 », « 16x19 vs 18x20 », « différence plan de cordage 16x19 et 18x20 »).
+- Requête principale EN : **« 16x19 vs 18x20 »** (variantes : « 16x19 or 18x20 string pattern », « should I get a 16x19 or 18x20 », « do most pros use 16x19 or 18x20 », « which pros use 18x20 »).
+- Requêtes secondaires : « plan de cordage ouvert ou fermé », « plan de cordage raquette tennis » (recherche associée Bing), « 16x19 vs 18x20 spin », « 18x20 durability ».
+- Intention : le lecteur hésite entre les deux versions d'un même cadre (cas typique : Blade 98, Pure Strike 98, CX 200) et veut savoir ce qui change vraiment, chiffres à l'appui, avant d'acheter ou de recorder.
+
+### Durée de vie (evergreen d'abord, charte §1)
+
+- Durée de vie attendue : des années.
+- Pourquoi : 16×19 et 18×20 sont des standards stables ; la question revient à chaque achat. Seuls les exemples chiffrés (générations de cadres) vieillissent : ils sont datés dans le texte (F11) et se relisent à la sortie d'une nouvelle génération des cadres cités.
+- Année dans le titre ou le slug : **non**. **Mise à jour planifiée : sans objet** (confirmé).
+
+### SERP observée
+
+Un relevé est un indice (personnalisation, localisation), pas une mesure.
+
+| Moteur | Date | Rang | Résultat | Ce qu'il couvre | Ce qu'il rate |
+|---|---|---|---|---|---|
+| Bing (fr-FR), « plan de cordage 16x19 ou 18x20 » | 2026-12-11 | 1 | extreme-tennis.fr, « Quelle différence entre un plan de cordage 16x19 et 18x20 » | puissance, effet, contrôle | aucun chiffre, aucun cadre comparé |
+| Bing | 2026-12-11 | 2 | pickblitz.eu, « Plan de cordage ouvert vs fermé (16x19 vs 18x20) » | même grille qualitative | idem ; marchand |
+| Bing | 2026-12-11 | 3 | team-tennis.fr, « Le plan de cordage d'une raquette » | définition, choix | pas de comparaison à cadre égal |
+| Bing | 2026-12-11 | 4 | matchpointpost.com/fr, « Modèle de cordage 16 × 19 contre 18 × 20 » | annonce une comparaison | traduction automatique, extrait hors sujet (guitare) |
+| Bing | 2026-12-11 | 5 | protennis.fr, « Plan de cordage raquette de tennis » | 16x19 « polyvalent » | conseils par public, non sourcés |
+| Bing | 2026-12-11 | — | — | TSA absent des 5 premiers ; recherches associées : « plan de cordage raquette tennis », « … pdf » | — |
+| Bing (en-US), « 16x19 vs 18x20 » | 2026-12-11 | — | « There are no results » (relevé automatisé, probablement un artefact de la requête : non interprétable) | — | à relever à la main par Pierre s'il le souhaite |
+| Moteur de l'outil de recherche (non Google, non identifié), « 16x19 vs 18x20 string pattern » | 2026-12-11 | 1-5 | tennis.com (Gear Q&A « Pattern recognition »), Tennis Warehouse Learning Center (« String patterns explained ») et vidéo TW, usta.com, tennisexpress.com | trajectoire, effet, contrôle, 16x20 intermédiaire | aucun ne compare deux versions d'un même cadre chiffres à l'appui ; plusieurs pages de spam générées dans la liste |
+| Google | — | — | non relevé : accès automatisé refusé, non contourné (F9) | — | — |
+
+### Angle différenciant
+
+La SERP répète la même grille (+/–) sans chiffre. TSA peut montrer **le même cadre dans les deux plans**, tiré de la base (BASE, à confirmer par le pigiste au niveau de chaque valeur) :
+
+| Paire (base au 2026-12-11) | Tamis, poids | RA 16×19 / 18×20 | Swingweight 16×19 / 18×20 | Équilibre |
+|---|---|---|---|---|
+| Wilson Blade 98 v10 | 98, 305 g | 61 / 61 (L1 TWU) | 322 / 325 (L1 TWU) | 320 / 320 mm |
+| Wilson Blade Pro 98 v10 | 98, 305 g | 61 / 60 (L2) | 337 / 341 (champ de la base, niveau à établir) | 325 / 325 mm |
+| Dunlop CX 200 (2027) | 98, 305 g | 66 / 66 | 316 / 320 | 315 / 315 mm |
+| Babolat Pure Strike 98 | 98, 305 g | 64 / 63 | non publié | non publié |
+| Wilson Blade 98 v9 | 98, 305 g | 64 / 62 | non publié | non publié |
+
+Ce que la base dit déjà, sans extrapoler : à cadre égal, le RA cordé ne monte pas avec le 18×20 (égal ou plus bas d'un à deux points sur ces cinq paires) et le swingweight cordé gagne 3 à 4 points (plus de corde dans le tamis). Conséquence pour l'indice : le plan n'entre pas dans le RCS (§5 de l'article) ; seul le RA de la fiche y entre, et un point de RA vaut environ 0,34 point d'indice avant arrondi (formule `calculateRCS`, à faire établir par le pigiste sur les paires, Q4). Le message de fond, défendable : **à cadre égal, le 18×20 n'est pas mesuré plus rigide au RA** ; la fermeté ressentie passe d'abord par le cordage et la tension, que le configurateur chiffre. Ce que la base ne mesure pas (effet, durée de vie) doit être sourcé L1 ou L3 à méthode publiée, ou retiré (Q2, Q3).
+
+Joueurs (encouragés, charte §1) : un ou deux joueurs qui jouent la version 18×20 ou 16×19 d'un des cadres comparés, avec deux sources datées (Q6). Pas de « pour » un public, pas de « meilleur » (F7).
+
+Hors sujet, écarté : le signal de forum « 19/21 ou 20/19 » (Head Reflex MLT) : sens non documenté (tensions ou plans), aucun conseil.
+
+### Cannibalisation
+
+| Article existant | Requête proche | Décision |
+|---|---|---|
+| `plan-de-cordage-tennis` / `tennis-string-pattern` | même requête | **mettre à jour** (ce dossier) ; pas de nouvel article |
+| `jauge-cordage-tennis` / `tennis-string-gauge` | « plan et jauge » | **lier** depuis l'encadré « Plan + jauge » ; ne rien recopier sur la jauge |
+| `guide-materiel-tennis` / `how-to-choose-tennis-equipment` | choix de raquette, plan | **lier** (il pointe déjà ici) ; pas de recopie |
+| `guide-tension-cordage-tennis` | tension par plan | **lier** depuis le §5 ; aucun lien entrant posé dans ce guide tant que la PR #186 est ouverte |
+| `comparer-deux-montages-cordage-tension` / `compare-two-string-setups-same-tension` | même tension, plan différent | **lier** (lien déjà présent au §1) ; différencier : lui compare des montages, nous comparons des plans à cadre égal |
+
+### Balises proposées
+
+| | FR | EN |
+|---|---|---|
+| title (60 au plus) | `Plan de cordage 16×19 ou 18×20 : ce que la densité change` (60 ; sans le suffixe « \| Tennis String Advisor », qui ferait dépasser) | `16x19 vs 18x20: What String Density Changes, Same Frame` (55) |
+| meta description (155 au plus) | `16×19 ou 18×20 ? Les mêmes cadres dans les deux plans, chiffres à l'appui : RA, swingweight, effet. Et pourquoi le plan n'entre pas dans l'indice RCS.` (154) | `16x19 or 18x20? The same frames strung both ways, with figures: RA, swingweight, spin. And why the pattern does not enter the RCS firmness index.` (145) |
+| H1 | **changé** : `Plan de cordage 16×19 ou 18×20 : ouvert ou dense ?` (porte la requête ; l'actuel « Plan de cordage au tennis : ouvert ou dense ? » ne la porte pas) | **changé** : `16×19 vs 18×20: What String Pattern Density Really Changes` (l'actuel « … Spacing Matters More Than 16×19 vs 18×20 » relègue la requête en fin) |
+| slug | `plan-de-cordage-tennis` (inchangé) | `tennis-string-pattern` (inchangé) |
+
+Si la meta cite « effet », le corps doit le traiter sur source (Q2) ; sinon, retirer « effet » / « spin » de la meta à la passe on-page.
+
+### Plan proposé (H2, H3)
+
+La réponse en deux phrases dès l'introduction : à cadre égal, le 18×20 donne une trajectoire plus basse et un tamis plus serré, sans être mesuré plus rigide au RA ; le choix se joue d'abord sur l'effet et le contrôle recherchés, la fermeté du montage sur le cordage et la tension.
+
+1. §1 Espacement avant chiffres — inchangé.
+2. §2 Le spectre des plans — inchangé.
+3. **§3 réécrit : « 16×19 ou 18×20 : ce que la densité change vraiment »**. Le tableau +/– actuel n'a aucune source : chaque ligne est sourcée (Q2, Q3) ou retirée. La ligne « Confort : + / – » est à retirer ou à reformuler par l'indice (le confort se dit par l'indice de fermeté et son palier, F7) ; « Durabilité » ne reste que sourcée.
+   - H3 « Le même cadre dans les deux plans » : tableau des paires ci-dessus (valeurs confirmées par le pigiste, niveau par colonne, date).
+   - H3 « Ce qui est mesuré : effet et trajectoire » : sources L1/L3 seulement.
+   - H3 « Plan + jauge » : encadré actuel, avec lien vers `jauge-cordage-tennis`.
+4. §4 Les plans des pros — inchangé, plus un exemple daté sur un cadre comparé (Q6) si deux sources concordent.
+5. §5 Quel plan pour vous ? — garder les trois lignes de jeu ; reprendre « Confort d'abord » en citant l'indice des paires (Q4) ; lien configurateur conservé à cet endroit.
+6. FAQ : ajouter « 16×19 ou 18×20 : lequel est le plus rigide ? » (réponse par le RA des paires) ; FAQPage JSON-LD mis à jour mot pour mot (je le fais à la passe on-page, `audit:jsonld`).
+
+### Maillage
+
+- Entrants (posés par le rédacteur) : `jauge-cordage-tennis` FR (aucun lien vers cet article aujourd'hui) → ancre « plan de cordage 16×19 ou 18×20 » ; `tennis-string-gauge` EN → « 16x19 vs 18x20 string pattern » (à poser seulement si l'article ne lie pas déjà, à vérifier). Les liens existants (guide du matériel, comparer deux montages, point fort ou point faible) restent.
+- Sortants : configurateur dans le corps, §5 (FR `/configurator`, EN `/en/configurator` : **reprendre à l'identique la substitution de la PR #191** pour tous les `/en/configurator.html` de la page EN, en-tête et pied compris) ; fiches FR `/racquets/<id>` et EN `/en/racquets/<id>.html` des cadres du tableau ; `jauge-cordage-tennis`, `guide-tension-cordage-tennis`, `guide-materiel-tennis` et leurs jumeaux EN.
+- Index du blog FR et EN : carte à retoucher seulement si le titre change dans la carte ; sinon ne pas toucher (PR #186 et #194). À trancher à la passe on-page.
+
+### Questions de faits pour le pigiste
+
+Voir §4, Q-1 à Q-6.
+
+### Visuels suggérés
+
+- Couverture : inchangée (`en-tete-plan-de-cordage.webp`, Pexels).
+- Corps : le schéma `schema-plan-16x19-18x20` existe déjà (exigence d'`audit:blog-images` tenue). Ajout proposé, voie 2 (script) : un graphique à barres groupées « même cadre, deux plans », RA et swingweight des paires, tiré de la base, valeurs non publiées absentes (jamais comblées), légende avec niveau et date. Optionnel : une photo de joueur (charte v1.5) si Q6 aboutit à une licence explicite.
+
+---
+
+## 2. Dossier de faits — `tsa-pigiste`
+
+Niveaux : **L0** constructeur · **L1** laboratoire (TWU) · **L2** revendeur ·
+**L3** test publié, presse · **L4** forum (signal seulement) · **MÉD** source
+médicale ou étude publiée · **BASE** `src/data/`.
+Statuts : **confirmé** · **divergent** (→ `tsa-core`) · **introuvable** · **signal**.
+
+| # | Énoncé | Valeur | Niveau | Source (URL ouverte) | Consulté le | Extrait verbatim (25 mots au plus) | Recoupement | Base TSA | Statut |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | Wilson Blade 98 16x19 v10 : plan, tamis, poids non cordé, RA, swingweight cordé, équilibre non cordé | 16x19 · 98 in² · 305 g · RA 61 · SW 322 · 320 mm | BASE | `src/data/racquets-database.ts` (id `wilson-blade-98-16x19-v10`) ; provenance `src/data/racquet-additions-provenance.ts` (RA et SW : L1 TWU + L2) | 2026-12-11 | `stiffness: 61, weight: 305, headSize: 98, balance: 320, … stringPattern: '16x19', swingWeight: 322` | F3 (L1) | = | confirmé |
+| F2 | Wilson Blade 98 18x20 v10 : mêmes champs | 18x20 · 98 in² · 305 g · RA 61 · SW 325 · 320 mm | BASE | `src/data/racquets-database.ts` (id `wilson-blade-98-18x20-v10`) ; provenance idem (RA et SW : L1 TWU + L2) | 2026-12-11 | `stiffness: 61, weight: 305, headSize: 98, balance: 320, … stringPattern: '18x20', swingWeight: 325` | F4 (L1) | = | confirmé |
+| F3 | Mesure TWU, Blade 98 16x19 v10 : RA cordé (Flex Rating) et swingweight | Flex Rating 61 · Swing Weight 322 | L1 | https://www.tennis-warehouse.com/learning_center/racquet_reviews/WB9810review.html (page d'essai « June 2026 ») | 2026-12-11 | « Flex Rating 61 LOW Swing Weight 322 » | BASE F1 | RA 61, SW 322 | confirmé |
+| F4 | Mesure TWU, Blade 98 18x20 v10 : RA cordé et swingweight | Flex Rating 61 · Swing Weight 325 | L1 | https://www.tennis-warehouse.com/learning_center/racquet_reviews/WB9818review.html (page d'essai « June 2026 ») | 2026-12-11 | « Flex Rating 61 LOW Swing Weight 325 MED » | BASE F2 | RA 61, SW 325 | confirmé. **Seule paire du dossier dont RA et SW sont mesurés L1 dans les deux plans.** Attention : le bloc « Tech Specs » de la même page donne un poids et un équilibre CORDÉS (« 11.4 oz / 323 g », « 13 in / 33.02 cm ») ; la base est en non cordé (305 g, 320 mm) : natures différentes, pas une divergence, ne jamais les mettre côte à côte |
+| F5 | Wilson Blade Pro 98 v10, 16x19 / 18x20 | RA 61 / 60 · SW 337 / 341 · 305 g · 98 in² · équilibre 325 / 325 mm | BASE (valeurs relevées L2) | `src/data/racquets-database.ts` (ids `wilson-blade-pro-98-16x19-v10`, `-18x20-v10`) ; provenance : TW US + TWE seulement (`Stiffness: 61` / `60`, `Swingweight: 337` / `341`) | 2026-12-11 | `stiffness: f(60, L2(P.p9818.us, 'Stiffness: 60'), L2(P.p9818.eu, 'Stiffness: 60'))` | TW US et TWE : même groupe, non indépendants ; aucune mesure TWU consignée (page d'essai TWU non cherchée ce jour) | = | confirmé (base) ; **niveau L2 : RA et SW déclarés par le revendeur, non mesurés**. L'écart RA 61 → 60 repose sur une seule source de groupe : ne pas le présenter comme mesuré |
+| F6 | Dunlop CX 200 (2027), 16x19 / 18x20 | RA 66 / 66 · SW 316 / 320 · 305 g · 98 in² · 315 / 315 mm | BASE (valeurs relevées L2) | `src/data/racquets-database.ts` (ids `dunlop-cx-200-16x19-2027`, `dunlop-cx-200-18x20-2027`) ; commentaire de la base : « RA : fiches produit TW US et TWE (même groupe), aucune mesure TWU publiée » | 2026-12-11 | `RA : fiches produit TW US et TWE (même groupe), aucune mesure TWU publiée` | même groupe | = | confirmé (base), **L2** ; génération datée 2027 (sortie annoncée début janvier 2027 selon la base) : F11, dater l'exemple |
+| F7 | Babolat Pure Strike 98 (2024), 16x19 / 18x20 | RA 64 / 63 · 305 g · 98 in² ; SW et équilibre absents | BASE | `src/data/racquets-database.ts` (ids `babolat-pure-strike-98-16x19`, `-18x20`) | 2026-12-11 | `variant: '98 18x20', stiffness: 63, weight: 305, headSize: 98, stringPattern: '18x20'` | **aucune provenance consignée dans la base pour ces deux RA** ; non vérifiés ce jour | = | confirmé (valeur de base) ; source primaire introuvable dans le dépôt → signalé à `tsa-core` |
+| F8 | Wilson Blade 98 v9, 16x19 / 18x20 | RA 64 / 62 · 305 g · 98 in² ; SW et équilibre absents | BASE | `src/data/racquets-database.ts` (ids `wilson-blade-98-16x19-v9`, `-18x20-v9`) | 2026-12-11 | `variant: '98 18x20 v9', stiffness: 62, weight: 305, headSize: 98, stringPattern: '18x20'` | aucune provenance consignée ; génération précédente (la v10 est sortie le 15/04/2026 selon la base) | = | confirmé (valeur de base), sans source primaire → `tsa-core` |
+| F9 | Ce que vaut un point de RA dans l'indice (formule `calculateRCS`) | 0,343 point d'indice par point de RA, avant arrondi (= 2 × 30 × 0,4 / 70) ; 0,5 point par kg de tension | BASE (formule) | `src/data/strings-database.ts`, `calculateRCS` (l. 3815-3822) | 2026-12-11 | `const base = (racquetFactor * 0.4 + stringFactor * 0.4 + tensionFactor * 0.2) * 30; return Math.round(RCS_SCALE_GAIN * base + RCS_SCALE_OFFSET);` | — | — | confirmé (calcul à étiqueter comme tel) ; **le plan de cordage n'est pas un argument de la fonction** (`racquetStiffness, stringStiffness, tension`) |
+| F10 | Médianes de la base au 2026-12-11 | polyester : 216,6 lb/in (103 fiches) ; multifilament : 162 lb/in (45 fiches) ; base : 180 cordages, 162 raquettes | BASE | `stringsDatabase` lu par le moteur (script de calcul du pigiste, `npx tsx`, `type === 'Polyester'` / `'Multifilament'`) | 2026-12-11 | sortie : `cordages 180 raquettes 162 poly n 103 med 216.6 multi n 45 med 162` | — | — | confirmé |
+| F11 | Indices des paires au montage de référence (24 kg, cordage médian, sans hybride), moteur réel `setupFirmnessIndex` = `calculateRCS` | voir tableau Q-4 ; écart entre versions 16x19 et 18x20 : 0 ou 1 point, venu uniquement du RA de la fiche | BASE (calcul) | moteur du dépôt, worktree @ `5a4f4d1` | 2026-12-11 | sortie : `wilson-blade-pro-98-18x20-v10 … polyMed@24:29/29(Standard)` ; `wilson-blade-pro-98-16x19-v10 … polyMed@24:30/30(Ferme)` | — | — | confirmé ; voir points glissants (changement de palier par l'arrondi) |
+| F12 | Phrase de l'article : « au montage de référence, RA 64 à 24 kg, le multifilament médian donne 25 … contre 31 … pour le polyester médian » | 25 (24,62 avant arrondi) et 31 (30,57) avec les médianes du 11/12 | BASE (calcul) | moteur du dépôt | 2026-12-11 | sortie : `babolat-pure-strike-98-16x19 … RA 64 … raw poly24 30.57 raw multi24 24.62` | — | — | confirmé ; toujours vrai au 11/12/2026 (médianes 216,6 et 162, contre 216,9 et 162 au 22/10) ; la date « état au 22 octobre 2026 » peut devenir « 11 décembre 2026 » |
+| F13 | Seule étude de laboratoire TWU trouvée sur plan et effet : plans comparés | 16x19, 16x15, 16x16 diagonal, « spaghetti » ; **pas de 18x20** ; raquette tenue immobile, balle à ~28 m/s, ~40° | L1 | https://twu.tennis-warehouse.com/learning_center/spinpatterns.php (Rod Cross, Crawford Lindsey, « String Patterns And Spin », January 30, 2013) | 2026-12-11 | « The 16x15 Steam racquets were next, with about 10% more spin than the 16x19 polyesters and the Steams at 62 lb » | aucune autre mesure | — | confirmé pour ce qu'elle établit : **un plan plus ouvert que le 16x19 (16x15) donne environ 10 % d'effet en plus dans ces conditions**. Ne dit rien du 18x20 |
+| F14 | Même étude : conclusion générale | hiérarchie : spaghetti > plans très ouverts (16x15) > polyester glissant contre nylon | L1 | idem F13 | 2026-12-11 | « (1) spaghetti-type patterns, (2) wide-open patterns like the 16x15 pattern, and (3) slippery vs sticky inter-string friction setups » | — | — | confirmé |
+| F15 | Mécanisme proposé (montants qui glissent puis reviennent) | qualitatif | L1 (article de recherche TWU) | https://twu.tennis-warehouse.com/learning_center/stringpattern.php (Crawford Lindsey, « Spin and String Pattern », September 5, 2010) | 2026-12-11 | « An open pattern facilitates tangential stretching because there are fewer strings to add to interstring friction » | F13 | — | confirmé ; aucune donnée 18x20. Phrase sur l'angle (« The fewer the crosses and wider the spaces, the closer the rebound angle is to the horizontal ») exprimée dans un repère d'essai (balle oblique, raquette fixe) : **à ne pas transposer** en « trajectoire plus haute » sans l'auteur |
+| F16 | Essai publié de la paire Blade 98 v10 : trajectoire et précision (testeurs) | 18x20 plus précis ; 16x19 trajectoire plus haute | L3 (avis de testeurs) | https://www.tennis-warehouse.com/learning_center/racquet_reviews/WB9818review.html (« June 2026 ») | 2026-12-11 | « this 18x20 is the more precise of the two, whereas the 16x19 version offers me a higher launch, easier depth » | même page (testeur Troy : « I noticed the lower launch angle, and I clipped the net ») et F17 : **même éditeur, non indépendant** | — | signal recoupé dans un seul groupe : **observation de testeurs, datée, attribuable** (« selon les testeurs de Tennis Warehouse, juin 2026 »), jamais une mesure ni une note du site (F5) |
+| F17 | Même paire, page de la 16x19 | 18x20 plus précis | L3 | https://www.tennis-warehouse.com/learning_center/racquet_reviews/WB9810review.html (« June 2026 ») | 2026-12-11 | « I had better accuracy with the Blade 98 18x20 v10. » | F16, même éditeur | — | signal (même groupe) |
+| F18 | Même paire : ressenti | 16x19 « plus doux » pour un testeur | L3 | WB9818review.html (F16) | 2026-12-11 | « The 16x19 version feels even plusher for me, but both felt more connected » | aucun | RA 61 / 61 (L1) | signal ; **contredit toute lecture « 18x20 plus rigide »** au sens du RA mesuré (F3, F4) : ressenti d'un testeur, pas une mesure |
+| F19 | Guide du revendeur sur les plans | plan ouvert : profondeur, puissance, effet plus faciles | L3 (guide revendeur, non daté) | https://www.tennis-warehouse.com/learning_center/gear_guides/tennis_racquets/string_patterns_explained.html | 2026-12-11 | « The advantages of open string patterns are that is is easier to hit with depth, power and spin. » | aucun hors groupe TW | — | signal (page non datée : F11 ; aucune mesure citée ; rien sur la durabilité) |
+| F20 | Durabilité (casse, usure) selon le plan | aucune mesure trouvée | — | F13, F15, F19 ouvertes : aucune ne traite la durabilité ; le guide F19 n'en parle pas | 2026-12-11 | — | — | — | **introuvable** (F3) |
+| F21 | Espacement : calcul à plan régulier, même tamis | montants : 16 → 18 cordes, espacement × 16/18 = −11 % ; travers : 19 → 20, × 19/20 = −5 % ; croisements : 304 → 360 (+18,4 %) | calcul (pigiste) | hypothèse : cordes également espacées sur la même largeur et la même longueur de tamis | 2026-12-11 | — | — | — | **calcul, à étiqueter comme tel** (Q-5) ; aucune valeur en mm publiée trouvée |
+| F22 | Aryna Sabalenka : cadre et plan | « endorses » Blade 98 v9 18/20, « uses » Blade v10 ; plan du cadre joué non dit | L3 | https://www.tennisnerd.net/?p=24697 (« Updated 4 April 2026 ») | 2026-12-11 | « Sabalenka endorses the Wilson Blade 98 V9 18/20 but uses the Wilson Blade V10 (coming in mid-April 2026). » | F23 (2023) ; cordage : « Luxilon Alu Power mains and Luxilon Ace cross » (même page) | — | **plan du cadre joué en 2026 : non établi** ; endossement de la Blade 98 18x20 v9 : confirmé par une source datée |
+| F23 | Sabalenka et Djokovic jouent un 18x20 (2023) | 18x20 | L3 | https://www.tennis.com/news/articles/novak-djokovic-aryna-sabalenka-racquets-head-wilson-18x20-string-pattern (Jon Levey, September 12, 2023) | 2026-12-11 | « Novak Djokovic uses one. So does Aryna Sabalenka. » | F22 (indépendant, 2026) | — | confirmé **pour 2023** (deux sources indépendantes concordent sur le 18x20 associé à Sabalenka, à des dates différentes) ; aucun modèle ni génération nommé dans F23 ; réserve pro stock obligatoire. Signal contraire non ouvert : ses éditions limitées Wilson (« Fighter » v9, « Tiger » v10) sont vendues en 16x19 (extraits de moteur seulement, wilson.com consigné : non lu) |
+| F24 | Head Reflex MLT (signal de forum « 19/21 ou 20/19 ») : fiche de la base | multifilament, 159,4 lb/in, jauges 1.25 et 1.30 ; indice à RA 64, 24 kg : 24 (24,33), palier « Confortable » | BASE (calcul) | `stringsDatabase`, id `head-reflex-mlt` | 2026-12-11 | sortie : `reflex head-reflex-mlt Multifilament 159.4 [ '1.25', '1.30' ]` | — | — | confirmé ; le sens de « 19/21 ou 20/19 » reste **non documenté** (page de forum non ouverte, L4) |
+
+### Introuvable
+
+- **Mesure L1 de l'effet, de la puissance ou de l'angle sur un même cadre en 16x19 puis en 18x20** : aucune dans les pages ouvertes (F13 ne teste pas de 18x20 ; F15 n'a pas de 18x20 ; les pages d'essai TWU de la paire Blade 98 v10 ne publient que RA et swingweight).
+- **Durabilité (casse, usure) selon le plan** : aucune mesure (F20). « Le 18x20 dure plus longtemps » est une règle répétée sans source primaire (F3).
+- **Espacement en millimètres** d'un 98 in² en 16x19 et en 18x20 : aucune valeur publiée trouvée ; seul le calcul relatif F21 est permis.
+- **Plan du cadre joué par Sabalenka en 2026** (F22, F23).
+- **Joueur pro identifié sur une Pure Strike 98 18x20, une CX 200 18x20 (2027) ou une Blade Pro 98 18x20 v10** : non trouvé (recherche courte, une requête).
+- **Provenance des RA des Pure Strike 98 et des Blade 98 v9** dans la base (F7, F8).
+- **Sens de « 19/21 ou 20/19 »** (signal de forum) : la page n'a pas été ouverte (L4, signal seulement).
+- **Google (SERP)** : non relevé par `tsa-acquisition` (F9).
+
+### Divergences avec la base (pour `tsa-core`)
+
+Aucune divergence de valeur établie ce jour : les RA et swingweights de la paire Blade 98 v10 lus chez TWU (L1) sont ceux de la base. Trois points de provenance, sans écart chiffré :
+
+| Produit | Champ | Base | Source externe (niveau, URL) | Écart |
+|---|---|---|---|---|
+| Babolat Pure Strike 98 16x19 / 18x20 | `stiffness` | 64 / 63 | aucune lue ; aucune provenance consignée dans le dépôt | provenance absente (à sourcer, rien n'est changé) |
+| Wilson Blade 98 16x19 v9 / 18x20 v9 | `stiffness` | 64 / 62 | aucune lue ; aucune provenance consignée | provenance absente |
+| Wilson Blade 98 16x19 v9 | `proUsage` | « Stefanos Tsitsipas (custom) » | non vérifié ce jour | signal : affirmation de joueur sans source datée dans la base (F4 de la charte) |
+
+### Points glissants repérés
+
+- **Le palier peut changer sans que le plan y soit pour rien.** Blade Pro 98 v10 au polyester médian, 24 kg : 30 « Ferme » en 16x19, 29 « Standard » en 18x20 ; Pure Strike 98 et Blade 98 v9 au multifilament médian : 25 « Standard » contre 24 « Confortable ». L'écart vient d'un point de RA (0,34 point d'indice) qui fait passer l'arrondi d'un côté ; le RA 60 de la Blade Pro 18x20 est L2 (F5) et ceux des Pure Strike et v9 sans provenance (F7, F8). Écrire « le 18x20 fait changer de palier » serait faux.
+- **Seuil 32** : à 26 kg et polyester médian, CX 200 2027 (les deux plans), Pure Strike 98 16x19 et Blade 98 v9 16x19 atteignent 32 (alerte bras sensible déclaré) ; Pure Strike 18x20 et v9 18x20 restent à 31. Même cause : un point de RA de fiche. Aucune version n'atteint 35 dans la grille calculée.
+- **« Peut-on changer le plan ? Non »** (FAQ) et « ce plan est fixé par le cadre » (§1) contredisent le §4 du même article : Djokovic joue un 18x19 sur un moule de 18x20 (« ses préparateurs ont ouvert le plan d'un travers »). Un cordeur le contesterait. Formulation défendable : le plan est fixé par les œillets du cadre ; le modifier est un travail de préparation hors du cordage courant (source à trouver si le rédacteur veut aller plus loin : aucune ouverte ici).
+- **Tableau du §2 (spectre)** : « casse vite », « tenue de tension plus faible » (16x18), « durabilité » (18x20) sont sans source (F20).
+- **« Ouvert : spin, puissance et confort »** (conclusion) : « confort » sans source, et contraire au RA mesuré égal de la paire Blade 98 v10 (F3, F4) ; F7 de la charte : le confort se dit par l'indice.
+- **Poids cordé contre non cordé** : la page TWU donne 323 g et 33,02 cm cordés, la base 305 g et 320 mm non cordés (F4).
+- **Génération** : CX 200 « 2027 » est vendue avant sa sortie mondiale ; Blade v10 depuis le 15/04/2026 (dates de la base). Dater les exemples (F11).
+
+---
+
+## 3. Iconographie — `tsa-pigiste` (candidats) · `tsa-redacteur` (décision)
+
+Voies (charte §4) : **1** photo à licence explicite · **2** visuel généré par
+script · **3** illustration générée par l'outil MCP de Pierre (seulement s'il est
+connecté). Le visuel qui sert le mieux le lecteur l'emporte. Pour la voie 3, le
+rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
+
+| # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
+|---|---|---|---|---|---|---|---|---|
+| I1 | couverture | 1 | inchangée : `public/blog/images/en-tete-plan-de-cordage.webp` (Pexels, crédit « Jill Rose / Pexels » affiché dans l'article) | Jill Rose (crédit affiché) | licence Pexels déjà consignée dans `CREDITS.md` ; **non relue ce jour** | crédit conservé | aucun nouveau risque relevé | |
+| I2 | corps, §3 « Le même cadre dans les deux plans » | 2 (script, recommandée) | graphique à barres groupées « même cadre, deux plans » : RA et swingweight cordé des paires Blade 98 v10 (L1, F3-F4), Blade Pro 98 v10 et CX 200 2027 (L2, F5-F6, à marquer « déclaré par le revendeur ») ; Pure Strike et v9 sans swingweight : absents, jamais comblés | Tennis String Advisor | sans objet | légende : source par barre (TWU, juin 2026 · revendeur, déc. 2026), « base au 11/12/2026 » | mélange L1 et L2 dans une même figure : distinguer visuellement (F2) ; ne pas tracer l'indice par plan (le plan n'entre pas dans l'indice) | |
+| I3 | corps, §4 (joueuse), optionnel | 1 | https://commons.wikimedia.org/wiki/File:Aryna_Sabalenka_at_2025_Miami_Open_04.jpg | Vbrunophotog (« Own work ») | CC BY-SA 4.0, lue le 2026-12-11 | crédit de l'auteur, lien vers https://creativecommons.org/licenses/by-sa/4.0, mention des modifications (recadrage), **partage à l'identique** de l'image modifiée | joueuse identifiable en match (Miami Open, 24/03/2025, Hard Rock Stadium) : voie 1 admise (décision du 23/11/2026) ; avertissement « droits de la personnalité » affiché par Commons ; raquette Wilson et bracelet probablement visibles (catégorie « People wearing Whoop bands ») : à contrôler à l'œil ; **la légende ne peut pas dire « 18x20 »** (plan du cadre joué non établi, F22-F23) ; seule photo ouverte : la n° 05 du même lot existe (non ouverte) | |
+
+Avis du pigiste : I2 sert mieux le lecteur que I3 ; I3 n'a d'intérêt que si le rédacteur garde un exemple de joueuse, avec la réserve F22-F23.
+
+---
+
+## 4. Questions ouvertes
+
+- **Q-1** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-11 — Pour chaque paire du §1 (Blade 98 v10, Blade Pro 98 v10, CX 200 2027, Pure Strike 98, Blade 98 v9) : plan, tamis, poids, RA, swingweight, équilibre, avec niveau (L0/L1/L2) et source datée. En particulier le niveau du swingweight 337/341 de la Blade Pro 98 et de toute la paire CX 200 2027. Tout écart avec la base → §2 « Divergences » (`tsa-core`).
+  - **Réponse `tsa-pigiste` (2026-12-11) : confirmé, avec niveaux.** Blade 98 v10 : F1-F4, RA 61 / 61 et SW 322 / 325 **mesurés L1 (TWU, juin 2026)**, seule paire mesurée. Blade Pro 98 v10 : F5, RA 61 / 60 et SW 337 / 341 **L2** (TW US et TWE, même groupe), aucune mesure TWU consignée. CX 200 2027 : F6, toute la paire **L2**, « aucune mesure TWU publiée » (commentaire de la base). Pure Strike 98 et Blade 98 v9 : F7-F8, RA de la base **sans provenance** dans le dépôt, SW et équilibre absents. Poids et équilibre de la base : non cordés ; swingweight : cordé. Le tableau du §1 est juste, au niveau près : « L1 TWU » ne vaut que pour la Blade 98 v10. wilson.com (L0) non lu (hôte consigné). Aucune divergence de valeur ; trois points de provenance pour `tsa-core`.
+- **Q-2** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-11 — Existe-t-il une mesure L1 (TWU : rigidité du tamis, potentiel d'effet, temps de contact, outil de comparaison de raquettes) ou un test L3 à méthode publiée qui compare 16×19 et 18×20 **sur le même cadre** ? Valeurs, conditions, date. Sinon : introuvable.
+  - **Réponse : introuvable pour l'effet, la puissance et l'angle mesurés.** L1 sur le même cadre : RA et swingweight seulement (F3-F4 : 61 / 61, 322 / 325). L'étude TWU de 2013 (F13-F14) mesure l'effet de plans plus ouverts que le 16x19 (16x15 : environ 10 % d'effet en plus), sans 18x20. L3 sur le même cadre : avis des testeurs de Tennis Warehouse, juin 2026 (F16-F18) : 18x20 plus précis, 16x19 trajectoire plus haute ; observation de testeurs d'un seul éditeur, sans méthode chiffrée. Si la meta garde « effet » / « spin », le corps ne peut citer que F13 (plans plus ouverts) et F16 (testeurs), étiquetés.
+- **Q-3** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-11 — Chaque ligne du tableau +/– du §3 actuel (effet, puissance, angle, contrôle, durabilité, confort) : source, ou « sans source » pour retrait. Durabilité : une donnée mesurée (casse, usure) existe-t-elle ?
+  - **Réponse, ligne par ligne :**
+    - Spin + / – : **sourcé partiellement** : F13 (L1, plan plus ouvert que 16x19 → environ 10 % d'effet en plus, conditions de labo) et F19 (guide revendeur, non daté) ; aucune mesure 16x19 contre 18x20.
+    - Puissance + / – : **signal seulement** : F19 (« depth, power and spin », non daté) et F16 (« easier depth », testeur) : même groupe TW, aucune mesure → à reformuler en observation attribuée ou à retirer.
+    - Angle de balle haut / bas : **sourcé L3** (F16 : deux testeurs de la même page, juin 2026) ; F15 n'est pas transposable.
+    - Contrôle / régularité – / + : **sourcé L3** (F16, F17 : « more precise », « better accuracy », testeurs TW, juin 2026) ; « régularité » sans source.
+    - Durabilité – / + : **sans source** → retrait (F20, introuvable).
+    - Confort + / – : **sans source** → retrait ; la mesure L1 de la paire Blade 98 v10 donne le même RA (F3-F4) et le ressenti d'un testeur va même dans l'autre sens (F18) ; F7 : le confort se dit par l'indice, où le plan n'entre pas (F9).
+- **Q-4** · de `tsa-acquisition` à `tsa-pigiste` (BASE, avec `tsa-core` si besoin) · 2026-12-11 — Indice RCS de chaque version des paires au montage de référence (24 kg, polyester médian et multifilament médian de la base), pour confirmer que l'écart ne vient que du RA de la fiche et dire s'il change un palier ou franchit 32 / 35.
+  - **Réponse : confirmé, l'écart ne vient que du RA de la fiche** (le plan n'est pas un argument de `calculateRCS`, F9). Moteur réel (`setupFirmnessIndex`, identique à `calculateRCS` sans hybride), médianes du 11/12/2026 : polyester 216,6 lb/in, multifilament 162 lb/in (F10). Indice entier (valeur avant arrondi) :
+
+    | Paire | RA 16x19 / 18x20 (niveau) | Polyester médian, 24 kg | Multifilament médian, 24 kg | Polyester médian, 26 kg |
+    |---|---|---|---|---|
+    | Blade 98 v10 | 61 / 61 (L1) | 30 / 30 (29,54) Ferme | 24 / 24 (23,59) Confortable | 31 / 31 |
+    | Blade Pro 98 v10 | 61 / 60 (L2) | 30 Ferme / 29 Standard (29,54 / 29,20) | 24 / 23 Confortable | 31 / 30 |
+    | CX 200 (2027) | 66 / 66 (L2) | 31 / 31 (31,26) Ferme | 25 / 25 (25,30) Standard | 32 / 32 |
+    | Pure Strike 98 | 64 / 63 (base, sans provenance) | 31 / 30 (30,57 / 30,23) Ferme | 25 Standard / 24 Confortable (24,62 / 24,27) | 32 / 31 |
+    | Blade 98 v9 | 64 / 62 (base, sans provenance) | 31 / 30 (30,57 / 29,89) Ferme | 25 Standard / 24 Confortable (24,62 / 23,93) | 32 / 31 |
+
+    À 24 kg, aucune version n'atteint 32 ni 35. Deux changements de palier apparaissent (Blade Pro 98 au polyester, Pure Strike et v9 au multifilament), dus à l'arrondi d'un point de RA de fiche (0,34 point d'indice), pas au plan. À 26 kg, le seuil 32 (bras sensible déclaré) est atteint par les deux CX 200 et par les 16x19 de Pure Strike et de v9, pas par leurs 18x20 (31). Voir « Points glissants ».
+- **Q-5** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-11 — Espacement moyen des montants et des travers (mm) d'un 98 in² en 16×19 et en 18×20 : source publiée, ou calcul explicite et étiqueté comme tel, cohérent avec le §1 de l'article.
+  - **Réponse : source en mm introuvable ; calcul relatif permis (F21)**, à étiqueter « calcul TSA, cordes supposées également espacées, même tamis » : espacement des montants −11 % (16/18), des travers −5 % (19/20), croisements 304 → 360 (+18,4 %). Ce calcul n'en dit pas plus sur l'effet ou la durabilité. Cohérent avec le §1 de l'article (« taille des carrés »). Un espacement en mm exigerait la largeur et la longueur du tamis, non publiées dans les pages ouvertes.
+- **Q-6** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-11 — Un ou deux joueurs qui jouent la version 18×20 ou 16×19 d'un cadre comparé (Blade 98, Blade Pro 98, CX 200, Pure Strike 98), deux sources indépendantes datées, réserve pro stock ; photo à licence explicite si possible (charte v1.5).
+  - **Réponse : partielle.** Aryna Sabalenka : endosse la Blade 98 18x20 v9 et joue « la Blade v10 » (Tennisnerd, mis à jour le 4 avril 2026, F22) ; associée à un 18x20 par tennis.com (12 septembre 2023, F23). Deux sources indépendantes concordent sur le 18x20 **en 2023** et sur l'endossement de la 18x20 v9 ; **le plan du cadre qu'elle joue en 2026 n'est pas établi**, ses éditions limitées étant vendues en 16x19 (signal non ouvert, wilson.com consigné). Réserve pro stock obligatoire. Formulation défendable : elle endosse la version 18x20 (source, date), sans dire qu'elle la joue. Aucun joueur trouvé pour les autres cadres. Photo : I3 (Commons, CC BY-SA 4.0, Miami 2025), légende sans le plan.
+
+---
+
+## 5. Fact-check final — `tsa-pigiste`
+
+### Valeurs produit (contrôle automatique)
+
+Chaque valeur produit affichée par l'article, FR et EN, y compris dans les
+tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
+`scripts/redaction/verifier-valeurs.mts`.
+
+```valeurs-produit
+# sujet                                   | champ           | valeur citée | où
+```
+
+Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
+
+```
+(coller la sortie)
+```
+
+### Affirmations
+
+| # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
+|---|---|---|---|---|
+
+### Test de glissance
+
+| Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
+|---|---|---|
+
+---
+
+## 6. Revue SEO — `tsa-acquisition`
+
+### Contrôle on-page
+
+- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
+- [ ] canonical ; hreflang réciproques sur la paire FR/EN
+- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
+- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
+- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
+- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
+- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+
+### Propositions au rédacteur
+
+| # | Où | Proposition | Motif SEO | Réponse du rédacteur |
+|---|---|---|---|---|
+
+### Vérification en production (après fusion)
+
+- …
+
+---
+
+## 7. Journal
+
+- 2026-12-11 · `tsa-acquisition` — brief SEO (§1) : requêtes FR/EN, durée de vie (mise à jour planifiée : sans objet), SERP Bing FR relevée (TSA absent du top 5 ; Bing EN sans résultat exploitable ; Google non relevé, F9), angle « même cadre, deux plans » (5 paires de la base), H1 FR et EN à changer, §3 à sourcer ou retirer, questions Q-1 à Q-6. RELAIS → `tsa-pigiste`.
+- 2026-12-11 · `tsa-pigiste` — dossier de faits (§2) : 24 faits (F1-F24), 9 introuvables, aucune divergence de valeur, 3 points de provenance pour `tsa-core` ; iconographie (§3) : I1 inchangée, I2 graphique par script recommandé, I3 photo Commons CC BY-SA 4.0 optionnelle ; réponses à Q-1 à Q-6 (§4). Indices calculés avec le moteur du dépôt (`setupFirmnessIndex`, worktree @ `5a4f4d1`). Pages ouvertes : 2 TWU, 3 Tennis Warehouse, 1 Tennisnerd, 1 tennis.com, 3 Commons ; robots.txt lus (tennis-warehouse.com : aucune règle pour `*` sur ces pages ; twu, agents.md et llms.txt : 404). Aucun refus. RELAIS → `tsa-redacteur`.
