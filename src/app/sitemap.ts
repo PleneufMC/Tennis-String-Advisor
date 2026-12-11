@@ -55,7 +55,7 @@ const APP_ROUTES: Array<{
 const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Comparatif Gravity MP vs Tour retiré le 10/10/2026 (décision de Pierre) :
   // 301 vers le classement 2026, cf. redirects() de next.config.js.
-  { slug: 'plan-de-cordage-tennis.html', modified: '2026-10-22' },
+  { slug: 'plan-de-cordage-tennis.html', modified: '2026-12-11' },
   { slug: 'jauge-cordage-tennis.html', modified: '2026-10-23' },
   { slug: 'guide-tension-cordage-tennis.html', modified: '2026-12-03' },
   // Satellite du guide : même consigne, tamis différent (13/11/2026)
@@ -113,7 +113,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Guides evergreen adaptés du français (14/08/2026), appairés en hreflang
   // avec leur source FR.
   { slug: 'tennis-string-gauge.html', modified: '2026-10-23' },
-  { slug: 'tennis-string-pattern.html', modified: '2026-10-23' },
+  { slug: 'tennis-string-pattern.html', modified: '2026-12-11' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
   { slug: 'polyester-vs-multifilament-strings.html', modified: '2026-11-26' },
   { slug: 'tennis-string-tension-guide.html', modified: '2026-12-03' },
