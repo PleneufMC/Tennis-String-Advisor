@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/plan-de-cordage-tennis-16x19-18x20`, partie de `main` @ `5a4f4d1` |
 | Ouvert le | 2026-12-11, par l'orchestrateur (passage planifié `TSA_Idees_Bihebdo`) |
 | Demande d'origine | Ligne `2026-W47-3` (score 2,75) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; pour le premier sujet, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brief |
+| Statut | PR ouverte le 2026-12-11, en attente du GO de Pierre |
 | Mise à jour planifiée | sans objet (aucune année dans le titre ni le slug) ; à confirmer par `tsa-acquisition` |
 
 ### Note de l'orchestrateur (cadrage)
