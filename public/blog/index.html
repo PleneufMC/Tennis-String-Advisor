@@ -118,35 +118,44 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-    <!-- Derniers articles : les trois datePublished les plus récents (JSON-LD de
-         chaque article), le plus récent en grand. Un nouvel article prend la
-         première place ; le troisième descend en tête de « Tous nos articles ».
-         La date de chaque carte est la date de publication affichée dans l'article. -->
+    <!-- Derniers articles : les trois articles dont la date de référence est la
+         plus récente, le plus récent en grand. La date de référence est la date
+         de publication (datePublished du JSON-LD), ou la date de refonte quand
+         l'article est une refonte. Une refonte est une réécriture complète
+         établie par la ligne d'auteur de l'article (« réécrit le … », cas de
+         cordage-tennis-elbow) ou par son dossier docs/redaction/ (cas du guide
+         du matériel, #182) ; un ajout de section ou une mise à jour de chiffres
+         ou de dates n'en est pas une. À égalité, le dateModified le plus récent
+         d'abord, puis le slug. Un nouvel article prend la première place ; le
+         troisième descend en tête de « Tous nos articles ». La carte affiche la
+         date avec le mot de l'article : sa date de publication, ou, pour une
+         refonte, « Réécrit le … » ou « Mis à jour le … ». -->
     <section id="derniers-articles" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
         📰 Derniers articles
       </h2>
-      <a href="bilan-materiel-tennis-2026.html" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition group border-2 border-green-500">
+      <a href="cordage-mono-vs-multifilament.html" class="block bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition group border-2 border-green-500">
         <div class="md:flex">
-          <div class="md:w-1/3 bg-gradient-to-br from-green-700 via-emerald-600 to-teal-700 p-8 flex items-center justify-center">
+          <div class="md:w-1/3 bg-gradient-to-br from-green-700 to-emerald-900 p-8 flex items-center justify-center">
             <div class="text-center text-white">
-              <span class="text-6xl">🏆</span>
-              <p class="mt-4 text-lg font-semibold">Saison 2026</p>
+              <span class="text-6xl">🧵</span>
+              <p class="mt-4 text-lg font-semibold">Mono, multi ou synthétique</p>
             </div>
           </div>
           <div class="md:w-2/3 p-8">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
-              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">🎾 Matériel des pros</span>
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">🧵 Cordage</span>
               <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">⏱️ 11 min de lecture</span>
             </div>
             <h3 class="text-2xl font-bold text-gray-900 mb-3 group-hover:text-green-600 transition">
-              Saison 2026&nbsp;: le matériel des pros, les tendances, et ce qu'annonce la tournée australienne 2027
+              Mono, multifilament ou synthétique&nbsp;: quel cordage choisir&nbsp;?
             </h3>
             <p class="text-gray-600 mb-4">
-              Ce que les vainqueurs ont joué, qui a changé de cadre, les tendances datées et le calendrier de janvier 2027&nbsp;; sept montages de pros transposés sur des versions du commerce, à l'indice RCS.
+              Polyester, multifilament ou synthétique&nbsp;: la fermeté de chaque famille sur un même montage,
+              un choix selon votre jeu et une méthode pour essayer un cordage, une variable à la fois.
             </p>
             <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500">
-              <span>📅 3 décembre 2026</span>
+              <span>📅 Mis à jour le 4 décembre 2026</span>
               <span>•</span>
               <span>✍️ Pierre Fermanian</span>
             </div>
@@ -162,6 +171,59 @@
 
       <div class="grid md:grid-cols-2 gap-6 mt-6">
 
+        <a href="bilan-materiel-tennis-2026.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">🎾 Matériel des pros</span>
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">11 min</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
+              Saison 2026&nbsp;: le matériel des pros, les tendances, et ce qu'annonce la tournée australienne 2027
+            </h3>
+            <p class="text-gray-600 text-sm mb-3">
+              Ce que les vainqueurs ont joué, qui a changé de cadre, les tendances datées et le calendrier de janvier 2027&nbsp;; sept montages de pros transposés sur des versions du commerce, à l'indice RCS.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <span>📅 3 décembre 2026</span>
+              <span>•</span>
+              <span>Pierre Fermanian</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="guide-materiel-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">📚 Guide</span>
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">17 min</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
+              Comment choisir son matériel de tennis
+            </h3>
+            <p class="text-gray-600 text-sm mb-3">
+              Raquette, cordage et tension dans le bon ordre, puis la fermeté du montage complet, lue avec l'indice RCS et son palier.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <span>📅 Mis à jour le 3 décembre 2026</span>
+              <span>•</span>
+              <span>Tennis String Advisor</span>
+            </div>
+          </div>
+        </a>
+
+
+      </div>
+    </section>
+
+    <!-- Tous nos articles : ordre antichronologique strict par date de référence
+         (définie au bloc « Derniers articles »), puis dateModified et slug à égalité ;
+         chaque article une seule fois sur la page, trois derniers compris ; la
+         carte affiche la date que montre l'article. -->
+    <section id="tous-les-articles" class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+        📚 Tous nos articles
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <a href="montage-hybride-cordage-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -202,19 +264,6 @@
           </div>
         </a>
 
-      </div>
-    </section>
-
-    <!-- Tous nos articles : ordre antichronologique strict par datePublished
-         (JSON-LD de l'article), puis dateModified à égalité ; chaque article une
-         seule fois sur la page, trois derniers compris ; la date de la carte est
-         la date de publication affichée dans l'article. -->
-    <section id="tous-les-articles" class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        📚 Tous nos articles
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
         <a href="cordage-polyester-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -235,6 +284,24 @@
           </div>
         </a>
 
+        <a href="cordage-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">🩺 Santé</span>
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">10 min</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition">
+              Tennis elbow et cordage : du boyau très confortable (indice 17) au polyester ferme (31)
+            </h3>
+            <p class="text-gray-600 text-sm mb-3">
+              17 cordages passés à l'indice RCS, du boyau (17) au polyester médian (31), et ce que cordage, tension et raquette y changent.
+            </p>
+            <div class="flex items-center gap-4 text-xs text-gray-500">
+              <span>📅 Réécrit le 9 octobre 2026</span>
+            </div>
+          </div>
+        </a>
+
         <a href="meilleur-cordage-polyester-2026.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -242,10 +309,10 @@
               <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">9 min</span>
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
-              Meilleur cordage polyester 2026 : le classement des testeurs, relu pour votre bras
+              Meilleur cordage polyester 2026&nbsp;: le classement des testeurs, et comment choisir le vôtre
             </h3>
             <p class="text-gray-600 text-sm mb-3">
-              18 polyesters classés par une synthèse d'avis de testeurs, avec leur rigidité et leur indice RCS. Le meilleur pour le jeu n'est pas le meilleur pour le bras.
+              18 polyesters classés par des testeurs&nbsp;: choisissez selon votre jeu, la perte de tension mesurée par TWU et l'indice de fermeté de votre montage.
             </p>
             <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
               <span>📅 9 octobre 2026</span>
@@ -420,25 +487,6 @@
           </div>
         </a>
 
-        <a href="cordage-mono-vs-multifilament.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
-          <div class="p-6">
-            <div class="flex items-center gap-2 mb-3 flex-wrap">
-              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">🧵 Cordage</span>
-              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">12 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
-              Mono ou multifilament : quel cordage pour quel joueur ?
-            </h3>
-            <p class="text-gray-600 text-sm mb-3">
-              Polyester vs multifilament : le mythe démonté et une méthode en 3 questions pour choisir votre cordage.
-            </p>
-            <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
-              <span>📅 Juin 2026</span>
-              <span>•</span>
-              <span>Pierre Fermanian</span>
-            </div>
-          </div>
-        </a>
 
         <a href="jauge-cordage-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-sky-200">
           <div class="p-6">
@@ -554,42 +602,6 @@
             </p>
             <div class="flex items-center gap-4 text-xs text-gray-500">
               <span>📅 19 décembre 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="cordage-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
-          <div class="p-6">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">🩺 Santé</span>
-              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">10 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition">
-              Tennis elbow et cordage : du boyau très confortable (indice 17) au polyester ferme (31)
-            </h3>
-            <p class="text-gray-600 text-sm mb-3">
-              17 cordages passés à l'indice RCS, du boyau (17) au polyester médian (31), et ce que cordage, tension et raquette y changent.
-            </p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>📅 17 décembre 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="guide-materiel-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
-          <div class="p-6">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">📚 Guide</span>
-              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">17 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
-              Comment choisir son matériel de tennis
-            </h3>
-            <p class="text-gray-600 text-sm mb-3">
-              Raquette, cordage et tension dans le bon ordre, puis la fermeté du montage complet, lue avec l'indice RCS et son palier.
-            </p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>📅 1 janvier 2025</span>
             </div>
           </div>
         </a>

@@ -68,15 +68,15 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'challengers-sinner-alcaraz-2026.html', modified: '2026-10-22' },
   { slug: 'actualite-materiel-tennis-2026-guerre-du-spin.html', modified: '2026-10-26' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
-  { slug: 'cordage-mono-vs-multifilament.html', modified: '2026-11-26' },
+  { slug: 'cordage-mono-vs-multifilament.html', modified: '2026-12-04' },
   { slug: 'cordage-tennis-chaleur.html', modified: '2026-10-26' },
   { slug: 'tension-cordage-hiver.html', modified: '2026-10-26' },
   { slug: 'raquette-point-fort-ou-point-faible.html', modified: '2026-10-23' },
   // Adapté de l'EN next-gen (01/10/2026), appairé en hreflang.
   { slug: 'materiel-next-gen-fonseca-mensik-cobolli-jodar.html', modified: '2026-10-23' },
-  { slug: 'combien-de-temps-dure-un-cordage.html', modified: '2026-11-21' },
+  { slug: 'combien-de-temps-dure-un-cordage.html', modified: '2026-12-08' },
   // Classement polyester 2026 (09/10/2026), appairé en hreflang.
-  { slug: 'meilleur-cordage-polyester-2026.html', modified: '2026-11-26' },
+  { slug: 'meilleur-cordage-polyester-2026.html', modified: '2026-12-08' },
   // Meilleures raquettes 2026 par profil (09/10/2026), appairé en hreflang.
   { slug: 'meilleures-raquettes-tennis-2026.html', modified: '2026-10-23' },
   // Polyester et tennis elbow, tri par rigidité (09/10/2026), appairé en hreflang.
@@ -115,7 +115,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'tennis-string-gauge.html', modified: '2026-10-23' },
   { slug: 'tennis-string-pattern.html', modified: '2026-12-11' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
-  { slug: 'polyester-vs-multifilament-strings.html', modified: '2026-11-26' },
+  { slug: 'polyester-vs-multifilament-strings.html', modified: '2026-12-04' },
   { slug: 'tennis-string-tension-guide.html', modified: '2026-12-03' },
   // Adapté du FR comparer-deux-montages-cordage-tension (13/11/2026), appairé en hreflang.
   { slug: 'compare-two-string-setups-same-tension.html', modified: '2026-11-13' },
@@ -126,9 +126,9 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'racquet-strengths-or-weaknesses.html', modified: '2026-10-23' },
   // Pilier durée de vie (01/10/2026), appairé en hreflang avec
   // /blog/combien-de-temps-dure-un-cordage.html.
-  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-11-21' },
+  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-12-08' },
   // Adapté du FR meilleur-cordage-polyester-2026 (09/10/2026), appairé en hreflang.
-  { slug: 'best-polyester-tennis-strings-2026.html', modified: '2026-11-26' },
+  { slug: 'best-polyester-tennis-strings-2026.html', modified: '2026-12-08' },
   // Adapté du FR tension-cordage-hiver (09/10/2026), appairé en hreflang.
   { slug: 'tennis-string-tension-cold-weather.html', modified: '2026-10-26' },
   // Adapté du FR cordage-tennis-elbow (09/10/2026), réécrit sur le catalogue, appairé en hreflang.
