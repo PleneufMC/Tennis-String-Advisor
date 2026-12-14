@@ -502,6 +502,54 @@ Statuts : **confirmé** · **divergent** · **introuvable** · **signal**.
 
 **Absents de la base (signalement, aucune fiche à créer dans cette PR)** : Dunlop CX 2027 (sept modèles annoncés, dont CX 200 et CX 400 Tour, FB14-FB15) ; HEAD Extreme 2026 en tant que génération (FB10) ; Yonex MUSE 98, 100, 100L, 100SL, 107 (FB4) ; Prince Tour 98, Tour 100 310, Tour 100 290, Tour 100P 2026 (FB5) ; Babolat PP01 (prototype : rien à créer tant qu'il n'est pas commercialisé) ; cordages Solinco Confidential Soft (FB12), Tecnifibre Razor Spin (FB13). Pas une divergence : la CX 200 de la base (2024, RA 64 mesuré par TWU) et la CX 200 2027 (RA 66 annoncé) sont deux générations.
 
+##### Mise à jour du 04/12/2026 : absents ajoutés à la base (`tsa-core`, PR #185)
+
+> Versé par `tsa-redacteur` le 04/12/2026, à la demande de l'orchestrateur, après la fusion de la PR #185
+> (`main` 3446754) dans la branche (commit 8766444). Ces lignes ne viennent pas d'une page ouverte par le
+> pigiste : elles reprennent la base (`src/data/racquets-database.ts`), sa provenance
+> (`src/data/racquet-additions-provenance.ts`, pages lues le 04/12/2026 par `tsa-core`) et le changelog
+> v2.3.47 de `CLAUDE.md`. **À fact-checker par `tsa-pigiste`** (journal du 04/12/2026, A-N1 à A-N6).
+> Le paragraphe « Absents de la base » ci-dessus reste tel que le pigiste l'a écrit le 03/12/2026.
+
+| # | Énoncé | Valeur | Niveau | Source | Consulté le | Extrait (base ou provenance) | Recoupement | Base TSA | Statut |
+|---|---|---|---|---|---|---|---|---|---|
+| FB45 | HEAD Extreme 2026 dans la base | 7 fiches : Pro, MP, MP XL, MP L, MP UL, Team, Elite | BASE ; RA L1 (TWU) pour Pro, MP, MP XL, L2 (TW US et TWE) pour les quatre autres | `src/data/racquets-database.ts` ; provenance `head-extreme-*-2026` | 04/12/2026 (`tsa-core`) | `variant: 'MP (2026)'` ; `addedOn: '2026-12-04'` | FB10 (sortie le 16/07/2026) | `head-extreme-pro-2026`, `head-extreme-mp-2026`, `head-extreme-mp-xl-2026`, `head-extreme-mp-l-2026`, `head-extreme-mp-ul-2026`, `head-extreme-team-2026`, `head-extreme-elite-2026` ; lien de l'article : `head-extreme-mp-2026` | base (F1) |
+| FB46 | Yonex MUSE dans la base | 5 fiches : 98, 100, 100L, 100SL, 107 | BASE ; L0 (www.yonex.com) et L2 (TW US, TWE) ; RA de revendeur, aucune mesure TWU (note `N_MUSE`) | provenance `yonex-muse-*` | 04/12/2026 (`tsa-core`) | `variant: '100'` ; `addedOn: '2026-12-04'` | FB4 (fin avril 2026) | `yonex-muse-98`, `yonex-muse-100`, `yonex-muse-100l`, `yonex-muse-100sl`, `yonex-muse-107` ; lien : `yonex-muse-100` | base (F1) |
+| FB47 | Prince Tour 2026 dans la base | 4 fiches : 98, 100 310g, 100 290g, 100P | BASE ; RA L1 (TWU) pour les quatre | provenance `prince-tour-*-2026` | 04/12/2026 (`tsa-core`) | `variant: '98 (2026)'` ; note `N_LAB` | FB5 (autour de Roland-Garros) | `prince-tour-98-2026`, `prince-tour-100-310g-2026`, `prince-tour-100-290g-2026`, `prince-tour-100p-2026` ; lien : `prince-tour-98-2026` (premier modèle de la liste de FB5) | base (F1) |
+| FB48 | Dunlop CX 2027 dans la base | 6 fiches : 200 16x19, 200 18x20, 200 LS, 200 Tour, 400, 400 Tour ; la CX 200 OS 2027 n'a pas de fiche (FB50) | BASE ; RA L2 (TW US et TWE, même groupe), aucune page d'essai TWU (note `N_CX`) | provenance `dunlop-cx-*-2027` | 04/12/2026 (`tsa-core`) | `variant: '200 16x19 (2027)'` | FB14, FB15 (sept modèles annoncés) | `dunlop-cx-200-16x19-2027`, `dunlop-cx-200-18x20-2027`, `dunlop-cx-200-ls-2027`, `dunlop-cx-200-tour-2027`, `dunlop-cx-400-2027`, `dunlop-cx-400-tour-2027` ; lien : `dunlop-cx-200-16x19-2027` | base (F1) ; le point glissant « CX 200 : 64 contre 66 » tient toujours (F2 : 64 mesuré TWU en 2024, 66 de revendeur en 2027) : l'article ne compare pas |
+| FB49 | Dunlop CX 2027 déjà en stock avant sa sortie mondiale | en stock chez Tennis Warehouse US et Tennis Warehouse Europe le 04/12/2026 ; sortie mondiale toujours annoncée pour début janvier 2027 | L2 (constat de `tsa-core` sur les fiches produit) | https://www.tennis-warehouse.com/Dunlop_CX_200_16x19_2027_Racquet/descpageRCDUNLOP-DCX216.html ; https://www.tenniswarehouse-europe.com/Dunlop_CX_200_2027_16X19_Racket/descpageRCDUNHGER-DCX216.html (et les cinq autres fiches CX 2027 de la provenance) | 04/12/2026 (`tsa-core`) | note `N_CX` : « en stock chez TW US et TWE le 04/12/2026 (sortie mondiale annoncée pour début janvier 2027) » ; `CLAUDE.md` v2.3.47 : « en stock chez TW US et TWE le 04/12/2026, sortie mondiale annoncée début janvier 2027 » | FB14 (sortie mondiale début janvier 2027, Tennisnerd 27/10/2026) ; TW US et TWE appartiennent au même groupe : une seule source | six fiches CX 2027 | **à vérifier** : la mention de stock est une note de `tsa-core`, pas un extrait verbatim de la fiche ; le pigiste rouvre une fiche TW US ou TWE et relève la mention (A-N4) |
+| FB50 | Restent absentes de la base | HEAD Speed Sinner (poids non cordé publié seulement par head.com, 429 depuis le 10/10/2026, et Merchant of Tennis, 429 le 04/12/2026 ; `tsa-core` la dit en vente chez TW US) ; Dunlop CX 200 OS 2027 (TW US seul, poids cordé seulement) ; Wilson Pro Staff Classic (TWU : « cosmetic only update to the v14 generation », même cadre que `wilson-pro-staff-97-v14`) ; Babolat PP01 (prototype) | BASE (absences motivées) | `CLAUDE.md` v2.3.47, changelog | 04/12/2026 (`tsa-core`) | « Non créées : HEAD Speed Sinner (en vente chez TW US, mais poids non cordé publié seulement par head.com […]) ; Dunlop CX 200 OS 2027 (TW US seul, poids cordé seulement) ; Wilson Pro Staff Classic (TWU : « cosmetic only update to the v14 generation » […]) ; Babolat PP01 (prototype) » | 2a §6 (Speed Sinner, Pro Staff Classic absentes) | — | base ; l'article garde « Notre base ne l'a pas encore » (Speed Sinner), ne nomme ni la CX 200 OS ni la Pro Staff Classic (Lehecka n'est pas cité) |
+
+**Non retenu pour l'article** : la MUSE 100 (RA 55, fiches produit TW US et TWE) porte le RA le plus bas de la
+base (`RA_RANGE.min` 57 → 55 le 04/12/2026). Ce n'est pas écrit : ce RA de revendeur se rangerait face à des RA
+mesurés par TWU (F2, même motif que le retrait de G2 au §3), et aucune tendance de l'article ne parle de la
+souplesse des cadres depuis la suppression du H3 « Des cadres du commerce plus souples ? ».
+
+##### Vérifications du pigiste, 04/12/2026 (passe post-#185)
+
+> `tsa-pigiste`, 04/12/2026, pour le fact-check de la passe 7862df0 (§5b). Pages ouvertes ce jour-là entre 11 h 25 et
+> 11 h 45 (heure de Paris) : WebFetch, et pour les sept pages Tennis Warehouse US le HTML brut (curl, une requête par
+> page, 4 s d'écart), d'où viennent les attributs de stock par taille de manche. Aucune requête vers un hôte de
+> `refused-hosts.json` (head.com, tenniswarehouse-europe.com, tennisexpress.com et les autres). Statut de FB49 tranché
+> par FB51 et FB52 : **confirmé pour les États-Unis, introuvable pour l'Europe**.
+
+| # | Énoncé | Valeur | Niveau | Source (URL ouverte) | Consulté le | Extrait verbatim (25 mots au plus) | Recoupement | Base TSA | Statut |
+|---|---|---|---|---|---|---|---|---|---|
+| FB51 | Dunlop CX 2027 en stock chez Tennis Warehouse (États-Unis) | 6 fiches sur 6 en stock ; 18 tailles de manche sur 19 avec une quantité (« 1 » à « 4+ ») ; la 19ᵉ (CX 200 Tour, 4 1/2) affiche « 12/19 », date estimée d'arrivée (FB58) | L2 (le revendeur, pour son propre stock) | les six URL TW US de la provenance (`P2.dunlopCx*.us`), dont https://www.tennis-warehouse.com/Dunlop_CX_200_16x19_2027_Racquet/descpageRCDUNLOP-DCX216.html | 04/12/2026, 11 h 34 à 11 h 37 (HTML brut des six ; CX 200 16x19, CX 200 Tour et CX 400 lues aussi par WebFetch quelques minutes plus tôt, mêmes valeurs) | CX 200 16x19 : « Dunlop CX 200 (16x19) 2027 Racquet » ; « In Stock: 4+ » (4 1/4, 4 3/8) ; « In Stock: 4 » (4 1/2) ; « Add To Cart » | les cinq autres fiches lues de même : CX 200 18x20 (4+, 4+, 1), CX 200 LS (3, 3, 3), CX 200 Tour (4, 4, « 12/19 »), CX 400 (3, 4+, 4), CX 400 Tour (3, 4+, 4+, 4+) ; aucune mention de précommande ni de date de sortie | six fiches `dunlop-cx-*-2027` | confirmé (le revendeur fait foi pour son propre stock, à la date lue) |
+| FB52 | Dunlop CX 2027 en stock chez Tennis Warehouse Europe | non vérifiable par le pigiste | — | www.tenniswarehouse-europe.com : hôte consigné dans `refused-hosts.json` (code 406, 10/10/2026) | 04/12/2026 | aucune requête (F9) | seule trace : la note `N_CX` de `tsa-core`, sans extrait de stock | — | introuvable |
+| FB53 | HEAD Speed Sinner chez Tennis Warehouse (États-Unis) | listée à 299 $, **aucune taille en stock** : les deux tailles affichent « In Stock: 3/2 », date estimée d'arrivée (FB58), année non écrite | L2 | https://www.tennis-warehouse.com/Head_Speed_Sinner/descpageRCHEAD-HSPSIN.html (trouvée par moteur de recherche) | 04/12/2026, 11 h 34 | « Head Speed Sinner » ; « $299.00 » ; « In Stock: 3/2 » (4 1/2 et 4 3/8) | HTML brut : les deux offres portent `data-stock-notify data-no-backorders`, attribut qu'aucune taille en stock des six CX 2027 ne porte (seule la taille datée « 12/19 » porte `data-stock-notify`) | absente (FB50) | divergent avec « en vente chez TW US » (`CLAUDE.md` v2.3.47, FB50) |
+| FB54 | HEAD Speed Sinner en stock chez un revendeur américain (1) | Midwest Racquet Sports : 4 1/2 en stock, 4 1/4 et 4 3/8 en précommande ; 299 $ | L2 | https://www.midwestracquetsports.com/head-speed-sinner-2026-tennis-racquet-black-white/p/232116/ | 04/12/2026 | « Head Speed Sinner 2026 Tennis Racquet » ; « 4 1/2 (#4) In Stock » ; « 4 1/4 (#2) PreOrder » ; pied de page « United States » | FB55 (autre société) | absente | confirmé |
+| FB55 | HEAD Speed Sinner en stock chez un revendeur américain (2) | Ray's Tennis (San Diego) : en stock, une pièce ; 299 $ | L2 | https://www.raystennis.com/products/head-speed-sinner-2026 | 04/12/2026 | « Head Speed Sinner 2026 (304g) » ; « In stock » ; « Only 1 left » ; « Special edition; limited availability. » ; « San Diego, CA 92103 » | FB54 ; troisième page : USTA Pro Shop, « In Stock. », « MSRP: $299.00 », pays non affiché (https://ustaproshop.com/head-speed-sinner-2026-100-2026/) | absente | confirmé (deux revendeurs indépendants) |
+| FB56 | HEAD Extreme 2026 : sept raquettes | Pro, MP, MP XL, MP L, MP UL, Team, Elite | L2 | https://www.tennis-warehouse.com/HEAD_Extreme_2026/catpage-HEADEXTPP.html (URL de FB10) | 04/12/2026 | « Engineered for the modern player, the HEAD Extreme returns in 2026 » ; dernier des sept : « Head Extreme Elite 2026 Racquet » | les sept noms sont les sept fiches de FB45 ; aucune raquette junior sur cette page ; head.com fermé (429) | 7 fiches `head-extreme-*-2026` | confirmé (décompte du revendeur ; pas de page HEAD lue) |
+| FB57 | Dunlop CX 2027 : sortie mondiale (FB14 relu) | début janvier 2027 ; listes et précommandes chez les revendeurs entre fin novembre et décembre | L3 | https://www.tennisnerd.net/?p=70200 (27/10/2026) | 04/12/2026 | « The official global release date for the Dunlop CX 2027 racquet line begins in early January 2027. » ; « Early listings and pre-orders at major retailers generally go live between late November and December » | FB14 | — | confirmé |
+| FB58 | Sens d'une date après « In Stock: » chez Tennis Warehouse | date estimée d'arrivée en stock | L4 (réponse d'un administrateur « TW Staff » sur le forum du revendeur, 20/08/2021, à propos de chaussures) | https://tt.tennis-warehouse.com/index.php?threads/tennis-warehouse-new-website-bugs-post-them-here.706680/ | 04/12/2026 | « the sizes will be visible on the website and show an estimated 'in stock' date. » | balisage des pages (FB53) : `data-stock-notify` sur les seules tailles datées | — | signal (cohérent avec le balisage ; aucune page d'aide officielle lue) |
+
+**Production, 04/12/2026 vers 11 h 35** : les quatre fiches liées par la passe répondent 200 en FR (`/racquets/<id>`)
+et en EN (`/en/racquets/<id>.html`) sur tennisstringadvisor.org, titres conformes (« Head Extreme MP (2026) —
+caractéristiques et cordage adapté », « Yonex MUSE 100: specs, RA stiffness and string advice | Tennis String
+Advisor », « Prince Tour 98 (2026) — caractéristiques et cordage adapté », « Dunlop CX 200 16x19 (2027): specs, RA
+stiffness and string advice | Tennis String Advisor »).
+
 ##### Points glissants repérés
 
 - **Khachanov et la Defyer.** Wilson le cite au lancement (09/07/2026) ; Tennisnerd le donne revenu à la Blade ou au pro stock H22 en octobre et novembre 2026. Une phrase « Khachanov joue la Defyer » serait fausse à la date de l'article. Source datée obligatoire (F4, F11).
@@ -799,6 +847,9 @@ Légendes mises à jour avec ce qui est maintenant établi :
 - **Q-6** · de `tsa-redacteur` à `tsa-pigiste` (4a) · 2026-12-03 — Deux phrases de l'article FR, reprises telles quelles dans l'EN pour qu'il n'y ait aucun écart entre les deux, à trancher au fact-check : (a) « Polyesters plus souples » : « les marques veulent des polyesters souples qui gardent du contrôle, et […] Luxilon et Babolat en préparent » ; FB21 dit seulement « Luxilon has a new string on the way » et, pour Babolat, un cordage plus souple : le « en » (des polyesters souples) est-il établi pour Luxilon ? (b) « Sorties annoncées pour début 2027 » : le PP01 est rangé dans la liste datée « (28/10/2026) » des attentes et rumeurs, alors qu'il vient de l'article Tennisnerd du 03/10/2026 (FB20, prototype montré par Babolat à Lyon) ; la source datée est bien citée dans la liste des sources. Si tu confirmes, je corrige le FR et l'EN ensemble à l'étape 5.
 - **Q-7** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-03 — Liens entrants facultatifs depuis `challengers-sinner-alcaraz-2026` (FR et EN) **non posés** : l'ancre du brief (« how their 2026 season ended, gear included » / « le bilan matériel de leur saison 2026 ») promettrait ce que l'article ne fait pas, puisque le bilan ne dit pas ce qu'il est advenu des six joueurs (Djokovic, Zverev, Fritz, Shelton, Vacherot, Fonseca) ; la phrase prévue par ta table de cannibalisation n'a pas été écrite à la partie 1. Et chacun ferait tomber une exception d'images de plus. Si tu les veux, propose au §6 la phrase du bilan sur les six (faits FA9 et suivants), puis les deux liens.
 - **Réponses versées le 2026-12-03 par l'orchestrateur** : Q-4 et Q-7 → `tsa-acquisition`, §6 « Réponse à Q-4 » (x-default reste au FR) et « Réponse à Q-7 » (carte dans « Articles connexes », sans phrase sur les six) ; Q-6 → `tsa-pigiste`, §5a « Réponse à Q-6 » (corrections C4 et C6).
+- **Q-8** · de `tsa-redacteur` à l'orchestrateur et à `tsa-acquisition` · 2026-12-04 — Les deux pages citent désormais des faits du 4 décembre (stock de la CX 2027, fiches ajoutées à la base ; introduction « Faits relevés les 3 et 4 décembre 2026 »), mais la date visible, `datePublished`, `dateModified`, `article:published_time` / `article:modified_time` et `modified` du sitemap restent au 2026-12-03. Je ne les ai pas changées : l'article n'est pas publié (aucune valeur publiée ne change), `article:*_time` est hors de mon périmètre et le sitemap est dans `src/` ; changer `dateModified` seul ferait échouer `audit:jsonld` (sitemap ≠ `dateModified`). À aligner ensemble sur la date réelle de mise en ligne, au GO de Pierre.
+- **Q-9** · de `tsa-redacteur` à `tsa-pigiste` · 2026-12-04 — Speed Sinner : l'article écrit « bientôt disponible » aux États-Unis, « sans date » (Tennisnerd, 16/11/2026), dans le volet 3 et dans la FAQ « Quelle raquette joue Jannik Sinner ? » (visible et JSON-LD, FR et EN). C'est exact à sa date, mais `tsa-core` la dit « en vente chez TW US » le 04/12/2026 (`CLAUDE.md` v2.3.47, FB50), sans URL ni extrait consignés. Hors du périmètre de cette passe, je n'ai rien changé. Si tu l'établis sur une page ouverte et datée, je mets à jour le corps et la FAQ ensemble ; la Speed Sinner reste absente de la base et ne sera pas liée.
+- **Réponse à Q-9** · de `tsa-pigiste` · 2026-12-04 — **Oui, mais pas chez Tennis Warehouse.** Le 04/12/2026, la Speed Sinner est en stock chez deux revendeurs américains indépendants : Midwest Racquet Sports (« 4 1/2 (#4) In Stock », FB54) et Ray's Tennis, San Diego (« In stock », « Only 1 left », FB55). Tennis Warehouse US la liste à 299 $ sans aucune taille en stock (« In Stock: 3/2 », date estimée d'arrivée, FB53, FB58) : « en vente chez TW US » (`CLAUDE.md` v2.3.47) ne tient pas tel quel, signalé à `tsa-core`. La phrase actuelle (« bientôt disponible », Tennisnerd du 16/11) reste exacte à sa date ; la mise à jour est facultative, formulation proposée au §5b (R-Q9), sans nom de revendeur ni lien.
 
 ---
 
@@ -1361,6 +1412,135 @@ ligne dans `CREDITS.md`.
 
 ---
 
+### 5b. Fact-check de la passe post-#185 (circuit court) — 04/12/2026
+
+> `tsa-pigiste`, 04/12/2026. Circuit court : les phrases modifiées par le commit 7862df0 et leur voisinage
+> immédiat, FR et EN. Worktree `C:\Users\plene\Documents\_wt\redac-bilan-2026-suite`, branche
+> `agent/redaction/bilan-2026-fiches-185`, HEAD `7862df0`. Lu : `git show 7862df0` (introduction, « Nouvelles
+> franchises », « Les sorties annoncées pour début 2027 », FAQ visible et JSON-LD, ligne des sources de la base),
+> FB45 à FB50, Q-8 et Q-9, journal du 04/12. Base relue : `src/data/racquets-database.ts` (id, variantes, 162 fiches)
+> et `src/data/racquet-additions-provenance.ts` (sources par champ, note `N_CX`). Pages ouvertes : FB51 à FB58 (§2b,
+> « Vérifications du pigiste, 04/12/2026 »). Aucune page HTML modifiée ; seul ce dossier l'est.
+
+**Conclusion : 3 corrections (C9 à C11) et 1 recommandation (R-Q9).** A-N1, A-N2, A-N3, A-N5 et A-N6 sont
+conformes ; A-N4 est conforme pour les États-Unis et **introuvable pour l'Europe** (C9). C10 répare une balise de
+l'EN ; C11 applique F11 aux dates, puisque l'article est en ligne. Aucune valeur produit nouvelle :
+`redaction:valeurs` 52 contrôlées, 0 écart. Aucune allégation de santé, aucun lien commercial ajouté.
+
+#### 1. Affirmations nouvelles (A-N1 à A-N6)
+
+| # | Phrase (FR · EN) | Ce qui a été vérifié | Source, date de lecture, extrait | Verdict | Correction |
+|---|---|---|---|---|---|
+| A-N1 | « depuis le 4 décembre 2026, elle a aussi les sept Extreme de 2026, les cinq MUSE et les quatre Tour de 2026 » · "since December 4, 2026, it also has the seven 2026 Extremes, the five MUSE models and the four 2026 Tours" | Base : 7 `head-extreme-*-2026` (l. 182 à 278), 5 `yonex-muse-*` (l. 1318 à 1382), 4 `prince-tour-*-2026` (l. 697 à 745), une occurrence par id ; aucune autre fiche de ces gammes millésimée 2026 (`head-extreme-standard` et `head-extreme-tour-mp` sont sans millésime) ; 22 entrées `addedOn: '2026-12-04'` dans la provenance ; 162 fiches. Date : commit a221531 (04/12/2026, 09 h 23), fusion de la #185 3446754 (04/12/2026, 11 h 17). Gammes complètes : recoupées hors base | BASE, lue le 04/12/2026 ; FB56 (TW US, sept Extreme 2026 : « the HEAD Extreme returns in 2026 ») ; FB4 (Yonex, L0, cinq MUSE) ; FB5 (Tennisnerd : « The new range includes four frames: ») | conforme | — |
+| A-N2 | Liens « Extreme » → `head-extreme-mp-2026`, « MUSE » → `yonex-muse-100`, « Tour » → `prince-tour-98-2026`, « CX 200 16 × 19 (2027) » → `dunlop-cx-200-16x19-2027` ; lien `dunlop-cx-200` gardé · EN `/en/racquets/<id>.html` | Les quatre id existent, une occurrence chacun (variantes « MP (2026) », « 100 », « 98 (2026) », « 200 16x19 (2027) ») ; en production, les huit URL FR et EN répondent 200 avec le bon titre | BASE ; production, 04/12/2026 vers 11 h 35 (§2b) | conforme | — (ancre de gamme vers un modèle : un lien par gamme, choix documenté au journal) |
+| A-N3 | « dont la sortie mondiale est annoncée pour début janvier 2027 (Tennisnerd, 27/10/2026, d'après Dunlop et les revendeurs) » · "whose global release is announced for early January 2027 (Tennisnerd, Oct. 27, 2026, citing Dunlop and retailers)" | Tennisnerd relu | FB57, 04/12/2026 : « The official global release date for the Dunlop CX 2027 racquet line begins in early January 2027. » | conforme | — (« d'après Dunlop et les revendeurs » est inchangé depuis A63, validé le 03/12 : la page qualifie la date d'« official » et appuie la gamme sur « Retailer listings and Dunlop's official information ») |
+| A-N4 | Corps : « Elle était pourtant déjà en stock chez Tennis Warehouse, aux États-Unis et en Europe, le 4 décembre 2026 » ; FAQ visible et JSON-LD : « le 4 décembre, elle était déjà en stock chez Tennis Warehouse (États-Unis et Europe) » · EN id. | États-Unis : les six fiches CX 2027 de TW US rouvertes, stock relevé taille par taille ; Europe : hôte refusé, non lu | FB51, 04/12/2026, 11 h 34 à 11 h 37 : « In Stock: 4+ », « In Stock: 4 » (CX 200 16x19) ; six fiches sur six en stock, 18 tailles de manche sur 19 ; FB52 : Tennis Warehouse Europe consigné dans `refused-hosts.json` (406, 10/10/2026), aucune requête | **États-Unis : conforme. Europe : introuvable** | **C9** |
+| A-N5 | « notre base a ajouté ce jour-là six de ses modèles, dont la CX 200 16 × 19 (2027), à côté de la génération précédente, la CX 200 » · id. | 6 `dunlop-cx-*-2027` (l. 1901 à 1981), tous `addedOn: '2026-12-04'` ; sept modèles annoncés (FB14, FB15) ; CX 200 OS 2027 sans fiche (FB50) ; `dunlop-cx-200` est la CX 200 de 2024 (commentaire de la base : « génération exacte de la fiche (CX 200 2024, code CX200-24) ») | BASE ; FB14, FB15, FB57 | conforme | — |
+| A-N6 | Ligne des sources de la base : « fiches des HEAD Extreme et Prince Tour de 2026, des Yonex MUSE et des Dunlop CX de 2027 ajoutées le 4 décembre 2026, d'après les fiches produit de Tennis Warehouse (États-Unis et Europe), les mesures de son laboratoire (Tennis Warehouse University) et les pages de Yonex, consultées ce jour-là » · id. | Provenance : extraits L2 TW US et TWE pour les 22 fiches ; 14 extraits L1 TWU (RA et swingweight des Extreme Pro, MP, MP XL et des quatre Tour) ; 25 extraits L0 de www.yonex.com (MUSE) ; en-tête « pages lues le 04/12/2026 » | BASE (`racquet-additions-provenance.ts`), lue le 04/12/2026 | conforme sur le fond : la ligne décrit ce que la provenance consigne ; **balise EN cassée** | **C10** ; signal F9 au point 4 |
+
+#### 2. Corrections demandées
+
+Chaque correction vaut pour le FR et l'EN quand les deux portent la phrase. Le texte de la FAQ visible et celui du
+JSON-LD `FAQPage` restent identiques mot pour mot (`audit:jsonld`).
+
+- **C9** (A-N4) — retirer l'Europe, que rien d'ouvert ne soutient (FB52) ; garder les États-Unis (FB51).
+  - FR, corps (« Les sorties annoncées pour début 2027 ») : « Elle était pourtant déjà en stock chez Tennis
+    Warehouse, aux États-Unis et en Europe, le 4&nbsp;décembre 2026&nbsp;; » → « Elle était pourtant déjà en stock
+    chez Tennis Warehouse aux États-Unis le 4&nbsp;décembre 2026&nbsp;; ».
+  - FR, FAQ « Quelles raquettes sortent début 2027 ? », visible : « le 4&nbsp;décembre, elle était déjà en stock chez
+    Tennis Warehouse (États-Unis et Europe). » → « le 4&nbsp;décembre, elle était déjà en stock chez Tennis Warehouse
+    aux États-Unis. » ; JSON-LD : la même phrase, espaces ordinaires.
+  - EN, body: "Yet it was already in stock at Tennis Warehouse, in the US and in Europe, on December 4, 2026;" →
+    "Yet it was already in stock at Tennis Warehouse in the US on December 4, 2026;".
+  - EN, FAQ "Which racquets come out in early 2027?", visible and JSON-LD: "on December 4, it was already in stock at
+    Tennis Warehouse (US and Europe)." → "on December 4, it was already in stock at Tennis Warehouse in the US.".
+  - L'Europe ne se rétablit que par un extrait verbatim et daté d'une page que le pigiste peut ouvrir ; Tennis
+    Warehouse Europe ne l'est pas (F9).
+- **C10** (A-N6, EN seulement) — la ligne « Tennis String Advisor database: … and Yonex's pages, consulted that
+  day. » (l. 535 de `pro-tennis-equipment-2026-review.html`) a perdu son `</li>` dans 7862df0 : `</ul>` suit
+  directement. Rétablir `</li>` en fin de ligne. Le navigateur ferme l'élément de lui-même, mais le balisage diffère
+  du FR et de la version en ligne.
+- **C11** (F11, FR et EN ; lié à Q-8) — l'article est en ligne depuis le 04/12/2026 (PR #183), et cette passe change
+  des chiffres (fiches de la base) et ajoute une disponibilité datée. F11 : « Toute mise à jour d'un chiffre change
+  la date de mise à jour visible et le `dateModified` du JSON-LD. » La prémisse de Q-8 (« l'article n'est pas
+  publié ») ne tient plus. À la mise en ligne de cette passe : date visible (FR l. 202 « 3 décembre 2026 », EN
+  l. 195 « December 3, 2026 ») complétée d'une date de mise à jour, et `dateModified` (`tsa-redacteur`) ;
+  `article:modified_time` et `modified` du sitemap (`tsa-acquisition`) ; tous à la date réelle de mise en ligne, que
+  l'orchestrateur fixe au GO de Pierre. `datePublished` (2026-12-03) face à une mise en ligne le 04/12 : à trancher
+  par les mêmes, hors de mon périmètre.
+
+#### 3. Réponse à Q-9 et recommandation R-Q9 (non bloquante)
+
+La Speed Sinner est en stock le 04/12/2026 chez deux revendeurs américains indépendants (FB54, FB55), pas chez
+Tennis Warehouse US, qui la liste sans aucune taille en stock (FB53). La phrase actuelle reste exacte à sa date
+(16/11/2026). Si le rédacteur la complète (offre de Q-9), formulation proposée, sans nom de revendeur ni lien (F8),
+et sans « Tennis Warehouse » pour ce modèle :
+
+- FR, corps (volet 3) : « … sans dire que c'est son cadre. Notre base ne l'a pas encore. » → « … sans dire que c'est
+  son cadre. Le 4&nbsp;décembre 2026, deux revendeurs américains l'affichaient en stock. Notre base ne l'a pas
+  encore. »
+- FR, FAQ « Quelle raquette joue Jannik Sinner ? » (visible et JSON-LD) : « La marque a aussi lancé une Speed Sinner,
+  édition spéciale de la Speed «&nbsp;bientôt disponible&nbsp;» aux États-Unis (Tennisnerd, 16/11/2026), sans dire
+  que c'est son cadre. » → « La marque a aussi lancé une Speed Sinner, édition spéciale de la Speed, sans dire que
+  c'est son cadre&nbsp;: annoncée «&nbsp;bientôt disponible&nbsp;» aux États-Unis (Tennisnerd, 16/11/2026), elle y
+  était en stock chez deux revendeurs le 4&nbsp;décembre 2026. »
+- EN, body: "… without saying it is his frame. It is not in our database yet." → "… without saying it is his frame.
+  On December 4, 2026, two US retailers listed it as in stock. It is not in our database yet."
+- EN, FAQ "What racquet does Jannik Sinner use?" (visible and JSON-LD): "The brand has also launched a Speed Sinner,
+  a special edition of the Speed "coming soon" in the US (Tennisnerd, Nov. 16, 2026), without saying it is his
+  frame." → "The brand has also launched a Speed Sinner, a special edition of the Speed, without saying it is his
+  frame: announced as "coming soon" in the US (Tennisnerd, Nov. 16, 2026), it was in stock at two US retailers on
+  December 4, 2026."
+- « Notre base ne l'a pas encore » reste vrai : aucun id `*speed-sinner*` le 04/12/2026.
+
+#### 4. Divergences pour `tsa-core`, signal pour l'orchestrateur
+
+- **Speed Sinner, `CLAUDE.md` v2.3.47** : « en vente chez TW US » ne tient pas tel quel le 04/12/2026. TW US la
+  liste à 299 $ sans taille en stock (FB53) ; elle est en stock chez d'autres revendeurs américains (FB54, FB55). Le
+  motif de non-création (poids non cordé publié par head.com seul) n'est pas en cause.
+- **Note `N_CX`** (« en stock chez TW US et TWE le 04/12/2026 ») : TW US confirmé (FB51) ; TWE non vérifiable par le
+  pigiste (FB52).
+- **Signal F9, pour l'orchestrateur** : `refused-hosts.json` (copie non versionnée,
+  `C:\Users\plene\Documents\_wt\_tsa-scraper-out\refused-hosts.json`) consigne Tennis Warehouse Europe (406,
+  10/10/2026). La provenance des fiches ajoutées les 03 et 04/12 cite des pages TWE lues ces jours-là (en-tête :
+  « une requête par page, robot nommé, agents.md, llms.txt et robots.txt de chaque hôte lus avant »). Je ne tranche
+  pas si cette relecture respecte F9 (« au premier 403, 406 ou 429 […] pas de nouvelle tentative ») ; je n'ai fait
+  aucune requête vers TWE. Si l'orchestrateur ou Pierre juge que non, la ligne des sources (A-N6) et les valeurs L2
+  de TWE dans la base sont à revoir par `tsa-core`, pas par la chaîne éditoriale.
+
+#### 5. Test de glissance (passe post-#185)
+
+| # | Affirmation contestable | Par qui | Défense (fait n°) ou « sans défense » |
+|---|---|---|---|
+| G27 | CX 2027 « déjà en stock chez Tennis Warehouse » aux États-Unis le 4 décembre | fabricant (Dunlop), revendeur | FB51 : six fiches sur six, 18 tailles sur 19, lues le 04/12/2026 ; un stock change d'heure en heure, d'où la date dans la phrase (F11) |
+| G28 | … « et en Europe » | revendeur, lecteur | **sans défense** (FB52) → C9 |
+| G29 | Sortie mondiale « annoncée pour début janvier 2027 » alors que la gamme est déjà en stock (« pourtant ») | fabricant | FB57 : « official global release date » ; la même page annonce des listes et précommandes de fin novembre à décembre, et le stock précède la date officielle |
+| G30 | « les sept Extreme de 2026 » (gamme complète) | fabricant (HEAD) | FB56 : sept raquettes chez TW US ; head.com fermé (429) : décompte d'un revendeur, pas de HEAD |
+| G31 | « les cinq MUSE », « les quatre Tour de 2026 » | fabricants | FB4 (Yonex, L0), FB5 (Tennisnerd) ; BASE |
+| G32 | « six de ses modèles » | lecteur | FB48, FB14 et FB15 (sept annoncés), FB50 (CX 200 OS sans fiche) |
+| G33 | Si R-Q9 est appliquée : Speed Sinner « en stock chez deux revendeurs » américains | fabricant (HEAD), revendeur | FB54, FB55 ; date dans la phrase |
+
+**7 affirmations contestables, 1 sans défense (G28 → C9).**
+
+#### 6. Contrôle et non vérifié
+
+```
+$ npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md
+  OK    rcs yonex-ezone-98 + yonex-poly-tour-pro @ 25,85 | rcs | 32
+52 valeur(s) contrôlée(s), 0 écart(s)            (dernière ligne OK et total ; dossier de ce commit)
+exit 0
+```
+
+La passe ne cite aucune valeur produit nouvelle (des comptes de fiches et une disponibilité) : le bloc
+`valeurs-produit` du §5 reste celui du 03/12.
+
+**Non vérifié** : Tennis Warehouse Europe (F9) ; head.com (429) ; la disponibilité ailleurs que sur les pages lues,
+et après l'heure de lecture ; le sens de « 3/2 » et « 12/19 » au-delà du balisage et de la réponse de TW Staff
+(FB58), sans effet sur les verdicts (les autres tailles portent des quantités) ; le rendu des pages après C9 à C11
+(au rédacteur et à l'orchestrateur).
+
+---
+
 ## 6. Revue SEO — `tsa-acquisition`
 
 Revue établie le 03/12/2026 par `tsa-acquisition` (étape 4b), versée ici par l'orchestrateur sans retouche.
@@ -1478,6 +1658,52 @@ P1 à P4 relèvent du corps : le rédacteur les accepte ou les refuse. P5 et P6 
 
 - À faire à l'étape 8 : URL FR et EN en 200, images en 200 (`node scripts/qa-blog-images.mjs --url https://tennisstringadvisor.org`), canonical et hreflang servis, les deux URL dans `/sitemap.xml`. Aucune soumission à Bing Webmaster Tools ni à Search Console sans le consentement explicite de Pierre (charte §6).
 
+#### 2026-12-04 · vérification en production — `tsa-acquisition`
+
+Relevé le 04/12/2026 de 10 h 51 à 10 h 54 UTC, sur `https://tennisstringadvisor.org`, avec un client HTTP ordinaire : `fetch` de Node, redirections non suivies, 300 ms entre deux requêtes, 97 requêtes en tout. Aucun 403, 406 ni 429. La version servie est celle de `main` `ada9dcb` (PR #183 en 455170f), **avant** la correction de la branche `agent/redaction/bilan-2026-fiches-185`.
+
+- [x] **URL** : FR `/blog/bilan-materiel-tennis-2026.html` 200 et EN `/en/blog/pro-tennis-equipment-2026-review.html` 200, `text/html`, servies par Netlify Edge.
+- [x] **Contenu servi = `origin/main`.** Une fois les balises `<a>` normalisées, le fichier servi est identique ligne pour ligne au fichier de `origin/main` : 580 lignes en FR, 573 en EN.
+  - Le seul écart est la réécriture des liens internes par la production : `href="/x.html"` y devient `href='/x'`.
+  - Cet écart est connu et antérieur. Il est consigné pour A1 au §6 de `montage-hybride-cordage-tennis.md` (« Vérification en production »), et la décision revient à Pierre. Rien de neuf ici.
+- [x] **canonical** : FR → `…/blog/bilan-materiel-tennis-2026.html`, EN → `…/en/blog/pro-tennis-equipment-2026-review.html`. `og:url` et `mainEntityOfPage` sont égaux à la canonical.
+- [x] **hreflang**, identiques et croisés sur les deux pages : `fr` → FR, `en` → EN, `x-default` → FR. Les trois cibles répondent 200.
+  - Les valeurs sont `fr` et `en`, la convention des 40 articles du blog : aucun n'est en `fr-FR` / `en-US`. `inLanguage` du JSON-LD : `fr-FR` et `en`, conformes à la convention.
+- [x] **JSON-LD.** Un bloc par page, JSON valide : `Organization`, `Person`, `WebSite`, `BreadcrumbList`, `Article`, `FAQPage`.
+  - `Article` : `datePublished` 2026-12-03, `dateModified` 2026-12-03 (version en ligne), `image` = la couverture.
+  - Métas : `article:published_time` et `article:modified_time` à 2026-12-03.
+  - `FAQPage` : cinq questions par page. Le contrôle FAQ de `scripts/qa-jsonld.mjs`, appliqué à la page servie, ne relève aucun écart : chaque question et chaque réponse figurent en entier dans le texte visible.
+- [x] **Images.** Huit par page, neuf fichiers distincts, tous en 200 :
+  - la couverture `couverture-bilan-materiel-2026.webp`, qui sert aussi d'`og:image` et de `twitter:image` ;
+  - six photos : `bilan-2026-zverev-roland-garros`, `-alcaraz-coupe-davis`, `-sinner-wimbledon`, `-djokovic-bale`, `-rune-bale`, `-rod-laver-arena` (`image/webp`) ;
+  - les figures `figure-bilan-2026-court-commerce-fr.svg` et `-en.svg` (`image/svg+xml`).
+
+  Le contrôle est fait sur les seules images du bilan ; `qa-blog-images.mjs --url`, qui parcourt tout le blog, n'a pas été lancé.
+- [x] **Sitemap** : `/sitemap.xml` 200, 742 URL. Les deux URL y figurent, chacune avec `lastmod` 2026-12-03. Elles passeront au 2026-12-04 avec la correction.
+- [x] **Index du blog.**
+  - FR `/blog/` 200 : la carte du bilan est la première de « Tous nos articles », sous les onze grandes cartes thématiques.
+  - EN `/en/blog/` 200 : la carte du bilan est en tête de page, premier des 19 liens d'articles.
+- [x] **Liens internes.** 29 en FR et 26 en EN, soit 55 adresses distinctes, testées sous la forme servie (sans `.html`).
+  - Résultat : 55 réponses 200, aucun 308, **aucun 4xx ni 5xx**.
+  - Configurateur : FR `/configurator` 200, EN `/en/configurator` 200.
+- [x] **Liens entrants de la #183.** Les huit pages répondent 200 et portent chacune un lien vers le bilan :
+
+  | Page | Ancre |
+  |---|---|
+  | guerre du spin (FR) | « bilan matériel de la saison 2026 » |
+  | nouveautés 2025-2026 (FR) | « ce qu'annonce l'Open d'Australie 2027 » |
+  | setups ATP top 20 (FR) | « Ce qui a changé dans les sacs en 2026 » |
+  | next-gen (FR) | « bilan matériel de la saison 2026 » |
+  | challengers (FR) | carte « Articles connexes » |
+  | next-gen (EN) | « our 2026 pro gear season review » |
+  | challengers (EN) | carte « Articles connexes » |
+  | chaleur (EN) | « what to expect from the 2027 Australian swing » |
+- [x] **Pour la correction en cours.** Les quatre fiches que lie 7862df0 répondent déjà 200 en production, puisque la #185 est déployée. FR : `/racquets/head-extreme-mp-2026`, `yonex-muse-100`, `prince-tour-98-2026`, `dunlop-cx-200-16x19-2027`. EN : `/en/racquets/<id>.html`, mêmes id.
+- **Non vérifié** :
+  - le rendu visuel, faute de navigateur dans cette passe ;
+  - l'indexation par Bing et Google : les accès ne sont pas ouverts, et aucune soumission ne se fait sans le consentement de Pierre ;
+  - les dates du 04/12, qui ne sont pas encore en ligne.
+
 ---
 
 ## 7. Journal
@@ -1584,3 +1810,145 @@ $ grep -rn "À SOURCER" public/blog public/en/blog
   - Rien n'est commité ; aucun `git add`. RELAIS → orchestrateur (build, rendu, commit par chemins explicites, PR ; GO de Pierre avant toute fusion).
 - 2026-12-03 · orchestrateur — build 0 ; rendu Playwright (Chrome) sur `next start` (port 3417, arrêté par PID) : FR et EN à 1280 et 390 px, clair et sombre, index FR et EN, challengers FR et EN : aucun débordement, aucune image cassée, aucune 4xx ; 55 liens internes testés (200, trois 308 de barre finale). PR #183 ouverte vers `main`, en attente du GO de Pierre.
 - 2026-12-04 · `tsa-redacteur` — photos, circuit court, sur décision de Pierre du 04/12/2026 (« je n'ai rien contre les panneaux publicitaires dans les stades de tennis » ; règle amendée par la PR #184, non fusionnée). **Ajoutées, FR et EN** : I11 (Rod Laver Arena, 26/01/2025), à la fin du H3 « Melbourne en janvier : chaleur et cordage », préférée à R1 (joueuses minuscules, spectateurs au premier plan) parce qu'elle montre l'arène et son toit dont parle le paragraphe ; I2 (Zverev face à Jesper de Jong, Roland-Garros, 31/05/2026), au H2 « vainqueurs » entre le paragraphe d'ouverture et le tableau : n° 1 de fin d'année, seul vainqueur masculin de 2026 sans photo, son exclusion ne tenait qu'au nom d'annonceur. **Réexaminées, non retenues** : I12 Jódar (aucune section qui la serve : le volet 2 ne traite pas de la jeune génération, et dans « Du court au commerce » elle collerait le joueur à la fiche `head-speed-mp`), I6 (Alcaraz déjà montré), I7 (Zverev déjà montré, photo douce), I5 (motif autre que la marque). Fichiers `public/blog/images/bilan-2026-rod-laver-arena.webp` et `bilan-2026-zverev-roland-garros.webp`, 1200 × 800, depuis les originaux de `upload.wikimedia.org` (SHA-1 identique à l'API Commons, licence et auteur relus le 04/12/2026), sans métadonnées, ouverts et regardés avant intégration ; `alt` dans la langue de la page, légende « qui, où, quand » avec l'année, crédit, lien de licence, « recadrée » / « cropped » ; deux lignes et la note du bilan mises à jour dans `CREDITS.md`. Aucun fait ajouté : légendes du pigiste (§3), « toit ouvert » vu sur la photo. Temps de lecture inchangé (environ 60 mots de légende de plus : FR 11 min, EN 12 min) ; aucun chiffre changé, donc ni date visible ni `dateModified` touchées. **Contrôles** : `audit:blog-images` 0 (11 exceptions en AVERT, aucune sur le bilan) ; `audit:blog-funnel` 0 ; `audit:jsonld` 0 échec, 0 avertissement ; `redaction:valeurs` 52 valeurs, 0 écart ; `build-bilan-2026-figures.mts --check` 0 ; `npm run build` 0 ; rendu (`rendu-bilan.cjs` sur `next start`, port 3417, arrêté par PID) : 16 captures, aucun débordement, aucune image cassée, aucune 4xx ; FR et EN regardés à 390 et 1280 px autour des deux photos, clair et sombre. Dans les captures pleine page à 1280 px, la Rod Laver Arena, plus bas sur la page, reste grise ; le script la donne chargée (1200 × 800, `decode()` résolu) et une capture de la fenêtre, faite à sa hauteur, la montre dans les quatre cas : défaut de la capture pleine page, pas de la page. Commit sans push. RELAIS → orchestrateur (push et mise à jour de la PR #183 ; GO de Pierre avant toute fusion, après celle de la PR #184).
+- 2026-12-04 · `tsa-redacteur` — circuit court après la fusion de la PR #185 (22 raquettes ajoutées par `tsa-core`, base 140 → 162 ; `main` 3446754, fusionnée dans la branche par l'orchestrateur, commit 8766444). Les 22 id vérifiés un à un dans `src/data/racquets-database.ts` (une occurrence chacun) ; routes FR `/racquets/<id>` (`generateStaticParams` sur toute la base) et EN `/en/racquets/<id>.html` (`build-en-product-pages.mjs`, tout le catalogue). Faits versés au §2b (FB45 à FB50), questions Q-8 et Q-9 au §4.
+  - **Modifié, FR et EN** (avant → après) :
+    1. Introduction : « Faits relevés le 3 décembre 2026 » → « Faits relevés les 3 et 4 décembre 2026 » (EN « December 3 and 4, 2026 »).
+    2. « Nouvelles franchises » : liens posés sur « Extreme » (`head-extreme-mp-2026`), « MUSE » (`yonex-muse-100`) et « Tour » (`prince-tour-98-2026`), un par gamme ; « et les quatre Defyer, pas encore les autres » → « et les quatre Defyer ; depuis le 4 décembre 2026, elle a aussi les sept Extreme de 2026, les cinq MUSE et les quatre Tour de 2026 » (FB45 à FB47).
+    3. « Les sorties annoncées pour début 2027 » : « la nouvelle gamme Dunlop CX, annoncée pour début janvier 2027 (Tennisnerd, 27/10/2026, d'après Dunlop et les revendeurs), dont les caractéristiques ne sont pas toutes définitives ; notre base n'a que la génération précédente, la CX 200 » → « la nouvelle gamme Dunlop CX, dont la sortie mondiale est annoncée pour début janvier 2027 (Tennisnerd, 27/10/2026, d'après Dunlop et les revendeurs). Elle était pourtant déjà en stock chez Tennis Warehouse, aux États-Unis et en Europe, le 4 décembre 2026 ; notre base a ajouté ce jour-là six de ses modèles, dont la CX 200 16 × 19 (2027), à côté de la génération précédente, la CX 200 » (FB14, FB48, FB49 ; lien `dunlop-cx-200-16x19-2027`, lien `dunlop-cx-200` gardé).
+    4. FAQ « Quelles raquettes sortent début 2027 ? », visible et JSON-LD `FAQPage`, mot pour mot identiques : « … seule la nouvelle gamme Dunlop CX a une date, début janvier. » → « … a une date, début janvier, pour sa sortie mondiale ; le 4 décembre, elle était déjà en stock chez Tennis Warehouse (États-Unis et Europe). » (FB49). « Au 3 décembre 2026 » reste en tête : l'absence d'autre annonce datée est le constat du pigiste à cette date (FB « Introuvable »).
+    5. Sources, ligne de la base : « … au 3 décembre 2026 » + « ; fiches des HEAD Extreme et Prince Tour de 2026, des Yonex MUSE et des Dunlop CX de 2027 ajoutées le 4 décembre 2026, d'après les fiches produit de Tennis Warehouse (États-Unis et Europe), les mesures de son laboratoire (Tennis Warehouse University) et les pages de Yonex, consultées ce jour-là ». Aucun lien vers une fiche revendeur, aucun lien commercial ajouté.
+  - **Retiré délibérément, FR et EN** : « dont les caractéristiques ne sont pas toutes définitives » / « whose specs are not all final » (FB15, 27/10/2026). Périmé depuis que la base porte des fiches revendeur des six modèles, et l'article ne cite aucune caractéristique de la CX 2027 ; le point glissant « 64 contre 66 » (F2) reste respecté.
+  - **Affirmations nouvelles, à fact-checker par `tsa-pigiste`** (FR et EN) :
+    - **A-N1** « depuis le 4 décembre 2026, [notre base] a aussi les sept Extreme de 2026, les cinq MUSE et les quatre Tour de 2026 » · FB45, FB46, FB47.
+    - **A-N2** les quatre liens produit : Extreme → `head-extreme-mp-2026`, MUSE → `yonex-muse-100`, Tour → `prince-tour-98-2026`, « CX 200 16 × 19 (2027) » → `dunlop-cx-200-16x19-2027` · FB45 à FB48.
+    - **A-N3** « dont la sortie mondiale est annoncée pour début janvier 2027 (Tennisnerd, 27/10/2026, d'après Dunlop et les revendeurs) » : « sortie mondiale » reprend « official global release date » (extrait de FB14) · FB14 et note `N_CX`.
+    - **A-N4** « Elle était pourtant déjà en stock chez Tennis Warehouse, aux États-Unis et en Europe, le 4 décembre 2026 » (corps) et « le 4 décembre, elle était déjà en stock chez Tennis Warehouse (États-Unis et Europe) » (FAQ visible et JSON-LD) · FB49. **Point faible** : la mention de stock est une note de `tsa-core`, sans extrait verbatim ; rouvrir une fiche TW US ou TWE. Si elle ne tient pas, je reviens à « annoncée pour début janvier 2027 » partout (corps, FAQ, JSON-LD).
+    - **A-N5** « notre base a ajouté ce jour-là six de ses modèles […] à côté de la génération précédente, la CX 200 » · FB48 (sept modèles annoncés selon FB14-FB15, CX 200 OS sans fiche, FB50).
+    - **A-N6** la ligne des sources ci-dessus (nature des sources : Yonex L0, TWU L1, TW US et TWE L2) · provenance de `tsa-core`.
+  - **Non changé, et pourquoi** :
+    - **Figure et tableau « Du court au commerce »** : les cadres du commerce des sept pros sont `babolat-pure-aero-98`, `head-speed-mp`, `yonex-ezone-98`, `tecnifibre-tfight-305s-id` et `yonex-percept-97`, aucune des nouvelles fiches ; `--check` 0 après la fusion (le passage de `RA_RANGE.min` de 57 à 55 ne touche pas l'indice). Script et SVG non touchés ; leur « base au 3 décembre 2026 », comme la ligne « Limites » sur l'indice, reste exacte (indices inchangés sur la base du 4).
+    - **Zverev** : aucune Gravity ajoutée, « absents faute de données » inchangé.
+    - **Speed Sinner** : toujours absente de la base ; « Notre base ne l'a pas encore » reste vrai, aucun lien. « Bientôt disponible » (16/11/2026) reste exact à sa date ; `tsa-core` la dit en vente chez TW US le 04/12 sans extrait : Q-9.
+    - **CX 200 OS 2027** : ni nommée ni liée. **Pro Staff Classic** : absente de l'article (Lehecka n'est pas cité), rien à écrire.
+    - **MUSE 100 à RA 55, plus bas RA de la base** : non écrit (F2 et aucune tendance écrite sur la souplesse des cadres, §2b « Non retenu »). Aucune allégation de santé.
+    - **Dates** visible, `datePublished`, `dateModified`, `article:*_time`, sitemap : laissées au 2026-12-03 (Q-8).
+    - **Temps de lecture** : environ 70 mots de corps de plus par langue (FR environ 2 830, EN environ 2 970) : 11 et 12 min, inchangés.
+  - **Hors périmètre, signalé** : `audit:comptages` donne 12 AVERT « 140 raquettes » / « 140 racquets » dans `guide-materiel-tennis.html` (l. 483, 514, 518, 581, 1112, 1148) et `how-to-choose-tennis-equipment.html` (l. 289, 340, 371, 375, 438, 792), dont trois sans date (FR 518, EN 289 et 375) ; plus `.next` et `public/data/catalog.json` antérieurs à la base de 162. Aucun ne vise le bilan ; non corrigés ici.
+  - **Contrôles** (04/12/2026, sur 8766444 plus les trois fichiers de cette passe) :
+
+```
+$ npx tsc --noEmit
+exit 0
+
+$ npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md
+52 valeur(s) contrôlée(s), 0 écart(s)            (aucune valeur produit nouvelle citée : bloc du §5 inchangé)
+exit 0
+
+$ npm run audit:blog-funnel
+  OK    public/blog : 23 pages contrôlées (GA4 unique, referrer intact)
+  OK    public/en/blog : 20 pages contrôlées (GA4 unique, referrer intact)
+instrument A3 intact : la lecture GA4 referrer -> configurateur reste valide
+exit 0
+
+$ npm run audit:blog-images
+11 avertissement(s) — exceptions en cours, à résorber   (aucune sur le bilan)
+images du blog conformes à la règle du 10/10/2026
+exit 0
+
+$ npm run audit:jsonld
+  OK    FAQPage : 37 FAQ, 179 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  OK    sitemap : 41 articles, chaque date `modified` est le dateModified de l'article, aucun new Date() sans argument
+Conforme — 0 échec(s), 0 avertissement(s)
+exit 0
+
+$ npm run audit:claims
+Conforme — 0 échec(s), 10 avertissement(s)      (les 10 antérieurs, aucun sur le bilan FR ni EN)
+exit 0
+
+$ npm run audit:comptages
+Catalogue (src/data, chargeur de catalog.json) : 162 raquettes, 180 cordages
+        (blog : 43 pages lues, 12 divergence(s) signalée(s) au rédacteur, jamais bloquantes)
+Conforme — 0 échec(s), 14 avertissement(s)      (12 « 140 » des deux guides, .next, catalog.json ; aucun sur le bilan)
+exit 0
+
+$ npx tsx scripts/blog-covers/build-bilan-2026-figures.mts --check
+  OK    (six lignes : deux SVG, blocs « figure » et « tableau » FR et EN conformes à la base)
+exit 0
+
+$ grep -rn "À SOURCER" public/blog public/en/blog
+(aucune ligne, exit 1)
+```
+
+  - **Non vérifié** : `npm run build` et rendu (à l'orchestrateur) ; en particulier, les quatre liens EN `/en/racquets/<id>.html` n'existent qu'après le prebuild. Commit par chemins explicites, sans push. RELAIS → `tsa-pigiste` (A-N1 à A-N6, Q-9), puis orchestrateur (Q-8, build, rendu, push ; GO de Pierre avant toute fusion).
+- 2026-12-04 · `tsa-pigiste` — fact-check de la passe post-#185 (circuit court, commit 7862df0), worktree `redac-bilan-2026-suite`. Verdicts au §5b : A-N1, A-N2, A-N3, A-N5, A-N6 conformes ; A-N4 conforme pour les États-Unis (six fiches CX 2027 de TW US en stock, 18 tailles sur 19, lues le 04/12/2026 entre 11 h 34 et 11 h 37), introuvable pour l'Europe (Tennis Warehouse Europe consigné refusé, 406, 10/10/2026 : aucune requête). Corrections C9 (retirer « et en Europe », corps, FAQ visible et JSON-LD, FR et EN), C10 (`</li>` manquant, ligne des sources EN), C11 (F11 : date de mise à jour visible, `dateModified`, `article:modified_time`, sitemap, l'article étant en ligne ; lié à Q-8). Réponse à Q-9 au §4 : Speed Sinner en stock chez deux revendeurs américains le 04/12/2026, pas chez TW US (aucune taille en stock) ; mise à jour facultative R-Q9. Faits FB51 à FB58 au §2b. Divergences pour `tsa-core` et signal F9 (pages TWE lues les 03 et 04/12 malgré le refus consigné) à l'orchestrateur, §5b point 4. Aucune page HTML ni `src/` modifiés ; `redaction:valeurs` 52/0. Commit du seul dossier, sans push. RELAIS → `tsa-redacteur` (C9, C10, C11 pour sa part, R-Q9 s'il la retient), `tsa-acquisition` (C11 : `article:modified_time`, sitemap), orchestrateur (Q-8, signal F9, GO de Pierre avant toute fusion).
+- 2026-12-04 · `tsa-redacteur` — corrections du fact-check post-#185 (§5b), worktree `redac-bilan-2026-suite`, branche `agent/redaction/bilan-2026-fiches-185`, sur e523edd. Contexte : la PR #183 a été fusionnée par Pierre à 10 h 26 UTC dans sa version 455170f, avant la passe du matin ; l'article est en ligne depuis le 04/12/2026 vers 10 h 27 UTC avec la phrase fausse sur la CX 200, que 7862df0 corrige. Texte du §5b appliqué tel quel, FR et EN ; FAQ visible et JSON-LD identiques mot pour mot.
+  - **C9 appliquée** (Europe retirée de la phrase de stock, trois endroits par langue) :
+    - corps FR : « en stock chez Tennis Warehouse, aux États-Unis et en Europe, le 4 décembre 2026 » → « en stock chez Tennis Warehouse aux États-Unis le 4 décembre 2026 » ; EN « at Tennis Warehouse, in the US and in Europe, on December 4, 2026 » → « at Tennis Warehouse in the US on December 4, 2026 » ;
+    - FAQ « Quelles raquettes sortent début 2027 ? », visible et JSON-LD : « chez Tennis Warehouse (États-Unis et Europe). » → « chez Tennis Warehouse aux États-Unis. » ; EN « at Tennis Warehouse (US and Europe). » → « at Tennis Warehouse in the US. ».
+    - **Gardée** : la ligne des sources de la base, « fiches produit de Tennis Warehouse (États-Unis et Europe) », qui décrit la provenance des fiches et non un stock (A-N6 jugée conforme au §5b ; le signal F9 sur les pages TWE reste à l'orchestrateur, §5b point 4). Si l'orchestrateur ou Pierre écarte les valeurs TWE, elle se corrige avec la base.
+  - **C10 appliquée** (EN) : `</li>` rétabli en fin de ligne des sources de la base, avant `</ul>`. Erreur de ma passe 7862df0 (le remplacement avait omis la balise).
+  - **R-Q9 retenue** (FB54, FB55 ; sans nom de revendeur ni lien, F8 ; constat Tennisnerd du 16/11/2026 gardé) :
+    - volet 3, FR : « … sans dire que c'est son cadre. Notre base ne l'a pas encore. » → « … sans dire que c'est son cadre. Le 4 décembre 2026, deux revendeurs américains l'affichaient en stock. Notre base ne l'a pas encore. » ; EN « … without saying it is his frame. It is not in our database yet. » → « … without saying it is his frame. On December 4, 2026, two US retailers listed it as in stock. It is not in our database yet. » ;
+    - FAQ « Quelle raquette joue Jannik Sinner ? », visible et JSON-LD : « La marque a aussi lancé une Speed Sinner, édition spéciale de la Speed « bientôt disponible » aux États-Unis (Tennisnerd, 16/11/2026), sans dire que c'est son cadre. » → « La marque a aussi lancé une Speed Sinner, édition spéciale de la Speed, sans dire que c'est son cadre : annoncée « bientôt disponible » aux États-Unis (Tennisnerd, 16/11/2026), elle y était en stock chez deux revendeurs le 4 décembre 2026. » ; EN, même changement (« announced as "coming soon" in the US (Tennisnerd, Nov. 16, 2026), it was in stock at two US retailers on December 4, 2026 »).
+  - **C11, ma part** (décision de l'orchestrateur sur Q-8 : article publié, chiffres changés) : date visible « 3 décembre 2026 » → « 3 décembre 2026 · mis à jour le 4 décembre 2026 » (EN « December 3, 2026 · updated December 4, 2026 », convention des articles mis à jour) ; `dateModified` 2026-12-03 → 2026-12-04, FR et EN. **Non touchés, à `tsa-acquisition`** : `datePublished` (l. 83 des deux pages), `article:published_time` (l. 27), `article:modified_time` (l. 28), et `modified` dans `src/app/sitemap.ts` (l. 87 pour le FR, l. 147 pour l'EN), tous au 2026-12-03.
+  - **Temps de lecture** : une vingtaine de mots de plus par langue, 11 et 12 min inchangés. Aucune valeur produit nouvelle ; aucun lien ajouté ; aucune allégation de santé.
+  - **Contrôles** (04/12/2026, sur e523edd plus les trois fichiers de cette passe) :
+
+```
+$ npx tsc --noEmit
+exit 0
+
+$ npm run redaction:valeurs -- docs/redaction/bilan-materiel-tennis-2026.md
+52 valeur(s) contrôlée(s), 0 écart(s)
+exit 0
+
+$ npm run audit:blog-funnel
+instrument A3 intact : la lecture GA4 referrer -> configurateur reste valide
+exit 0
+
+$ npm run audit:blog-images
+11 avertissement(s) — exceptions en cours, à résorber   (aucune sur le bilan)
+images du blog conformes à la règle du 10/10/2026
+exit 0
+
+$ npm run audit:jsonld
+  OK    FAQPage : 37 FAQ, 179 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  ECHEC sitemap.ts:87 BLOG_ARTICLES : « bilan-materiel-tennis-2026.html » déclare modified 2026-12-03, son JSON-LD dit dateModified 2026-12-04
+  ECHEC sitemap.ts:147 EN_BLOG_ARTICLES : « pro-tennis-equipment-2026-review.html » déclare modified 2026-12-03, son JSON-LD dit dateModified 2026-12-04
+  AVERT .next/server/app/sitemap.xml.body absent (npm run build) : sitemap construit non vérifié
+NON CONFORME — 2 échec(s), 1 avertissement(s)
+exit 1        (attendu : le sitemap revient à tsa-acquisition, C11)
+
+$ npm run audit:claims
+Conforme — 0 échec(s), 10 avertissement(s)      (les 10 antérieurs, aucun sur le bilan)
+exit 0
+
+$ npm run audit:comptages
+Conforme — 0 échec(s), 14 avertissement(s)      (12 « 140 » des deux guides ; .next et catalog.json absents dans ce worktree)
+exit 0
+
+$ npx tsx scripts/blog-covers/build-bilan-2026-figures.mts --check
+  OK    (six lignes : deux SVG, blocs « figure » et « tableau » FR et EN conformes à la base)
+exit 0
+
+$ grep -rn "À SOURCER" public/blog public/en/blog
+(aucune ligne, exit 1)
+```
+
+  - **Non vérifié** : build et rendu (orchestrateur). Commit par chemins explicites, sans push. RELAIS → `tsa-acquisition` (C11 : `article:modified_time`, sitemap, et `datePublished` / `article:published_time` à trancher), puis orchestrateur (build, rendu, push ; signal F9 ; GO de Pierre avant toute fusion).
+- 2026-12-04 · `tsa-acquisition` — deux tâches.
+  - **C11, ma part**, branche `agent/redaction/bilan-2026-fiches-185`, sur décision de l'orchestrateur. `datePublished` et `article:published_time` restent au 2026-12-03, comme la date visible de publication. Passent au 2026-12-04 :
+    - `article:modified_time`, l. 28 des pages FR et EN ;
+    - `modified` dans `src/app/sitemap.ts`, l. 87 (FR) et l. 147 (EN).
+
+    Rien d'autre n'est touché dans les articles. `npm run audit:jsonld` donne 0 échec, avec un seul avertissement : sitemap construit absent, faute de build. Les deux échecs sitemap du rédacteur sont levés. `npx tsc --noEmit` sort en 0.
+  - **Étape 8, vérification en production** de la version en ligne (`ada9dcb`), détail au §6. Les deux URL répondent 200, et le contenu servi est celui de `main` à la réécriture des liens près (écart A1 connu). Le reste est conforme :
+    - canonical et hreflang croisés ;
+    - JSON-LD valide et FAQ visible = JSON-LD ;
+    - neuf images en 200 ;
+    - les deux URL au sitemap (`lastmod` 2026-12-03) ;
+    - les cartes en tête des index FR (« Tous nos articles ») et EN ;
+    - 55 liens internes en 200, aucun 4xx ni 5xx ;
+    - les huit liens entrants présents.
+
+    Au total, 97 requêtes, sans aucun refus. Aucune soumission externe. Commit par chemins explicites, sans push. RELAIS → orchestrateur (build, rendu, push ; GO de Pierre avant toute fusion ; nouvelle vérification en production après déploiement : dates du 04/12, `lastmod` du sitemap, liens des quatre fiches).

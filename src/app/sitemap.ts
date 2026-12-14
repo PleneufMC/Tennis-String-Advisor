@@ -84,7 +84,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Montage hybride, montants et travers (23/11/2026), appairé en hreflang.
   { slug: 'montage-hybride-cordage-tennis.html', modified: '2026-11-26' },
   // Bilan matériel de la saison 2026 et cap sur 2027 (03/12/2026), appairé en hreflang.
-  { slug: 'bilan-materiel-tennis-2026.html', modified: '2026-12-03' },
+  { slug: 'bilan-materiel-tennis-2026.html', modified: '2026-12-04' },
 ];
 
 // Pages anglaises statiques publiques (`public/en/*.html`).
@@ -144,7 +144,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Adapté du FR guide-materiel-tennis (03/12/2026), appairé en hreflang.
   { slug: 'how-to-choose-tennis-equipment.html', modified: '2026-12-03' },
   // Adapté du FR bilan-materiel-tennis-2026 (03/12/2026), appairé en hreflang.
-  { slug: 'pro-tennis-equipment-2026-review.html', modified: '2026-12-03' },
+  { slug: 'pro-tennis-equipment-2026-review.html', modified: '2026-12-04' },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

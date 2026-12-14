@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type AnchorHTMLAttributes } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -26,6 +26,13 @@ const navigation: { key: TranslationKey; href: string }[] = [
 const secondaryNavigation: { key: TranslationKey; href: string }[] = [
   { key: 'nav.guides', href: '/blog/' },
 ];
+
+// Index statiques de `public/` (`/blog/`, `/en/`, `/en/blog/`) : `<a href>` simple, pas `next/link`, qui retire la barre
+// finale (`/blog/` servi `/blog`) et vise un doublon de l'URL canonique (diagnostic d'indexation du 05/12/2026, P7).
+function NavLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  if (href !== '/' && href.endsWith('/')) return <a href={href} {...props} />;
+  return <Link href={href} {...props} />;
+}
 
 // Icons
 function MenuIcon({ className }: { className?: string }) {
@@ -98,7 +105,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
+            <NavLink href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
               <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
                 <TennisIcon className="w-6 h-6 text-white" />
               </div>
@@ -106,13 +113,13 @@ export function Header() {
                 <span className="text-lg font-bold text-gray-900 dark:text-white">Tennis String</span>
                 <span className="text-lg font-bold text-green-600 dark:text-tennis-green-400"> Advisor</span>
               </div>
-            </Link>
+            </NavLink>
           </div>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:items-center lg:gap-x-0.5 xl:gap-x-1">
             {navigation.map((item) => (
-              <Link
+              <NavLink
                 key={item.key}
                 href={localizeHref(item.href, pathname)}
                 className={cn(
@@ -123,14 +130,14 @@ export function Header() {
                 )}
               >
                 {t(item.key)}
-              </Link>
+              </NavLink>
             ))}
             
             {/* Separator */}
             <div className="w-px h-6 bg-gray-200 mx-1 xl:mx-2 dark:bg-slate-700" />
             
             {secondaryNavigation.map((item) => (
-              <Link
+              <NavLink
                 key={item.key}
                 href={localizeHref(item.href, pathname)}
                 className={cn(
@@ -141,7 +148,7 @@ export function Header() {
                 )}
               >
                 {t(item.key)}
-              </Link>
+              </NavLink>
             ))}
           </div>
 
@@ -186,7 +193,7 @@ export function Header() {
           <div className="lg:hidden border-t border-gray-200 py-4 animate-slide-down dark:border-slate-800">
             <div className="space-y-1">
               {navigation.map((item) => (
-                <Link
+                <NavLink
                   key={item.key}
                   href={localizeHref(item.href, pathname)}
                   onClick={() => setMobileMenuOpen(false)}
@@ -198,13 +205,13 @@ export function Header() {
                   )}
                 >
                   {t(item.key)}
-                </Link>
+                </NavLink>
               ))}
               
               <div className="my-3 border-t border-gray-200 dark:border-slate-800" />
               
               {secondaryNavigation.map((item) => (
-                <Link
+                <NavLink
                   key={item.key}
                   href={localizeHref(item.href, pathname)}
                   onClick={() => setMobileMenuOpen(false)}
@@ -216,7 +223,7 @@ export function Header() {
                   )}
                 >
                   {t(item.key)}
-                </Link>
+                </NavLink>
               ))}
               
               <div className="my-3 border-t border-gray-200 dark:border-slate-800" />
