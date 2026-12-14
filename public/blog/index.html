@@ -118,10 +118,18 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
-    <!-- Derniers articles : les trois datePublished les plus récents (JSON-LD de
-         chaque article), le plus récent en grand. Un nouvel article prend la
-         première place ; le troisième descend en tête de « Tous nos articles ».
-         La date de chaque carte est la date de publication affichée dans l'article. -->
+    <!-- Derniers articles : les trois articles dont la date de référence est la
+         plus récente, le plus récent en grand. La date de référence est la date
+         de publication (datePublished du JSON-LD), ou la date de refonte quand
+         l'article est une refonte. Une refonte est une réécriture complète
+         établie par la ligne d'auteur de l'article (« réécrit le … », cas de
+         cordage-tennis-elbow) ou par son dossier docs/redaction/ (cas du guide
+         du matériel, #182) ; un ajout de section ou une mise à jour de chiffres
+         ou de dates n'en est pas une. À égalité, le dateModified le plus récent
+         d'abord, puis le slug. Un nouvel article prend la première place ; le
+         troisième descend en tête de « Tous nos articles ». La carte affiche la
+         date avec le mot de l'article : sa date de publication, ou, pour une
+         refonte, « Réécrit le … » ou « Mis à jour le … ». -->
     <section id="derniers-articles" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
         📰 Derniers articles
@@ -162,6 +170,26 @@
 
       <div class="grid md:grid-cols-2 gap-6 mt-6">
 
+        <a href="guide-materiel-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3 flex-wrap">
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">📚 Guide</span>
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">17 min</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
+              Comment choisir son matériel de tennis
+            </h3>
+            <p class="text-gray-600 text-sm mb-3">
+              Raquette, cordage et tension dans le bon ordre, puis la fermeté du montage complet, lue avec l'indice RCS et son palier.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+              <span>📅 Mis à jour le 3 décembre 2026</span>
+              <span>•</span>
+              <span>Tennis String Advisor</span>
+            </div>
+          </div>
+        </a>
+
         <a href="montage-hybride-cordage-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -181,6 +209,19 @@
             </div>
           </div>
         </a>
+
+      </div>
+    </section>
+
+    <!-- Tous nos articles : ordre antichronologique strict par date de référence
+         (définie au bloc « Derniers articles »), puis dateModified et slug à égalité ;
+         chaque article une seule fois sur la page, trois derniers compris ; la
+         carte affiche la date que montre l'article. -->
+    <section id="tous-les-articles" class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+        📚 Tous nos articles
+      </h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
         <a href="comparer-deux-montages-cordage-tension.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
@@ -202,19 +243,6 @@
           </div>
         </a>
 
-      </div>
-    </section>
-
-    <!-- Tous nos articles : ordre antichronologique strict par datePublished
-         (JSON-LD de l'article), puis dateModified à égalité ; chaque article une
-         seule fois sur la page, trois derniers compris ; la date de la carte est
-         la date de publication affichée dans l'article. -->
-    <section id="tous-les-articles" class="mb-12">
-      <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-        📚 Tous nos articles
-      </h2>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
         <a href="cordage-polyester-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border border-green-200">
           <div class="p-6">
             <div class="flex items-center gap-2 mb-3 flex-wrap">
@@ -231,6 +259,24 @@
               <span>📅 9 octobre 2026</span>
               <span>•</span>
               <span>Pierre Fermanian</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="cordage-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">🩺 Santé</span>
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">10 min</span>
+            </div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition">
+              Tennis elbow et cordage : du boyau très confortable (indice 17) au polyester ferme (31)
+            </h3>
+            <p class="text-gray-600 text-sm mb-3">
+              17 cordages passés à l'indice RCS, du boyau (17) au polyester médian (31), et ce que cordage, tension et raquette y changent.
+            </p>
+            <div class="flex items-center gap-4 text-xs text-gray-500">
+              <span>📅 Réécrit le 9 octobre 2026</span>
             </div>
           </div>
         </a>
@@ -554,42 +600,6 @@
             </p>
             <div class="flex items-center gap-4 text-xs text-gray-500">
               <span>📅 19 décembre 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="cordage-tennis-elbow.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
-          <div class="p-6">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">🩺 Santé</span>
-              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">10 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-red-600 transition">
-              Tennis elbow et cordage : du boyau très confortable (indice 17) au polyester ferme (31)
-            </h3>
-            <p class="text-gray-600 text-sm mb-3">
-              17 cordages passés à l'indice RCS, du boyau (17) au polyester médian (31), et ce que cordage, tension et raquette y changent.
-            </p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>📅 17 décembre 2025</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="guide-materiel-tennis.html" class="block bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition group border">
-          <div class="p-6">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">📚 Guide</span>
-              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs">17 min</span>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-green-600 transition">
-              Comment choisir son matériel de tennis
-            </h3>
-            <p class="text-gray-600 text-sm mb-3">
-              Raquette, cordage et tension dans le bon ordre, puis la fermeté du montage complet, lue avec l'indice RCS et son palier.
-            </p>
-            <div class="flex items-center gap-4 text-xs text-gray-500">
-              <span>📅 1 janvier 2025</span>
             </div>
           </div>
         </a>
