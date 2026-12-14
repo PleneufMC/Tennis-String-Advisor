@@ -1,5 +1,6 @@
 'use client';
 
+import type { AnchorHTMLAttributes } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getAlternateUrl, isEnglishPath, localizeHref } from '@/lib/i18n/route-map';
@@ -36,6 +37,13 @@ const footerNavigation = {
     { key: 'footer.link.statistics' as TranslationKey, href: '/statistics' },
   ],
 };
+
+// Index statiques de `public/` (`/blog/`, `/en/`, `/en/blog/`) : `<a href>` simple, pas `next/link`, qui retire la barre
+// finale (`/blog/` servi `/blog`) et vise un doublon de l'URL canonique (diagnostic d'indexation du 05/12/2026, P7).
+function NavLink({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  if (href !== '/' && href.endsWith('/')) return <a href={href} {...props} />;
+  return <Link href={href} {...props} />;
+}
 
 function TennisIcon({ className }: { className?: string }) {
   return (
@@ -74,7 +82,7 @@ export function Footer() {
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           {/* Brand section */}
           <div className="space-y-8">
-            <Link href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
+            <NavLink href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
               <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center">
                 <TennisIcon className="w-6 h-6 text-white" />
               </div>
@@ -82,7 +90,7 @@ export function Footer() {
                 <span className="text-lg font-bold text-white">Tennis String</span>
                 <span className="text-lg font-bold text-green-400"> Advisor</span>
               </div>
-            </Link>
+            </NavLink>
             <p className="text-sm leading-6 text-gray-300 max-w-xs">
               {t('footer.tagline')}
             </p>
@@ -96,12 +104,12 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   {footerNavigation.product.map((item) => (
                     <li key={item.key}>
-                      <Link
+                      <NavLink
                         href={localizeHref(item.href, pathname)}
                         className="text-sm leading-6 text-gray-400 hover:text-white transition-colors"
                       >
                         {t(item.key)}
-                      </Link>
+                      </NavLink>
                     </li>
                   ))}
                 </ul>
@@ -111,13 +119,13 @@ export function Footer() {
                 <ul role="list" className="mt-6 space-y-4">
                   {footerNavigation.resources.map((item) => (
                     <li key={item.key}>
-                      <Link
+                      <NavLink
                         // Premium : `/en/pricing` en anglais (22/11/2026), même page et mêmes Payment Links que `/pricing`.
                         href={localizeHref(item.href, pathname)}
                         className="text-sm leading-6 text-gray-400 hover:text-white transition-colors"
                       >
                         {t(item.key)}
-                      </Link>
+                      </NavLink>
                     </li>
                   ))}
                   {/* TennisMatchFinder, même propriétaire. Le §1 du CLAUDE.md
