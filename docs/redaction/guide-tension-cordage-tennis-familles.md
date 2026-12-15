@@ -593,6 +593,86 @@ Bloc `valeurs-produit` : les lignes de l'`alt` EN « at 40, 49 and 57 lb » sont
 
 **Non conforme : 1 correction bloquante (C-1), 6 à corriger (O-1 à O-6), 4 suggestions (S-2 à S-5).** Toutes portent sur des mots ou sur l'`alt` EN ; aucune valeur de la base n'est en cause, aucune divergence pour `tsa-core`. Après correction, relancer `npm run redaction:valeurs` : les trois lignes `@ 25,855` du bloc ci-dessus doivent être retirées ou remplacées par la tension réellement écrite (si l'`alt` dit « 18, 22 and 26 kg », les lignes `@ 26` couvrent déjà ces valeurs) et la sortie doit être 0 ; un circuit court de fact-check suffira (valeurs touchées et leur voisinage).
 
+### Revérification — circuit court (`tsa-pigiste`, 2026-12-15, tête `54ced5e`)
+
+Périmètre : `git diff 1049acc..HEAD -- public/` seulement (corps FR et EN, `alt` et titre du graphique EN, réponses FAQPage recopiées), plus les valeurs ajoutées par P-1 et P-2. Aucune page externe rouverte : chaque phrase retouchée se rattache à un fait déjà au dossier (T1, T7, T20, T21 du dossier `-depart` ; G11, G20 à G23). Section Alcaraz / Sinner (A22) hors périmètre, non revérifiée.
+
+| Point | Phrase vérifiée (FR · EN) | Rattachement | Verdict |
+|---|---|---|---|
+| C-1 | `alt` et titre EN : « at 18, 22 and 26 kg (39.7, 48.5 and 57.3 lb) », « from 18 to 26 kg (39.7 to 57.3 lb) » ; 16 indices × 2 cadres inchangés | 18 / 22 / 26 kg = 39,68 / 48,50 / 57,32 lb ; `redaction:valeurs` aux tensions écrites (18,008 ; 21,999 ; 25,991 kg) : OK ; `--check` du script : OK FR et EN | conforme |
+| O-1 | Tableau 2.2 « publié par une base, pas une mesure sur votre raquette » · « published by a database, not a measurement on your racquet » ; FAQ « Que ce cordage affiche 25 % … selon le protocole de cette base » · EN idem ; FAQPage identique | G13, G14 ; plus aucune mention « corde seule » / « on its own » dans le diff | conforme |
+| O-2 | EN 5.4 « Poly Tour Air at 18 kg (40 lb) gives 20 (19.81 before rounding) » | G6 (19,81 à 18 kg) ; la FAQ EN « at 40 lb (18 kg) gives … 20 » ne cite pas 19,81 (19,88 à 40 lb, G23 : 20) | conforme |
+| O-3 | FR « dès 24,5 kg » · EN « from 54 lb (24.5 kg) » | G22 ; `redaction:valeurs` @ 24,5 et @ 24,494 → 32 ; 54 lb = 24,494 kg | conforme |
+| O-4 | « méthode de pose, pas un choix de cordage ; associer deux cordages, ou deux jauges, différents aux montants et aux travers, c'est un montage hybride » · EN idem | G20 (« any two string types or gauges - one for the mains and one for the crosses »), G21 | conforme |
+| O-5 | L'essentiel et chapeau 5.4 : « En médiane, … déplace l'indice RCS davantage que les écarts de tension usuels » · « On median values, … moves the RCS index more than the usual tension offsets » | G8, G15 ; même formule que la conclusion (A23) | conforme |
+| O-6 | FAQ « sous la plage publiée des deux cadres que nous avons lus » · « below the published range of the two frames we read » ; FAQPage identique | G11 | conforme |
+| S-2 | « Médiane, calculée par nous, de 41,2 % » · « Median, calculated by us, of 41.2% » | D1-F15 | conforme |
+| S-3 | En-tête des sources et lignes TW Blade / Pure Drive, TW « How to Choose », Babolat Gen11 datées du 3 décembre 2026 | T1, T7, T8, T20 : consultés le 2026-12-03 au dossier `-depart` ; Wilson (T21) déjà daté du 21/11 | conforme |
+| S-4 | « Celles de Wilson et de Head n'ont pas pu être lues ; celles de Babolat et de Yonex, nous ne les avons pas trouvées » · EN idem | §2, Q4 | conforme |
+| S-5 | `--check` étendu (outil du rédacteur) | relancé : « graphique et chiffres cités conformes à la base », FR et EN | conforme |
+| P-1 | EN FAQ « (2 lb (about 1 kg) for Tennis Warehouse and Wilson, 2 to 3 kg (4.4 to 6.6 lb) for RacketStation …) » ; 5.4 EN « 2 lb (about 1 kg) less for a polyester » ; FAQPage identique | T20 (2 lb, unité de la source), T21 (Wilson « 1 kg (2 lb) »), FB23 (2 à 3 kg) ; 2 lb = 0,91 kg ; 2-3 kg = 4,41-6,61 lb | conforme |
+| P-2 | FR FAQ « (21,3 kg pour la Wilson Blade 100 v10 selon Tennis Warehouse, 21 kg pour la Babolat Pure Drive selon Babolat) » · EN « (47 lb … per Tennis Warehouse, 46 lb … per Babolat) » ; FAQPage identique | T1 (TW, « 47 to 57 pounds », 47 lb = 21,32 kg) ; T7 (Babolat L0, « 21-25 Kg / 46-55 Lbs » : les deux unités sont celles de la source) ; F5 : chaque plage attribuée à son auteur | conforme |
+
+Contrôles relancés le 2026-12-15 sur `54ced5e` :
+
+```
+$ npm run redaction:valeurs -- docs/redaction/guide-tension-cordage-tennis-familles.md
+  OK    raquette wilson-blade-100-v10 | ra | 61
+  OK    raquette babolat-pure-drive-standard | ra | 69
+  OK    raquette yonex-percept-100 | ra | 66
+  OK    cordage toroline-o-toro-tour | rigidite | 216,6
+  OK    cordage babolat-sg-spiraltek | rigidite | 180
+  OK    cordage tecnifibre-triax | rigidite | 162
+  OK    cordage yonex-poly-tour-air | rigidite | 154,9
+  (… 30 lignes rcs à 18 / 21 / 21,3 / 22 / 23 / 23,6 / 25 / 26 kg : OK …)
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,319 | rcs | 28
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 23,587 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18,144 | rcs | 20
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18,144 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 20,865 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 22,906 | rcs | 32
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 22,906 | rcs | 28
+  OK    rcs yonex-percept-100 + toroline-o-toro-tour @ 24,948 | rcs | 32
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,999 | rcs | 29
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 25,991 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 21,999 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 25,991 | rcs | 33
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 21,999 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 25,991 | rcs | 27
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 21,999 | rcs | 23
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 25,991 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 21,999 | rcs | 22
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 25,991 | rcs | 24
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 21,999 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 25,991 | rcs | 29
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 21,999 | rcs | 25
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 25,991 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 21,999 | rcs | 25
+  OK    rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 25,991 | rcs | 27
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18,008 | rcs | 27
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18,008 | rcs | 20
+  OK    rcs yonex-percept-100 + toroline-o-toro-tour @ 24,5 | rcs | 32
+  OK    rcs yonex-percept-100 + toroline-o-toro-tour @ 24,494 | rcs | 32
+
+65 valeur(s) contrôlée(s), 0 écart(s)
+EXIT 0
+
+$ npx tsx scripts/blog-covers/build-tension-familles-figure.mts --check
+  OK    public/blog/guide-tension-cordage-tennis.html : graphique et chiffres cités conformes à la base
+  OK    public/en/blog/tennis-string-tension-guide.html : graphique et chiffres cités conformes à la base
+
+$ npm run audit:jsonld
+  OK    FAQPage : 38 FAQ, 199 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  OK    sitemap construit : 41 <lastmod>, tous sur des articles et à leur vraie date
+Conforme — 0 échec(s), 0 avertissement(s)
+```
+
+(Les 30 lignes abrégées sont identiques, ligne pour ligne, aux lignes OK correspondantes de la sortie du 15/12 sur `5a89bdb` ci-dessus ; chacune est OK.)
+
+Règles hors script sur les phrases retouchées : F5 (TW et Babolat cités comme auteurs de leur plage, jamais d'une note du site), F6 (aucune métadonnée interne), F7 (aucune formulation de santé ajoutée ; seuil 32 de la Percept dit tel quel), F11 (pages datées, S-3) : conformes. Glissance : les quatre affirmations « sans défense » du test (O-1, O-3, O-5 dans sa forme absolue, O-6) ont été reformulées et sont désormais défendues par G13-G14, G22, G8 et G11.
+
+**Verdict : conforme.** 13 points vérifiés, 13 conformes ; `redaction:valeurs` 65 contrôlées, 0 écart. Aucune divergence pour `tsa-core`. Reste non revérifié : section Alcaraz / Sinner (A22, seulement renumérotée).
+
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
@@ -670,3 +750,4 @@ Non vérifié : `npm run build` et le sitemap construit (AVERT ci-dessus) ; vali
 - 2026-12-15 · `tsa-pigiste` — étape 4a : fact-check final et test de glissance (§5). FR et EN relus sur les parties ajoutées ou modifiées, six liens entrants et ancres vérifiés ; indices recalculés au moteur réel, y compris aux tensions en lb ; bloc `valeurs-produit` rempli (54 lignes) : `redaction:valeurs` **54 contrôlées, 3 écarts** (`alt` EN, C-1). Pages ouvertes : TWU About (aucun montage d'essai décrit), glossaire TW (G20), TW « how to string » (G21). Faits G20-G23 ajoutés au §5. **Non conforme** : C-1 (`alt` EN à 57 lb), O-1 (« corde seule » non établi), O-2 (19,81 à 40 lb), O-3 (Percept 32 dès 24,5 kg / 54 lb), O-4 (définition « deux pièces »), O-5 (« la famille pèse plus que la tension », forme absolue), O-6 (« souvent » sous la plage) ; S-2 à S-5. Aucune divergence pour `tsa-core`. Q11 non revérifiée (section seulement renumérotée). Réponse à Q-5 au §4. RELAIS → `tsa-redacteur` (corrections, puis circuit court de fact-check) ; `tsa-acquisition` (FAQPage à suivre pour O-1 et O-6).
 - 2026-12-15 · `tsa-acquisition` — étape 4b, passe on-page (§6). Head FR et EN : meta du brief (151 / 148 caractères) dans description, og, twitter et Article ; article:modified_time 2026-12-15 ; FAQPage + 4 questions mot pour mot (12/12). FAQPage n° 3 du guide du matériel FR/EN réaligné après le lien entrant. sitemap.ts (2 dates) ; cartes d'index FR et EN (temps de lecture, résumé, date de mise à jour ; « every figure in pounds » retiré, devenu faux). Maillage, ancres entrantes et lien configurateur en 5.4 vérifiés (A3). audit:jsonld 0 échec (4 avant), audit:blog-funnel, audit:comptages, audit:blog-images verts. Deux propositions de corps (P-1, P-2). Réponses à Q-3 et Q-4. RELAIS → `tsa-redacteur` (P-1, P-2, passe finale).
 - 2026-12-15 · `tsa-redacteur` — étapes 5 et 6 : passe finale et contrôles. **Fact-check soldé** (tableau « Solde du fact-check », §5) : C-1, O-1 à O-6 appliquées, S-2 à S-5 acceptées ; aucune phrase coupée, aucune valeur de la base changée. **Propositions SEO** : P-1 et P-2 acceptées (§6). **`<head>`** : réponses du FAQPage alignées mot pour mot sur les quatre réponses de FAQ modifiées (O-1, O-6, P-1, P-2), FR et EN, rien d'autre ; `dateModified` inchangé (2026-12-15). **Script** `build-tension-familles-figure.mts` : `alt` EN en kg avec livres au dixième, `--check` étendu (livres de l'`alt`, seuil Percept au demi-kilo et à la livre, phrases vérifiées présentes dans le texte), 3 mutations détectées. **Contrôles** (logs `C:\Users\plene\Documents\_wt\redac-tension-familles-*.log`) : `type-check` EXIT 0 ; `build` EXIT 0 (363/363 pages) ; `redaction:valeurs` 65 contrôlées, 0 écart ; `audit:blog-images` conforme (9 avert., exceptions d'autres articles) ; `audit:blog-funnel` A3 intact ; `audit:claims` 0 échec (10 avert., aucun sur ces deux articles) ; `audit:jsonld` 0 échec, 0 avert. (sitemap construit : 41 `<lastmod>` justes) ; `audit:comptages` 0 échec (12 avert. « 140 raquettes » du guide du matériel, hors de cette PR) ; `--check` de `build-tension-familles-figure`, `build-tension-depart-figure`, `build-mono-multi-figures` : OK ; « À SOURCER » : 0. **Rendu** Playwright (Chrome, `next start` local, PID arrêté) FR et EN, 1280 et 390 px, clair et sombre : 8/8, débordement 0, image d'en-tête chargée, schéma lisible en sombre, ancres présentes, `alt` EN en livres exactes. Limite : ces pages ne chargent pas `/js/theme.js` ; le sombre a été forcé par la classe `html.dark`, où la légende (claire) se lit mal sur le fond resté clair de la page, état qui ne se produit pas en ligne. RELAIS → `tsa-pigiste` (circuit court sur les phrases touchées) puis orchestrateur (PR).
+- 2026-12-15 · `tsa-pigiste` — circuit court de fact-check (revérification, §5) sur `54ced5e` : phrases retouchées FR et EN (`git diff 1049acc..HEAD -- public/` : corps, `alt` et titre du graphique EN, réponses FAQPage) et valeurs de P-1 / P-2. C-1, O-1 à O-6, S-2 à S-5, P-1, P-2 : 13/13 conformes, chacun rattaché à un fait du dossier (T1, T7, T20, T21, G8, G11, G13, G14, G20 à G23, D1-F15) ; conversions recalculées (39,7 / 48,5 / 57,3 lb ; 54 lb = 24,49 kg ; 2 lb = 0,91 kg ; 2-3 kg = 4,4-6,6 lb ; 47 lb = 21,3 kg ; 46-55 lb publié par Babolat). `redaction:valeurs` **65 contrôlées, 0 écart** (EXIT 0) ; `--check` du graphique OK FR et EN ; `audit:jsonld` 0 échec, 0 avert. Aucune page externe rouverte. Non revérifié : section Alcaraz / Sinner (A22). **Verdict : conforme.** RELAIS → orchestrateur (ouverture de la PR, puis GO de Pierre).
