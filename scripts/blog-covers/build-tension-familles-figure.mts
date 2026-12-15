@@ -69,7 +69,9 @@ const EXPECTED = {
     ['babolat-pure-drive-standard', 'babolat-sg-spiraltek', 50.5 * LB, 28], ['wilson-blade-100-v10', 'yonex-poly-tour-air', 40 * LB, 20],
     ['wilson-blade-100-v10', 'toroline-o-toro-tour', 40 * LB, 27],
   ] as [string, string, number, number][],
-  percept25: 32, // Yonex Percept 100 (fiche RA 66) + polyester médian à 25 kg (G5)
+  // Yonex Percept 100 (fiche RA 66) + polyester médian : 32 « dès 24,5 kg » (FR) / « from 54 lb (24.5 kg) » (EN), G5, G22 ;
+  // [kg, indice attendu] : le seuil est atteint au point écrit et pas avant (24,4 kg, 53 lb)
+  percept: [[25, 32], [24.5, 32], [24.4, 31], [55 * LB, 32], [54 * LB, 32], [53 * LB, 31]] as [number, number][],
   kgEquiv: { synth: 8.0, multi: 11.9, air: 13.5 }, // points d'écart avec le polyester médian / 0,5 point par kg (G8)
   medians: { Polyester: 216.6, Synthetic: 180, Multifilament: 162 },
 };
@@ -106,8 +108,11 @@ function facts() {
   }
   const percept = racquetsDatabase.find((x) => x.id === 'yonex-percept-100');
   const pm = strings[0].st;
-  if (!percept || rcs(percept.stiffness as number, pm, 25) !== EXPECTED.percept25 || rcs(percept.stiffness as number, pm, 55 * LB) !== EXPECTED.percept25
-    || rcs(percept.stiffness as number, pm, 24) >= EXPECTED.percept25) errs.push('Percept 100 + polyester médian : 32 « dès 25 kg » (55 lb) ne tient plus');
+  if (!percept || typeof percept.stiffness !== 'number') errs.push('Percept 100 absente ou sans RA');
+  else for (const [kg, v] of EXPECTED.percept) {
+    const got = rcs(percept.stiffness, pm, kg);
+    if (got !== v) errs.push(`Percept 100 + polyester médian à ${kg.toFixed(3)} kg (${(kg / LB).toFixed(1)} lb) : ${got} au lieu de ${v} (texte : 32 « dès 24,5 kg » / « from 54 lb »)`);
+  }
   // équivalence en kg : pentes mesurées sur le moteur (formule linéaire ; grands écarts pour rendre l'arrondi négligeable)
   const SPAN = 100000;
   const slopeT = (rcs(61, pm, 24 + SPAN) - rcs(61, pm, 24)) / SPAN; // points par kg
@@ -137,14 +142,22 @@ function render(fa: Facts, lang: Lang): string {
   const H = top[1] + PH + 70 + STRINGS.length * 26 + 40;
   const sens = ARM_ALERT_RCS.sensitive, std = ARM_ALERT_RCS.standard;
 
-  const at = (ra: number, st: number) => [18, 22, 26].map((kg) => rcs(ra, st, kg));
+  const KGS = [18, 22, 26];
+  // Livres écrites dans le texte alternatif EN : conversion au dixième ; chaque indice écrit doit valoir aussi à la
+  // tension écrite en livres (fact-check C-1 du 15/12/2026 : « 57 lb » portait des indices calculés à 26 kg).
+  const lbs = KGS.map((kg) => (kg / LB).toFixed(1));
+  const at = (ra: number, st: number) => KGS.map((kg, n) => {
+    const v = rcs(ra, st, kg), vLb = rcs(ra, st, Number(lbs[n]) * LB);
+    if (v !== vLb) throw new Error(`texte alternatif : RA ${ra}, ${st} lb/in, ${kg} kg → ${v}, mais ${lbs[n]} lb → ${vLb}`);
+    return v;
+  });
   const desc = fa.frames.map((f) => {
     const parts = fa.strings.map((s) => `${T(s.fr, s.en)} ${at(f.ra, s.st).join(', ')}`);
-    return T(`Fiche ${f.name} (RA ${f.ra}), à 18, 22 et 26 kg : ${parts.join(' ; ')}.`, `${f.name} product page (RA ${f.ra}), at 40, 49 and 57 lb (18, 22 and 26 kg): ${parts.join('; ')}.`);
+    return T(`Fiche ${f.name} (RA ${f.ra}), à 18, 22 et 26 kg : ${parts.join(' ; ')}.`, `${f.name} product page (RA ${f.ra}), at 18, 22 and 26 kg (${lbs[0]}, ${lbs[1]} and ${lbs[2]} lb): ${parts.join('; ')}.`);
   });
   const title = T(
     `Indice RCS de quatre cordages selon la tension, de 18 à 26 kg, sur deux fiches du site. ${desc.join(' ')} Paliers : moins de 20 très confortable, 20 à 24 confortable, 25 à 29 standard, 30 à 34 ferme, dès 35 très ferme ; seuils d'alerte bras ${sens} (bras sensible déclaré) et ${std}.`,
-    `RCS index of four strings by tension, from 40 to 57 lb (18 to 26 kg), on two of the site's product pages. ${desc.join(' ')} Tiers: under 20 very comfortable, 20 to 24 comfortable, 25 to 29 standard, 30 to 34 firm, 35 and up very firm; arm alert thresholds ${sens} (sensitive arm declared) and ${std}.`,
+    `RCS index of four strings by tension, from 18 to 26 kg (${lbs[0]} to ${lbs[2]} lb), on two of the site's product pages. ${desc.join(' ')} Tiers: under 20 very comfortable, 20 to 24 comfortable, 25 to 29 standard, 30 to 34 firm, 35 and up very firm; arm alert thresholds ${sens} (sensitive arm declared) and ${std}.`,
   );
   o.push(`<svg class="tsa-schema" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}"><title id="${id}">${esc(title)}</title>`);
   o.push(`<g font-family="${FONT}">`);
@@ -225,6 +238,22 @@ function render(fa: Facts, lang: Lang): string {
   return `<figure class="tsa-fig">\n${o.join('\n')}\n<figcaption>${caption}</figcaption>\n</figure>`;
 }
 
+// Phrases de l'article dont ce script vérifie les chiffres (EXPECTED.cited, EXPECTED.percept) : si le texte change,
+// le --check échoue, pour qu'on revérifie les valeurs à la tension écrite (kg, demi-kilo ou livre).
+const TEXT_CITED: Record<Lang, string[]> = {
+  fr: [
+    `le polyester médian atteint 32, le seuil d'alerte bras sensible, dès 24,5${NB}kg`,
+    `le Poly Tour Air à 18${NB}kg donne 20 (19,81 avant l'arrondi)`,
+    `le polyester médian à la même tension donne 27`,
+  ],
+  en: [
+    'the median polyester reaches 32, the sensitive-arm alert threshold, from 54 lb (24.5 kg)',
+    'Poly Tour Air at 18 kg (40 lb) gives 20 (19.81 before rounding)',
+    'the median polyester at the same tension gives 27',
+    'at 40 lb (18 kg) gives an RCS index of 20',
+  ],
+};
+
 const START = '<!-- figure-tension-familles:debut';
 const END = '<!-- figure-tension-familles:fin -->';
 
@@ -257,6 +286,7 @@ function main() {
     const indent = (html.slice(aEnd, b).match(/\n([ \t]*)$/) ?? ['', ''])[1];
     const block = `\n${render(fa, t.lang)}\n${indent}`;
     if (check) {
+      for (const p of TEXT_CITED[t.lang]) if (!html.includes(p)) { console.log(`  ECHEC ${t.file} : phrase vérifiée introuvable, revérifier ses valeurs : « ${p} »`); problems++; }
       if (html.slice(aEnd, b) !== block) { console.log(`  ECHEC ${t.file} : le graphique ne correspond plus à la base`); problems++; }
       else console.log(`  OK    ${t.file} : graphique et chiffres cités conformes à la base`);
     } else {
