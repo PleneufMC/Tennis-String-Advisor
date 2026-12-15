@@ -344,6 +344,17 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 ## 5. Fact-check final — `tsa-pigiste`
 
+Fact-check du 2026-12-15, `tsa-pigiste`, sur la tête `5a89bdb` (diff contre `origin/main`, FR et EN lus en entier sur les parties ajoutées ou modifiées ; liens entrants des six articles relus). Indices recalculés au moteur réel (`setupFirmnessIndex`, `src/` de la branche), y compris aux tensions écrites en lb. Deux pages ouvertes ce jour : TWU « About the research » (G14 relu : la page **ne décrit aucun montage d'essai**, ni corde seule ni raquette) et TW « How to string a tennis racquet » (G21). Glossaire TW (G20) rouvert.
+
+Faits ajoutés par ce passage :
+
+| # | Énoncé | Valeur | Niveau | Source (URL ouverte) | Consulté le | Extrait verbatim | Statut |
+|---|---|---|---|---|---|---|---|
+| G20 | Définition « hybride » du glossaire TW ; aucune entrée « two-piece » | deux types **ou deux jauges** | L2 | https://www.tennis-warehouse.com/LC/RacquetStringTerms.html | 2026-12-15 | « The combination of any two string types or gauges - one for the mains and one for the crosses. » | confirmé |
+| G21 | TW nomme la pose en deux pièces une méthode, sans la définir | — | L2 | https://www.tennis-warehouse.com/learning_center/how_to/string_a_tennis_racquet.html | 2026-12-15 | « We strung the racquet in our video with a two-piece stringing method » | confirmé (méthode) ; définition « une longueur montants, une travers » **introuvable** sur page ouverte |
+| G22 | Seuil 32 de la Percept 100 + polyester médian, à la résolution des tensions écrites | 24 kg → 31 ; **24,5 kg → 32** ; 53 lb → 31 ; **54 lb → 32** ; 55 lb → 32 | BASE (moteur) | `setupFirmnessIndex` | 2026-12-15 | — | confirmé |
+| G23 | Blade 100 v10 + Poly Tour Air à 40 lb (18,14 kg) | 19,88 avant arrondi (19,81 à 18 kg) | BASE (moteur) | idem | 2026-12-15 | — | confirmé |
+
 ### Valeurs produit (contrôle automatique)
 
 Chaque valeur produit affichée par l'article, FR et EN, y compris dans les
@@ -351,7 +362,65 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 `scripts/redaction/verifier-valeurs.mts`.
 
 ```valeurs-produit
-# sujet                                   | champ           | valeur citée | où
+# sujet                                                       | champ    | valeur citée | où
+raquette wilson-blade-100-v10                                 | ra       | 61    | 5.4 texte, graphique, alt (FR, EN)
+raquette babolat-pure-drive-standard                          | ra       | 69    | 5.4 graphique, alt (FR, EN)
+raquette yonex-percept-100                                    | ra       | 66    | 5.4 texte (FR, EN)
+cordage toroline-o-toro-tour                                  | rigidite | 216,6 | « polyester médian » : 5.4, légende, graphique (FR, EN)
+cordage babolat-sg-spiraltek                                  | rigidite | 180   | « synthétique médian » : 5.4, légende (FR, EN)
+cordage tecnifibre-triax                                      | rigidite | 162   | « multifilament médian » : 5.4, légende (FR, EN)
+cordage yonex-poly-tour-air                                   | rigidite | 154,9 | 5.4, légende (FR, EN)
+# FR, kg ; texte 5.4, L'essentiel, FAQ
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,3        | rcs | 28 | 5.4 FR (47 lb, 21,3 kg)
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 23,6        | rcs | 25 | 5.4 FR (52 lb, 23,6 kg)
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18           | rcs | 20 | 5.4, FAQ FR
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18          | rcs | 27 | 5.4 FR
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 21   | rcs | 31 | 5.4 FR
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 23   | rcs | 32 | 5.4 FR
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 23   | rcs | 28 | 5.4 FR
+rcs yonex-percept-100 + toroline-o-toro-tour @ 25             | rcs | 32 | 5.4 FR « dès 25 kg »
+# Alt et étiquettes du graphique, 18 / 22 / 26 kg (FR, EN)
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 22          | rcs | 29 | alt
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 26          | rcs | 31 | alt, étiquette
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 18          | rcs | 23 | alt
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 22          | rcs | 25 | alt
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 26          | rcs | 27 | alt, étiquette
+rcs wilson-blade-100-v10 + tecnifibre-triax @ 18              | rcs | 21 | alt
+rcs wilson-blade-100-v10 + tecnifibre-triax @ 22              | rcs | 23 | alt
+rcs wilson-blade-100-v10 + tecnifibre-triax @ 26              | rcs | 25 | alt, étiquette
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 22           | rcs | 22 | alt
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 26           | rcs | 24 | alt, étiquette
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 18   | rcs | 29 | alt
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 22   | rcs | 31 | alt
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 26   | rcs | 33 | alt, étiquette
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 18   | rcs | 25 | alt
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 22   | rcs | 27 | alt
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 26   | rcs | 29 | alt, étiquette
+rcs babolat-pure-drive-standard + tecnifibre-triax @ 18       | rcs | 23 | alt
+rcs babolat-pure-drive-standard + tecnifibre-triax @ 22       | rcs | 25 | alt
+rcs babolat-pure-drive-standard + tecnifibre-triax @ 26       | rcs | 27 | alt, étiquette
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 18    | rcs | 23 | alt
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 22    | rcs | 25 | alt
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 26    | rcs | 27 | alt, étiquette
+# EN, tensions écrites en lb (1 lb = 0,45359237 kg)
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,319      | rcs | 28 | 5.4 EN « 47 lb »
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 23,587      | rcs | 25 | 5.4 EN « 52 lb »
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18,144       | rcs | 20 | 5.4, FAQ EN « 40 lb »
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18,144      | rcs | 27 | 5.4 EN « 40 lb »
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 20,865 | rcs | 31 | 5.4 EN « 46 lb »
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 22,906 | rcs | 32 | 5.4 EN « 50.5 lb »
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 22,906 | rcs | 28 | 5.4 EN « 50.5 lb »
+rcs yonex-percept-100 + toroline-o-toro-tour @ 24,948         | rcs | 32 | 5.4 EN « from 55 lb » (voir O-3 : 32 dès 54 lb)
+# alt EN « at 40, 49 and 57 lb », valeurs écrites (calculées au kg rond 18 / 22 / 26)
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 22,226      | rcs | 29 | alt EN « 49 lb »
+rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 25,855      | rcs | 31 | alt EN « 57 lb »
+rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 25,855 | rcs | 33 | alt EN « 57 lb »
+rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 25,855      | rcs | 27 | alt EN « 57 lb »
+rcs wilson-blade-100-v10 + tecnifibre-triax @ 25,855          | rcs | 25 | alt EN « 57 lb »
+rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 25,855       | rcs | 24 | alt EN « 57 lb »
+rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 25,855 | rcs | 29 | alt EN « 57 lb »
+rcs babolat-pure-drive-standard + tecnifibre-triax @ 25,855   | rcs | 27 | alt EN « 57 lb »
+rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 25,855 | rcs | 27 | alt EN « 57 lb »
 ```
 
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
@@ -364,11 +433,76 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | L'essentiel / 5.4 : « passer du polyester médian au synthétique médian … équivaut à 8 kg de tension en moins » ; 11,9 kg (multi), 13,5 kg (Poly Tour Air) ; 0,5 point par kg · EN 8.0 kg (17.6 lb), 11.9 kg (26.2 lb), 13.5 kg (29.8 lb), « each kg (about 2.2 lb) » | G7, G8 ; conversions recalculées (17,64 / 26,23 / 29,76) | oui | — |
+| A2 | « la famille de cordage pèse plus lourd que la tension dans l'indice RCS » (5.4) ; « Changer de famille de cordage pèse plus que la tension » (L'essentiel) · EN « weighs more than (the) tension » | G4, G8 | **à préciser** | **O-5** (voir glissance) |
+| A3 | « Médian … chacune est celle de fiches réelles » ; légende : 216,6 / 103, 180 / 16, 162 / 45 | G2 | oui | — |
+| A4 | Blade 100 v10 : poly médian 47 lb (21,3 kg) → 28 Standard ; synthétique médian 52 lb (23,6 kg) → 25 Standard · EN idem | G4, T1 ; `redaction:valeurs` | oui | — |
+| A5 | Pure Drive : 31 à 21 kg, 32 au milieu à 23 kg ; synthétique 28 ; « descendre dans la plage ne fait pas changer ce polyester de palier » · EN 46 lb (21 kg) → 31, 50.5 lb (22.9 kg) → 32 | T7 ; `redaction:valeurs` (21 → 31, 25 → 33 : Ferme sur toute la plage) | oui | — |
+| A6 | Usages : TW 2 lb (≈ 1 kg) sous le milieu pour un polyester ; Wilson même écart ; RacketStation 2 à 3 kg « pour retrouver la sensation d'un multifilament » ; « Aucun ne cite de mesure » · EN idem, 2-3 kg (4.4-6.6 lb) | T20, T21 (M17), FB23 | oui | — (Q-5 (1) : RacketStation confirmé **comme usage attribué**, voir §4) |
+| A7 | « Corder “en deux pièces”, une longueur pour les montants et une pour les travers, est une méthode de pose ; associer deux cordages différents, c'est un montage hybride » · EN idem | G21 (méthode) ; G20 (hybride) | **partiel** | **O-4** |
+| A8 | Poly Tour Air à 18 kg → 20 (19,81 avant l'arrondi), Confortable ; poly médian → 27 · EN « at 40 lb (18 kg) gives 20 (19.81 before rounding) » | G6 ; G23 | FR oui · **EN non** | **O-2** |
+| A9 | « 18 kg sort de la plage publiée de ces deux cadres : 21,3 kg (47 lb) … 21 kg » · EN 47 lb, 46 lb | G11, T1, T7 | oui | — |
+| A10 | FAQ « 18 kg est souvent sous la plage publiée du cadre » · EN « 40 lb is often below the frame's published range » | G11 (deux cadres lus, plus un signal Percept G10) | **non** (« souvent » : deux cadres) | **O-6** |
+| A11 | Percept 100 (RA 66, génération non précisée) : poly médian « atteint 32 … dès 25 kg » · EN « from 55 lb (25 kg) » ; « Nous n'avons pu lire sa plage sur aucune page ouverte » | G1, G5, G10, G22 | **non** (seuil atteint dès 24,5 kg et 54 lb) | **O-3** |
+| A12 | 5.5 : seule limite basse publiée = plage du cadre ; aucun seuil universel ; garantie Dunlop (défaut de cordage, tension au-dessus du maximum ; rien sous la plage) | G11, G12 ; Q4, Q5 introuvables | oui | — |
+| A13 | « Celles de Wilson, Babolat, Yonex et Head n'ont pas pu être lues » · EN « could not be read » | §2 Q4 : Wilson et Head refusés, Babolat et Yonex **non trouvées** | à préciser | **S-4** |
+| A14 | Cross et Bower : 28 kg et 18 kg, mêmes proportions, ≈ 22 % en trois jours · EN 28 kg (61.7 lb), 18 kg (39.7 lb) | CT-F5 (−21,8 % / −22,2 % à 72 h) | oui | — |
+| A15 | 0,5 point par kilo ; « ce n'est pas un remède » ; douleur persistante → professionnel de santé | G7 ; F7 | oui | — |
+| A16 | Démo et tamis ouvert : « usages non documentés », aucune source primaire | G17, Q7, Q8 | oui (NON DOCUMENTÉ non transformé en fait) | — |
+| A17 | 2.2, tableau : « Un résultat de laboratoire sur une corde seule, pas sur une raquette » ; FAQ « testé seul en laboratoire » · EN « A lab result on a single string », « tested on its own in a lab » | G13, G14 (aucune page ouverte ne décrit le montage d'essai de la base ; G16 : banc « Go Dead » **non déclaré** comme celui de la base) | **non** | **O-1** |
+| A18 | 2.2 : tension de référence 62 / 51 / 40 lb, vitesses Fast / Medium / Slow ; ni tension de départ, ni frappes, ni formule ; « mesures cohérentes … pour que les joueurs puissent les comparer » ; « 25 % » se lit contre un cordage du même relevé ; ni kilos ni points d'indice | G13, G14 ; D1-F14 | oui | — |
+| A19 | 2.2 : « Médiane de 41,2 % pour les polyesters de la base TWU (51 lb, Fast) » ; « Environ 30 % … 40 % en polyester (Cross et Bower, 2001) » ; « par exemple 24 kg » · EN 53 lb (24 kg) | D1-F15 ; D1-F1 (déjà publiés en 2.1 et 5.6) | oui | S-2 |
+| A20 | Graphique et `alt` FR : 18 / 22 / 26 kg, quatre cordages, deux cadres ; étiquettes de fin 31, 27, 25, 24 et 33, 29, 27, 27 ; plages « TW 47-57 lb », « Babolat 21-25 kg » ; seuils 32 et 35 | G4, T1, T7 ; `redaction:valeurs` | oui | — |
+| A21 | `alt` EN : « at 40, 49 and 57 lb (18, 22 and 26 kg): Median polyester 27, 29, 31 ; Median synthetic gut 23, 25, 27 … Least stiff polyester 23, 25, 27 » (Pure Drive) | moteur : à **57 lb** (25,855 kg) Blade poly médian **30**, Blade synthétique **26**, Pure Drive Poly Tour Air **26** | **non** | **C-1** |
+| A22 | Section Alcaraz / Sinner : seul le numéro change (5.5 → 5.7 ; FR et EN), aucune valeur touchée | T22-T26 | **non revérifiée** ce jour (Q11) | — (à revérifier si la section est retouchée avant publication) |
+| A23 | Conclusion : « changer de famille déplace l'indice davantage que les écarts de tension usuels » | G8 (≈ 4 points) contre usages G15 (1 à 3 kg = 0,5 à 1,5 point) | oui | — |
+| A24 | Liens entrants : mono-vs-multi FR/EN → `#changer-de-famille` / `#switching-string-type` ; meilleur-polyester FR/EN → `#lire-perte-de-tension` / `#reading-tension-loss` ; guide-matériel FR/EN → `#changer-de-famille` / `#switching-string-type` (corps et FAQPage) ; textes inchangés hors ancre | ancres présentes (3 + 3) ; `#tension`, `#cordage-neuf`, `#new-strings` présentes | oui | — |
+| A25 | Sources : « Pages ouvertes … le 15 décembre 2026 pour les sections 2.2, 5.4 et 5.5 (sauf mention) » | T1, T7, T20 (03/12), T21 (21/11), CT-F5 (21/11) servent aussi ces sections | à préciser | S-3 |
+
+### Corrections demandées
+
+- **C-1** (bloquant, EN, `alt` du graphique, généré par `build-tension-familles-figure.mts` l. 143) : « at 40, 49 and 57 lb (18, 22 and 26 kg) » attribue aux 57 lb les indices calculés à 26 kg (57,3 lb) ; à 57 lb exactement, Blade + polyester médian = 30 (écrit 31), Blade + synthétique médian = 26 (écrit 27), Pure Drive + Poly Tour Air = 26 (écrit 27). **Correction** : « at 18, 22 and 26 kg (about 40, 48.5 and 57.3 lb) » ou, plus simple, « at 18, 22 and 26 kg » seul. Le `--check` du script doit comparer chaque valeur à la tension écrite.
+- **O-1** (FR et EN, 2.2 tableau et FAQ « 25 % ») : « sur une corde seule » / « testé seul en laboratoire » / « a single string » / « tested on its own » n'est établi par aucune page ouverte (G13, G14 ; le banc G16 n'est pas déclaré comme celui de la base) et contredit la phrase suivante « La base de TWU ne décrit pas comment son pourcentage est obtenu ». **Correction** : tableau « Un résultat de laboratoire publié par une base, pas une mesure sur votre raquette » · EN « A lab result published by a database, not a measurement on your racquet » ; FAQ « Que ce cordage affiche 25 % de perte de tension dans la base qui le publie, selon le protocole de cette base » · EN « That this string shows a 25% tension loss in the database that publishes it, under that database's protocol ». À reprendre mot pour mot dans le FAQPage (`tsa-acquisition`).
+- **O-2** (EN, 5.4) : « Poly Tour Air at 40 lb (18 kg) gives 20 (19.81 before rounding) » : 19,81 est la valeur à 18 kg ; à 40 lb c'est 19,88 (G23). **Correction** : « at 18 kg (40 lb) gives 20 (19.81 before rounding) ».
+- **O-3** (FR et EN, 5.4) : « atteint 32 … dès 25 kg » / « from 55 lb (25 kg) » : le montage atteint 32 dès 24,5 kg et dès 54 lb (G22). **Correction** : FR « atteint 32, le seuil d'alerte bras sensible, à 25 kg (dès 24,5 kg) » ou « à 25 kg » ; EN « at 55 lb (25 kg), and already from 54 lb » ou « at 25 kg (55 lb) ». Le `--check` (l. 109-110, test « 24 kg < 32 ») ne voit pas ce cas.
+- **O-4** (FR et EN, 5.4) : la définition « une longueur pour les montants et une pour les travers » n'est sur aucune page ouverte ; TW nomme seulement la « two-piece stringing method » (G21). Le glossaire TW définit l'hybride comme deux types **ou deux jauges** (G20). **Correction** au choix : (a) « Corder “en deux pièces” est une méthode de pose, pas un choix de cordage ; un montage hybride associe deux cordages, ou deux jauges, différents » (rattachée à G20, G21) ; (b) garder la définition si une source est ajoutée au §2 (je peux la chercher dans un circuit court).
+- **O-5** (FR et EN, L'essentiel et 5.4) : « la famille de cordage pèse plus lourd que la tension » n'est vrai qu'en médianes et contre des écarts de tension modérés : sur toute la grille 18-26 kg, la tension vaut 4 points, autant que polyester → synthétique médians (G4, G8), et l'écart **dans** la famille polyester (Poly Tour Air 154,9 à 286,9 lb/in) dépasse l'écart entre familles. **Correction** : « En médiane, changer de famille de cordage déplace l'indice RCS davantage que les écarts de tension usuels » (formule de la conclusion) · EN « On median values, changing string family moves the RCS index more than the usual tension offsets ».
+- **O-6** (FR et EN, FAQ « polyester souple vers 18 kg ») : « souvent sous la plage publiée du cadre » / « often below » généralise deux cadres lus (G11). **Correction** : « 18 kg est sous la plage publiée des deux cadres que nous avons lus » · EN « 40 lb is below the published range of the two frames we read ». FAQPage à suivre.
+- **S-2** : 2.2, ajouter « calculée par nous » après la médiane de 41,2 % (comme en 2.1).
+- **S-3** : ligne des sources : « (sauf mention) » couvre mal les plages TW et Babolat (03/12) et Cross et Bower (12/11) utilisées en 5.4 et 5.5 ; dater ces lignes.
+- **S-4** : 5.5 : « Celles de Wilson et Head n'ont pas pu être lues ; celles de Babolat et Yonex, nous ne les avons pas trouvées » (§2, Q4).
+- **S-5** (outil du rédacteur) : étendre `--check` de `build-tension-familles-figure.mts` aux tensions écrites en lb de l'`alt` EN (C-1) et au seuil de la Percept au demi-kilo et à la livre (O-3).
+
+### Contrôles de règles hors script
+
+- **F5** : TWU, TW, Wilson, RacketStation, Dunlop jamais présentés comme auteurs d'une note du site : conforme.
+- **F6** : aucune métadonnée interne (ni id de fiche, ni nom de fichier, ni « BASE ») dans le corps : conforme.
+- **F7** : aucun effet santé ; « ce n'est pas un remède », renvoi au professionnel de santé, seuil 32 dit tel quel pour la Percept (règle 2) ; la phrase Wilson « éviter les blessures au bras » n'est pas reprise : conforme.
+- **F11** : graphique daté (15/12/2026), base datée, RacketStation et Wilson datés dans les sources ; les plages TW (T1) et la section Alcaraz / Sinner (03-04/12) vieillissent : voir S-3 et A22.
+- **F3** : aucun « +x kg » présenté comme règle (usages attribués et dits divergents) ; aucun seuil universel ; démo et tamis ouvert restent NON DOCUMENTÉS : conforme.
+- **Conversions EN** : 17,6 / 26,2 / 29,8 lb ; 4,4-6,6 lb ; 61,7 / 39,7 lb ; 47 lb = 21,3 kg ; 52 lb = 23,6 kg ; 46 lb = 21 kg ; 50,5 lb = 22,9 kg ; 24 kg = 53 lb : exactes. Écarts : C-1, O-2, O-3.
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| « La famille pèse plus que la tension » | cordeur (« c'est la rigidité, pas la famille ; dans le polyester l'écart est plus grand ») | **sans défense dans sa forme absolue** ; défendable reformulée (O-5, G8) |
+| Équivalence « 8 kg de tension en moins » | cordeur (« personne ne baisse de 8 kg ») | G8 ; le texte dit « équivalences de calcul de l'indice, pas des compensations » |
+| Usages TW / Wilson / RacketStation cités comme divergents | revendeur, fabricant | T20, T21, FB23 : extraits verbatim, attribués, « aucun ne cite de mesure » |
+| « 18 kg sort de la plage publiée de ces deux cadres » | fabricant (Wilson : plage L0 non lue) | T1 (TW, dit « selon Tennis Warehouse »), T7 (Babolat L0) |
+| « 18 kg est souvent sous la plage » | fabricant, cordeur | **sans défense** (deux cadres) : O-6 |
+| « La seule limite basse publiée est la plage du cadre ; aucun seuil universel » | cordeur | G11, G12, Q4-Q5 introuvables ; formulé « aucune source que nous avons lue » |
+| Garantie Dunlop | fabricant (Dunlop) | G12, extrait verbatim, limité aux États-Unis |
+| Percept 100 « 32 dès 25 kg » | lecteur, cordeur (« à 24,5 kg aussi ») | **sans défense** telle quelle : O-3 (G22) |
+| « Tension plus basse … pas un remède ; douleur persistante : professionnel de santé » | médecin | F7 ; aucune promesse ; conforme |
+| « Pourcentage TWU mesuré sur une corde seule » | TWU | **sans défense** : O-1 (G13, G14) |
+| « Un 25 % ne se convertit ni en kilos ni en points d'indice » | cordeur | G13, G14 ; l'indice se calcule sur la consigne (G7) |
+| « Deux pièces = une longueur pour les montants et une pour les travers » | cordeur | vocabulaire de métier ; G21 n'atteste que la méthode : O-4 |
+| Cross et Bower 28 / 18 kg, ≈ 22 % en 3 jours | chercheur | CT-F5 ; « sur un banc », « une corde » |
+
+### Conclusion
+
+**Non conforme : 1 correction bloquante (C-1), 6 à corriger (O-1 à O-6), 4 suggestions (S-2 à S-5).** Toutes portent sur des mots ou sur l'`alt` EN ; aucune valeur de la base n'est en cause, aucune divergence pour `tsa-core`. Après correction, relancer `npm run redaction:valeurs` : les trois lignes `@ 25,855` du bloc ci-dessus doivent être retirées ou remplacées par la tension réellement écrite (si l'`alt` dit « 18, 22 and 26 kg », les lignes `@ 26` couvrent déjà ces valeurs) et la sortie doit être 0 ; un circuit court de fact-check suffira (valeurs touchées et leur voisinage).
 
 ---
 
