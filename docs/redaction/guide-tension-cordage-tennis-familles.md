@@ -338,6 +338,7 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 - **Q-4** · de `tsa-redacteur` à `tsa-acquisition` · 2026-12-15 — **FAQPage à suivre** : quatre questions affichées ajoutées, FR et EN (« Quelle tension choisir quand on passe d'un polyester à un synthétique ? » · « Peut-on corder un polyester souple vers 18 kg ? » · « Jusqu'à quelle tension peut-on descendre ? » · « Que veut dire un pourcentage de perte de tension de 25 % ? » ; EN : « What tension should I use when switching from polyester to synthetic gut? » · « Can I string a soft polyester around 40 lb (18 kg)? » · « How low can you string a racquet? » · « What does a 25% tension loss figure mean? »), placées avant « Combien de tension un cordage perd-il juste après la pose ? ». À reprendre mot pour mot dans le JSON-LD. **`dateModified` 2026-12-15** posé dans les deux articles (chiffres ajoutés) : `audit:jsonld` échoue sur `sitemap.ts` (`BLOG_ARTICLES` l. 60, `EN_BLOG_ARTICLES` l. 119, encore au 2026-12-03) et les cartes des index ; meta proposée au §1 à poser.
   - **Réponse de `tsa-acquisition` (2026-12-15)** : fait. FAQPage FR et EN : les quatre questions ajoutées mot pour mot (extraites du texte affiché), 12/12 dans chaque langue ; `sitemap.ts` l. 60 et 119 au 2026-12-15 ; cartes des deux index à jour ; meta du brief posée ; `article:modified_time` aligné ; FAQPage n° 3 du guide du matériel FR et EN réaligné sur la réponse que le lien entrant a modifiée. `audit:jsonld` : 0 échec. Détail au §6.
 - **Q-5** · de `tsa-redacteur` à `tsa-pigiste` · 2026-12-15 — Fact-check : (1) RacketStation est repris de FB23 (`guide-materiel-tennis-bras`, statut « signal » là-bas) et écrit « conseille de corder un polyester 2 à 3 kg plus bas pour retrouver la sensation d'un multifilament » (extrait « you generally need to string it 2-3 kg lower ») : confirmer ou demander le retrait ; (2) « Corder en deux pièces, une longueur pour les montants et une pour les travers, est une méthode de pose » : définition sans fait au dossier, à défendre ou à couper ; (3) Q11 non revérifié : la section Alcaraz/Sinner n'a changé que de numéro (5.5 → 5.7), aucune valeur touchée ; (4) valeurs produit citées, pour le bloc du §5 (vérifiées hors dossier par `redaction:valeurs`, 15 OK, 0 écart) : RA 61 / 69 / 66 (Blade 100 v10, Pure Drive Standard, Percept 100) ; rigidités 216,6 (O-Toro Tour), 180 (SG SpiralTek), 162 (Triax), 154,9 (Poly Tour Air) ; rcs Blade + O-Toro Tour @ 21,3 = 28, @ 18 = 27 ; Blade + SG SpiralTek @ 23,6 = 25 ; Blade + Poly Tour Air @ 18 = 20 ; Pure Drive + O-Toro Tour @ 21 = 31, @ 23 = 32 ; Pure Drive + SG SpiralTek @ 23 = 28 ; Percept + O-Toro Tour @ 25 = 32. EN : mêmes valeurs aux tensions en lb (46 lb → 31, 50,5 lb → 32 et 28, 40 lb → 20 et 27, 55 lb → 32), toutes vérifiées par `--check`.
+  - **Réponse de `tsa-pigiste` (2026-12-15)** : (1) **RacketStation confirmé comme usage attribué** (FB23, L2, extrait « you generally need to string it 2-3 kg lower », page du 17/05/2026 ouverte le 03/12) : son statut « signal » de FB23 vaut contre une **règle** ; cité ici comme usage d'un revendeur, nommé, avec « aucun ne cite de mesure », il est conforme (A6). (2) **« Deux pièces »** : la méthode est attestée (TW, G21), la définition « une longueur pour les montants et une pour les travers » ne l'est sur aucune page ouverte ; le glossaire TW définit l'hybride par deux types **ou deux jauges** (G20) : O-4. (3) **Q11** : confirmé, seule la numérotation change (5.5 → 5.7, FR et EN) ; tensions non revérifiées ce jour (A22). (4) Les 15 valeurs sont reprises au bloc du §5 avec la grille du graphique et de l'`alt` (54 lignes) : 51 OK, **3 écarts dans l'`alt` EN** (« at 57 lb » pour des valeurs à 26 kg : C-1) ; deux phrases justes en kg ne le sont pas en lb ou au demi-kilo (O-2, O-3), le `--check` ne les voit pas (S-5).
 - **Q-6** · de `tsa-redacteur` à `tsa-core` · 2026-12-15 — Pour information, hors de cette PR : `build-guide-materiel-figures.mts --check` échoue sur `origin/main` (RA : 162 raquettes, 131 RA, min 55, au lieu de 140 / 109 / 57), constat déjà consigné à la v2.3.47 ; à reprendre par `tsa-redacteur` dans un circuit court du guide du matériel.
 
 ---
@@ -423,11 +424,69 @@ rcs babolat-pure-drive-standard + tecnifibre-triax @ 25,855   | rcs | 27 | alt E
 rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 25,855 | rcs | 27 | alt EN « 57 lb »
 ```
 
-Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
+Sortie de `npm run redaction:valeurs -- docs/redaction/guide-tension-cordage-tennis-familles.md` (2026-12-15, tête `5a89bdb`) :
 
 ```
-(coller la sortie)
+  OK    raquette wilson-blade-100-v10 | ra | 61
+  OK    raquette babolat-pure-drive-standard | ra | 69
+  OK    raquette yonex-percept-100 | ra | 66
+  OK    cordage toroline-o-toro-tour | rigidite | 216,6
+  OK    cordage babolat-sg-spiraltek | rigidite | 180
+  OK    cordage tecnifibre-triax | rigidite | 162
+  OK    cordage yonex-poly-tour-air | rigidite | 154,9
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,3 | rcs | 28
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 23,6 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18 | rcs | 20
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 21 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 23 | rcs | 32
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 23 | rcs | 28
+  OK    rcs yonex-percept-100 + toroline-o-toro-tour @ 25 | rcs | 32
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 22 | rcs | 29
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 26 | rcs | 31
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 18 | rcs | 23
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 22 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 26 | rcs | 27
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 18 | rcs | 21
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 22 | rcs | 23
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 26 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 22 | rcs | 22
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 26 | rcs | 24
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 18 | rcs | 29
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 22 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 26 | rcs | 33
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 18 | rcs | 25
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 22 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 26 | rcs | 29
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 18 | rcs | 23
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 22 | rcs | 25
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 26 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 18 | rcs | 23
+  OK    rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 22 | rcs | 25
+  OK    rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 26 | rcs | 27
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 21,319 | rcs | 28
+  OK    rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 23,587 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 18,144 | rcs | 20
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 18,144 | rcs | 27
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 20,865 | rcs | 31
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 22,906 | rcs | 32
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 22,906 | rcs | 28
+  OK    rcs yonex-percept-100 + toroline-o-toro-tour @ 24,948 | rcs | 32
+  OK    rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 22,226 | rcs | 29
+  ECHEC rcs wilson-blade-100-v10 + toroline-o-toro-tour @ 25,855 | rcs | 31 — base : 30
+  OK    rcs babolat-pure-drive-standard + toroline-o-toro-tour @ 25,855 | rcs | 33
+  ECHEC rcs wilson-blade-100-v10 + babolat-sg-spiraltek @ 25,855 | rcs | 27 — base : 26
+  OK    rcs wilson-blade-100-v10 + tecnifibre-triax @ 25,855 | rcs | 25
+  OK    rcs wilson-blade-100-v10 + yonex-poly-tour-air @ 25,855 | rcs | 24
+  OK    rcs babolat-pure-drive-standard + babolat-sg-spiraltek @ 25,855 | rcs | 29
+  OK    rcs babolat-pure-drive-standard + tecnifibre-triax @ 25,855 | rcs | 27
+  ECHEC rcs babolat-pure-drive-standard + yonex-poly-tour-air @ 25,855 | rcs | 27 — base : 26
+
+54 valeur(s) contrôlée(s), 3 écart(s)
+EXIT 1
 ```
+
+Les 3 écarts sont ceux de l'`alt` EN (C-1) : valeurs calculées à 26 kg, écrites « at 57 lb ».
 
 ### Affirmations
 
@@ -576,4 +635,5 @@ Non vérifié : `npm run build` et le sitemap construit (AVERT ci-dessus) ; vali
 - 2026-12-15 · `tsa-acquisition` — brief SEO (§1) écrit. Mise à jour de la paire, slugs, title et H1 inchangés ; meta FR et EN retouchées (changement de cordage). Ajouts demandés : 2.2 « Lire un pourcentage de perte de tension », 5.4 « Vous changez de famille de cordage sur le même cadre », 5.5 « Jusqu'où descendre ? » (démo et tamis ouvert seulement si source primaire), quatre questions de FAQ, un graphique de corps tiré de la base (indice selon tension et famille, Blade 100 v10 et Percept 100). Cannibalisation : différencier de `combien-de-temps-dure-un-cordage` (détente, compensation) et de `cordage-mono-vs-multifilament` (choix de famille), lier `meilleur-cordage-polyester-2026` §4. SERP : Bing (page vide « Aucun résultat ») et Google (page d'accès refusé) n'ont pas servi le client automatisé, non contourné (F9) ; indice pris avec l'outil de recherche de la session, à refaire à la main. Mise à jour planifiée confirmée au 2027-09-30, deux déclencheurs ajoutés. RELAIS → `tsa-pigiste` : Q1 à Q13.
 - 2026-12-15 · `tsa-pigiste` — étape 2 : dossier de faits (§2, G1-G19 et réponses Q1-Q13) et iconographie (§3, données exactes du graphique I2). Moteur réel (`setupFirmnessIndex`, `calculateAdvancedRcs`) sur `src/` de `7979e36` ; pages ouvertes : TWU base, About, « Go Dead » partie 2, garantie Dunlop ; deux pages TW Percept en 404. Faits des dossiers `-depart`, W46-1, `combien-de-temps` et mono-multi repris sans réouverture. NON DOCUMENTÉ : Q1 (source primaire), Q4 (sous la plage), Q5, Q6 (protocole), Q7, Q8, plage Percept 100. Incident G19 : une adresse Decathlon composée de mémoire (404, rien retenu). Q11 non revérifié ce jour. RELAIS → `tsa-redacteur` (rédaction) ; questions Q-1 à `tsa-core`, Q-2 au rédacteur, Q-3 à `tsa-acquisition`.
 - 2026-12-15 · `tsa-redacteur` — étape 3 : article FR et adaptation EN, visuel de corps. **Ajouts** : 2.2 « Lire un pourcentage de perte de tension » (tableau des trois chiffres, protocole TWU non publié, pas de conversion en kg ni en indice ; renvois `meilleur-cordage-polyester-2026#tension` et `combien-de-temps…#cordage-neuf`) ; 5.4 « Vous changez de famille de cordage sur le même cadre » (équivalences G8 dites « de calcul », graphique, usages TW / Wilson / RacketStation cités comme usages divergents, configurateur, deux pièces ≠ hybride, polyester souple à 18 kg hors plage, Percept 100 en une phrase de fermeté) ; 5.5 « Jusqu'où descendre ? » (borne basse de la plage seule limite publiée, Dunlop G12, Cross et Bower 28/18 kg cité comme dans `combien-de-temps`, 0,5 point par kg, pas un remède, professionnel de santé ; démo et tamis ouvert : une phrase « usages non documentés ») ; 5.6 et 5.7 renumérotées, ancres inchangées ; quatre questions de FAQ ; une puce dans « L'essentiel » et une dans la conclusion ; sources (TWU About, Dunlop, RacketStation) ; date visible et `dateModified` au 2026-12-15, temps de lecture 20 / 19 min. **Écart au plan du brief** : second cadre du graphique = Pure Drive Gen11 au lieu de la Percept 100 (Q-2) ; seuils et paliers seuls, pas de « 18 kg » écrit sur une frontière d'arrondi (G6 : 19,81 dit tel quel). **Maillage entrant posé** : mono-vs-multi et polyester-vs-multifilament → `#changer-de-famille` / `#switching-string-type` ; meilleur-polyester FR/EN → `#lire-perte-de-tension` / `#reading-tension-loss` ; guide-materiel FR/EN → `#changer-de-famille` / `#switching-string-type` ; `combien-de-temps` non touché (sa phrase parle de compensation, pas de baisse). **Contrôles** : `build-tension-familles-figure.mts --check` OK FR et EN ; `build-tension-depart-figure.mts --check` OK ; `build-mono-multi-figures.mts --check` OK ; `audit:blog-images` conforme ; `audit:blog-funnel` A3 intact ; `audit:claims` 0 échec (10 avert., aucun sur ces deux articles) ; `redaction:valeurs` sur le dossier : 0 valeur (bloc §5 vide, au pigiste ; liste en Q-5) et 15 OK sur la liste hors dossier ; `audit:jsonld` : 2 échecs `sitemap.ts` (dates, Q-4) ; rendu Playwright statique (`public/` servi localement, Chrome) FR et EN, 1280 et 390 px, clair et sombre : débordement 0, aucune image cassée, figure lisible en sombre, ancres présentes. Non fait : `npm run build`, rendu sous `next start`. RELAIS → `tsa-pigiste` (fact-check, Q-5) et `tsa-acquisition` (passe on-page, Q-4, FAQPage, sitemap, index).
+- 2026-12-15 · `tsa-pigiste` — étape 4a : fact-check final et test de glissance (§5). FR et EN relus sur les parties ajoutées ou modifiées, six liens entrants et ancres vérifiés ; indices recalculés au moteur réel, y compris aux tensions en lb ; bloc `valeurs-produit` rempli (54 lignes) : `redaction:valeurs` **54 contrôlées, 3 écarts** (`alt` EN, C-1). Pages ouvertes : TWU About (aucun montage d'essai décrit), glossaire TW (G20), TW « how to string » (G21). Faits G20-G23 ajoutés au §5. **Non conforme** : C-1 (`alt` EN à 57 lb), O-1 (« corde seule » non établi), O-2 (19,81 à 40 lb), O-3 (Percept 32 dès 24,5 kg / 54 lb), O-4 (définition « deux pièces »), O-5 (« la famille pèse plus que la tension », forme absolue), O-6 (« souvent » sous la plage) ; S-2 à S-5. Aucune divergence pour `tsa-core`. Q11 non revérifiée (section seulement renumérotée). Réponse à Q-5 au §4. RELAIS → `tsa-redacteur` (corrections, puis circuit court de fact-check) ; `tsa-acquisition` (FAQPage à suivre pour O-1 et O-6).
 - 2026-12-15 · `tsa-acquisition` — étape 4b, passe on-page (§6). Head FR et EN : meta du brief (151 / 148 caractères) dans description, og, twitter et Article ; article:modified_time 2026-12-15 ; FAQPage + 4 questions mot pour mot (12/12). FAQPage n° 3 du guide du matériel FR/EN réaligné après le lien entrant. sitemap.ts (2 dates) ; cartes d'index FR et EN (temps de lecture, résumé, date de mise à jour ; « every figure in pounds » retiré, devenu faux). Maillage, ancres entrantes et lien configurateur en 5.4 vérifiés (A3). audit:jsonld 0 échec (4 avant), audit:blog-funnel, audit:comptages, audit:blog-images verts. Deux propositions de corps (P-1, P-2). Réponses à Q-3 et Q-4. RELAIS → `tsa-redacteur` (P-1, P-2, passe finale).
