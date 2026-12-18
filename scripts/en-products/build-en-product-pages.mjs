@@ -45,6 +45,8 @@ import { buildCatalog, loadTsCatalog } from '../catalog/catalog-json.mjs';
 import { loadProductImages, productFigureHtml } from '../catalog/product-images.mjs';
 // Maillage interne : même règle de choix que les fiches FR (module de tsa-acquisition).
 import { GUIDES, racquetLinks, stringLinks } from '../../src/lib/seo/maillage.mjs';
+// Bandeau unique des pages EN (18/12/2026) : même source que les pages écrites à la main.
+import { enHeader } from './en-header.mjs';
 import { BASIS_JSON_PATH, RATING_LABELS, buildBasisFile, ratingBasisOf, ratingLabelOf } from './rating-basis.mjs';
 
 const SITE = 'https://tennisstringadvisor.org';
@@ -189,21 +191,7 @@ function page({ title, description, enPath, frPath, section, sectionHref, name, 
   <script src="/js/analytics.js"></script>
 </head>
 <body class="bg-gray-50 dark:bg-gray-900 min-h-screen text-gray-900 dark:text-gray-100">
-  <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-      <a href="/en/" class="flex items-center gap-2 min-w-0"><span class="text-2xl" aria-hidden="true">🎾</span><span class="font-bold text-lg sm:text-xl truncate">Tennis String Advisor</span></a>
-      <nav class="hidden md:flex items-center gap-5 text-sm" aria-label="Main">
-        <a href="/en/configurator" class="text-gray-600 dark:text-gray-300 hover:text-green-600">Configurator</a>
-        <a href="/en/racquets.html" class="${section === 'Racquets' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-600 dark:text-gray-300 hover:text-green-600'}">Racquets</a>
-        <a href="/en/strings.html" class="${section === 'Strings' ? 'text-green-700 dark:text-green-400 font-semibold' : 'text-gray-600 dark:text-gray-300 hover:text-green-600'}">Strings</a>
-        <a href="/en/blog/" class="text-gray-600 dark:text-gray-300 hover:text-green-600">Blog</a>
-      </nav>
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="${frPath}" hreflang="fr" lang="fr" class="px-3 py-2 text-sm font-medium rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Version française">FR</a>
-        <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" aria-label="Toggle dark mode"><span class="theme-icon text-xl">🌙</span></button>
-      </div>
-    </div>
-  </header>
+${enHeader({ active: section === 'Racquets' ? 'racquets' : 'strings', frHref: frPath, theme: true })}
 
   <main class="max-w-3xl mx-auto px-4 py-10">
     <nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-600 dark:text-gray-400">
