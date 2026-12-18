@@ -1,7 +1,7 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.47
-> **Date** : 4 décembre 2026
+> **Version** : 2.3.48
+> **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
 > **Branche de référence** : `main` (seule branche longue ; la production Netlify en déploie)
@@ -430,6 +430,24 @@ disparue**. Photos : 22 quarantaines « fiche créée sans photo ». **À repren
 phrases « 140 raquettes » / « 140 racquets » dans `guide-materiel-tennis.html` et `how-to-choose-tennis-equipment.html` (base « au 3
 décembre 2026 », dont 3 sans date : FR 518, EN 289 et 375) ; `build-guide-materiel-figures.mts --check` échoue sur ses faits attendus
 (RA publié pour 131 des 162, de 55 à 72, médiane 64).
+
+**Changelog v2.3.47 → v2.3.48** — **Maillage interne : chaque fiche produit renvoie à trois fiches voisines et trois guides ;
+huit articles renvoient aux fiches des produits qu'ils citent** (constat Search Console du 18/12/2026 relayé par Pierre : 23 pages
+indexées sur 719, « aucune page d'origine détectée » sur un article ; accord de Pierre le 18/12 : « on y va », puis accord de mise en
+ligne ; sa limite : « juste le nécessaire sur chaque page » ; `tsa-acquisition`). **État des lieux** (build local, toutes les pages
+parcourues, page servie puis page après JavaScript) : aucune des 742 URL du sitemap sans lien interne entrant ; mais 638 fiches sur
+684 (FR et EN) recevaient 3 liens ou moins (la liste du catalogue et la jumelle de l'autre langue), aucune fiche ne citait une autre
+fiche ni un article, 19 articles sur 41 ne citaient aucune fiche. **Fait** : `src/lib/seo/maillage.mjs`, règle unique lue par les
+fiches FR (`src/components/seo/maillage-fiche.tsx`) et par le générateur des fiches EN ; voisines tirées d'un tri sur des champs de la
+base (cordage : même type, rigidité voisine ; raquette : même marque, tamis puis poids), libellé sans appréciation (règle 3) ; deux
+guides fixes selon le produit et un tournant ; blocs placés après le lien d'achat (règle 1) ; le build s'arrête si un guide cité
+n'existe plus. Articles : lien à la première mention d'un produit du catalogue, cinq au plus, relus un à un, aucun texte ni chiffre
+modifié. Guide de tension : trois liens de pied de page (FAQ, CGU, confidentialité) retirés, ces pages n'existant pas. **Mesure**
+(page servie, avant → après) : liens entrants par fiche, médiane 2 → 5 ; fiches à 3 liens ou moins, 638 → 41 ; article le moins
+relié, 2 → 18 pages ; articles sans lien vers une fiche, 19 → 11. **Non fait** : six articles sous exception « visuel de corps »
+(la règle images exige un visuel ou une exception renouvelée) ; cinq articles sans produit du catalogue cité ; listes EN du
+catalogue (liens posés par JavaScript) ; configurateur. **Non vérifié** : la production (inaccessible depuis la session) et le rendu
+stylé des blocs EN. `qa-string-rating-labels` transmet désormais le catalogue au rendu des fiches EN.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
