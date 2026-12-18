@@ -53,7 +53,7 @@ function CloseIcon({ className }: { className?: string }) {
 
 function TennisIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
       <path
         d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10"
@@ -105,13 +105,14 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center">
-            <NavLink href={localizeHref('/', pathname)} className="flex items-center space-x-2 group">
+            {/* Nom accessible : sous 640 px le texte du logo est masqué, le lien n'avait alors aucun nom (PageSpeed, 18/12/2026). */}
+            <NavLink href={localizeHref('/', pathname)} aria-label={t('a11y.home')} className="flex items-center space-x-2 group">
               <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
                 <TennisIcon className="w-6 h-6 text-white" />
               </div>
               <div className="hidden sm:block">
                 <span className="text-lg font-bold text-gray-900 dark:text-white">Tennis String</span>
-                <span className="text-lg font-bold text-green-600 dark:text-tennis-green-400"> Advisor</span>
+                <span className="text-lg font-bold text-green-700 dark:text-tennis-green-400"> Advisor</span>
               </div>
             </NavLink>
           </div>
