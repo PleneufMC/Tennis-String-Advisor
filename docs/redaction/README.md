@@ -203,3 +203,35 @@ ses faits. Personne ne tranche en silence :
 | liens d'affiliation | `tsa-revenue` |
 | message sur un forum, publication sur un réseau social, newsletter, soumission à un moteur ou à un annuaire | préparé par `tsa-acquisition` ; diffusé **seulement avec le consentement explicite de Pierre**, chaque fois (charte §6) |
 | rythme de publication | **cible : un article par semaine**, evergreen d'abord (charte §1). Un article publié et indexé vaut mieux que trois brouillons |
+
+---
+
+## 8. La feuille « TSA · Idées d'articles » : une trace à chaque lecture
+
+Pierre, 18/12/2026 : « la partie workflow code, elle doit être capable de mettre à jour les Google Sheets en disant si oui ou
+non elle a lu les idées d'articles et lesquelles elle a traitées. » Et : « Si elle bouge pas, ça n'a aucun intérêt. »
+
+**Pourquoi.** L'outil qui alimente la feuille envoie chaque idée à Pierre sur Telegram et attend son clic. Ce retour n'a jamais
+fonctionné : au 18/12/2026, aucune des 22 lignes proposées depuis le 06/11/2026 ne porte une décision, la colonne « Issue GitHub »
+est vide partout, le dépôt ne compte aucun ticket. Toutes les lignes restent donc « En attente de ta réponse sur Telegram », même
+quand l'article est en ligne. La feuille ne dit rien du travail fait : c'est à la chaîne éditoriale de l'écrire.
+
+**La règle.** À chaque lecture de la feuille, planifiée (lundi et jeudi) ou demandée par Pierre, l'orchestrateur écrit dans la
+feuille, avant de rendre son rapport :
+
+1. **une mention de lecture datée** sur chaque ligne lue : « Lu par l'équipe de rédaction le JJ/MM/AAAA » ;
+2. **l'état réel de chaque ligne**, vérifié sur le contenu des articles en ligne et pas seulement sur leur adresse :
+   - « Traitée et en ligne depuis le JJ/MM/AAAA », avec le lien de l'article ;
+   - « Traitée en substance », avec le lien de l'article qui la couvre, quand aucun article dédié n'existe ;
+   - « En cours : article prêt, en attente du feu vert de Pierre », avec le lien de la PR ;
+   - « Pas encore traitée » ;
+3. **ce passage**, même quand il ne traite rien : une ligne dit alors « lu, aucun sujet traité » et pourquoi.
+
+**Où écrire.** Dans deux colonnes ajoutées à droite de l'onglet « Idées », « Lecture » et « État réel ». Les colonnes de l'outil
+(dont « Décision ») ne sont pas réécrites : il les réécrirait à son prochain passage.
+
+**Si la session ne peut pas écrire dans la feuille** (accès en lecture seule, ou pas d'outil d'écriture Google Sheets), elle ne
+se tait pas : elle crée ou remplace la feuille « TSA · Idées d'articles — suivi de lecture », à côté de l'originale, avec les
+mêmes colonnes, et dit dans son rapport, en première ligne, que l'originale n'a pas pu être mise à jour et ce qui manque.
+
+**Ce que cette règle ne fait pas.** Elle ne répare pas le retour Telegram, qui relève de l'outil et non du dépôt.
