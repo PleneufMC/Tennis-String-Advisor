@@ -9,6 +9,8 @@ import { SpecList, type Spec } from '@/components/product/spec-list';
 import { resolveSiteUrl } from '@/lib/seo/route-metadata';
 import { getAlternateUrl } from '@/lib/i18n/route-map';
 import { effectiveRacquetRA, isRacquetStiffnessEstimated } from '@/lib/racquet-scoring';
+import { MaillageFiche } from '@/components/seo/maillage-fiche';
+import { racquetLinks } from '@/lib/seo/maillage.mjs';
 
 /**
  * Fiche raquette individuelle (Phase 3 SEO, audit du 13/08/2026).
@@ -114,6 +116,9 @@ export default function RacquetPage({ params }: { params: { slug: string } }) {
     ],
   };
 
+  // Maillage interne (18/12/2026) : raquettes de la même marque (ou de poids voisin) et guides du blog.
+  const related = racquetLinks(racquetsDatabase, racquet.id, (r) => r.headSize, 'fr');
+
   const breadcrumb = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -213,6 +218,16 @@ export default function RacquetPage({ params }: { params: { slug: string } }) {
             l'union de `location` ne distingue que configurateur vs catalogue. */}
         <BuyButton brand={racquet.brand} model={racquet.model} variant="outline" location="catalog_card" />
       </section>
+
+      <MaillageFiche
+        title={related.sameBrand ? `Autres raquettes ${racquet.brand}` : 'Raquettes de poids voisin'}
+        items={related.items.map((r) => ({
+          href: `/racquets/${r.id}`,
+          name: fullName(r),
+          facts: `tamis ${r.headSize} in², ${r.weight} g`,
+        }))}
+        guides={related.guides}
+      />
 
       <p className="mt-10 text-sm">
         <Link href="/racquets" className="text-tennis-green-700 hover:underline dark:text-tennis-green-400">

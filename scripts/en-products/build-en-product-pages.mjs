@@ -37,12 +37,14 @@
  *
  * Usage : npm run build:en-products
  */
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildCatalog, loadTsCatalog } from '../catalog/catalog-json.mjs';
 // Photo produit ou illustration (module tsa-core, même drapeau et même manifeste que le FR).
 import { loadProductImages, productFigureHtml } from '../catalog/product-images.mjs';
+// Maillage interne : même règle de choix que les fiches FR (module de tsa-acquisition).
+import { GUIDES, racquetLinks, stringLinks } from '../../src/lib/seo/maillage.mjs';
 import { BASIS_JSON_PATH, RATING_LABELS, buildBasisFile, ratingBasisOf, ratingLabelOf } from './rating-basis.mjs';
 
 const SITE = 'https://tennisstringadvisor.org';
@@ -128,6 +130,27 @@ function ratingsSection(s) {
     </section>`;
 }
 
+/**
+ * Fiches voisines et guides du blog (maillage interne, 18/12/2026). `items` : { href, name, facts },
+ * les faits étant des champs de la base seulement. Sans contexte de catalogue (appels des audits,
+ * `racquetPage(r)` seul), le bloc est vide.
+ */
+function relatedSections(title, items, guides) {
+  const a = 'class="font-medium text-green-700 dark:text-green-400 hover:underline"';
+  const list = (rows) => `      <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">\n${rows.join('\n')}\n      </ul>`;
+  const near = items.length
+    ? `\n    <section class="mt-10" data-related="products">\n      <h2 class="mb-3 text-xl font-semibold">${esc(title)}</h2>\n${list(
+        items.map((i) => `        <li><a href="${i.href}" ${a}>${esc(i.name)}</a> — ${esc(i.facts)}</li>`),
+      )}\n    </section>\n`
+    : '';
+  const more = guides.length
+    ? `\n    <section class="mt-10" data-related="guides">\n      <h2 class="mb-3 text-xl font-semibold">Guides to go further</h2>\n${list(
+        guides.map((g) => `        <li><a href="${g.href}" ${a}>${esc(g.label)}</a></li>`),
+      )}\n    </section>\n`
+    : '';
+  return near + more;
+}
+
 function page({ title, description, enPath, frPath, section, sectionHref, name, jsonLd, body }) {
   const url = `${SITE}${enPath}`;
   const frUrl = `${SITE}${frPath}`;
@@ -209,8 +232,16 @@ ${body}
 const fullName = (r) => [r.brand, r.model, r.variant].filter(Boolean).join(' ').trim();
 const levelEn = (lv) => (has(lv) ? lv.join(', ') : null);
 
-export function racquetPage(r, images = {}) {
+export function racquetPage(r, images = {}, catalog = null) {
   const name = fullName(r);
+  const rel = catalog ? racquetLinks(catalog.racquets, r.id, (x) => x.head_size, 'en') : null;
+  const related = rel
+    ? relatedSections(
+        rel.sameBrand ? `Other ${r.brand} racquets` : 'Racquets of similar weight',
+        rel.items.map((x) => ({ href: enRacquetPath(x.id), name: fullName(x), facts: `${x.head_size} sq in head, ${x.weight} g` })),
+        rel.guides,
+      )
+    : '';
   const raPublished = has(r.stiffness);
   const facts = [
     has(r.weight) ? `${r.weight} g unstrung` : null,
@@ -266,14 +297,22 @@ ${raPublished ? '' : `      <p class="mt-3 text-xs text-gray-600 dark:text-gray-
       <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">How firm a setup feels depends on the racquet, the string and the tension together. The configurator computes the RCS comfort score of the full combination and flags setups that are risky for your arm.</p>
       <a href="/en/configurator" class="mt-4 inline-block rounded-lg bg-green-700 px-5 py-2.5 font-semibold text-white hover:bg-green-800">Configure my strings</a>
     </section>
-
+${related}
     <p class="mt-10 text-sm"><a href="/en/racquets.html" class="text-green-700 dark:text-green-400 hover:underline">← Back to the racquet catalog</a></p>`;
 
   return page({ title, description, enPath, frPath: frRacquetPath(r.id), section: 'Racquets', sectionHref: '/en/racquets.html', name, jsonLd, body });
 }
 
-export function stringPage(s, images = {}) {
+export function stringPage(s, images = {}, catalog = null) {
   const name = `${s.brand} ${s.model}`;
+  const rel = catalog ? stringLinks(catalog.strings, s.id, 'en') : null;
+  const related = rel
+    ? relatedSections(
+        `Other ${s.type.toLowerCase()} strings of similar stiffness`,
+        rel.items.map((x) => ({ href: enStringPath(x.id), name: `${x.brand} ${x.model}`, facts: `stiffness ${x.stiffness} lb/in` })),
+        rel.guides,
+      )
+    : '';
   const tension = has(s.tension_min) && has(s.tension_max) ? `${s.tension_min} – ${s.tension_max}` : null;
   const gauges = has(s.gauges) ? s.gauges.join(', ') : null;
   const title = `${name}: ${s.type.toLowerCase()} string stiffness, tension and gauges`;
@@ -329,7 +368,7 @@ ${ratingsSection(s)}
       <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">How firm a string feels depends on your racquet and your tension, not on the string alone. The configurator computes the RCS comfort score of your full setup and flags combinations with a tennis elbow risk.</p>
       <a href="/en/configurator" class="mt-4 inline-block rounded-lg bg-green-700 px-5 py-2.5 font-semibold text-white hover:bg-green-800">Check my setup's RCS</a>
     </section>
-
+${related}
     <p class="mt-10 text-sm"><a href="/en/strings.html" class="text-green-700 dark:text-green-400 hover:underline">← Back to the string catalog</a></p>`;
 
   return page({ title, description, enPath, frPath: frStringPath(s.id), section: 'Strings', sectionHref: '/en/strings.html', name, jsonLd, body });
@@ -343,6 +382,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   // des cordages harmonisés fait échouer le build sans laisser de sortie à moitié écrite.
   const basisJson = buildBasisFile(strings, repoRoot);
   const SAFE_ID = /^[a-z0-9-]+$/;
+  // Un guide retiré ou renommé ne doit pas laisser un lien mort sur 684 fiches : le build s'arrête.
+  for (const [key, guide] of Object.entries(GUIDES)) {
+    for (const link of [guide.fr, guide.en]) {
+      if (link && !existsSync(path.join(repoRoot, 'public', link.href))) throw new Error(`maillage : guide « ${key} » introuvable (${link.href})`);
+    }
+  }
   for (const [dir, list, render] of [
     [EN_RACQUET_DIR, racquets, racquetPage],
     [EN_STRING_DIR, strings, stringPage],
@@ -352,7 +397,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     mkdirSync(abs, { recursive: true });
     for (const item of list) {
       if (!SAFE_ID.test(item.id)) throw new Error(`id hors format URL : ${item.id}`);
-      writeFileSync(path.join(abs, `${item.id}.html`), render(item, images));
+      writeFileSync(path.join(abs, `${item.id}.html`), render(item, images, { racquets, strings }));
     }
   }
   // Lu par les pages dynamiques (public/js/rating-labels.js) ; non versionné, jamais édité.
