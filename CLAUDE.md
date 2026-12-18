@@ -1,6 +1,6 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.50
+> **Version** : 2.3.51
 > **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
@@ -469,6 +469,15 @@ légère baisse possible des `page_view` à partir de cette date, à ne pas lire
 sans nom sous 640 px ; icône en `aria-hidden`. **Contraste** : `green-600` → `green-700` (sélecteur FR / EN, mot « Advisor »),
 `tennis-green-600` → `700` (bouton principal de l'accueil) : 3,3:1 → 5,0:1 sur blanc. **Non fait** : feuille de style bloquante
 et 11 Ko de polyfills (intégrés par Next 14, pas de réglage simple et sans risque).
+
+**Changelog v2.3.50 → v2.3.51** — **Nouvel article FR et EN : « Lire la fiche d'une raquette : poids, tamis, RA, équilibre,
+swingweight »** (ligne `2026-W50-3` de « TSA · Idées d'articles » ; Pierre, 18/12/2026, à l'oral : « Je serais quand même ravi
+qu'ils décident d'un sujet là, qu'on puisse mettre en ligne un article d'ici ce soir » ; dossier
+`docs/redaction/caracteristiques-raquette-ra-poids-equilibre.md`). **Hors circuit complet** : une seule session a tenu les trois
+rôles, sans contradicteur, et sans pouvoir ouvrir de source externe ; l'article ne s'appuie donc que sur la base (162 raquettes au
+18/12/2026) et sur le calcul du configurateur. Il ne traite ni les méthodes de mesure ni l'écart entre valeur constructeur et
+mesure, que la ligne du comité demandait. Couvertures générées par script, graphique SVG tiré de la base, 21 valeurs produit
+contrôlées par `redaction:valeurs`. **43 articles** au sitemap (23 FR, 20 EN).
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
