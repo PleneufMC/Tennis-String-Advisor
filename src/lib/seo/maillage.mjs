@@ -109,19 +109,22 @@ export const GUIDES = {
   },
 };
 
-// Guides fixes d'une fiche cordage, selon son type (le guide de tension vaut pour tous).
+// Consigne de Pierre du 18/12/2026 : « juste le nécessaire sur chaque page ». Une fiche porte donc
+// trois fiches voisines et trois guides (deux fixes, un tournant), pas davantage.
+const NEIGHBOURS = 3;
+// Guides fixes d'une fiche cordage, selon son type.
 const STRING_FIXED = {
-  Polyester: ['tension', 'polyester', 'polyesterBras'],
-  Multifilament: ['tension', 'types', 'bras'],
-  Synthetic: ['tension', 'types', 'bras'],
-  'Natural Gut': ['tension', 'hybride', 'bras'],
-  Hybrid: ['tension', 'hybride', 'bras'],
+  Polyester: ['polyester', 'polyesterBras'],
+  Multifilament: ['types', 'bras'],
+  Synthetic: ['types', 'bras'],
+  'Natural Gut': ['hybride', 'bras'],
+  Hybrid: ['hybride', 'bras'],
 };
-// Guides tournants : deux par fiche, pris à tour de rôle, pour que chaque article reçoive des liens.
-const STRING_POOL = ['duree', 'jauge', 'terreBattue', 'chaleur', 'hiver', 'comparer', 'types', 'hybride', 'materiel'];
-const RACQUET_FIXED = ['materiel', 'raquettes', 'plan'];
-const RACQUET_POOL = ['pointFort', 'comparer', 'tension', 'bilan', 'challengers', 'nextGen', 'top20', 'nouveautes', 'spin'];
-const ROTATING = 2;
+// Guide tournant : un par fiche, pris à tour de rôle, pour que chaque article reçoive des liens.
+const STRING_POOL = ['tension', 'duree', 'jauge', 'terreBattue', 'chaleur', 'hiver', 'comparer', 'types', 'hybride'];
+const RACQUET_FIXED = ['materiel', 'plan'];
+const RACQUET_POOL = ['raquettes', 'tension', 'pointFort', 'comparer', 'bilan', 'challengers', 'nextGen', 'top20', 'nouveautes', 'spin'];
+const ROTATING = 1;
 
 /**
  * @param {string[]} fixed @param {string[]} pool @param {number} rank @param {'fr'|'en'} lang
@@ -136,12 +139,12 @@ function pickGuides(fixed, pool, rank, lang) {
 /**
  * Fenêtre de `size` voisines autour de `id` dans une liste DÉJÀ triée, sans rebouclage : la plus
  * souple n'est jamais donnée pour voisine de la plus rigide. Chaque élément figure dans la fenêtre
- * d'au moins deux autres dès que la liste compte trois éléments.
+ * d'au moins une autre dès que la liste compte deux éléments.
  * @template {{ id: string }} T
  * @param {T[]} sorted @param {string} id @param {number} [size]
  * @returns {{ rank: number, items: T[] }}
  */
-export function neighbours(sorted, id, size = 5) {
+export function neighbours(sorted, id, size = NEIGHBOURS) {
   const rank = sorted.findIndex((x) => x.id === id);
   if (rank < 0) return { rank: 0, items: [] };
   const start = Math.max(0, Math.min(rank - Math.floor(size / 2), sorted.length - size - 1));
@@ -161,7 +164,7 @@ export function stringLinks(strings, id, lang) {
   if (!self) return { items: [], guides: [] };
   const sorted = strings.filter((s) => s.type === self.type).sort((a, b) => a.stiffness - b.stiffness || byId(a, b));
   const { rank, items } = neighbours(sorted, id);
-  return { items, guides: pickGuides(STRING_FIXED[self.type] ?? ['tension', 'types', 'materiel'], STRING_POOL, rank, lang) };
+  return { items, guides: pickGuides(STRING_FIXED[self.type] ?? ['types', 'materiel'], STRING_POOL, rank, lang) };
 }
 
 /**
