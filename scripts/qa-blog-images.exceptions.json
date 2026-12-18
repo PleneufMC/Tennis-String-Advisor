@@ -35,27 +35,27 @@
     },
     {
       "fichier": "public/en/blog/best-tennis-racquets-2026.html",
-      "empreinte": "sha256:c997851701cf9a81dceddb41d0fc633e4457653baeff9972850e4357c264a23f",
-      "depuis": "2026-12-05",
-      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #116 : rigidités, indices et rangs alignés sur la base après la règle C et le lot 3, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; JSON-LD du <head> corrigé le 11/10/2026 (réponse n° 1 du FAQPage alignée sur le texte visible ; corps inchangé) ; corrigé le 22/10/2026 (repères du bras sensible réécrits en constats chiffrés, charte F7 v1.2, urgence d'exactitude ; visuel de corps toujours à créer) ; puis outils, FAQ « bras sensible » et passages hors plan, même jour ; renouvelée le 23/10/2026 : FAQ « sensitive arm » réécrite le 23/10/2026 (montage cité à côté de chaque indice, tsa-redacteur), dates au 23/10/2026 et keyword « for tennis elbow » retiré (tsa-acquisition), PR #135 ; visuel de corps toujours à créer ; renouvelée le 03/12/2026 : une phrase de renvoi vers le guide du matériel ajoutée (lien entrant, proposition P5 du dossier docs/redaction/guide-materiel-tennis-bras.md), aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer ; renouvelée le 05/12/2026 : 3 liens vers le configurateur EN réécrits de /en/configurator.html (301) vers /en/configurator (lien de l'en-tête, bouton d'appel à l'action et lien du pied de page), proposition P9 du diagnostic d'indexation du 05/12/2026 (tsa-acquisition), aucun texte visible ni chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
+      "empreinte": "sha256:a185ae81c762b3ec7944bd24a232742a85bdaab1026372d9595223e17f3a6a25",
+      "depuis": "2026-12-18",
+      "motif": "Bandeau du haut remplacé par le bandeau unique des pages anglaises le 18/12/2026 (demande de Pierre : « aligne ») ; corps de l'article inchangé, visuel de corps toujours à créer."
     },
     {
       "fichier": "public/en/blog/challengers-sinner-alcaraz-2026.html",
-      "empreinte": "sha256:5fe114305bfd2a6c95d81e40da4ea4b3815c3b446a47f82faa9e44076686fc8a",
-      "depuis": "2026-12-05",
-      "motif": "Antérieur à la règle images du 10/10/2026 ; corrigé le 10/10/2026 (PR #102 : valeurs produit alignées sur la base, urgence d'exactitude) — visuel de corps à créer, première mission de l’équipe éditoriale ; corrigé le 22/10/2026 (appels à l'action : icône 🩺 et promesses « idéale », « parfaite » retirées, charte F7 v1.2, urgence d'exactitude ; visuel de corps toujours à créer) ; renouvelée le 23/10/2026 : dates de mise à jour posées le 22/10/2026 par tsa-acquisition (PR #134) ; corps inchangé, visuel de corps toujours à créer ; renouvelée le 03/12/2026, lien entrant du bilan 2026 : dans « Related Articles », la carte « ATP Top 20 Setup Analysis », qui menait à l'index faute d'article EN, remplacée par une carte vers pro-tennis-equipment-2026-review, et le lien de la carte « Complete Guide: String Tension » corrigé de /en/blog/ vers /en/blog/tennis-string-tension-guide.html (proposition P1 du §6 du dossier docs/redaction/bilan-materiel-tennis-2026.md), aucune autre modification, aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer ; renouvelée le 05/12/2026 : 3 liens vers le configurateur EN réécrits de /en/configurator.html (301) vers /en/configurator (lien de l'en-tête, bouton d'appel à l'action et lien du pied de page), proposition P9 du diagnostic d'indexation du 05/12/2026 (tsa-acquisition), aucun texte visible ni chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
+      "empreinte": "sha256:426f6123bd33d20cfa735621df6129070f71cf1b676e4407bb482039bcab982f",
+      "depuis": "2026-12-18",
+      "motif": "Bandeau du haut remplacé par le bandeau unique des pages anglaises le 18/12/2026 (demande de Pierre : « aligne ») ; corps de l'article inchangé, visuel de corps toujours à créer."
     },
     {
       "fichier": "public/en/blog/next-gen-tennis-racquets-fonseca-mensik-cobolli-jodar.html",
-      "empreinte": "sha256:61c276f60f0cd2f632dd4ddd0e36a56c0c3e5774a963159b28b8e5ea4c269786",
-      "depuis": "2026-12-03",
-      "motif": "Antérieur à la règle images du 10/10/2026 : couverture conforme, visuel de corps à créer (première mission de l’équipe éditoriale) ; JSON-LD du <head> corrigé le 11/10/2026 (logo éditeur en 404 remplacé ; corps inchangé) ; corrigé le 23/10/2026 (passages « bras » réécrits au gabarit F7 v1.2, PR #150 ; visuel de corps toujours à créer) ; renouvelée le 03/12/2026, lien entrant du bilan 2026 : une phrase de renvoi vers pro-tennis-equipment-2026-review ajoutée en fin de conclusion (brief §1 « Maillage » du dossier docs/redaction/bilan-materiel-tennis-2026.md), aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer ; empreinte mise à jour le 03/12/2026 : dans la conclusion, le second lien « RCS calculator » (/en/rcs-calculator.html) remplacé par « configurator » (/en/configurator), règle A3 (proposition P2 du §6 du même dossier), aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
+      "empreinte": "sha256:9fff5d2d21c372f356b04052b56cee39647e91015b2b50a5ed5599495aaddf7e",
+      "depuis": "2026-12-18",
+      "motif": "Bandeau du haut remplacé par le bandeau unique des pages anglaises le 18/12/2026 (demande de Pierre : « aligne ») ; corps de l'article inchangé, visuel de corps toujours à créer."
     },
     {
       "fichier": "public/en/blog/tennis-string-tension-cold-weather.html",
-      "empreinte": "sha256:090fdb3b9956f8641d94ecf574d9af539fcf6c4cfcac2888f692747a1b1cd60a",
-      "depuis": "2026-12-05",
-      "motif": "Antérieur à la règle images du 10/10/2026 : couverture conforme, visuel de corps à créer (première mission de l’équipe éditoriale) ; JSON-LD du <head> corrigé le 11/10/2026 (réponse n° 3 du FAQPage alignée sur le texte visible ; corps inchangé) ; corrigé le 22/10/2026 (allégations de santé retirées du protocole, charte F7 v1.2, urgence d'exactitude ; visuel de corps toujours à créer) ; outils EN décrits tels qu'ils sont, même jour ; renouvelée le 23/10/2026 : dates de mise à jour (dateModified, sitemap) posées le 22/10/2026 par tsa-acquisition (PR #132) ; corps inchangé, visuel de corps toujours à créer ; renouvelée le 23/10/2026 : médiane des multifilaments 162,3 → 162,9 lb/in après #145 (Kirschbaum Touch Multifibre, mesure TWU), date de mise à jour au 23/10/2026 ; visuel de corps toujours à créer ; chiffres corrigés le 26/10/2026 (lot P6 : médiane des polyesters 220 → 216,9 lb/in, multifilaments 162,9 → 162 ; rigidités abaissées à leur mesure TWU, GO de Pierre) ; visuel de corps toujours à créer ; renouvelée le 12/11/2026 : une phrase de renvoi vers le guide des tensions réécrite (« already gave this direction of correction » devenu faux : la mise à jour du guide du 12/11/2026 retire les corrections chiffrées par surface ; dossier docs/redaction/guide-tension-cordage-tennis.md) ; aucun chiffre changé, dateModified inchangé ; visuel de corps toujours à créer ; renouvelée le 05/12/2026 : 3 liens vers le configurateur EN réécrits de /en/configurator.html (301) vers /en/configurator (lien de l'en-tête, bouton d'appel à l'action et lien du pied de page), proposition P9 du diagnostic d'indexation du 05/12/2026 (tsa-acquisition), aucun texte visible ni chiffre changé, dateModified inchangé ; visuel de corps toujours à créer"
+      "empreinte": "sha256:20613374ab945ed1724cb87382521ae558d4f4ef9267ff0cf51fe0ae8af29dec",
+      "depuis": "2026-12-18",
+      "motif": "Bandeau du haut remplacé par le bandeau unique des pages anglaises le 18/12/2026 (demande de Pierre : « aligne ») ; corps de l'article inchangé, visuel de corps toujours à créer."
     }
   ]
 }

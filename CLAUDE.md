@@ -1,6 +1,6 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.52
+> **Version** : 2.3.53
 > **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
@@ -486,6 +486,20 @@ avait inséré la carte au milieu de la liste au lieu d'appliquer la règle écr
 EN : l'article du 18/12 est la grande carte, datée du jour ; les deux suivantes descendent d'un rang ; la troisième passe en
 tête de la liste complète. **Garde-fou** dans `audit:jsonld` : la première carte de chaque index est l'article au
 `datePublished` le plus récent, chaque article a une carte et une seule ; 4 tests ajoutés ; il échoue sur les index d'avant.
+
+**Changelog v2.3.52 → v2.3.53** — **Pages anglaises : un bandeau unique, calqué sur celui de l'application, avec menu mobile**
+(Pierre, 18/12/2026 : « le site anglais est mal foutu, il n'y a pas de menu déroulant dans la version mobile en haut », « le
+bandeau du haut n'est pas le même », « aligne » ; `tsa-acquisition`). **Constat** : douze variantes de bandeau sur les 30 pages
+EN écrites à la main et les 342 fiches générées ; une seule page avait un menu mobile, les rubriques disparaissaient sous
+768 px. **Changé** : `scripts/en-products/en-header.mjs`, source unique, reproduit en HTML statique le bandeau de `header.tsx`
+(logo, mêmes rubriques, sélecteur FR / EN, Premium, compte, bouton de menu sous 1024 px) ; lu par le générateur des fiches et
+par `apply-en-header.mjs`, qui le pose dans les pages écrites à la main ; `npm run audit:en-header` échoue si une page porte un
+autre bandeau. Seul le bloc `<header>` change. **Écarts assumés** avec le FR : le calculateur RCS (page EN seulement) reste à
+côté de « Guides » ; bouton de thème seulement sur les pages qui chargent `theme.js` ; l'espace compte EN garde « My account »,
+et « Sign Out » sur ses deux pages. Quatre exceptions d'`audit:blog-images` renouvelées, motif daté (bandeau seul, corps
+inchangé). **Vérifié en exécution** (Chromium, 390 px, 32 pages) : un seul bandeau, menu ouvert puis refermé, `aria-expanded`
+à jour, liens du bandeau valides. **Non vérifié** : le rendu stylé (Tailwind est chargé depuis un CDN inaccessible à la
+session) : à regarder sur l'aperçu. **Non traité** : les articles FR du blog ont eux aussi un bandeau statique distinct.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)

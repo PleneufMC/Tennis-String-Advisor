@@ -139,23 +139,46 @@
 </head>
 <body class="bg-gray-50 min-h-screen">
   <!-- Header -->
-  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4">
-      <div class="flex items-center justify-between">
-        <a href="/en/" class="flex items-center gap-2">
-          <span class="text-2xl">🎾</span>
-          <span class="font-bold text-xl text-gray-900">Tennis String Advisor</span>
+  <header class="sticky top-0 z-50 w-full border-b border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800" data-tsa-en-header>
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+      <div class="flex h-16 items-center justify-between">
+        <a href="/en/" aria-label="Tennis String Advisor, home" class="flex items-center space-x-2">
+          <span class="w-10 h-10 bg-gradient-to-br from-green-500 to-green-700 rounded-xl flex items-center justify-center"><svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 12h20M12 2c2.5 2.5 4 6 4 10s-1.5 7.5-4 10" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+          <span class="hidden sm:block text-lg font-bold text-gray-900 dark:text-white">Tennis String<span class="text-green-700 dark:text-green-400"> Advisor</span></span>
         </a>
-        <nav class="hidden md:flex items-center gap-6">
-          <a href="/en/" class="text-gray-600 hover:text-green-600 transition">Home</a>
-          <a href="/en/configurator" class="text-gray-600 hover:text-green-600 transition">Configurator</a>
-          <a href="/en/racquets.html" class="text-gray-600 hover:text-green-600 transition">Racquets</a>
-          <a href="/en/strings.html" class="text-gray-600 hover:text-green-600 transition">Strings</a>
-          <a href="/en/blog/" class="text-green-600 font-semibold">Blog</a>
-          <a href="/blog/tension-cordage-hiver.html" class="text-blue-600 hover:text-blue-700">🇫🇷 FR</a>
-        </nav>
+        <div class="hidden lg:flex lg:items-center lg:gap-x-0.5 xl:gap-x-1">
+          <a href="/en/" class="px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700">Home</a>
+          <a href="/en/configurator" class="px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700">Configurator</a>
+          <a href="/en/racquets.html" class="px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700">Racquets</a>
+          <a href="/en/strings.html" class="px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700">Strings</a>
+          <a href="/en/compare.html" class="px-2 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-700">Compare</a>
+          <span class="w-px h-6 bg-gray-200 mx-1 xl:mx-2 dark:bg-gray-700" aria-hidden="true"></span>
+          <a href="/en/blog/" class="px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors text-green-700" aria-current="page">Guides</a>
+          <a href="/en/rcs-calculator.html" class="px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">RCS calculator</a>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="/blog/tension-cordage-hiver.html" hreflang="fr" aria-label="Switch language" title="Switch language" class="inline-flex h-10 items-center justify-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-700"><span>FR</span><span class="text-gray-300 dark:text-gray-600">/</span><span class="text-green-700 dark:text-green-400">EN</span></a>
+          <a href="/en/pricing" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-amber-700 bg-amber-100 rounded-lg hover:bg-amber-200 transition-colors">Premium</a>
+          <a href="/en/auth.html" id="authLink" class="hidden sm:inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-green-700 hover:bg-green-50 dark:text-green-400 dark:hover:bg-gray-700 rounded-lg transition-colors">👤 My account</a>
+          <button type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors dark:text-gray-300 dark:hover:bg-gray-700" aria-expanded="false" aria-controls="tsaEnMenu" aria-label="Open menu" onclick="var m=document.getElementById('tsaEnMenu');var closed=m.classList.toggle('hidden');this.setAttribute('aria-expanded',String(!closed));"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        </div>
       </div>
-    </div>
+      <div id="tsaEnMenu" class="hidden lg:hidden border-t border-gray-200 py-4 dark:border-gray-700">
+        <div class="space-y-1">
+          <a href="/en/" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">Home</a>
+          <a href="/en/configurator" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">Configurator</a>
+          <a href="/en/racquets.html" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">Racquets</a>
+          <a href="/en/strings.html" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">Strings</a>
+          <a href="/en/compare.html" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">Compare</a>
+          <div class="my-3 border-t border-gray-200 dark:border-gray-700"></div>
+          <a href="/en/blog/" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-green-700" aria-current="page">Guides</a>
+          <a href="/en/rcs-calculator.html" class="block px-4 py-3 text-base font-medium rounded-lg transition-colors text-gray-500 hover:text-gray-700 hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-700">RCS calculator</a>
+          <div class="my-3 border-t border-gray-200 dark:border-gray-700"></div>
+          <a href="/en/pricing" class="flex items-center gap-2 px-4 py-3 text-base font-semibold text-amber-700 bg-amber-50 rounded-lg">Premium</a>
+          <a href="/en/auth.html" class="block px-4 py-3 text-base font-medium rounded-lg text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700">👤 My account</a>
+        </div>
+      </div>
+    </nav>
   </header>
 
   <!-- Hero Section -->
