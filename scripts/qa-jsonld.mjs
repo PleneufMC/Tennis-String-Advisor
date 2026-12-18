@@ -337,17 +337,39 @@ function sitemapProblems(src, articles) {
   return problems;
 }
 
-/** Problèmes du sitemap construit : seul un article porte un <lastmod>, et c'est la bonne date. */
-function builtSitemapProblems(xml, urlToDate) {
+/** Fiche produit FR ou EN (18/12/2026) : sa seule date admise est `PRODUCT_PAGES_MODIFIED`, déclarée et motivée dans sitemap.ts. */
+const PRODUCT_URL = new RegExp(`^${SITE_ORIGIN}/(?:racquets|tennis-strings)/[a-z0-9-]+$|^${SITE_ORIGIN}/en/(?:racquets|strings)/[a-z0-9-]+\\.html$`);
+/** Date déclarée pour les fiches dans sitemap.ts (AAAA-MM-JJ), ou null si la constante est absente ou mal formée. */
+function productPagesModified(src) {
+  return /^export const PRODUCT_PAGES_MODIFIED = '(\d{4}-\d{2}-\d{2})';$/m.exec(src)?.[1] ?? null;
+}
+
+/**
+ * Problèmes du sitemap construit : un article porte son `dateModified` ; une fiche produit porte la date déclarée
+ * (`productDate`), toutes ou aucune ; aucune autre URL ne porte de <lastmod>.
+ */
+function builtSitemapProblems(xml, urlToDate, productDate = null) {
   const problems = [];
+  let productsDated = 0;
+  let productsBare = 0;
   for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = /<loc>([^<]+)<\/loc>/.exec(m[1])?.[1];
     const lastmod = /<lastmod>([^<]+)<\/lastmod>/.exec(m[1])?.[1];
+    if (loc && PRODUCT_URL.test(loc)) {
+      if (!lastmod) productsBare += 1;
+      else {
+        productsDated += 1;
+        if (productDate === null) problems.push(`${loc} : <lastmod> ${lastmod} sur une fiche produit, sans PRODUCT_PAGES_MODIFIED déclarée dans sitemap.ts`);
+        else if (lastmod.slice(0, 10) !== productDate) problems.push(`${loc} : <lastmod> ${lastmod}, sitemap.ts déclare ${productDate} pour les fiches produit`);
+      }
+      continue;
+    }
     if (!loc || !lastmod) continue;
     const real = urlToDate.get(loc);
     if (real === undefined) problems.push(`${loc} : <lastmod> ${lastmod} sur une URL qui n'est pas un article (aucune date de modification connue)`);
     else if (lastmod.slice(0, 10) !== real) problems.push(`${loc} : <lastmod> ${lastmod}, le JSON-LD de l'article dit ${real}`);
   }
+  if (productsDated && productsBare) problems.push(`${productsBare} fiche(s) produit sans <lastmod> alors que ${productsDated} en portent un : toutes ou aucune`);
   return problems;
 }
 
@@ -429,11 +451,12 @@ if (!faqFailed) ok(`FAQPage : ${faqPages} FAQ, ${faqQuestions} questions, chaque
   else {
     const urlToDate = new Map();
     for (const [key, base] of [['fr', `${SITE_ORIGIN}/blog/`], ['en', `${SITE_ORIGIN}/en/blog/`]]) for (const [slug, d] of articles[key]) urlToDate.set(`${base}${slug}`, d);
-    const bp = builtSitemapProblems(read(built), urlToDate);
+    const productDate = productPagesModified(read(sitemapFile));
+    const bp = builtSitemapProblems(read(built), urlToDate, productDate);
     bp.forEach((p) => fail(`sitemap construit : ${p}`));
     if (!bp.length) {
       const dated = [...read(built).matchAll(/<lastmod>/g)].length;
-      ok(`sitemap construit : ${dated} <lastmod>, tous sur des articles et à leur vraie date`);
+      ok(`sitemap construit : ${dated} <lastmod>, sur des articles à leur vraie date${productDate ? ` et sur les fiches produit à la date déclarée (${productDate})` : ''}`);
     }
   }
 }
@@ -514,6 +537,9 @@ if (!faqFailed) ok(`FAQPage : ${faqPages} FAQ, ${faqQuestions} questions, chaque
   const xml = (items) => `<urlset>${items.map(([loc, lm]) => `<url><loc>${loc}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`).join('')}</urlset>`;
   add('sitemap construit : <lastmod> juste sur un article, rien ailleurs', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/blog/a.html`, '2026-10-10'], [`${SITE_ORIGIN}/racquets/x`, null]]), URLS), 'propre');
   add('sitemap construit : <lastmod> sur une page qui n\'est pas un article', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-10-11T10:00:00.000Z']]), URLS), 'echec');
+  add('sitemap construit : fiche produit à la date déclarée', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-18'], [`${SITE_ORIGIN}/en/strings/y.html`, '2026-12-18']]), URLS, '2026-12-18'), 'propre');
+  add('sitemap construit : fiche produit à une autre date que la date déclarée', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-19T08:00:00.000Z']]), URLS, '2026-12-18'), 'echec');
+  add('sitemap construit : fiches produit datées et non datées mêlées', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-18'], [`${SITE_ORIGIN}/tennis-strings/y`, null]]), URLS, '2026-12-18'), 'echec');
   add('sitemap construit : <lastmod> d\'un article à la mauvaise date', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/blog/a.html`, '2026-10-11T10:00:00.000Z']]), URLS), 'echec');
 
   // -- JSON-LD illisible et exceptions -------------------------------------------------------
