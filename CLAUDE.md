@@ -1,6 +1,6 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.51
+> **Version** : 2.3.52
 > **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
@@ -478,6 +478,14 @@ rôles, sans contradicteur, et sans pouvoir ouvrir de source externe ; l'article
 18/12/2026) et sur le calcul du configurateur. Il ne traite ni les méthodes de mesure ni l'écart entre valeur constructeur et
 mesure, que la ligne du comité demandait. Couvertures générées par script, graphique SVG tiré de la base, 21 valeurs produit
 contrôlées par `redaction:valeurs`. **43 articles** au sitemap (23 FR, 20 EN).
+
+**Changelog v2.3.51 → v2.3.52** — **Index du blog : le dernier article publié est toujours la première carte ; garde-fou**
+(règle de Pierre du 18/12/2026 : « les derniers articles toujours en haut » ; constat en production à 17 h 03 UTC : l'article
+publié le jour même était 15e de « Tous nos articles », daté « Décembre 2026 » ; `tsa-acquisition`). **Cause** : la PR #201
+avait inséré la carte au milieu de la liste au lieu d'appliquer la règle écrite en tête de l'index (#190). **Corrigé**, FR et
+EN : l'article du 18/12 est la grande carte, datée du jour ; les deux suivantes descendent d'un rang ; la troisième passe en
+tête de la liste complète. **Garde-fou** dans `audit:jsonld` : la première carte de chaque index est l'article au
+`datePublished` le plus récent, chaque article a une carte et une seule ; 4 tests ajoutés ; il échoue sur les index d'avant.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
