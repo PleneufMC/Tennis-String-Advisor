@@ -277,6 +277,42 @@ function articleDateModified(html) {
   return null;
 }
 
+/** `datePublished` (AAAA-MM-JJ) du JSON-LD d'un article, ou null. */
+function articleDatePublished(html) {
+  for (const b of jsonLdBlocks(html)) {
+    if (!b.json) continue;
+    for (const n of nodesOf(b.json)) {
+      if (typesOf(n).some((t) => /^(?:Article|BlogPosting|NewsArticle)$/.test(t)) && typeof n.datePublished === 'string') return n.datePublished.slice(0, 10);
+    }
+  }
+  return null;
+}
+
+/**
+ * Index du blog (règle de Pierre du 18/12/2026 : « les derniers articles toujours en haut ») : la première carte de
+ * l'index est l'article publié le plus récemment (datePublished le plus récent ; à égalité, l'un d'eux), et chaque
+ * article figure une seule fois. `published` : Map(slug -> datePublished|null). `marker` : id du bloc des derniers
+ * articles ; `hrefOf` : slug -> href attendu dans l'index.
+ */
+function blogIndexProblems(indexHtml, published, marker, hrefOf, label) {
+  const problems = [];
+  const start = indexHtml.indexOf(`id="${marker}"`);
+  if (start < 0) return [`${label} : bloc « ${marker} » introuvable`];
+  const order = [...indexHtml.slice(start).matchAll(/<a\s+href="([^"]+)"/g)].map((m) => m[1]);
+  const byHref = new Map([...published].map(([slug, d]) => [hrefOf(slug), d]));
+  const cards = order.filter((h) => byHref.has(h));
+  const dated = [...byHref].filter(([, d]) => d);
+  if (!cards.length || !dated.length) return [`${label} : aucune carte d'article reconnue`];
+  const newest = dated.map(([, d]) => d).sort().at(-1);
+  if (byHref.get(cards[0]) !== newest) {
+    const expected = dated.filter(([, d]) => d === newest).map(([h]) => h).join(', ');
+    problems.push(`${label} : la première carte est ${cards[0]} (publié le ${byHref.get(cards[0])}), alors que l'article le plus récent est ${expected} (${newest})`);
+  }
+  for (const h of new Set(cards)) if (cards.filter((x) => x === h).length > 1) problems.push(`${label} : ${h} figure plusieurs fois`);
+  for (const [h] of byHref) if (!cards.includes(h)) problems.push(`${label} : ${h} n'a pas de carte`);
+  return problems;
+}
+
 /** Lit sitemap.ts : les tables d'articles { slug, modified } et les `new Date()` sans argument. */
 function readSitemap(src) {
   const sf = ts.createSourceFile('sitemap.ts', src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -434,6 +470,20 @@ if (!jsonFailed) ok(`JSON-LD : ${blocks} blocs lisibles dans ${pages.length} pag
 if (!logoFailed) ok(`logo : ${logos} URL de logo, toutes celles du site pointent vers un fichier de public/`);
 if (!faqFailed) ok(`FAQPage : ${faqPages} FAQ, ${faqQuestions} questions, chaque question et chaque réponse figurent en entier dans le texte visible`);
 
+// Index du blog : le dernier article publié est en tête
+{
+  for (const [dir, marker, hrefOf, label] of [
+    ['public/blog', 'derniers-articles', (slug) => slug, 'index du blog FR'],
+    ['public/en/blog', 'latest-articles', (slug) => `/en/blog/${slug}`, 'index du blog EN'],
+  ]) {
+    const published = new Map();
+    for (const f of walk(dir, { exts: ['.html'] })) if (!f.endsWith('/index.html')) published.set(path.posix.basename(f), articleDatePublished(read(f)));
+    const problems = blogIndexProblems(read(`${dir}/index.html`), published, marker, hrefOf, label);
+    problems.forEach(fail);
+    if (!problems.length) ok(`${label} : ${published.size} articles, le plus récent en première carte, chacun une seule fois`);
+  }
+}
+
 // Sitemap
 {
   const sitemapFile = 'src/app/sitemap.ts';
@@ -540,6 +590,12 @@ if (!faqFailed) ok(`FAQPage : ${faqPages} FAQ, ${faqQuestions} questions, chaque
   add('sitemap construit : fiche produit à la date déclarée', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-18'], [`${SITE_ORIGIN}/en/strings/y.html`, '2026-12-18']]), URLS, '2026-12-18'), 'propre');
   add('sitemap construit : fiche produit à une autre date que la date déclarée', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-19T08:00:00.000Z']]), URLS, '2026-12-18'), 'echec');
   add('sitemap construit : fiches produit datées et non datées mêlées', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/racquets/x`, '2026-12-18'], [`${SITE_ORIGIN}/tennis-strings/y`, null]]), URLS, '2026-12-18'), 'echec');
+  const PUB = new Map([['a.html', '2026-10-10'], ['b.html', '2026-12-18']]);
+  const idx = (hrefs) => `<h2 id="derniers-articles"></h2>${hrefs.map((h) => `<a href="${h}">x</a>`).join('')}`;
+  add('index du blog : le plus récent en tête', () => blogIndexProblems(idx(['b.html', 'a.html']), PUB, 'derniers-articles', (x) => x, 'index'), 'propre');
+  add('index du blog : un article plus ancien en tête', () => blogIndexProblems(idx(['a.html', 'b.html']), PUB, 'derniers-articles', (x) => x, 'index'), 'echec');
+  add('index du blog : un article sans carte', () => blogIndexProblems(idx(['b.html']), PUB, 'derniers-articles', (x) => x, 'index'), 'echec');
+  add('index du blog : un article en double', () => blogIndexProblems(idx(['b.html', 'a.html', 'a.html']), PUB, 'derniers-articles', (x) => x, 'index'), 'echec');
   add('sitemap construit : <lastmod> d\'un article à la mauvaise date', () => builtSitemapProblems(xml([[`${SITE_ORIGIN}/blog/a.html`, '2026-10-11T10:00:00.000Z']]), URLS), 'echec');
 
   // -- JSON-LD illisible et exceptions -------------------------------------------------------
