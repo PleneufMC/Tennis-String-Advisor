@@ -12,6 +12,8 @@ import { resolveSiteUrl } from '@/lib/seo/route-metadata';
 import { getAlternateUrl } from '@/lib/i18n/route-map';
 import { ARM_ALERT_RCS } from '@/lib/advanced-rcs';
 import { PREPACKED_HYBRIDS, prepackedHybridNotice } from '@/data/prepacked-hybrids';
+import { MaillageFiche } from '@/components/seo/maillage-fiche';
+import { stringLinks } from '@/lib/seo/maillage.mjs';
 
 /**
  * Fiche cordage individuelle (Phase 3 SEO, audit du 13/08/2026).
@@ -127,6 +129,9 @@ export default function StringPage({ params }: { params: { slug: string } }) {
       { '@type': 'PropertyValue', name: 'Jauges', value: string.gauges.join(', ') + ' mm' },
     ],
   };
+
+  // Maillage interne (18/12/2026) : cordages du même type, de rigidité voisine, et guides du blog.
+  const related = stringLinks(stringsDatabase, string.id, 'fr');
 
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -249,6 +254,16 @@ export default function StringPage({ params }: { params: { slug: string } }) {
             l'union de `location` ne distingue que configurateur vs catalogue. */}
         <BuyButton brand={string.brand} model={string.model} variant="outline" location="catalog_card" />
       </section>
+
+      <MaillageFiche
+        title={`Autres cordages ${string.type.toLowerCase()} de rigidité voisine`}
+        items={related.items.map((s) => ({
+          href: `/tennis-strings/${s.id}`,
+          name: `${s.brand} ${s.model}`,
+          facts: `rigidité ${s.stiffness} lb/in`,
+        }))}
+        guides={related.guides}
+      />
 
       <p className="mt-10 text-sm">
         <Link href="/tennis-strings" className="text-tennis-green-700 hover:underline dark:text-tennis-green-400">

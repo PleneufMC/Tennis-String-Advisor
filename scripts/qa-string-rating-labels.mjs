@@ -409,7 +409,9 @@ process.stdout.write('QA nature des notes des cordages (EN)\n');
 
 // 2. Cordages harmonisés ----------------------------------------------------
 const { racquetsDatabase, stringsDatabase } = await loadTsCatalog(ROOT);
-const rows = buildCatalog(racquetsDatabase, stringsDatabase).strings;
+// Le catalogue entier est transmis au rendu des fiches EN : leurs liens vers les fiches voisines en dépendent (18/12/2026).
+const catalog = buildCatalog(racquetsDatabase, stringsDatabase);
+const rows = catalog.strings;
 const rowById = new Map(rows.map((r) => [r.id, r]));
 const hasRating = (r) => NOTE_FIELDS.some((f) => r[f] !== null && r[f] !== undefined);
 
@@ -463,7 +465,7 @@ const recalOf = (r) => recalibratedIds.has(r.id) && r.comfort !== null && r.comf
   if (failures === before) ok(`D2 : ${recalibratedIds.size} cordages à note de confort recalée, tous au catalogue avec une note de confort ; mention « ${CONTRACT.recalibrated} » attendue sur eux seuls`);
 }
 const { images } = await loadProductImages(ROOT);
-const rendered = new Map(rows.map((r) => [r.id, stringPage(r, images)]));
+const rendered = new Map(rows.map((r) => [r.id, stringPage(r, images, catalog)]));
 {
   const before = failures;
   const census = { harmonised: 0, editorial: 0, third_party: 0, none: 0 };
