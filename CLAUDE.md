@@ -1,6 +1,6 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.48
+> **Version** : 2.3.49
 > **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
@@ -448,6 +448,16 @@ relié, 2 → 18 pages ; articles sans lien vers une fiche, 19 → 11. **Non fai
 (la règle images exige un visuel ou une exception renouvelée) ; cinq articles sans produit du catalogue cité ; listes EN du
 catalogue (liens posés par JavaScript) ; configurateur. **Non vérifié** : la production (inaccessible depuis la session) et le rendu
 stylé des blocs EN. `qa-string-rating-labels` transmet désormais le catalogue au rendu des fiches EN.
+
+**Changelog v2.3.48 → v2.3.49** — **Sitemap : les fiches produit portent une date, les neuf articles modifiés le 18/12 la leur**
+(demande de Pierre du 18/12/2026, après la mise en ligne du maillage : le sitemap en ligne s'arrêtait au 11/12 et les fiches
+n'avaient aucune date ; `tsa-acquisition`). **Fiches** : `PRODUCT_PAGES_MODIFIED` dans `src/app/sitemap.ts`, tenue à la main, vaut
+la date du dernier changement qui touche toutes les fiches (18/12/2026, PR #198), jamais la date du build ; elle revient sur la
+règle du 11/10/2026 (« seul un article porte un `<lastmod>` »), sur décision de Pierre. **Articles** : `dateModified` du JSON-LD
+(et `article:modified_time` quand il existe) passés au 18/12/2026 pour les neuf articles modifiés ce jour ; la ligne de date
+VISIBLE n'est pas touchée, elle parle du texte et des chiffres, qui n'ont pas changé. **Garde-fou** : `audit:jsonld` accepte un
+`<lastmod>` sur une fiche seulement s'il vaut la date déclarée, et refuse un mélange de fiches datées et non datées (3 tests
+ajoutés). **Mesure** (sitemap construit) : 725 `<lastmod>` sur 742 URL, dont 684 fiches et 9 articles au 18/12/2026.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)
