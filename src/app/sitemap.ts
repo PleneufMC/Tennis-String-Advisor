@@ -85,6 +85,8 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'montage-hybride-cordage-tennis.html', modified: '2026-11-26' },
   // Bilan matériel de la saison 2026 et cap sur 2027 (03/12/2026), appairé en hreflang.
   { slug: 'bilan-materiel-tennis-2026.html', modified: '2026-12-04' },
+  // Lire la fiche d'une raquette (18/12/2026), appairé en hreflang.
+  { slug: 'caracteristiques-raquette-ra-poids-equilibre.html', modified: '2026-12-18' },
 ];
 
 // Pages anglaises statiques publiques (`public/en/*.html`).
@@ -145,6 +147,8 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'how-to-choose-tennis-equipment.html', modified: '2026-12-03' },
   // Adapté du FR bilan-materiel-tennis-2026 (03/12/2026), appairé en hreflang.
   { slug: 'pro-tennis-equipment-2026-review.html', modified: '2026-12-04' },
+  // Adapté du FR caracteristiques-raquette-ra-poids-equilibre (18/12/2026), appairé en hreflang.
+  { slug: 'tennis-racquet-specs-ra-weight-balance.html', modified: '2026-12-18' },
 ];
 
 // Date de dernière modification des fiches produit (FR et EN), tenue à la main : c'est la date du dernier
