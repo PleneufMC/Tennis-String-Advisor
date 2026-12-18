@@ -1,6 +1,6 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.49
+> **Version** : 2.3.50
 > **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
@@ -458,6 +458,17 @@ règle du 11/10/2026 (« seul un article porte un `<lastmod>` »), sur décision
 VISIBLE n'est pas touchée, elle parle du texte et des chiffres, qui n'ont pas changé. **Garde-fou** : `audit:jsonld` accepte un
 `<lastmod>` sur une fiche seulement s'il vaut la date déclarée, et refuse un mélange de fiches datées et non datées (3 tests
 ajoutés). **Mesure** (sitemap construit) : 725 `<lastmod>` sur 742 URL, dont 684 fiches et 9 articles au 18/12/2026.
+
+**Changelog v2.3.49 → v2.3.50** — **Accueil : gtag.js chargé après l'affichage, lien du logo nommé, deux verts foncés**
+(relevé PageSpeed Insights de Pierre du 18/12/2026 ; `[verrou: layout.tsx, header.tsx, page.tsx]`). **GA4** : la bibliothèque
+`gtag.js` (181 Ko) passe de `afterInteractive` à `lazyOnload` dans `layout.tsx` ; le script d'initialisation ne bouge pas et met
+en file `config`, `set` et `page_view`, que la bibliothèque rejoue à son arrivée (vérifié en exécution : demande de `gtag.js`
+après l'événement `load`, file complète à ce moment). ⚠️ Une visite fermée avant le chargement complet n'est plus comptée :
+légère baisse possible des `page_view` à partir de cette date, à ne pas lire comme une baisse d'audience. Les pages statiques
+(`public/js/analytics.js`) ne sont pas modifiées. **Logo** : `aria-label` (clé `a11y.home`, FR et EN) sur le lien d'accueil,
+sans nom sous 640 px ; icône en `aria-hidden`. **Contraste** : `green-600` → `green-700` (sélecteur FR / EN, mot « Advisor »),
+`tennis-green-600` → `700` (bouton principal de l'accueil) : 3,3:1 → 5,0:1 sur blanc. **Non fait** : feuille de style bloquante
+et 11 Ko de polyfills (intégrés par Next 14, pas de réglage simple et sans risque).
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)

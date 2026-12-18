@@ -181,7 +181,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/configurator"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-tennis-green-600 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-tennis-green-600/20 transition hover:bg-tennis-green-700 hover:shadow-tennis-green-600/30"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-tennis-green-700 px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-tennis-green-600/20 transition hover:bg-tennis-green-800 hover:shadow-tennis-green-600/30"
               >
                 {t('home.cta.configurator')}
                 <IconArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />

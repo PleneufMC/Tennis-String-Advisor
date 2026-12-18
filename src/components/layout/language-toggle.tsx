@@ -30,9 +30,10 @@ export function LanguageToggle() {
       title={t('a11y.toggleLanguage')}
       className="inline-flex h-10 items-center justify-center gap-1 rounded-lg px-2.5 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
     >
-      <span className={onEnglish ? undefined : 'text-green-600 dark:text-tennis-green-400'}>FR</span>
+      {/* green-700 : 5,0:1 sur blanc ; green-600 n'atteignait que 3,3:1 (seuil 4,5:1, PageSpeed du 18/12/2026). */}
+      <span className={onEnglish ? undefined : 'text-green-700 dark:text-tennis-green-400'}>FR</span>
       <span className="text-gray-300 dark:text-slate-600">/</span>
-      <span className={onEnglish ? 'text-green-600 dark:text-tennis-green-400' : undefined}>EN</span>
+      <span className={onEnglish ? 'text-green-700 dark:text-tennis-green-400' : undefined}>EN</span>
     </a>
   );
 }
