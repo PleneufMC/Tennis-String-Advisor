@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-vcore-defyer` (worktree `C:\Users\plene\Documents\_wt\redac-vcore-defyer`) |
 | Ouvert le | 2026-12-22, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W51-2` (score 3,2, rang 2 de la semaine 2026-W51, proposée le 2026-12-20 18:50) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | rédaction (étape 3 livrée le 2026-12-22) |
+| Statut | vérification soldée ; PR ouverte le 2026-12-22, **en attente du GO de Pierre** (charte §6) |
 | Mise à jour planifiée | **2027-10-09** au plus tard (revue du contenu : un an après la synthèse des testeurs du 09/10/2026), sur le précédent A-1 du 15/12/2026 (`meilleur-cordage-polyester-2026-choix.md`) : slugs inchangés, title et H1 gardent « 2026 » tant que le contenu est cette synthèse, et prennent l'année de la revue ensuite. Revue anticipée de la seule section VCORE 100 / Defyer 100 si Yonex ou Wilson met en vente une nouvelle génération de l'un des deux cadres avant cette date. Fixé par `tsa-acquisition` le 2026-12-22. |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
