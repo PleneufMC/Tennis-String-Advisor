@@ -278,6 +278,7 @@ Rien de réutilisable en voie 1 pour cette section : le graphique I2 sert mieux 
 - **Q-4** · de `tsa-redacteur` à `tsa-pigiste` · 2026-12-22 — `raquette-point-fort-ou-point-faible` (FR) et `racquet-strengths-or-weaknesses` (EN) écrivent comme un fait que Nadal « jouait une AeroPro Drive peinte aux couleurs de la Pure Aero » (TennisCompanion, 22/10/2026 ; Tennisnerd, 21/05/2026). Babolat dit l'inverse le 09/10/2020 (F25). Conformément à la consigne (« ne contredire ni répéter »), signalé, non corrigé ici : à instruire (circuit court) si tu juges que la phrase doit dire que les sources divergent.
 - **Q-5** · de `tsa-redacteur` à `tsa-core` (pour information) et à l'orchestrateur · 2026-12-22 — La section 7 de l'article (« Celles qui manquent »), non touchée ici, dit que la Head Extreme Pro et la Wilson Blade 98 V10 n'ont pas de fiche ; la base les porte depuis le 03/12/2026 (`wilson-blade-98-16x19-v10` et `wilson-blade-98-18x20-v10`) et le 04/12/2026 (`head-extreme-pro-2026`). Le passage est devenu faux : à traiter dans une mise à jour séparée (rapprochement des générations testées par la synthèse, puis classement éventuel), hors de ce brief.
 - **Réponse à Q-2** · de l'orchestrateur · 2026-12-22 — L'export CSV de la feuille (22/12/2026 09:30) ne contient que les 3 vidéos recopiées au §0 ; la liste des 13 autres n'est accessible ni dans l'export ni dans le dépôt. La section se limite donc aux trois vidéos lues et n'affirme pas qu'« aucun essai publié » ne compare les deux 100.
+- **Réponse à Q-4** · de `tsa-pigiste` · 2026-12-22 — Oui, la phrase sur Nadal de `raquette-point-fort-ou-point-faible` (FR l. 686) et `racquet-strengths-or-weaknesses` doit dire que les sources divergent (Babolat, L0, 09/10/2020, F25, contre TennisCompanion et Tennisnerd, L3) ; correction proposée et motifs au §5 (« Réponse à Q-4 »). Circuit court séparé, après fusion de cette PR ; non bloquant ici.
 
 ---
 
@@ -291,7 +292,11 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 
 ```valeurs-produit
 # sujet                                   | champ           | valeur citée | où
-# Relevé du rédacteur (étape 3, 22/12/2026) : valeurs de la section 5 et de la FAQ ajoutées, FR et EN (mêmes valeurs). À compléter ou corriger par le pigiste au fact-check.
+# Relevé du rédacteur (étape 3, 22/12/2026), repris par tsa-pigiste au fact-check du 22/12/2026 après lecture intégrale du corps FR et EN :
+# toutes les valeurs produit affichées y sont (tableau, texte, verdict express, FAQ, graphique et sa légende), écrites en FR « 14,65 »,
+# « 16 × 19 », « 228,6 » et en EN « 14.65 », « 16x19 », « 228.6 » (mêmes valeurs). RA 65 / 66 : aussi au verdict express et à la FAQ ;
+# indices à 22 kg (31 / 32) : aussi dans le tableau. Hors base, donc hors de ce bloc : RA des AeroPro Drive (67, 69, « 70 » non retenu ;
+# mesures Tennis Warehouse, F19-F22), poids cordés 318 g et 320 g (F3, F4, F19-F22), indices 32 / 33 et 33 / 34 des RA 67 et 69 (F17).
 raquette yonex-vcore-100                  | ra              | 65           | §5 tableau (FR, EN)
 raquette yonex-vcore-100                  | poids           | 300          | §5 tableau (FR, EN)
 raquette yonex-vcore-100                  | tamis           | 100          | §5 tableau (FR, EN)
@@ -336,18 +341,143 @@ rcs wilson-defyer-100-v1 + head-lynx-tour @ 28 | rcs | 35 | §5 graphique et tex
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ```
-(coller la sortie)
+$ npm run redaction:valeurs -- docs/redaction/meilleures-raquettes-tennis-2026-vcore-defyer.md   (22/12/2026, tête e17d3f7)
+  OK    raquette yonex-vcore-100 | ra | 65
+  OK    raquette yonex-vcore-100 | poids | 300
+  OK    raquette yonex-vcore-100 | tamis | 100
+  OK    raquette yonex-vcore-100 | plan | 16x19
+  OK    raquette yonex-vcore-100 | equilibre | non publié
+  OK    raquette yonex-vcore-100 | swingweight | non publié
+  OK    raquette yonex-vcore-100 | testeurs20 | 14,65
+  OK    raquette yonex-vcore-100 | rang_testeurs | 9
+  OK    raquette wilson-defyer-100-v1 | ra | 66
+  OK    raquette wilson-defyer-100-v1 | poids | 300
+  OK    raquette wilson-defyer-100-v1 | tamis | 100
+  OK    raquette wilson-defyer-100-v1 | plan | 16x19
+  OK    raquette wilson-defyer-100-v1 | equilibre | 315
+  OK    raquette wilson-defyer-100-v1 | swingweight | non publié
+  OK    raquette wilson-defyer-100-v1 | testeurs20 | 14,25
+  OK    raquette wilson-defyer-100-v1 | rang_testeurs | 14
+  OK    cordage head-lynx-tour | rigidite | 228,6
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 18 | rcs | 29
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 19 | rcs | 30
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 20 | rcs | 30
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 21 | rcs | 31
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 22 | rcs | 31
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 23 | rcs | 32
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 24 | rcs | 32
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 25 | rcs | 33
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 26 | rcs | 33
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 27 | rcs | 34
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 28 | rcs | 34
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 18 | rcs | 30
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 19 | rcs | 30
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 20 | rcs | 31
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 21 | rcs | 31
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 22 | rcs | 32
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 23 | rcs | 32
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 24 | rcs | 33
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 25 | rcs | 33
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 26 | rcs | 34
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 27 | rcs | 34
+  OK    rcs wilson-defyer-100-v1 + head-lynx-tour @ 28 | rcs | 35
+39 valeur(s) contrôlée(s), 0 écart(s)
+exit=0
+
+$ npx tsx scripts/blog-covers/build-vcore-defyer-figure.mts --check
+  OK    public/blog/meilleures-raquettes-tennis-2026.html : graphique conforme à la base
+  OK    public/en/blog/best-tennis-racquets-2026.html : graphique conforme à la base
 ```
+
+Contrôles hors script, faits au fact-check :
+
+- **Formule** (`calculateRCS`, `src/data/strings-database.ts`) : un point de RA vaut 2 × 30 × 0,4 / 70 = **0,343** point d'indice avant arrondi, un kilo 2 × 30 × 0,2 / 24 = **0,5** point, constants quels que soient le cordage et la tension. Le RA est la seule donnée de la raquette dans la formule. Conséquence vérifiée : « le même indice ou un à deux points de moins » en passant d'un RA 67 ou 69 à un RA 65 ou 66 (écarts de 0,34 à 1,37 avant arrondi) vaut pour **tout** cordage et toute tension, pas seulement pour le Head Lynx Tour.
+- **Conversions EN** (kg × 2,20462, au dixième) : 18 → 39,7 ; 19 → 41,9 ; 20 → 44,1 ; 21 → 46,3 ; 22 → 48,5 ; 23 → 50,7 ; 24 → 52,9 ; 25 → 55,1 ; 26 → 57,3 ; 27 → 59,5 ; 28 → 61,7 lb : toutes exactes.
+- **« Un kilo avant »** (légende) : la Defyer 100 atteint 30, 31, 32, 33 et 34 à 18, 20, 22, 24 et 26 kg, la VCORE 100 à 19, 21, 23, 25 et 27 kg (F13, F14) : exact.
+- **Page d'essai de la VCORE 100, relue le 22/12/2026 pour trancher un doute** (https://www.tennis-warehouse.com/learning_center/racquet_reviews/VC108Greview.html) : le bloc « Tennis Warehouse University Lab Data » ne porte que « Flex Rating Test 65 » et « Swing Weight 325 » ; le poids (« Weight … 318 g ») et l'équilibre sont dans le tableau « Tech Specs ». Le 318 g est donc une **caractéristique publiée (L2)**, pas une mesure du laboratoire : voir O-1. Correctif du §2 : F3 et F4 classaient déjà le tableau en L2, mais le « Points glissants » parlait de « 318 g cordé » sans le dire.
+- **Description de la vidéo du 10/11/2026** (F30) : non relisible le 22/12/2026 (page servie sans description au client automatisé) ; F30 ne consignait pas l'absence de cordage et de tension : voir O-3.
+- **Appareil de mesure** : « Babolat RDC Ratings » (pages de 2005 à 2012) et « Flex Rating Test » de TWU (2026) sont deux libellés ; aucune page lue ne dit que l'appareil diffère. La phrase « instrument et époque différents » du §2 (« Points glissants ») était une **déduction de ma part**, reprise par l'article : voir O-2.
 
 ### Affirmations
 
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | Verdict express et ouverture de la section : un point de RA (65 contre 66) ; même indice ou un point d'écart ; les testeurs ne les départagent pas · idem EN | F1, F2, F13-F15, F18 | oui | — |
+| A2 | « C'est le seul chiffre de la raquette qui entre dans l'indice RCS » · « the only racquet number that goes into the RCS index » | formule (ci-dessus) | oui | — |
+| A3 | Liste des générations d'AeroPro Drive, RA 67, 67, « 70 » non retenu, 69, dates d'essai · idem EN | F19-F22 | oui | — (S-2 sur « la dernière sous ce nom ») |
+| A4 | « prises avec l'appareil RDC de Babolat sur le cadre cordé » · « taken with Babolat's RDC machine on the strung frame » | F19-F22 (libellé « Babolat RDC Ratings ») ; RA cordé : règle v2.3.32 de `CLAUDE.md` | oui | — |
+| A5 | « En août 2015, Tennis Warehouse écrit que la Pure Aero « remplace l'AeroPro Drive » » · idem EN | F23 | oui (attribué, daté) | — |
+| A6 | « ces pages donnent 320 g cordé, nos fiches 300 g non cordé » · idem EN | F19-F22, F1, F2 | oui (natures distinguées) | — |
+| A7 | **FR l. 429** « À nature égale, Tennis Warehouse **mesure** 318 g cordé pour la VCORE 100 comme pour la Defyer 100 » · **EN l. 397** « Tennis Warehouse **measures** 318 g strung » | F3, F4 (tableau « Tech Specs », L2) | **non** | **O-1** |
+| A8 | Nadal : réserve F4, Babolat 09/10/2020 « pour l'essentiel la même », Tennisnerd 19/09/2020 AeroPro Drive de 2005 aux couleurs du modèle courant ; « les chiffres de cette section sont ceux des modèles du commerce » · idem EN | F25, F26 ; charte F4 | oui (deux versions attribuées et datées, aucune présentée comme un fait) | — |
+| A9 | Tableau : génération 8e (2026) ; 1re, lancée en juillet 2026 selon Wilson · « 8th (2026) ; 1st, launched July 2026 according to Wilson » | F5, F10 ; F11 | oui | — (la génération vient de la provenance de la base, pas d'un champ affiché de la fiche : défendable, F10) |
+| A10 | Tableau : tamis, poids non cordé, plan, RA, équilibre, swingweight, indice à 22 kg, testeurs et rang | bloc `valeurs-produit` | oui (39/39) | — |
+| A11 | « Le RA de nos fiches est aussi celui que mesure le laboratoire de TWU … 65 (essai de janvier 2026), 66 (essai d'août 2026) » · idem EN | F3, F4 | oui | — |
+| A12 | Indices de 18 à 28 kg, paliers (Standard à 18 kg pour la VCORE 100, Très Ferme à 28 kg pour la Defyer 100), seuils 32 dès 22 / 23 kg, 35 à 28 kg seulement par la Defyer 100 · idem EN (lb) | F13, F14, F16 ; conversions ci-dessus | oui | — |
+| A13 | « Un point de RA vaut 0,34 point d'indice » ; « un kilo de tension vaut 0,5 point » ; égalités à 19, 21, 23, 25, 27 kg · idem EN | F15 ; formule | oui | — |
+| A14 | AeroPro Drive au même montage : 32 et 33 à 22 kg, 33 et 34 à 24 kg ; « le même indice ou un à deux points de moins » · idem EN | F17 ; formule | oui (vrai pour tout cordage, voir ci-dessus) | — |
+| A15 | **FR l. 544** « ces RA viennent d'un **autre appareil** et d'une autre époque que ceux de nos fiches » · **EN l. 510** « from a **different machine** and a different era » ; **FR l. 646** et **EN l. 617** (limites) « avec un autre appareil que celles de nos fiches » · « with a different machine than the ones on our pages » | aucun | **non** | **O-2** |
+| A16 | Configurateur : alerte dès 35, ou dès 32 si la case « Bras sensible ou douleur au coude / à l'épaule » est cochée ; renvoi au professionnel de santé · EN « the "sensitive arm" box » | `ARM_ALERT_RCS`, `ARM_SENSITIVE_LABEL` (`configurator/page.tsx` l. 45) ; F16 | FR oui ; EN oui sur le fond | S-1 (libellé EN exact) |
+| A17 | Testeurs : 9e (14,65), 14e (14,25), 0,40 d'écart, sous la marge d'environ 0,5, peloton de 0,75 · idem EN | F18 ; texte existant de l'article (l. 259, 315 FR ; 227, 283 EN) | oui | — |
+| A18 | Rackets & Runners : chaîne d'une boutique, avis non indépendants ; top 15 du 08/10/2026, Defyer 100 5e, VCORE 100 absente « ce qui n'est pas un classement » ; vidéos du 29/10 et du 10/11/2026 sur des 98, 97 et 95 · idem EN | F28-F31 | oui | — |
+| A19 | **FR l. 558** « **Aucune des trois** ne précise, dans sa description, le cordage ni la tension ; les pages d'essai de Tennis Warehouse non plus » · **EN l. 524** « **None of the three** gives the string or the tension in its description; nor do Tennis Warehouse's review pages » | F28, F29 (deux vidéos) ; F33 (deux pages d'essai) ; F30 muet | **en partie** | **O-3** ; S-3 |
+| A20 | FAQ FR et EN : reprend A1, A3, A13, A17 ; « mesurées par Tennis Warehouse de 2005 à 2012 » ; « État au 22 décembre 2026 » | F13-F15, F18-F22 | oui | — |
+| A21 | Limites et sources ajoutées (FR l. 646-660, EN l. 600-617) : URL ouvertes au §2, dates d'essai et de consultation | F3-F5, F11, F19-F23 | oui, sauf « mesures du laboratoire (RA et poids cordé) » (FR l. 658, EN l. 602) et « autre appareil » (O-2) | **O-1** |
+| A22 | Phrases de lien : `caracteristiques-raquette-ra-poids-equilibre` (« comparer deux 100 à cordage égal »), `raquette-point-fort-ou-point-faible` et `racquet-strengths-or-weaknesses` (« remplacer une AeroPro Drive du commerce » / « replace a retail AeroPro Drive ») | aucun chiffre ; décrivent la section | oui | — (voir Q-4 pour la phrase voisine sur Nadal, non ajoutée par cette PR) |
+| A23 | Graphique : 22 indices, titre accessible et légende FR / EN (« rigidité alignée sur une mesure du laboratoire TWU », « état de la base au 22 décembre 2026 ») | F13, F14 ; `--check` OK ; Head Lynx Tour aligné sur TWU au lot 3 (v2.3.17 de `CLAUDE.md`) | oui | — |
+
+**Corrections demandées**
+
+- **O-1** (nature d'une valeur) · FR l. 429 « Tennis Warehouse mesure 318 g cordé » → « Tennis Warehouse **indique** 318 g cordé » ; EN l. 397 « Tennis Warehouse measures 318 g strung » → « Tennis Warehouse **lists** 318 g strung ». Sources FR l. 658 « mesures du laboratoire (RA et poids cordé) » → « mesures du laboratoire (RA) et caractéristiques (poids cordé) » ; EN l. 602 « lab measurements (RA and strung weight) » → « lab measurements (RA) and specifications (strung weight) ». Fait : F3, F4 (le 318 g est dans « Tech Specs », L2, relu le 22/12/2026). La comparaison 318 / 320 g reste juste : même nature (poids cordé publié par Tennis Warehouse).
+- **O-2** (affirmation sans source) · FR l. 544 « ces RA viennent d'un autre appareil et d'une autre époque que ceux de nos fiches » → « ces RA ont été publiés par Tennis Warehouse entre 2005 et 2012, sous le libellé « Babolat RDC Ratings », et non mesurés en même temps que ceux de nos fiches » ; EN l. 510 → « those RA values were published by Tennis Warehouse between 2005 and 2012, under the label "Babolat RDC Ratings", not measured alongside the ones on our pages ». Limites FR l. 646 « avec un autre appareil que celles de nos fiches » → « des années avant celles de nos fiches » ; EN l. 617 → « years before the ones on our pages ». Fait : F19-F22 (libellé et dates), F3, F4 ; aucune page lue ne nomme l'appareil de TWU. La réserve « un point d'écart entre eux ne prouve pas grand-chose » reste.
+- **O-3** (rattachement incomplet) · FR l. 558 « Aucune des trois ne précise, dans sa description, le cordage ni la tension » → « Ni le top 15 ni le comparatif des trois 98 ne précisent, dans leur description, le cordage ni la tension » ; EN l. 524 « None of the three gives… » → « Neither the top 15 nor the three-98 comparison gives the string or the tension in its description ». Fait : F28, F29 ; F30 ne consigne pas l'absence.
+
+**Suggestions**
+
+- **S-1** · EN l. 514 « when the "sensitive arm" box is ticked » → « when the "Sensitive arm or elbow / shoulder pain" box is ticked » (libellé exact, `ARM_SENSITIVE_LABEL_EN`, `configurator/page.tsx` l. 49), comme le FR.
+- **S-2** · FR l. 425 « la dernière sous ce nom » / EN l. 393 « the last one under that name » → « la dernière testée par Tennis Warehouse sous ce nom » / « the last one Tennis Warehouse reviewed under that name » : « dernière » est une déduction de F22 et F23, aucune source n'en donne la date de retrait (§2, Introuvable).
+- **S-3** · FR l. 558 « les pages d'essai de Tennis Warehouse non plus » → « les pages d'essai de Tennis Warehouse de ces deux 100 non plus » (EN « nor do Tennis Warehouse's review pages of these two 100s ») : F33 ne porte que sur F3 et F4.
+
+**Règles que le script ne voit pas**
+
+- **F5** : la synthèse des testeurs n'est attribuée à aucune chaîne ; Rackets & Runners est cité comme auteur de ses vidéos (L3, intérêt de boutique dit), jamais comme auteur d'une note du site. Conforme.
+- **F6** : aucun identifiant de fiche, code de fait, nom de fichier ni libellé interne dans le texte visible (« rang sur 18 », « état de la base » : vocabulaire de l'article). Conforme.
+- **F7** : aucun effet du matériel sur la santé ; paliers et seuils donnés comme des constats d'indice ; « l'indice le plus bas » conditionné à l'indice, pas à un état de santé ; renvoi au professionnel de santé (FR l. ~548, EN l. 514). Conforme.
+- **F11** : indices datés (« état de la base au 22 décembre 2026 », légende, sources, FAQ) ; vidéos, essais et article Wilson datés. Conforme.
+- **F4** (pro stock) : la réserve générale est écrite, les deux versions contraires sont attribuées et datées, aucune n'est présentée comme un fait (garde-fou « deux sources » non satisfait, donc non affirmé). Conforme.
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| « Sur les chiffres, aucune des deux ne l'emporte » | Yonex, Wilson | F1, F2 (fiches identiques hors RA et équilibre), F13-F15 (indice égal ou à un point), F18 (0,40 sous la marge de 0,5) ; le texte borne le verdict « sur les chiffres » |
+| VCORE 100 « 8e (2026) » | Yonex (la fiche pourrait décrire la 7e, même RA) | F5, F10 (provenance de la base : synthèse et photo de la 8e) ; F9 dit que le RA seul ne la distingue pas : défendable, pas prouvé par la fiche seule (Q-1 (a) à `tsa-core`) |
+| Defyer 100 « 1re, lancée en juillet 2026 selon Wilson » | Wilson | F11 (L0, « beginning July 9 »), attribué |
+| RA 67 à 69 des AeroPro Drive | Babolat, cordeur | F19, F20, F22 (L1 RDC, datés) ; GT 2010 écartée (F21) |
+| « la dernière sous ce nom » (AeroPro Drive 2013) | Babolat | faible : F22, F23 (TW, 2015) ; aucune date de retrait (S-2) |
+| « Tennis Warehouse mesure 318 g cordé » | Tennis Warehouse | **sans défense en l'état** : c'est une caractéristique publiée (O-1) |
+| « un autre appareil » que celui de nos fiches | Tennis Warehouse | **sans défense** : aucune source (O-2) |
+| Poids : 320 g cordé contre 300 g non cordé, « le poids n'aide pas à comparer » | cordeur | F2 de la charte : natures distinguées, comparaison faite en cordé seulement (F3, F4, F19-F22) |
+| Indices 29 à 35, seuils 32 dès 22 / 23 kg, 35 à 28 kg | cordeur (« un indice ne dit pas le ressenti ») | F13-F16 : indices du moteur, présentés comme ceux de la formule du site, datés ; aucune promesse de ressenti |
+| Paliers « ferme », « très ferme », alerte « bras sensible » | médecin | F7 de la charte : constats d'indice, seuils fixés par le site, renvoi au professionnel de santé (F16) ; aucune allégation d'effet sur le bras |
+| « la VCORE 100 donne l'indice le plus bas à tension égale » | Wilson | formule (RA 65 < 66) ; borné « d'un point au plus » ; vrai pour tout cordage (0,34 avant arrondi) |
+| AeroPro Drive → « le même indice ou un à deux points de moins » | Babolat | F17 et formule : vrai pour tout cordage et toute tension ; réserve d'époque écrite (à reformuler, O-2) |
+| Nadal : Babolat contre Tennisnerd | Babolat, Tennisnerd | F25, F26 : chacun cité pour ce qu'il dit, daté ; aucune version retenue comme fait |
+| Rackets & Runners « avis non indépendants » | Rackets & Runners | F31 (son propre `agents.md` : boutique en ligne ; liens de boutique dans les descriptions, F28-F30) |
+| « la VCORE 100 n'y figure pas, ce qui n'est pas un classement » | Rackets & Runners | F28 (description lue) |
+| « Aucune des trois [vidéos] ne précise le cordage ni la tension » | Rackets & Runners | deux sur trois seulement (F28, F29) : O-3 |
+| Testeurs 14,65 / 14,25 « sous la marge d'erreur » | Yonex, Wilson | F18 ; marge d'environ 0,5 déjà publiée et expliquée par l'article (limites) |
+| Aucun vainqueur tiré d'essais de 98 | — | F29, F30 dits hors sujet par le texte ; conforme au garde-fou de la feuille |
+
+**Bilan** : 18 affirmations contestables, 2 sans défense (O-1, O-2), 1 en partie (O-3).
+
+### Réponse à Q-4
+
+- **Réponse à Q-4** · de `tsa-pigiste` · 2026-12-22 — Oui, la phrase doit changer, mais **hors de cette PR** (circuit court sur `raquette-point-fort-ou-point-faible`, FR l. 686, et `racquet-strengths-or-weaknesses`, EN). Elle affirme comme un fait (« Rafael Nadal jouait une AeroPro Drive peinte aux couleurs de la Pure Aero (cadre pro stock…) ») ce que le fabricant contredit : Babolat, 09/10/2020, « essentially it was the same » que la Pure Aero du commerce, plomb en tête (F25, L0). Les deux sources citées (TennisCompanion, 22/10/2026 ; Tennisnerd, 21/05/2026) sont L3 et vont dans le même sens que Tennisnerd du 19/09/2020 (F26) ; leur indépendance mutuelle n'est pas établie (TennisCompanion peut reprendre Tennisnerd). Charte F4 : l'énoncé pro stock n'est pas acquis quand le fabricant dit l'inverse. Correction proposée, sur le modèle de la section 5 : « … Rafael Nadal jouait, selon TennisCompanion (consulté le 22/10/2026) et Tennisnerd (21/05/2026), une AeroPro Drive peinte aux couleurs de la Pure Aero (cadre pro stock) ; Babolat écrivait en 2020 que sa raquette était pour l'essentiel la Pure Aero du commerce, plombée en tête. » La partie RPM Blast 1,35 mm (Babolat, 28/05/2021) n'est pas touchée. Non bloquant pour cette PR : la phrase de lien ajoutée n'en répète rien, et la section 5 dit déjà que les sources divergent ; mais tant que l'autre article n'est pas corrigé, le site dit deux choses sur le même fait. Lancer le circuit court après fusion de celle-ci.
+
+### Conclusion
+
+**Non conforme en l'état : 3 corrections (O-1, O-2, O-3), aucune bloquante sur un chiffre de la base** (39 valeurs, 0 écart ; graphique conforme). Après O-1 à O-3, conforme ; S-1 à S-3 laissées au rédacteur. Contre-vérification en circuit court : je ne relirai que les six phrases visées.
 
 ---
 
@@ -430,3 +560,4 @@ Passe du 2026-12-22 (`tsa-acquisition`, étape 4b).
   images du blog conformes à la règle du 10/10/2026        (exit 0 ; 7 exceptions en cours, aucune sur cette paire)
   ```
   Non vérifié : sitemap construit (`npm run build` non exécuté à cette étape, étape 6 du rédacteur) ; rendu des données structurées par un validateur externe (aucune soumission externe sans GO de Pierre). RELAIS → `tsa-redacteur` (réponses à P-1, P-2, P-3 au §6 ; passe finale).
+- 2026-12-22 · `tsa-pigiste` — étape 4a, fact-check final et test de glissance (§5). Corps FR et EN lus en entier (section 5, verdict express, sommaire, FAQ, limites, sources, renumérotation), graphique (`--check` OK) et trois phrases de lien. `redaction:valeurs` : 39 valeurs, 0 écart (bloc repris, en-tête complété). Formule relue : 0,343 point par point de RA, 0,5 par kg, constants ; conversions kg → lb exactes. Page d'essai de la VCORE 100 relue pour un doute : le 318 g est au tableau « Tech Specs » (L2), pas aux mesures du laboratoire. 23 affirmations rattachées ; 3 corrections : O-1 (« Tennis Warehouse mesure 318 g » → « indique »), O-2 (« autre appareil » sans source, déduction de mon §2), O-3 (« aucune des trois vidéos » : deux seulement établies) ; 3 suggestions (S-1 libellé EN de la case, S-2 « la dernière sous ce nom », S-3 portée de F33). Glissance : 18 affirmations, 2 sans défense (O-1, O-2). F4, F5, F6, F7, F11 conformes. Q-4 répondue (§4 et §5) : circuit court séparé sur l'article point fort / point faible. Non conforme en l'état ; conforme après O-1 à O-3. RELAIS → `tsa-redacteur` (O-1 à O-3, S-1 à S-3, FR et EN ; puis contre-vérification ciblée du pigiste).
