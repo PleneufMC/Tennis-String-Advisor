@@ -438,6 +438,16 @@ Contrôles hors script, faits au fact-check :
 - **S-2** · FR l. 425 « la dernière sous ce nom » / EN l. 393 « the last one under that name » → « la dernière testée par Tennis Warehouse sous ce nom » / « the last one Tennis Warehouse reviewed under that name » : « dernière » est une déduction de F22 et F23, aucune source n'en donne la date de retrait (§2, Introuvable).
 - **S-3** · FR l. 558 « les pages d'essai de Tennis Warehouse non plus » → « les pages d'essai de Tennis Warehouse de ces deux 100 non plus » (EN « nor do Tennis Warehouse's review pages of these two 100s ») : F33 ne porte que sur F3 et F4.
 
+**Décisions du rédacteur (passe finale, 2026-12-22)**
+
+- **O-1 appliquée**, FR et EN, mot pour mot : « indique » / « lists » 318 g cordé ; sources « mesures du laboratoire (RA) et caractéristiques (poids cordé) » / « lab measurements (RA) and specifications (strung weight) ».
+- **O-2 appliquée**, FR et EN, mot pour mot : réserve de la section 5 (« publiés par Tennis Warehouse entre 2005 et 2012, sous le libellé « Babolat RDC Ratings », et non mesurés en même temps que ceux de nos fiches » / « published by Tennis Warehouse between 2005 and 2012, under the label "Babolat RDC Ratings", not measured alongside the ones on our pages ») ; limites « des années avant celles de nos fiches » / « years before the ones on our pages ». La phrase d'ouverture « prises avec l'appareil RDC de Babolat sur le cadre cordé » (A4, jugée conforme) est gardée.
+- **O-3 appliquée**, FR et EN, avec S-3 dans la même phrase.
+- **S-1 acceptée** : le lecteur cherche la case par son libellé ; « Sensitive arm or elbow / shoulder pain » est celui de `ARM_SENSITIVE_LABEL_EN`, comme le FR cite le sien.
+- **S-2 acceptée** : « la dernière sous ce nom » affirmait une date de retrait que personne ne donne (§2, Introuvable) ; « la dernière testée par Tennis Warehouse sous ce nom » / « the last one Tennis Warehouse reviewed under that name » ne dit que F22.
+- **S-3 acceptée** : la phrase ne vaut que pour les pages d'essai lues (F33, deux 100).
+- Aucune de ces phrases n'est reprise par la FAQ affichée ni par le `FAQPage` : JSON-LD inchangé, `audit:jsonld` vert.
+
 **Règles que le script ne voit pas**
 
 - **F5** : la synthèse des testeurs n'est attribuée à aucune chaîne ; Rackets & Runners est cité comme auteur de ses vidéos (L3, intérêt de boutique dit), jamais comme auteur d'une note du site. Conforme.
@@ -502,9 +512,9 @@ Passe du 2026-12-22 (`tsa-acquisition`, étape 4b).
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
-| P-1 | EN, section 5, deuxième paragraphe (lien « equipment guide » vers `how-to-choose-tennis-equipment`) | Faire pointer l'explication du RA, du poids et de l'équilibre vers la jumelle EN du guide lié en FR, `/en/blog/tennis-racquet-specs-ra-weight-balance.html` (ancre du type « how to read RA, weight and balance on a spec sheet »), comme le FR le fait vers `caracteristiques-raquette-ra-poids-equilibre`. Le lien vers le guide du matériel peut rester ailleurs dans la section. | La phrase explique la lecture d'une fiche ; la page EN qui répond exactement à cette intention existe, et les deux versions de la section liraient vers des articles jumeaux (maillage symétrique FR/EN). | |
-| P-2 | `public/en/blog/tennis-racquet-specs-ra-weight-balance.html`, section 6 « Using the Numbers to Choose » (jumelle de la §6 FR) | Ajouter la phrase de lien jumelle de celle posée en FR : « An example: compare two 100s at equal string », vers `/en/blog/best-tennis-racquets-2026.html#vcore-100-defyer-100`. Pas de chiffre, donc pas de changement de date (voir ci-dessus). | Le FR reçoit trois liens entrants, l'EN deux : la jumelle EN du guide des caractéristiques est la page la plus proche par l'intention et n'y renvoie pas. | |
-| P-3 | FR, section 5 (fin de « Même cordage, même tension » ou de « Ce que disent les testeurs ») | Facultatif : un lien vers `guide-materiel-tennis` (ancre du type « choisir raquette, cordage et tension ensemble »), comme l'EN le fait vers `how-to-choose-tennis-equipment`. | Prévu au maillage du brief, posé en EN seulement ; symétrie FR/EN. À refuser sans regret si la phrase alourdit la section. | |
+| P-1 | EN, section 5, deuxième paragraphe (lien « equipment guide » vers `how-to-choose-tennis-equipment`) | Faire pointer l'explication du RA, du poids et de l'équilibre vers la jumelle EN du guide lié en FR, `/en/blog/tennis-racquet-specs-ra-weight-balance.html` (ancre du type « how to read RA, weight and balance on a spec sheet »), comme le FR le fait vers `caracteristiques-raquette-ra-poids-equilibre`. Le lien vers le guide du matériel peut rester ailleurs dans la section. | La phrase explique la lecture d'une fiche ; la page EN qui répond exactement à cette intention existe, et les deux versions de la section liraient vers des articles jumeaux (maillage symétrique FR/EN). | **Acceptée.** La phrase parle de lire une fiche : la page jumelle y répond mieux que le guide du matériel. Texte : « our guide on how to read RA, weight and balance on a spec sheet covers the others », même construction que le FR. Le guide du matériel reste lié plus bas dans l'article (« how to choose your racquet, string and tension together »). |
+| P-2 | `public/en/blog/tennis-racquet-specs-ra-weight-balance.html`, section 6 « Using the Numbers to Choose » (jumelle de la §6 FR) | Ajouter la phrase de lien jumelle de celle posée en FR : « An example: compare two 100s at equal string », vers `/en/blog/best-tennis-racquets-2026.html#vcore-100-defyer-100`. Pas de chiffre, donc pas de changement de date (voir ci-dessus). | Le FR reçoit trois liens entrants, l'EN deux : la jumelle EN du guide des caractéristiques est la page la plus proche par l'intention et n'y renvoie pas. | **Acceptée**, jumelle exacte de la phrase FR : « An example: compare two 100s at equal string, the Yonex VCORE 100 and the Wilson Defyer 100. », à la fin du point « Firmness first ». Aucun chiffre : date visible et `dateModified` (2026-12-18) inchangés ; article hors des exceptions d'images. |
+| P-3 | FR, section 5 (fin de « Même cordage, même tension » ou de « Ce que disent les testeurs ») | Facultatif : un lien vers `guide-materiel-tennis` (ancre du type « choisir raquette, cordage et tension ensemble »), comme l'EN le fait vers `how-to-choose-tennis-equipment`. | Prévu au maillage du brief, posé en EN seulement ; symétrie FR/EN. À refuser sans regret si la phrase alourdit la section. | **Refusée** : la symétrie existe déjà. Après P-1, la section 5 FR et EN renvoie chacune au guide des caractéristiques de sa langue, et les deux articles lient leur guide du matériel au même endroit, sous le classement (FR « comment choisir sa raquette », EN « how to choose your racquet, string and tension together »). Un second lien dans la section l'alourdirait sans rien apporter au lecteur. |
 
 ### Vérification en production (après fusion)
 
@@ -561,3 +571,36 @@ Passe du 2026-12-22 (`tsa-acquisition`, étape 4b).
   ```
   Non vérifié : sitemap construit (`npm run build` non exécuté à cette étape, étape 6 du rédacteur) ; rendu des données structurées par un validateur externe (aucune soumission externe sans GO de Pierre). RELAIS → `tsa-redacteur` (réponses à P-1, P-2, P-3 au §6 ; passe finale).
 - 2026-12-22 · `tsa-pigiste` — étape 4a, fact-check final et test de glissance (§5). Corps FR et EN lus en entier (section 5, verdict express, sommaire, FAQ, limites, sources, renumérotation), graphique (`--check` OK) et trois phrases de lien. `redaction:valeurs` : 39 valeurs, 0 écart (bloc repris, en-tête complété). Formule relue : 0,343 point par point de RA, 0,5 par kg, constants ; conversions kg → lb exactes. Page d'essai de la VCORE 100 relue pour un doute : le 318 g est au tableau « Tech Specs » (L2), pas aux mesures du laboratoire. 23 affirmations rattachées ; 3 corrections : O-1 (« Tennis Warehouse mesure 318 g » → « indique »), O-2 (« autre appareil » sans source, déduction de mon §2), O-3 (« aucune des trois vidéos » : deux seulement établies) ; 3 suggestions (S-1 libellé EN de la case, S-2 « la dernière sous ce nom », S-3 portée de F33). Glissance : 18 affirmations, 2 sans défense (O-1, O-2). F4, F5, F6, F7, F11 conformes. Q-4 répondue (§4 et §5) : circuit court séparé sur l'article point fort / point faible. Non conforme en l'état ; conforme après O-1 à O-3. RELAIS → `tsa-redacteur` (O-1 à O-3, S-1 à S-3, FR et EN ; puis contre-vérification ciblée du pigiste).
+- 2026-12-22 · `tsa-redacteur` — étapes 5 et 6, passe finale et contrôles. Fact-check soldé : O-1, O-2, O-3 appliquées FR et EN, S-1, S-2, S-3 acceptées (décisions et motifs au §5) ; aucune phrase touchée n'est dans la FAQ ni le `FAQPage` (JSON-LD inchangé). Propositions SEO : P-1 et P-2 acceptées, P-3 refusée (motifs au §6) ; P-2 ajoute une phrase de lien sans chiffre à `public/en/blog/tennis-racquet-specs-ra-weight-balance.html` (date inchangée). Q-4 (phrase sur Nadal de « point fort ou point faible », FR et EN) **non corrigée ici** : circuit court séparé après fusion. Q-1 (`tsa-core`) et Q-5 restent ouvertes, sans effet sur cette PR (l'article suit la base). Aucun chiffre changé à cette étape : `dateModified` déjà au 2026-12-22.
+  Contrôles (worktree, tête 65249f2 + passe finale, 2026-12-22) :
+  ```
+  $ npm run type-check                                      exit=0
+  $ npm run build
+   ✓ Compiled successfully
+   ✓ Generating static pages (363/363)                      exit=0
+  $ npm run redaction:valeurs -- docs/redaction/meilleures-raquettes-tennis-2026-vcore-defyer.md
+  39 valeur(s) contrôlée(s), 0 écart(s)                     exit=0
+  $ npm run audit:blog-images
+    OK    public/en/blog : 20 articles EN + index — couverture, partage, JSON-LD et provenance conformes ; 3 en exception (visuel de corps)
+  7 avertissement(s) — exceptions en cours, à résorber      (aucune sur les fichiers de cette branche)
+  images du blog conformes à la règle du 10/10/2026         exit=0
+  $ npm run audit:blog-funnel
+  instrument A3 intact : la lecture GA4 referrer -> configurateur reste valide   exit=0
+  $ npm run audit:claims
+  Conforme — 0 échec(s), 10 avertissement(s)                exit=0 (aucun sur les trois articles touchés)
+  $ npm run audit:jsonld
+    OK    FAQPage : 40 FAQ, 199 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+    OK    sitemap : 43 articles, chaque date `modified` est le dateModified de l'article, aucun new Date() sans argument
+    OK    sitemap construit : 727 <lastmod>, sur des articles à leur vraie date et sur les fiches produit à la date déclarée (2026-12-18)
+  Conforme — 0 échec(s), 0 avertissement(s)                 exit=0
+  $ npm run audit:comptages
+    OK    .next/server/app (sortie du build) : 355 pages lues, aucun total périmé
+  Conforme — 0 échec(s), 12 avertissement(s)                exit=0 (aucun sur les fichiers de cette branche)
+  $ npx tsx scripts/blog-covers/build-vcore-defyer-figure.mts --check
+    OK    public/blog/meilleures-raquettes-tennis-2026.html : graphique conforme à la base
+    OK    public/en/blog/best-tennis-racquets-2026.html : graphique conforme à la base     exit=0
+  $ grep -rn "À SOURCER" public/blog public/en/blog          (vide, exit=1)
+  ```
+  Rendu : Playwright, `chromium.launch({ channel: 'chrome' })`, `next start -p 3917` sur le build (arrêté par son PID Windows, 42872), `meilleures-raquettes-tennis-2026` (FR), `best-tennis-racquets-2026` et `tennis-racquet-specs-ra-weight-balance` (EN), 1280 et 390 px, clair et sombre : débordement horizontal 0 sur les 12 rendus, aucune image cassée, aucune réponse 4xx/5xx, section et textes corrigés présents. Graphique 864 px (1280) et 358 px (390) ; en sombre FR, textes du SVG en `rgb(243, 244, 246)`, capture relue : lisible. **Les articles EN n'ont pas de thème sombre** : ils ne chargent pas `/js/theme.js` (antérieur à cette branche : 0 occurrence sur `origin/main` pour les deux articles EN touchés ; 1 article EN sur 21 le charge). Le graphique EN a été contrôlé en forçant `html.dark` : textes clairs, lisible à 1280 et 390 px.
+  Non vérifié : validateur externe des données structurées (aucune soumission sans GO de Pierre) ; rendu en production.
+  RELAIS → `tsa-pigiste` (contre-vérification ciblée des phrases O-1 à O-3 et S-1 à S-3), puis orchestrateur (PR vers `main`, GO de Pierre). Après fusion : circuit court Q-4.
