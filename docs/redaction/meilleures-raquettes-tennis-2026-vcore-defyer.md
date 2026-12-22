@@ -489,6 +489,23 @@ Contrôles hors script, faits au fact-check :
 
 **Non conforme en l'état : 3 corrections (O-1, O-2, O-3), aucune bloquante sur un chiffre de la base** (39 valeurs, 0 écart ; graphique conforme). Après O-1 à O-3, conforme ; S-1 à S-3 laissées au rédacteur. Contre-vérification en circuit court : je ne relirai que les six phrases visées.
 
+### Contre-vérification ciblée (circuit court) — 2026-12-22, `git diff 65249f2..5582d84 -- public`
+
+| Constat | Phrase corrigée (FR · EN) | Fait | Verdict |
+|---|---|---|---|
+| O-1 | « Tennis Warehouse indique 318 g cordé » · « Tennis Warehouse lists 318 g strung » ; sources : « mesures du laboratoire (RA) et caractéristiques (poids cordé) » · « lab measurements (RA) and specifications (strung weight) » | F3, F4 (« Tech Specs », L2, relu le 22/12/2026) | conforme |
+| O-2 | « ces RA ont été publiés par Tennis Warehouse entre 2005 et 2012, sous le libellé « Babolat RDC Ratings », et non mesurés en même temps que ceux de nos fiches » · idem EN ; limites : « des années avant celles de nos fiches » · « years before the ones on our pages » | F19-F22 (dates d'essai, libellé lu dans les extraits) ; F3, F4 (2026) | conforme |
+| O-3 | « Ni le top 15 ni le comparatif des trois 98 ne précisent, dans leur description, le cordage ni la tension » · « Neither the top 15 nor the three-98 comparison gives… » | F28, F29 | conforme |
+| S-1 | EN : « the "Sensitive arm or elbow / shoulder pain" box » | `ARM_SENSITIVE_LABEL_EN` (`configurator/page.tsx` l. 49) | conforme |
+| S-2 | « la dernière testée par Tennis Warehouse sous ce nom » · « the last one Tennis Warehouse reviewed under that name » | F22, F23 | conforme |
+| S-3 | « les pages d'essai de Tennis Warehouse de ces deux 100 non plus » · « nor do Tennis Warehouse's review pages of these two 100s » | F33 | conforme |
+| lien EN (section 5) | « our guide on how to read RA, weight and balance on a spec sheet » → `/en/blog/tennis-racquet-specs-ra-weight-balance.html` (fichier présent) | aucun chiffre | conforme |
+| lien entrant EN | `tennis-racquet-specs-ra-weight-balance.html` : « An example: compare two 100s at equal string, the Yonex VCORE 100 and the Wilson Defyer 100 » → `#vcore-100-defyer-100` | aucun chiffre ; décrit la section | conforme |
+
+Aucune valeur produit touchée par ce diff : la sortie de `redaction:valeurs` ci-dessus (39 valeurs, 0 écart) reste valable.
+
+**Verdict après contre-vérification : conforme.** Reste hors de cette PR : la correction séparée de « point fort ou point faible » (réponse à Q-4).
+
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
@@ -604,3 +621,4 @@ Passe du 2026-12-22 (`tsa-acquisition`, étape 4b).
   Rendu : Playwright, `chromium.launch({ channel: 'chrome' })`, `next start -p 3917` sur le build (arrêté par son PID Windows, 42872), `meilleures-raquettes-tennis-2026` (FR), `best-tennis-racquets-2026` et `tennis-racquet-specs-ra-weight-balance` (EN), 1280 et 390 px, clair et sombre : débordement horizontal 0 sur les 12 rendus, aucune image cassée, aucune réponse 4xx/5xx, section et textes corrigés présents. Graphique 864 px (1280) et 358 px (390) ; en sombre FR, textes du SVG en `rgb(243, 244, 246)`, capture relue : lisible. **Les articles EN n'ont pas de thème sombre** : ils ne chargent pas `/js/theme.js` (antérieur à cette branche : 0 occurrence sur `origin/main` pour les deux articles EN touchés ; 1 article EN sur 21 le charge). Le graphique EN a été contrôlé en forçant `html.dark` : textes clairs, lisible à 1280 et 390 px.
   Non vérifié : validateur externe des données structurées (aucune soumission sans GO de Pierre) ; rendu en production.
   RELAIS → `tsa-pigiste` (contre-vérification ciblée des phrases O-1 à O-3 et S-1 à S-3), puis orchestrateur (PR vers `main`, GO de Pierre). Après fusion : circuit court Q-4.
+- 2026-12-22 · `tsa-pigiste` — contre-vérification ciblée (§5) du commit 5582d84 : O-1, O-2, O-3, S-1, S-2, S-3 appliquées en FR et EN, conformes à F3, F4, F19-F23, F28, F29, F33 ; lien de la section 5 EN vers `tennis-racquet-specs-ra-weight-balance` et phrase de lien entrant de cet article conformes (aucun chiffre). Aucune valeur produit touchée (39 valeurs, 0 écart, sortie du §5 valable). **Conforme.** RELAIS → `tsa-redacteur` (étapes 6 et 7 : contrôles, PR).
