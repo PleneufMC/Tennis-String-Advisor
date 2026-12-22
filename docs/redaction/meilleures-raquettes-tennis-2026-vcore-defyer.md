@@ -355,18 +355,26 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ### Contrôle on-page
 
-- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
-- [ ] canonical ; hreflang réciproques sur la paire FR/EN
-- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
-- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
-- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
-- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
-- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+Passe du 2026-12-22 (`tsa-acquisition`, étape 4b).
+
+- [x] title, meta, H1 et slug FR et EN : **inchangés**, conformes au brief (écarts connus et laissés à la revue du 2027-10-09 : title FR 64 caractères, metas FR et EN au-delà de 155).
+- [x] canonical FR et EN : chacun sur sa propre URL. hreflang réciproques sur la paire, `x-default` vers le FR, deux URL qui existent. Codes `fr` / `en` et non `fr-FR` / `en-US` : c'est la convention de 65 des 67 pages du blog, laissée telle quelle (un changement isolé ne gagnerait rien et casserait l'homogénéité).
+- [x] JSON-LD `Article` : `image`, `datePublished` 2026-10-09, `dateModified` 2026-12-22 (rédacteur), auteur `#pierre-fermanian` ; `BreadcrumbList` présent FR et EN. **`FAQPage`** : la question « VCORE 100 ou Defyer 100 pour remplacer une AeroPro Drive ? » (FR) et « VCORE 100 or Defyer 100 to replace an AeroPro Drive? » (EN) ajoutées en quatrième position, question et réponse recopiées du H3 et du paragraphe affichés (espaces insécables rendues en espaces simples, ce que l'audit admet) ; `audit:jsonld` vert.
+- [x] `article:modified_time` 2026-12-22 ajouté dans le `<head>` FR et EN (22 articles du blog le portent déjà ; aucun ici).
+- [x] og:image et twitter:image : couvertures inchangées, 1200 × 630 déclarés, `og:image:alt` présent FR et EN (`audit:blog-images` vert).
+- [x] index du blog : durée de lecture de la carte alignée sur l'article, FR « 10 min » → « 14 min », EN « 10 min read » → « 14 min read » ; titre, résumé et date de publication des cartes inchangés (la carte affiche la date de publication, et la section ne change pas la promesse de la carte). Sitemap : `modified` des deux articles 2026-10-23 → 2026-12-22 (`src/app/sitemap.ts`, lignes 81 et 139) ; aucun slug ajouté.
+- [x] maillage : configurateur dans le corps de la section, FR `href="/configurator"`, EN `href="/en/configurator"`, sans `rel="noreferrer"` ni `referrerpolicy` (A3 ; `audit:blog-funnel` vert). Fiches produit liées depuis le tableau (FR `/racquets/yonex-vcore-100`, `/racquets/wilson-defyer-100-v1` ; EN `/en/racquets/<id>.html`), ids présents dans `src/data/racquets-database.ts`. Entrants posés par le rédacteur vers `#vcore-100-defyer-100` (ancre présente FR et EN) depuis `caracteristiques-raquette-ra-poids-equilibre`, `raquette-point-fort-ou-point-faible` et `racquet-strengths-or-weaknesses`, ancres conformes au brief. Aucun lien d'achat ni d'affiliation.
+- [x] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts (sorties au §7).
+
+**Dates des trois articles qui reçoivent un lien entrant.** Le rédacteur y a ajouté une phrase de lien, sans chiffre ni fait nouveau. La charte (§ dates, l. 230-231) ne demande un changement de date visible et de `dateModified` que si un chiffre change : **ils gardent leur date** (FR `caracteristiques-raquette-ra-poids-equilibre` 2026-12-18 ; `raquette-point-fort-ou-point-faible` et `racquet-strengths-or-weaknesses` 2026-10-23), et le sitemap avec eux (`audit:jsonld` contrôle l'égalité, vert). Signaler un ajout de lien comme une mise à jour du contenu serait un `lastmod` trompeur pour les moteurs. Rien à faire côté rédacteur.
 
 ### Propositions au rédacteur
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
+| P-1 | EN, section 5, deuxième paragraphe (lien « equipment guide » vers `how-to-choose-tennis-equipment`) | Faire pointer l'explication du RA, du poids et de l'équilibre vers la jumelle EN du guide lié en FR, `/en/blog/tennis-racquet-specs-ra-weight-balance.html` (ancre du type « how to read RA, weight and balance on a spec sheet »), comme le FR le fait vers `caracteristiques-raquette-ra-poids-equilibre`. Le lien vers le guide du matériel peut rester ailleurs dans la section. | La phrase explique la lecture d'une fiche ; la page EN qui répond exactement à cette intention existe, et les deux versions de la section liraient vers des articles jumeaux (maillage symétrique FR/EN). | |
+| P-2 | `public/en/blog/tennis-racquet-specs-ra-weight-balance.html`, section 6 « Using the Numbers to Choose » (jumelle de la §6 FR) | Ajouter la phrase de lien jumelle de celle posée en FR : « An example: compare two 100s at equal string », vers `/en/blog/best-tennis-racquets-2026.html#vcore-100-defyer-100`. Pas de chiffre, donc pas de changement de date (voir ci-dessus). | Le FR reçoit trois liens entrants, l'EN deux : la jumelle EN du guide des caractéristiques est la page la plus proche par l'intention et n'y renvoie pas. | |
+| P-3 | FR, section 5 (fin de « Même cordage, même tension » ou de « Ce que disent les testeurs ») | Facultatif : un lien vers `guide-materiel-tennis` (ancre du type « choisir raquette, cordage et tension ensemble »), comme l'EN le fait vers `how-to-choose-tennis-equipment`. | Prévu au maillage du brief, posé en EN seulement ; symétrie FR/EN. À refuser sans regret si la phrase alourdit la section. | |
 
 ### Vérification en production (après fusion)
 
@@ -402,3 +410,23 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
   ```
   Rendu (Playwright, `channel: 'chrome'`, serveur statique local sur `public/`, arrêté par PID) : FR et EN, 1280 et 390 px, clair et sombre : débordement horizontal 0, section présente, graphique 864 / 358 px, aucune image cassée. `npm run build` et `next start` non exécutés à cette étape (étape 6).
   RELAIS → `tsa-pigiste` (fact-check §5 : valeurs, affirmations, test de glissance ; Q-4) et `tsa-acquisition` (FAQPage FR et EN, sitemap `modified` 2026-12-22, revue §6).
+- 2026-12-22 · `tsa-acquisition` — étape 4b, passe on-page (§6). `FAQPage` FR et EN : la question VCORE 100 / Defyer 100 ajoutée, mot pour mot sur le texte affiché. `article:modified_time` 2026-12-22 ajouté FR et EN. `src/app/sitemap.ts` : `modified` des deux articles 2026-12-22. Index du blog FR et EN : durée de lecture de la carte 10 → 14 min. Title, meta, H1, slugs, canonical et hreflang inchangés et vérifiés. Les trois articles qui reçoivent un lien entrant gardent leur date (aucun chiffre changé, charte l. 230-231). 3 propositions au rédacteur (P-1 à P-3, maillage EN symétrique). Aucun fait ni chiffre touché, aucun corps d'article modifié.
+  Contrôles (worktree, 2026-12-22) :
+  ```
+  $ npm run audit:jsonld
+  OK    FAQPage : 40 FAQ, 199 questions, chaque question et chaque réponse figurent en entier dans le texte visible
+  OK    sitemap : 43 articles, chaque date `modified` est le dateModified de l'article, aucun new Date() sans argument
+  AVERT .next/server/app/sitemap.xml.body absent (npm run build) : sitemap construit non vérifié
+  Conforme — 0 échec(s), 1 avertissement(s)        (exit 0)
+  $ npm run audit:blog-funnel
+  OK    public/blog : 24 pages contrôlées (GA4 unique, referrer intact)
+  OK    public/en/blog : 21 pages contrôlées (GA4 unique, referrer intact)
+  instrument A3 intact : la lecture GA4 referrer -> configurateur reste valide        (exit 0)
+  $ npm run audit:claims
+  Conforme — 0 échec(s), 10 avertissement(s)        (exit 0 ; aucun avertissement sur les cinq articles de cette branche)
+  $ npm run audit:comptages
+  Conforme — 0 échec(s), 14 avertissement(s)        (exit 0 ; « 140 raquettes / racquets » dans guide-materiel-tennis et how-to-choose-tennis-equipment, hors de cette branche, et catalog.json absent en local)
+  $ npm run audit:blog-images
+  images du blog conformes à la règle du 10/10/2026        (exit 0 ; 7 exceptions en cours, aucune sur cette paire)
+  ```
+  Non vérifié : sitemap construit (`npm run build` non exécuté à cette étape, étape 6 du rédacteur) ; rendu des données structurées par un validateur externe (aucune soumission externe sans GO de Pierre). RELAIS → `tsa-redacteur` (réponses à P-1, P-2, P-3 au §6 ; passe finale).
