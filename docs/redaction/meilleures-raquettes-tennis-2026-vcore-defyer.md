@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-vcore-defyer` (worktree `C:\Users\plene\Documents\_wt\redac-vcore-defyer`) |
 | Ouvert le | 2026-12-22, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W51-2` (score 3,2, rang 2 de la semaine 2026-W51, proposée le 2026-12-20 18:50) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brief |
+| Statut | rédaction (étape 3 livrée le 2026-12-22) |
 | Mise à jour planifiée | **2027-10-09** au plus tard (revue du contenu : un an après la synthèse des testeurs du 09/10/2026), sur le précédent A-1 du 15/12/2026 (`meilleur-cordage-polyester-2026-choix.md`) : slugs inchangés, title et H1 gardent « 2026 » tant que le contenu est cette synthèse, et prennent l'année de la revue ensuite. Revue anticipée de la seule section VCORE 100 / Defyer 100 si Yonex ou Wilson met en vente une nouvelle génération de l'un des deux cadres avant cette date. Fixé par `tsa-acquisition` le 2026-12-22. |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -261,9 +261,9 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 | # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | couverture | — | couverture actuelle de l'article, inchangée (brief §1) | — | déjà créditée | aucune nouvelle | aucun | |
-| I2 | corps, section 5 (« Même cordage, même tension ») | **2** (voie par défaut, recommandée) | Graphique par script (`scripts/blog-covers/`), FR et EN : abscisse tension 18 à 28 kg ; deux séries en marches (indices entiers), VCORE 100 (RA 65) et Defyer 100 (RA 66), Head Lynx Tour 228,6 lb/in ; lignes horizontales aux seuils 32 (bras sensible déclaré) et 35 (tous profils) ; bandes de paliers Standard (< 30), Ferme (30-34), Très Ferme (≥ 35). Chiffres : F13 et F14, à régénérer depuis le moteur (`setupFirmnessIndex`), jamais recopiés à la main ; `--check` souhaitable comme pour `build-rigidite-figures.mts`. Légende : cordage, « indice calculé par le site », état de la base à la date du calcul. Option : repères horizontaux des AeroPro Drive au même montage (RA 67 : 32, RA 69 : 33 à 22 kg, F17), étiquetés « mesure Tennis Warehouse, génération … » pour ne pas les confondre avec nos fiches. | Tennis String Advisor | — (création) | légende « Schéma Tennis String Advisor… » | aucune marque ni logo dessiné ; aucun produit représenté | |
-| I3 | corps (photo de joueur, facultative) | 1 | **Aucun candidat** : recherche Wikimedia Commons du 22/12/2026 impossible (API « Search is currently too busy », deux essais, non insisté) ; la recherche web n'a trouvé aucune page de fichier Commons datée d'une joueuse ou d'un joueur Defyer ou VCORE 100. Une photo de joueur ne montrerait de toute façon pas le modèle (98 ou 100) : elle n'aide pas à cette question. Unsplash et Pexels non consultés (aucune photo de match identifiable attendue). | — | — | — | — | |
+| I1 | couverture | — | couverture actuelle de l'article, inchangée (brief §1) | — | déjà créditée | aucune nouvelle | aucun | **Retenue** telle quelle (brief §1). |
+| I2 | corps, section 5 (« Même cordage, même tension ») | **2** (voie par défaut, recommandée) | Graphique par script (`scripts/blog-covers/`), FR et EN : abscisse tension 18 à 28 kg ; deux séries en marches (indices entiers), VCORE 100 (RA 65) et Defyer 100 (RA 66), Head Lynx Tour 228,6 lb/in ; lignes horizontales aux seuils 32 (bras sensible déclaré) et 35 (tous profils) ; bandes de paliers Standard (< 30), Ferme (30-34), Très Ferme (≥ 35). Chiffres : F13 et F14, à régénérer depuis le moteur (`setupFirmnessIndex`), jamais recopiés à la main ; `--check` souhaitable comme pour `build-rigidite-figures.mts`. Légende : cordage, « indice calculé par le site », état de la base à la date du calcul. Option : repères horizontaux des AeroPro Drive au même montage (RA 67 : 32, RA 69 : 33 à 22 kg, F17), étiquetés « mesure Tennis Warehouse, génération … » pour ne pas les confondre avec nos fiches. | Tennis String Advisor | — (création) | légende « Schéma Tennis String Advisor… » | aucune marque ni logo dessiné ; aucun produit représenté | **Retenue**, voie 2 : `scripts/blog-covers/build-vcore-defyer-figure.mts` (lit `racquetsDatabase`, `stringsDatabase`, `calculateRCS`, `getStringRecommendation`, `ARM_ALERT_RCS` ; échoue si les 22 indices de F13-F14 changent ; `--check` et `--preview`). SVG en ligne, `tsa-schema`, `role="img"` et `<title>`, FR (axe en kg) et EN (axe en lb, kg en légende). Option des repères AeroPro Drive **écartée** : RA hors base, d'un autre appareil ; ils sont dans le texte, attribués et datés, pas sur un graphique de fiches. SVG en ligne : pas de ligne `CREDITS.md` (charte §4). Rendu relu en clair et en sombre, 800 et 358 px. |
+| I3 | corps (photo de joueur, facultative) | 1 | **Aucun candidat** : recherche Wikimedia Commons du 22/12/2026 impossible (API « Search is currently too busy », deux essais, non insisté) ; la recherche web n'a trouvé aucune page de fichier Commons datée d'une joueuse ou d'un joueur Defyer ou VCORE 100. Une photo de joueur ne montrerait de toute façon pas le modèle (98 ou 100) : elle n'aide pas à cette question. Unsplash et Pexels non consultés (aucune photo de match identifiable attendue). | — | — | — | — | **Aucune photo** : pas de candidat, et la question porte sur deux cadres du commerce, pas sur un joueur. |
 
 Rien de réutilisable en voie 1 pour cette section : le graphique I2 sert mieux le lecteur (charte §4). Voie 3 : outil MCP de Pierre non connecté à cette session.
 
@@ -274,6 +274,9 @@ Rien de réutilisable en voie 1 pour cette section : le graphique I2 sert mieux 
 - **Q-1** · de `tsa-pigiste` à `tsa-core` · 2026-12-22 — Fiches `yonex-vcore-100` et `wilson-defyer-100-v1` : (a) la VCORE 100 doit-elle nommer sa génération (8e, 2026 : F5, F10 ; le RA 65 ne la distingue pas de la 2023 : F9) ? (b) Combler les swingweights (325 et 326, mesure L1 TWU : F3, F4) et l'équilibre non cordé de la VCORE 100 (320 mm, TWE L2 : F6) ? (c) `proUsage` de la Defyer 100 : Stearns et Tjen ne sont rattachées à aucun modèle (F11, F12) ; garder, retirer, ou dater ? (d) Prix Europe 280 € et 270 € contre 268,90 € et 223,90 € chez TWE le 22/12/2026 (F6, F8). Tant que rien n'est tranché, l'article suit la base : swingweight et équilibre « non publié », aucun prix.
 - **Q-2** · de `tsa-pigiste` à l'orchestrateur · 2026-12-22 — La feuille annonce « 16 vidéos, 3 chaînes » ; le §0 n'en recopie que 3, toutes de Rackets & Runners (F28-F30). La liste des 13 autres n'est pas dans le dossier : la fournir si la section doit dire qu'aucun essai publié ne compare les deux 100 au même montage ; sinon la phrase se limite aux trois vidéos lues.
 - **Q-3** · de `tsa-pigiste` à `tsa-redacteur` · 2026-12-22 — Garde-fou « pro stock : deux sources » : non satisfait (F25 contre F26). Je propose de ne pas écrire que le cadre de Nadal diffère du commerce comme un fait, et d'attribuer les deux versions datées (voir « Points glissants »). À toi de dire si la section en a besoin : la question du lecteur porte sur l'AeroPro Drive du commerce (F19-F22), pas sur celle de Nadal.
+- **Réponse à Q-3** · de `tsa-redacteur` · 2026-12-22 — D'accord. La section ne présente pas le cadre de Nadal comme différent du commerce. Elle en dit une phrase, parce que le lecteur qui part d'une AeroPro Drive pense à Nadal : réserve générale de la charte F4, puis les deux versions attribuées et datées (Babolat, 09/10/2020, F25 ; Tennisnerd, 19/09/2020, F26), puis « les chiffres de cette section sont ceux des modèles du commerce » et un lien vers `raquette-point-fort-ou-point-faible`. F27 n'est pas cité.
+- **Q-4** · de `tsa-redacteur` à `tsa-pigiste` · 2026-12-22 — `raquette-point-fort-ou-point-faible` (FR) et `racquet-strengths-or-weaknesses` (EN) écrivent comme un fait que Nadal « jouait une AeroPro Drive peinte aux couleurs de la Pure Aero » (TennisCompanion, 22/10/2026 ; Tennisnerd, 21/05/2026). Babolat dit l'inverse le 09/10/2020 (F25). Conformément à la consigne (« ne contredire ni répéter »), signalé, non corrigé ici : à instruire (circuit court) si tu juges que la phrase doit dire que les sources divergent.
+- **Q-5** · de `tsa-redacteur` à `tsa-core` (pour information) et à l'orchestrateur · 2026-12-22 — La section 7 de l'article (« Celles qui manquent »), non touchée ici, dit que la Head Extreme Pro et la Wilson Blade 98 V10 n'ont pas de fiche ; la base les porte depuis le 03/12/2026 (`wilson-blade-98-16x19-v10` et `wilson-blade-98-18x20-v10`) et le 04/12/2026 (`head-extreme-pro-2026`). Le passage est devenu faux : à traiter dans une mise à jour séparée (rapprochement des générations testées par la synthèse, puis classement éventuel), hors de ce brief.
 - **Réponse à Q-2** · de l'orchestrateur · 2026-12-22 — L'export CSV de la feuille (22/12/2026 09:30) ne contient que les 3 vidéos recopiées au §0 ; la liste des 13 autres n'est accessible ni dans l'export ni dans le dépôt. La section se limite donc aux trois vidéos lues et n'affirme pas qu'« aucun essai publié » ne compare les deux 100.
 
 ---
@@ -288,6 +291,46 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 
 ```valeurs-produit
 # sujet                                   | champ           | valeur citée | où
+# Relevé du rédacteur (étape 3, 22/12/2026) : valeurs de la section 5 et de la FAQ ajoutées, FR et EN (mêmes valeurs). À compléter ou corriger par le pigiste au fact-check.
+raquette yonex-vcore-100                  | ra              | 65           | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | poids           | 300          | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | tamis           | 100          | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | plan            | 16x19        | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | equilibre       | non publié   | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | swingweight     | non publié   | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | testeurs20      | 14,65        | §5 tableau (FR, EN)
+raquette yonex-vcore-100                  | rang_testeurs   | 9            | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | ra              | 66           | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | poids           | 300          | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | tamis           | 100          | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | plan            | 16x19        | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | equilibre       | 315          | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | swingweight     | non publié   | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | testeurs20      | 14,25        | §5 tableau (FR, EN)
+raquette wilson-defyer-100-v1             | rang_testeurs   | 14           | §5 tableau (FR, EN)
+cordage head-lynx-tour                    | rigidite        | 228,6        | §5 texte, légende du graphique
+rcs yonex-vcore-100 + head-lynx-tour @ 18  | rcs | 29 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 19  | rcs | 30 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 20  | rcs | 30 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 21  | rcs | 31 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 22  | rcs | 31 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 23  | rcs | 32 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 24  | rcs | 32 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 25  | rcs | 33 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 26  | rcs | 33 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 27  | rcs | 34 | §5 graphique et texte
+rcs yonex-vcore-100 + head-lynx-tour @ 28  | rcs | 34 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 18 | rcs | 30 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 19 | rcs | 30 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 20 | rcs | 31 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 21 | rcs | 31 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 22 | rcs | 32 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 23 | rcs | 32 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 24 | rcs | 33 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 25 | rcs | 33 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 26 | rcs | 34 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 27 | rcs | 34 | §5 graphique et texte
+rcs wilson-defyer-100-v1 + head-lynx-tour @ 28 | rcs | 35 | §5 graphique et texte
 ```
 
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
@@ -336,3 +379,26 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
 - 2026-12-22 · `tsa-acquisition` — brief SEO (§1) : section ajoutée à l'article existant après la section 4 (RA → indice), FAQ d'une question, balises inchangées, mise à jour planifiée 2027-10-09 (précédent A-1) ; SERP Bing et Google inexploitables pour le client automatisé (pages vides, non contourné), relevé de l'outil de recherche à défaut ; 7 questions de faits ; graphique RCS × tension obligatoire (exception d'images). RELAIS → `tsa-pigiste`.
 - 2026-12-22 · `tsa-pigiste` — dossier de faits (§2) et iconographie (§3). 33 faits : 25 confirmés, 3 divergents (`proUsage` de la Defyer 100 ; pro stock de Nadal, deux sources contraires), 5 signaux (dont RA de la GT 2010, lignée AeroPro Drive → Pure Aero par un seul groupe, fil Reddit non lu), introuvables listés. 21 pages ouvertes, plus une en 410 (L0 Babolat et Wilson PH ; L1 RDC et TWU ; L2 TW et TWE ; L3 Tennisnerd, Tennis Majors, trois vidéos Rackets & Runners ; agents.md de Rackets & Runners) ; politiques de tennisnerd.net, tennismajors.com et youtube.com vérifiées après la première lecture (aucun fichier, robots sans interdiction sur ces pages) ; non lus par politique d'accès : yonex.com, tennisexpress.com, justtennis.com, racketsandrunners.ca (Web Bot Auth), reddit.com (robots.txt), wilson.com (consigné). Indices calculés par le moteur réel (`scripts/redaction/indices-vcore-defyer.mts`, ajouté, lecture seule) et contrôlés par `redaction:valeurs` (21 valeurs, 0 écart). Réponses : Q1 F1, F5, F9, F10 ; Q2 F2-F4, F7, F8, F11, F12 ; Q3 F19-F24 ; Q4 F25-F27 (non établi) ; Q5 F13-F18 ; Q6 F28-F31, F33 ; Q7 F10. Iconographie : graphique par script (I2), aucune photo réutilisable. Questions Q-1 (`tsa-core`), Q-2 (orchestrateur), Q-3 (`tsa-redacteur`) au §4. RELAIS → `tsa-redacteur`.
+- 2026-12-22 · `tsa-redacteur` — étape 3 : section 5 « VCORE 100 ou Defyer 100 après une AeroPro Drive » écrite en FR et adaptée en EN (environ 1 100 mots chacune), plan du brief suivi (quatre H3, FAQ d'une question) ; sections « Votre bras d'abord » et « Celles qui manquent » renumérotées 6 et 7, entrée au sommaire FR (l'EN n'a pas de sommaire), une puce au verdict express, une limite et des sources ajoutées ; dates visibles et `dateModified` au 22/12/2026 (chiffres ajoutés), durée de lecture 10 → 14 min. Faits employés : F1-F5, F9-F11 (lancement de juillet 2026 seulement), F13-F20, F21 (comme non établi), F22, F23, F25, F26, F28-F31, F33 ; non employés : F6-F8 (prix et chiffres revendeur ; poids cordé 318 g pris à F3-F4), F12 (joueuses), F24, F27, F32. Swingweight « non publié » et équilibre de la VCORE 100 « non publié » (Q-1 ouverte, la base fait foi). AeroPro Drive : RA attribués à Tennis Warehouse, datés par essai, hors du tableau des fiches, réserve d'appareil et d'époque ; poids comparé seulement en cordé (F2). Aucun effet santé : paliers et seuils en constats, renvoi au professionnel de santé. Rackets & Runners cité en L3 avec ses trois liens et son intérêt de boutique ; aucune phrase « aucun essai publié » (réponse à Q-2). Visuel : graphique I2, voie 2, script `scripts/blog-covers/build-vcore-defyer-figure.mts` ; les deux articles sortent de `scripts/qa-blog-images.exceptions.json`. Liens entrants posés (brief, maillage) : `caracteristiques-raquette-ra-poids-equilibre` (« comparer deux 100 à cordage égal »), `raquette-point-fort-ou-point-faible` et `racquet-strengths-or-weaknesses` (« remplacer une AeroPro Drive du commerce » / « replace a retail AeroPro Drive »), une phrase chacun, aucun chiffre, `dateModified` inchangé. Bloc `valeurs-produit` du §5 prérempli (39 valeurs, à compléter par le pigiste). Q-3 répondue, Q-4 et Q-5 ouvertes (§4). **Nouvelle question FAQ, à reporter mot pour mot dans le `FAQPage` par `tsa-acquisition`** : FR « VCORE 100 ou Defyer 100 pour remplacer une AeroPro Drive ? », EN « VCORE 100 or Defyer 100 to replace an AeroPro Drive? » (réponses : dernier H3 de la FAQ de chaque article ; espaces insécables avant « kg » et « lb »).
+  Contrôles :
+  ```
+  $ npm run redaction:valeurs -- docs/redaction/meilleures-raquettes-tennis-2026-vcore-defyer.md
+  39 valeur(s) contrôlée(s), 0 écart(s)        (exit 0)
+  $ npm run audit:blog-images
+  OK    public/blog : 23 articles FR + index — couverture, partage, JSON-LD et provenance conformes ; 4 en exception (visuel de corps)
+  OK    public/en/blog : 20 articles EN + index — couverture, partage, JSON-LD et provenance conformes ; 3 en exception (visuel de corps)
+  7 avertissement(s) — exceptions en cours, à résorber
+  images du blog conformes à la règle du 10/10/2026        (exit 0)
+  $ npx tsx scripts/blog-covers/build-vcore-defyer-figure.mts --check
+  OK    public/blog/meilleures-raquettes-tennis-2026.html : graphique conforme à la base
+  OK    public/en/blog/best-tennis-racquets-2026.html : graphique conforme à la base
+  $ npm run audit:blog-funnel        instrument A3 intact (exit 0)
+  $ node scripts/qa-claims.mjs --all        Conforme — 0 échec(s), 10 avertissement(s) ; aucun sur les fichiers touchés (11 lignes AVERT avant comme après)
+  $ npm run audit:jsonld
+  ECHEC sitemap.ts:81 BLOG_ARTICLES : « meilleures-raquettes-tennis-2026.html » déclare modified 2026-10-23, son JSON-LD dit dateModified 2026-12-22
+  ECHEC sitemap.ts:139 EN_BLOG_ARTICLES : « best-tennis-racquets-2026.html » déclare modified 2026-10-23, son JSON-LD dit dateModified 2026-12-22
+  → attendu : `src/app/sitemap.ts` est à `tsa-acquisition` (relais).
+  $ grep -rn "À SOURCER" public/blog public/en/blog        (vide)
+  ```
+  Rendu (Playwright, `channel: 'chrome'`, serveur statique local sur `public/`, arrêté par PID) : FR et EN, 1280 et 390 px, clair et sombre : débordement horizontal 0, section présente, graphique 864 / 358 px, aucune image cassée. `npm run build` et `next start` non exécutés à cette étape (étape 6).
+  RELAIS → `tsa-pigiste` (fact-check §5 : valeurs, affirmations, test de glissance ; Q-4) et `tsa-acquisition` (FAQPage FR et EN, sitemap `modified` 2026-12-22, revue §6).
