@@ -1,7 +1,7 @@
 # CLAUDE.md — Tennis String Advisor
 
-> **Version** : 2.3.47
-> **Date** : 4 décembre 2026
+> **Version** : 2.3.53
+> **Date** : 18 décembre 2026
 > **Remplace** : Custom Instructions v1.0 (janvier 2025)
 > **Destination** : racine du dépôt (`/CLAUDE.md`)
 > **Branche de référence** : `main` (seule branche longue ; la production Netlify en déploie)
@@ -430,6 +430,76 @@ disparue**. Photos : 22 quarantaines « fiche créée sans photo ». **À repren
 phrases « 140 raquettes » / « 140 racquets » dans `guide-materiel-tennis.html` et `how-to-choose-tennis-equipment.html` (base « au 3
 décembre 2026 », dont 3 sans date : FR 518, EN 289 et 375) ; `build-guide-materiel-figures.mts --check` échoue sur ses faits attendus
 (RA publié pour 131 des 162, de 55 à 72, médiane 64).
+
+**Changelog v2.3.47 → v2.3.48** — **Maillage interne : chaque fiche produit renvoie à trois fiches voisines et trois guides ;
+huit articles renvoient aux fiches des produits qu'ils citent** (constat Search Console du 18/12/2026 relayé par Pierre : 23 pages
+indexées sur 719, « aucune page d'origine détectée » sur un article ; accord de Pierre le 18/12 : « on y va », puis accord de mise en
+ligne ; sa limite : « juste le nécessaire sur chaque page » ; `tsa-acquisition`). **État des lieux** (build local, toutes les pages
+parcourues, page servie puis page après JavaScript) : aucune des 742 URL du sitemap sans lien interne entrant ; mais 638 fiches sur
+684 (FR et EN) recevaient 3 liens ou moins (la liste du catalogue et la jumelle de l'autre langue), aucune fiche ne citait une autre
+fiche ni un article, 19 articles sur 41 ne citaient aucune fiche. **Fait** : `src/lib/seo/maillage.mjs`, règle unique lue par les
+fiches FR (`src/components/seo/maillage-fiche.tsx`) et par le générateur des fiches EN ; voisines tirées d'un tri sur des champs de la
+base (cordage : même type, rigidité voisine ; raquette : même marque, tamis puis poids), libellé sans appréciation (règle 3) ; deux
+guides fixes selon le produit et un tournant ; blocs placés après le lien d'achat (règle 1) ; le build s'arrête si un guide cité
+n'existe plus. Articles : lien à la première mention d'un produit du catalogue, cinq au plus, relus un à un, aucun texte ni chiffre
+modifié. Guide de tension : trois liens de pied de page (FAQ, CGU, confidentialité) retirés, ces pages n'existant pas. **Mesure**
+(page servie, avant → après) : liens entrants par fiche, médiane 2 → 5 ; fiches à 3 liens ou moins, 638 → 41 ; article le moins
+relié, 2 → 18 pages ; articles sans lien vers une fiche, 19 → 11. **Non fait** : six articles sous exception « visuel de corps »
+(la règle images exige un visuel ou une exception renouvelée) ; cinq articles sans produit du catalogue cité ; listes EN du
+catalogue (liens posés par JavaScript) ; configurateur. **Non vérifié** : la production (inaccessible depuis la session) et le rendu
+stylé des blocs EN. `qa-string-rating-labels` transmet désormais le catalogue au rendu des fiches EN.
+
+**Changelog v2.3.48 → v2.3.49** — **Sitemap : les fiches produit portent une date, les neuf articles modifiés le 18/12 la leur**
+(demande de Pierre du 18/12/2026, après la mise en ligne du maillage : le sitemap en ligne s'arrêtait au 11/12 et les fiches
+n'avaient aucune date ; `tsa-acquisition`). **Fiches** : `PRODUCT_PAGES_MODIFIED` dans `src/app/sitemap.ts`, tenue à la main, vaut
+la date du dernier changement qui touche toutes les fiches (18/12/2026, PR #198), jamais la date du build ; elle revient sur la
+règle du 11/10/2026 (« seul un article porte un `<lastmod>` »), sur décision de Pierre. **Articles** : `dateModified` du JSON-LD
+(et `article:modified_time` quand il existe) passés au 18/12/2026 pour les neuf articles modifiés ce jour ; la ligne de date
+VISIBLE n'est pas touchée, elle parle du texte et des chiffres, qui n'ont pas changé. **Garde-fou** : `audit:jsonld` accepte un
+`<lastmod>` sur une fiche seulement s'il vaut la date déclarée, et refuse un mélange de fiches datées et non datées (3 tests
+ajoutés). **Mesure** (sitemap construit) : 725 `<lastmod>` sur 742 URL, dont 684 fiches et 9 articles au 18/12/2026.
+
+**Changelog v2.3.49 → v2.3.50** — **Accueil : gtag.js chargé après l'affichage, lien du logo nommé, deux verts foncés**
+(relevé PageSpeed Insights de Pierre du 18/12/2026 ; `[verrou: layout.tsx, header.tsx, page.tsx]`). **GA4** : la bibliothèque
+`gtag.js` (181 Ko) passe de `afterInteractive` à `lazyOnload` dans `layout.tsx` ; le script d'initialisation ne bouge pas et met
+en file `config`, `set` et `page_view`, que la bibliothèque rejoue à son arrivée (vérifié en exécution : demande de `gtag.js`
+après l'événement `load`, file complète à ce moment). ⚠️ Une visite fermée avant le chargement complet n'est plus comptée :
+légère baisse possible des `page_view` à partir de cette date, à ne pas lire comme une baisse d'audience. Les pages statiques
+(`public/js/analytics.js`) ne sont pas modifiées. **Logo** : `aria-label` (clé `a11y.home`, FR et EN) sur le lien d'accueil,
+sans nom sous 640 px ; icône en `aria-hidden`. **Contraste** : `green-600` → `green-700` (sélecteur FR / EN, mot « Advisor »),
+`tennis-green-600` → `700` (bouton principal de l'accueil) : 3,3:1 → 5,0:1 sur blanc. **Non fait** : feuille de style bloquante
+et 11 Ko de polyfills (intégrés par Next 14, pas de réglage simple et sans risque).
+
+**Changelog v2.3.50 → v2.3.51** — **Nouvel article FR et EN : « Lire la fiche d'une raquette : poids, tamis, RA, équilibre,
+swingweight »** (ligne `2026-W50-3` de « TSA · Idées d'articles » ; Pierre, 18/12/2026, à l'oral : « Je serais quand même ravi
+qu'ils décident d'un sujet là, qu'on puisse mettre en ligne un article d'ici ce soir » ; dossier
+`docs/redaction/caracteristiques-raquette-ra-poids-equilibre.md`). **Hors circuit complet** : une seule session a tenu les trois
+rôles, sans contradicteur, et sans pouvoir ouvrir de source externe ; l'article ne s'appuie donc que sur la base (162 raquettes au
+18/12/2026) et sur le calcul du configurateur. Il ne traite ni les méthodes de mesure ni l'écart entre valeur constructeur et
+mesure, que la ligne du comité demandait. Couvertures générées par script, graphique SVG tiré de la base, 21 valeurs produit
+contrôlées par `redaction:valeurs`. **43 articles** au sitemap (23 FR, 20 EN).
+
+**Changelog v2.3.51 → v2.3.52** — **Index du blog : le dernier article publié est toujours la première carte ; garde-fou**
+(règle de Pierre du 18/12/2026 : « les derniers articles toujours en haut » ; constat en production à 17 h 03 UTC : l'article
+publié le jour même était 15e de « Tous nos articles », daté « Décembre 2026 » ; `tsa-acquisition`). **Cause** : la PR #201
+avait inséré la carte au milieu de la liste au lieu d'appliquer la règle écrite en tête de l'index (#190). **Corrigé**, FR et
+EN : l'article du 18/12 est la grande carte, datée du jour ; les deux suivantes descendent d'un rang ; la troisième passe en
+tête de la liste complète. **Garde-fou** dans `audit:jsonld` : la première carte de chaque index est l'article au
+`datePublished` le plus récent, chaque article a une carte et une seule ; 4 tests ajoutés ; il échoue sur les index d'avant.
+
+**Changelog v2.3.52 → v2.3.53** — **Pages anglaises : un bandeau unique, calqué sur celui de l'application, avec menu mobile**
+(Pierre, 18/12/2026 : « le site anglais est mal foutu, il n'y a pas de menu déroulant dans la version mobile en haut », « le
+bandeau du haut n'est pas le même », « aligne » ; `tsa-acquisition`). **Constat** : douze variantes de bandeau sur les 30 pages
+EN écrites à la main et les 342 fiches générées ; une seule page avait un menu mobile, les rubriques disparaissaient sous
+768 px. **Changé** : `scripts/en-products/en-header.mjs`, source unique, reproduit en HTML statique le bandeau de `header.tsx`
+(logo, mêmes rubriques, sélecteur FR / EN, Premium, compte, bouton de menu sous 1024 px) ; lu par le générateur des fiches et
+par `apply-en-header.mjs`, qui le pose dans les pages écrites à la main ; `npm run audit:en-header` échoue si une page porte un
+autre bandeau. Seul le bloc `<header>` change. **Écarts assumés** avec le FR : le calculateur RCS (page EN seulement) reste à
+côté de « Guides » ; bouton de thème seulement sur les pages qui chargent `theme.js` ; l'espace compte EN garde « My account »,
+et « Sign Out » sur ses deux pages. Quatre exceptions d'`audit:blog-images` renouvelées, motif daté (bandeau seul, corps
+inchangé). **Vérifié en exécution** (Chromium, 390 px, 32 pages) : un seul bandeau, menu ouvert puis refermé, `aria-expanded`
+à jour, liens du bandeau valides. **Non vérifié** : le rendu stylé (Tailwind est chargé depuis un CDN inaccessible à la
+session) : à regarder sur l'aperçu. **Non traité** : les articles FR du blog ont eux aussi un bandeau statique distinct.
 
 **Changelog v2.3.25 → v2.3.26** — **Hybrides : un seul indice, celui que l'alerte lit, que le configurateur
 affiche et que le PDF imprime ; contrôle 21 ter** (décision (b)+(a) de l'orchestrateur du 22/10/2026, Pierre ayant délégué ; limite (4)

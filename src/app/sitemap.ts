@@ -57,19 +57,19 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // 301 vers le classement 2026, cf. redirects() de next.config.js.
   { slug: 'plan-de-cordage-tennis.html', modified: '2026-12-11' },
   { slug: 'jauge-cordage-tennis.html', modified: '2026-10-23' },
-  { slug: 'guide-tension-cordage-tennis.html', modified: '2026-12-15' },
+  { slug: 'guide-tension-cordage-tennis.html', modified: '2026-12-18' },
   // Satellite du guide : même consigne, tamis différent (13/11/2026)
   { slug: 'comparer-deux-montages-cordage-tension.html', modified: '2026-11-13' },
-  { slug: 'cordage-tennis-elbow.html', modified: '2026-11-26' },
+  { slug: 'cordage-tennis-elbow.html', modified: '2026-12-18' },
   { slug: 'guide-materiel-tennis.html', modified: '2026-12-03' },
-  { slug: 'analyse-setups-atp-top-20.html', modified: '2026-10-22' },
-  { slug: 'nouveautes-equipement-tennis-2025-2026.html', modified: '2026-10-23' },
-  { slug: 'cordage-terre-battue.html', modified: '2026-10-23' },
+  { slug: 'analyse-setups-atp-top-20.html', modified: '2026-12-18' },
+  { slug: 'nouveautes-equipement-tennis-2025-2026.html', modified: '2026-12-18' },
+  { slug: 'cordage-terre-battue.html', modified: '2026-12-18' },
   { slug: 'challengers-sinner-alcaraz-2026.html', modified: '2026-10-22' },
   { slug: 'actualite-materiel-tennis-2026-guerre-du-spin.html', modified: '2026-10-26' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
   { slug: 'cordage-mono-vs-multifilament.html', modified: '2026-12-04' },
-  { slug: 'cordage-tennis-chaleur.html', modified: '2026-10-26' },
+  { slug: 'cordage-tennis-chaleur.html', modified: '2026-12-18' },
   { slug: 'tension-cordage-hiver.html', modified: '2026-10-26' },
   { slug: 'raquette-point-fort-ou-point-faible.html', modified: '2026-10-23' },
   // Adapté de l'EN next-gen (01/10/2026), appairé en hreflang.
@@ -78,13 +78,15 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Classement polyester 2026 (09/10/2026), appairé en hreflang.
   { slug: 'meilleur-cordage-polyester-2026.html', modified: '2026-12-08' },
   // Meilleures raquettes 2026 par profil (09/10/2026), appairé en hreflang.
-  { slug: 'meilleures-raquettes-tennis-2026.html', modified: '2026-10-23' },
+  { slug: 'meilleures-raquettes-tennis-2026.html', modified: '2026-12-22' },
   // Polyester et tennis elbow, tri par rigidité (09/10/2026), appairé en hreflang.
   { slug: 'cordage-polyester-tennis-elbow.html', modified: '2026-11-26' },
   // Montage hybride, montants et travers (23/11/2026), appairé en hreflang.
   { slug: 'montage-hybride-cordage-tennis.html', modified: '2026-11-26' },
   // Bilan matériel de la saison 2026 et cap sur 2027 (03/12/2026), appairé en hreflang.
   { slug: 'bilan-materiel-tennis-2026.html', modified: '2026-12-04' },
+  // Lire la fiche d'une raquette (18/12/2026), appairé en hreflang.
+  { slug: 'caracteristiques-raquette-ra-poids-equilibre.html', modified: '2026-12-18' },
 ];
 
 // Pages anglaises statiques publiques (`public/en/*.html`).
@@ -121,20 +123,20 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'compare-two-string-setups-same-tension.html', modified: '2026-11-13' },
   // Article chaleur (28/08/2026), appairé en hreflang avec
   // /blog/cordage-tennis-chaleur.html.
-  { slug: 'tennis-strings-heat-tension.html', modified: '2026-10-26' },
+  { slug: 'tennis-strings-heat-tension.html', modified: '2026-12-18' },
   // Adapté du FR raquette-point-fort-ou-point-faible (27/08/2026), appairé en hreflang.
   { slug: 'racquet-strengths-or-weaknesses.html', modified: '2026-10-23' },
   // Pilier durée de vie (01/10/2026), appairé en hreflang avec
   // /blog/combien-de-temps-dure-un-cordage.html.
-  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-12-08' },
+  { slug: 'how-long-do-tennis-strings-last.html', modified: '2026-12-18' },
   // Adapté du FR meilleur-cordage-polyester-2026 (09/10/2026), appairé en hreflang.
   { slug: 'best-polyester-tennis-strings-2026.html', modified: '2026-12-08' },
   // Adapté du FR tension-cordage-hiver (09/10/2026), appairé en hreflang.
   { slug: 'tennis-string-tension-cold-weather.html', modified: '2026-10-26' },
   // Adapté du FR cordage-tennis-elbow (09/10/2026), réécrit sur le catalogue, appairé en hreflang.
-  { slug: 'best-tennis-strings-for-tennis-elbow.html', modified: '2026-11-26' },
+  { slug: 'best-tennis-strings-for-tennis-elbow.html', modified: '2026-12-18' },
   // Adapté du FR meilleures-raquettes-tennis-2026 (09/10/2026), appairé en hreflang.
-  { slug: 'best-tennis-racquets-2026.html', modified: '2026-10-23' },
+  { slug: 'best-tennis-racquets-2026.html', modified: '2026-12-22' },
   // Adapté du FR cordage-polyester-tennis-elbow (09/10/2026), appairé en hreflang.
   { slug: 'polyester-strings-tennis-elbow.html', modified: '2026-11-26' },
   // Adapté du FR cordage-terre-battue (12/11/2026), appairé en hreflang.
@@ -145,7 +147,16 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'how-to-choose-tennis-equipment.html', modified: '2026-12-03' },
   // Adapté du FR bilan-materiel-tennis-2026 (03/12/2026), appairé en hreflang.
   { slug: 'pro-tennis-equipment-2026-review.html', modified: '2026-12-04' },
+  // Adapté du FR caracteristiques-raquette-ra-poids-equilibre (18/12/2026), appairé en hreflang.
+  { slug: 'tennis-racquet-specs-ra-weight-balance.html', modified: '2026-12-18' },
 ];
+
+// Date de dernière modification des fiches produit (FR et EN), tenue à la main : c'est la date du dernier
+// changement qui touche TOUTES les fiches (gabarit, blocs, liens), jamais la date du build. Décision de Pierre du
+// 18/12/2026 (« des dates sur les fiches ») ; 18/12/2026 = mise en ligne du maillage interne (PR #198), qui a
+// ajouté à chaque fiche ses fiches voisines et ses guides. `npm run audit:jsonld` refuse toute autre date sur une
+// fiche. À changer le jour où le gabarit des fiches change de nouveau, pas avant.
+export const PRODUCT_PAGES_MODIFIED = '2026-12-18';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const appEntries: MetadataRoute.Sitemap = APP_ROUTES.map((route) => ({
@@ -177,6 +188,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...stringsDatabase.map((s) => `/tennis-strings/${s.id}`),
   ].map((path) => ({
     url: `${BASE_URL}${path}`,
+    lastModified: PRODUCT_PAGES_MODIFIED,
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));
@@ -189,6 +201,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...stringsDatabase.map((s) => `/en/strings/${s.id}.html`),
   ].map((path) => ({
     url: `${BASE_URL}${path}`,
+    lastModified: PRODUCT_PAGES_MODIFIED,
     changeFrequency: 'monthly' as const,
     priority: 0.5,
   }));

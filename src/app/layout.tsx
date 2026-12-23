@@ -163,14 +163,19 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body className="antialiased font-sans bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
-        {/* Google Analytics 4 — chargé après l'hydratation (perf), IP anonymisée (RGPD).
+        {/* Google Analytics 4 — IP anonymisée (RGPD). Depuis le 18/12/2026 (PageSpeed : 181 Ko, dont 76 inutilisés,
+            téléchargés pendant l'affichage), la BIBLIOTHÈQUE gtag.js est chargée en `lazyOnload` : après l'événement
+            `load` de la page, au premier temps libre du navigateur. Le petit script d'initialisation reste en
+            `afterInteractive` : il crée `dataLayer` et la fonction `gtag`, qui mettent en file `config`, `set` et chaque
+            événement ; la bibliothèque rejoue cette file à son arrivée, dans l'ordre. Aucun événement n'est donc perdu
+            tant que le visiteur reste jusqu'au chargement complet ; une visite fermée avant n'est plus comptée.
             Garde NODE_ENV : les sessions de dev polluaient la propriété de production.
             send_page_view: false — le page_view unique est émis par le composant Analytics à chaque navigation. */}
         {GA_MEASUREMENT_ID && process.env.NODE_ENV === 'production' && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-              strategy="afterInteractive"
+              strategy="lazyOnload"
             />
             <Script id="ga4-init" strategy="afterInteractive">
               {`

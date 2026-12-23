@@ -25,6 +25,7 @@ export const dictionaries = {
     'nav.openMenu': 'Ouvrir le menu',
     'a11y.toggleTheme': 'Changer de thème',
     'a11y.toggleLanguage': 'Changer de langue',
+    'a11y.home': 'Tennis String Advisor, accueil',
 
     // --- Home: Hero ---
     'home.badge': 'Édition 2026 · base mise à jour',
@@ -136,6 +137,7 @@ export const dictionaries = {
     'nav.openMenu': 'Open menu',
     'a11y.toggleTheme': 'Toggle theme',
     'a11y.toggleLanguage': 'Switch language',
+    'a11y.home': 'Tennis String Advisor, home',
 
     // --- Home: Hero ---
     'home.badge': '2026 Edition · database updated',
