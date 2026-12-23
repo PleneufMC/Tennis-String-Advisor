@@ -78,7 +78,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Classement polyester 2026 (09/10/2026), appairé en hreflang.
   { slug: 'meilleur-cordage-polyester-2026.html', modified: '2026-12-08' },
   // Meilleures raquettes 2026 par profil (09/10/2026), appairé en hreflang.
-  { slug: 'meilleures-raquettes-tennis-2026.html', modified: '2026-10-23' },
+  { slug: 'meilleures-raquettes-tennis-2026.html', modified: '2026-12-22' },
   // Polyester et tennis elbow, tri par rigidité (09/10/2026), appairé en hreflang.
   { slug: 'cordage-polyester-tennis-elbow.html', modified: '2026-11-26' },
   // Montage hybride, montants et travers (23/11/2026), appairé en hreflang.
@@ -136,7 +136,7 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   // Adapté du FR cordage-tennis-elbow (09/10/2026), réécrit sur le catalogue, appairé en hreflang.
   { slug: 'best-tennis-strings-for-tennis-elbow.html', modified: '2026-12-18' },
   // Adapté du FR meilleures-raquettes-tennis-2026 (09/10/2026), appairé en hreflang.
-  { slug: 'best-tennis-racquets-2026.html', modified: '2026-10-23' },
+  { slug: 'best-tennis-racquets-2026.html', modified: '2026-12-22' },
   // Adapté du FR cordage-polyester-tennis-elbow (09/10/2026), appairé en hreflang.
   { slug: 'polyester-strings-tennis-elbow.html', modified: '2026-11-26' },
   // Adapté du FR cordage-terre-battue (12/11/2026), appairé en hreflang.
