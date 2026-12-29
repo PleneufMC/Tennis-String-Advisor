@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/quel-cordage-tennis-choisir` (worktree `C:\Users\plene\Documents\_wt\redac-quel-cordage`) |
 | Ouvert le | 2026-12-29, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-1` (score 4,12, rang 1 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | passe finale et contrôles faits (étapes 5 et 6) ; revérification du pigiste attendue, puis PR |
+| Statut | vérification soldée ; PR #206 ouverte le 2026-12-29, **en attente du GO de Pierre** (charte §6) |
 | Mise à jour planifiée | sans objet (ni année au titre, ni au slug) |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -720,3 +720,4 @@ P-2 et P-3 : à faire avant la PR. P-4 : au choix.
 
   Rien n'est poussé, pas de PR. RELAIS → `tsa-pigiste` : revérifier les phrases modifiées (tableau « Réponse du rédacteur », §5).
 - 2026-12-29 · `tsa-pigiste` — contre-vérification avant PR : conforme, FR et EN, aucune correction restante (§5). 24 valeurs, 0 écart. RELAIS → `tsa-redacteur` (PR), puis GO de Pierre.
+- 2026-12-29 · orchestrateur — étape 7 : branche poussée, PR #206 ouverte vers `main`. RELAIS → Pierre (GO). Après fusion : `tsa-acquisition` (étape 8).
