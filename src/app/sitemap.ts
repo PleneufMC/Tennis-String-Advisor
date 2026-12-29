@@ -64,7 +64,7 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'guide-materiel-tennis.html', modified: '2026-12-03' },
   { slug: 'analyse-setups-atp-top-20.html', modified: '2026-12-18' },
   { slug: 'nouveautes-equipement-tennis-2025-2026.html', modified: '2026-12-18' },
-  { slug: 'cordage-terre-battue.html', modified: '2026-12-18' },
+  { slug: 'cordage-terre-battue.html', modified: '2026-12-29' },
   { slug: 'challengers-sinner-alcaraz-2026.html', modified: '2026-10-22' },
   { slug: 'actualite-materiel-tennis-2026-guerre-du-spin.html', modified: '2026-10-26' },
   // Phrase Federer sourcée dans la PR du montage hybride (23/11/2026).
@@ -87,6 +87,8 @@ const BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'bilan-materiel-tennis-2026.html', modified: '2026-12-04' },
   // Lire la fiche d'une raquette (18/12/2026), appairé en hreflang.
   { slug: 'caracteristiques-raquette-ra-poids-equilibre.html', modified: '2026-12-18' },
+  // Cordage rond ou profilé (29/12/2026), appairé en hreflang.
+  { slug: 'cordage-rond-ou-profile.html', modified: '2026-12-29' },
 ];
 
 // Pages anglaises statiques publiques (`public/en/*.html`).
@@ -149,6 +151,8 @@ const EN_BLOG_ARTICLES: Array<{ slug: string; modified: string }> = [
   { slug: 'pro-tennis-equipment-2026-review.html', modified: '2026-12-04' },
   // Adapté du FR caracteristiques-raquette-ra-poids-equilibre (18/12/2026), appairé en hreflang.
   { slug: 'tennis-racquet-specs-ra-weight-balance.html', modified: '2026-12-18' },
+  // Adapté du FR cordage-rond-ou-profile (29/12/2026), appairé en hreflang.
+  { slug: 'shaped-vs-round-polyester-strings.html', modified: '2026-12-29' },
 ];
 
 // Date de dernière modification des fiches produit (FR et EN), tenue à la main : c'est la date du dernier
