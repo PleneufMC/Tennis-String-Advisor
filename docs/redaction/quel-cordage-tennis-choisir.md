@@ -442,6 +442,11 @@ Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensu
   - « cinq des six comparaisons » (accroche plus, glisse moins bien) est mon décompte sur les frottements de F19 à F24 ;
   - `cordage-terre-battue` §2 : j'ai aussi changé deux affirmations voisines, contredites par le nouvel article (« compte autant que sa matière », RPM Blast qui « doit son mordant à son profil »). D'accord ? Le reste de la page (tableaux, conclusion) conseille toujours un poly façonné sur terre ; non touché.
 - **Q-7** · de `tsa-redacteur` à `tsa-core` · 2026-12-29 — les descriptions de Revolve et Revolve Spin contredisent toujours l'article : les corriger avant ou avec sa mise en ligne. En attendant, l'article ne lie pas ces deux fiches.
+- **Réponse à Q-5** · `tsa-pigiste` · 2026-12-29 — d'accord sur les deux points. Un seul panneau, sans rigidité : relu, l'article n'affiche aucune rigidité TWU de paire hors la Hyper-G Round, attribuée. « Contredit par F11 » était trop fort : F11 est une tendance ; retirer sans écrire l'inverse est la bonne correction.
+- **Réponse à Q-6** · `tsa-pigiste` · 2026-12-29
+  - « Les deux premiers sont carrés » : d'accord, relevé relu (11,9 et 11,3). Le quatrième (RPM Blast Rough) est octogonal et texturé selon TW (« This textured version of RPM Blast is octagonal shaped ») ; le troisième reste sans forme. La même prudence doit s'appliquer à « les plus hauts indices » (C-2). La page citée en F30 ne parle pas du V-Square : source de sa forme en S-6.
+  - « Cinq des six » : exact, recompté sur les deux frottements ; seule la paire Sonic Pro fait l'inverse.
+  - `cordage-terre-battue` : d'accord sur les deux changements (F28, F30). Le tableau du même §2 doit suivre (C-6) ; le reste de la page, en circuit court.
 
 ---
 
@@ -488,18 +493,109 @@ rcs head-extreme-mp-2026 + babolat-rpm-team @ 24 | rcs | 39 | section pros
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ```
-(coller la sortie)
+OK    raquette yonex-vcore-100 | ra | 65
+  OK    raquette yonex-vcore-100 | tamis | 100
+  OK    raquette head-extreme-mp-2026 | ra | 67
+  OK    raquette head-extreme-mp-2026 | tamis | 100
+  OK    cordage toroline-o-toro-snap | rigidite | 164,6
+  OK    rcs yonex-vcore-100 + toroline-o-toro-snap @ 24 | rcs | 25
+  OK    rcs head-extreme-mp-2026 + toroline-o-toro-snap @ 24 | rcs | 26
+  OK    cordage toroline-o-toro-spin | rigidite | 173,2
+  OK    rcs yonex-vcore-100 + toroline-o-toro-spin @ 24 | rcs | 26
+  OK    rcs head-extreme-mp-2026 + toroline-o-toro-spin @ 24 | rcs | 27
+  OK    cordage head-lynx | rigidite | 185,7
+  OK    rcs yonex-vcore-100 + head-lynx @ 24 | rcs | 28
+  OK    rcs head-extreme-mp-2026 + head-lynx @ 24 | rcs | 28
+  OK    cordage solinco-hyper-g | rigidite | 218,3
+  OK    rcs yonex-vcore-100 + solinco-hyper-g @ 24 | rcs | 31
+  OK    rcs head-extreme-mp-2026 + solinco-hyper-g @ 24 | rcs | 32
+  OK    cordage head-lynx-tour | rigidite | 228,6
+  OK    rcs yonex-vcore-100 + head-lynx-tour @ 24 | rcs | 32
+  OK    rcs head-extreme-mp-2026 + head-lynx-tour @ 24 | rcs | 33
+  OK    cordage solinco-tour-bite | rigidite | 255
+  OK    rcs yonex-vcore-100 + solinco-tour-bite @ 24 | rcs | 35
+  OK    rcs head-extreme-mp-2026 + solinco-tour-bite @ 24 | rcs | 36
+  OK    cordage luxilon-alu-power | rigidite | 230
+  OK    rcs yonex-vcore-100 + luxilon-alu-power @ 24 | rcs | 32
+  OK    rcs yonex-vcore-100 + babolat-rpm-team @ 24 | rcs | 38
+  OK    rcs head-extreme-mp-2026 + babolat-rpm-team @ 24 | rcs | 39
+
+26 valeur(s) contrôlée(s), 0 écart(s)
+exit 0
 ```
 
 ### Affirmations
 
+**Verdict (2026-12-29) : non conforme en l'état, 6 corrections bloquantes, 8 de style.** Tous les chiffres sont exacts ; ce qui bloque, ce sont des phrases qui en disent plus que les faits. Le verdict de l'article (« la forme seule ne dit pas ») passe le test.
+
+Contrôlé : FR et EN relus en entier (texte, tableaux, `title` et texte des SVG, alt, légendes, FAQ, sources, JSON-LD de la version `aa18d13`) ; `build-rond-profile-figures.mts --check` conforme ; les frottements, le classement et les jauges relus à part dans le relevé TWU. Bloc `valeurs-produit` complet : 26 valeurs, aucune oubliée. Le `<head>` était en cours de modification par `tsa-acquisition` : une FAQPage ajoutée depuis n'a pas été relue.
+
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| 1 | Chapeau : la forme ne dit pas l'effet ; les deux premiers sont profilés | F19 à F24, F28, F30 | oui, sauf l'attribution | S-1 |
+| 2 | Listes de formes ; « nous n'avons pas de source fabricant » | F12 à F18 | oui. Rouvert le 29/12 : le guide Toroline de TW dit bien la Snap ronde (« These two strings are round offerings of Toroline's flagship O-Toro franchise. ») | — |
+| 3 | Définition de l'indice ; « pas une rotation » ; même cordage en montants et travers | F1 à F3 | oui | — |
+| 4 | Tableau et graphique des six paires (valeurs, jauges, écarts, 51 lb, date) | F19 à F24 | oui | S-2 (légende FR) |
+| 5 | Bruit de jauge : 7,0 / 6,1 / 6,1 / 7,5 ; 107 polyesters ; 0,5 | F29 | oui | — |
+| 6 | « Les plus hauts indices sont donc chez des profilés » | F30 | **non** | C-2 |
+| 7 | Même gamme, pas forcément même matière | F13, Introuvable | oui | — |
+| 8 | Essai de 2013 : 175 rad/s, 1 670 tr/min, limites | F4 | oui | — |
+| 9 | Testeurs TW, mai 2024 ; Tennis.com, 07/02/2024 | F32, F33 | oui, Levey est incomplet | S-3 |
+| 10 | « cinq des six comparaisons » ; Sonic Pro Edge à l'inverse ; TWU 2012 | F9 à F11, F19 à F24 | oui (recompté) | S-7 |
+| 11 | Fermeté : la forme n'entre pas dans le RCS ; ALU Power 32, O-Toro Spin 26 | F37 à F39 | chiffres oui, réserve manquante | C-5 |
+| 12 | Tableau VCORE 100 / Extreme MP, paliers, alertes 32 et 35, † | F37 | oui | — |
+| 13 | Section Hyper-G | F19, F32, F37 | oui | S-4, S-8 |
+| 14 | Choisir en trois questions | F29, Introuvable | **non** pour 2 et 3 | C-3, C-4 |
+| 15 | Usure : aucune comparaison à méthode publiée | Introuvable | oui | — |
+| 16 | Sinner, Alcaraz ; 38 et 39 avec l'alerte ; légendes des photos | F35, F36, F38 | oui (finale à Bologne : dossier du bilan 2026) | S-5 (alt) |
+| 17 | FAQ, question 1 | F28, F29 | **non** | C-1 |
+| 18 | FAQ, questions 2 à 4 ; limites ; lien entre TW et TWU | F2, F19, F32, F39 | oui | — |
+| 19 | `cordage-terre-battue` §2, texte, légende, schéma ; légende de `nouveautes…` | F12, F28, F30 | oui ; RPM Blast octogonal : page « Best Spin Strings » de TW | C-6 (tableau du même §2) |
+| 20 | Huit phrases de liens entrants | F2, F39 | oui | — |
+
+Parité FR/EN : même sens partout. Seuls écarts, admis : lb et kg en EN, citation de TW entre guillemets en EN, paraphrasée en FR.
+
+#### Corrections bloquantes
+
+- **C-1 · FAQ 1, FR et EN** (et la FAQPage si elle est ajoutée). « le profilé a le meilleur indice de potentiel d'effet deux fois, le rond quatre fois » · « the shaped string has the better spin potential index twice, the round one four times ». Ce score compte comme victoires deux écarts (−0,3 et −0,5) que l'article déclare sans valeur, et l'O-Toro Snap deux fois. Le §1 l'interdit. Écrire que l'écart va dans les deux sens (F28, F29), sans score.
+- **C-2 · après le graphique, FR et EN.** « Les plus hauts indices sont donc chez des profilés ; être profilé ne suffit pas à les atteindre. » · « The highest values belong to shaped strings ». Établi pour les **deux premiers** seulement ; le troisième (Blue Rock N Power, 11,1) n'a pas de forme au dossier. Restreindre aux deux premiers.
+- **C-3 · « Choisir », question 3, FR et EN.** « Le laboratoire ne départage pas » et « une seule chose qui change, la forme » · « The lab does not settle it », « only one thing that changes, the shape ». (a) Entre un rond et un profilé du commerce, la matière peut changer aussi : l'article le dit lui-même (F13, Introuvable). (b) TWU sépare bien certaines paires (−1,5 et −2,2, F22 et F23). (c) « À indice proche » désigne ici le RCS alors que la question 2 parle de l'indice TWU. Dire : à fermeté proche ; la forme seule ne suffit pas à trancher ; même raquette, même jauge, même tension, sans promettre que seule la forme change.
+- **C-4 · « Choisir », question 2, FR et EN.** « Pour le Hyper-G, changer de jauge déplace l'indice TWU plus que passer au rond. » · « changing gauge moves the TWU index more than switching to round ». Arithmétique exacte (0,9 contre 0,3), mais l'article fait un critère de choix de ce qu'il vient de présenter comme du bruit (F29) ; les valeurs n'ont pas de sens régulier avec la jauge. Retirer la phrase, garder le renvoi au guide.
+- **C-5 · « La forme change-t-elle la fermeté ? », FR et EN.** « le Luxilon ALU Power, 230 lb/in sur sa fiche, donne 32 » · « 230 lb/in on its product page, gives 32 ». Cette rigidité n'est pas alignée sur une mesure ; TWU mesure 209,2 en 1,25 (F22), et la comparaison l'oppose à une valeur mesurée (173,2 †). Le dire dans la phrase (« valeur non alignée sur une mesure TWU »), comme pour le Tour Bite. Autre voie, plus solide : Lynx (rond, 185,7 †, 28) et Lynx Tour (six arêtes, 228,6 †, 32), et rappeler que la forme n'explique pas l'écart.
+- **C-6 · `cordage-terre-battue` §2, tableau « Comparatif des types de cordage ».** Colonne Spin : « Co-poly façonné : Excellent », « Co-poly rond : Bon ». Verdict sans source sur la question même de l'article, sous un texte qui dit désormais « pas toujours ». Ne plus classer les deux formes entre elles (même mention, ou « variable selon le cordage »).
+
+#### Corrections de style (non bloquantes)
+
+- **S-1 · chapeau.** « six comparaisons de gammes voisines, mesurées par le laboratoire » · « six comparisons of sibling strings measured by… lab » : TWU mesure des cordages, les comparaisons sont les nôtres. « Tirées des mesures de », comme dans la FAQ. Même remarque pour les metas, EN surtout (« six TWU lab comparisons ») : `tsa-acquisition`.
+- **S-2 · légende du graphique, FR.** « Six gammes voisines » : ce sont six comparaisons, dans cinq marques. L'EN (« Six sibling pairs ») est juste. Texte dans `build-rond-profile-figures.mts`.
+- **S-3 · Tennis.com, FR et EN.** « juge aussi l'effet un peu en retrait » · « finds the spin a little lacking ». Page rouverte : Levey prête ce « a little lacking » aux joueurs venus de l'Hyper-G ou d'un autre profilé, et ajoute « There's plenty of spin to be had ». Ajouter cette nuance.
+- **S-4 · section Hyper-G.** Les indices 28, 25, 26, 31, 32 et 35 y sont donnés sans la tension (F7 : le montage se nomme). Une phrase avant la liste suffit : VCORE 100, 24 kg.
+- **S-5 · alt de la photo de Sinner, FR et EN.** « regarde le tamis de sa raquette » · « looks at his racquet's string bed » : sur l'image, il regarde devant lui, raquette tenue à l'horizontale.
+- **S-6 · Sources.** Aucune page ne soutient la forme du V-Square, de l'Ultra Cable, de la Mach-10, de la Hawk Touch ni de la RPM Team. V-Square : https://www.tennis-warehouse.com/learning_center/reviews/strings/Volkl_VSquare.html (août 2019, « The four-sided shape allowed for ultimate spin potential »), ouverte le 29/12. Ultra Cable : F30 ; les autres : F17, F18.
+- **S-7 · « Accrocher ou glisser ».** « celui des deux frottements qui change le plus » : ajouter « en proportion » (c'est un rapport, F1). EN : « proportionally ».
+- **S-8 · « Le même, en rond » · « The same, but round ».** Le même composé n'est déclaré que par le revendeur (F13) : « La même gamme, en rond ».
+
+À part, circuit court : dans `cordage-terre-battue`, « Co-poly façonné plein tamis (RPM Blast, Tour Bite, Hyper-G) […] Mordant maximal » et la conclusion (« co-polyester façonné, en jauge 16 »). Le RPM Blast noir 1,30 n'est qu'à 4,5 chez TWU, selon notre propre page EN sur la terre battue.
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| « La forme seule ne dit pas combien d'effet » | fabricant, cordeur | F4, F9, F19 à F24, F29 ; contre-argument donné (F30) |
+| Six paires suffisent-elles ? | fabricant | oui pour « pas toujours » (un contre-exemple suffit), non pour un score : C-1. Les paires F25 à F27, forme ou parenté non établie, vont aussi dans les deux sens |
+| « Le profilé est tantôt devant, tantôt derrière » | fabricant | F20 et F24 contre F22 et F23, hors écarts de 0,3 et 0,5 |
+| ALU Power Spin et Revolve Spin derrière leur version non profilée | Luxilon, Wilson | F22, F23 (L1) ; formes en L2, réserve sur la matière écrite |
+| « Les plus hauts indices sont chez des profilés » | cordeur | **sans défense** au-delà des deux premiers : C-2 |
+| Même rotation moyenne, 175 rad/s | fabricant | F4, limites écrites |
+| « Accroche souvent plus, glisse souvent moins bien » | fabricant | F11, F28 ; contre-exemple F24 |
+| Hyper-G Round, un peu moins de mordant | Solinco | F32, F33, attribués, datés, lien commercial dit ; S-3 |
+| « Une seule chose qui change, la forme » | fabricant, cordeur | **sans défense** : C-3 |
+| La jauge déplace l'indice plus que la forme | cordeur | **sans défense** comme critère : C-4 |
+| ALU Power à 32, « montage ferme » | Luxilon | F38, valeur de fiche non alignée : C-5 |
+| Tour Bite à 35, alerte pour tous | Solinco, médecin | F37 ; valeur non alignée, dite dans la note |
+| « Façonné : Excellent, rond : Bon » (terre battue) | cordeur | **sans défense** : C-6 |
+| Santé : « pas son effet sur un bras », douleur persistante | médecin | constat et renvoi à un professionnel (F7 de la charte) ; aucun effet prêté au matériel |
+| Sinner en rond, Alcaraz en profilé | joueur, fabricant | F35, F36, source datée ; « ni preuve d'effet, ni recommandation » |
 
 ---
 
@@ -534,3 +630,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - 2026-12-29 · `tsa-core` — réponses à Q-2 et Q-4 (§4). Fiche Hyper-G Round : chantier à part. « Mesurée par TWU » et † admis pour les Toroline. Divergences relues ; dix baisses de rigidité en attente du GO de Pierre. Aucune donnée modifiée. RELAIS → `tsa-redacteur` (légende).
 - 2026-12-29 · `tsa-acquisition` — révision du §1 après Q-3 : ouverture, angle (six comparaisons), corrections liées, metas, plan, FAQ, visuel 2. Réponse à Q-3, Q-5 ouverte (non bloquante). RELAIS → `tsa-redacteur` (étape 3).
 - 2026-12-29 · `tsa-redacteur` — étape 3 : FR et EN rédigés, couvertures, schéma des coupes, graphique et tableaux par script, photos de Sinner et d'Alcaraz, `CREDITS.md`. Écart au plan : la réserve sur la matière et les limites ont leur propre passage. Corrigés : `cordage-terre-battue` §2 (texte, légende, dates au 29/12), légende de `nouveautes-equipement-tennis-2025-2026` (dates inchangées, aucun chiffre modifié). Huit liens entrants, sans chiffre, dates inchangées. Aucune exception d'images concernée. `<head>` provisoire, sans FAQPage. `audit:jsonld` échoue tant que sitemap et index ne sont pas à jour. Q-6 et Q-7 ouvertes. RELAIS → `tsa-pigiste` (§5) et `tsa-acquisition` (§6).
+- 2026-12-29 · `tsa-pigiste` — étape 4a : §5 rempli, réponses à Q-5 et Q-6. 26 valeurs, 0 écart ; 6 corrections bloquantes (C-1 à C-6), 8 de style (S-1 à S-8). Rouvertes : guide Toroline, « Best Spin Strings » et essai du V-Square chez TW, essai Tennis.com. RELAIS → `tsa-redacteur` (C et S), `tsa-acquisition` (S-1 pour les metas ; FAQPage à recaler après C-1).
