@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/quel-cordage-tennis-choisir` (worktree `C:\Users\plene\Documents\_wt\redac-quel-cordage`) |
 | Ouvert le | 2026-12-29, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-1` (score 4,12, rang 1 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brief |
+| Statut | brouillon FR et EN rédigé (étape 3) ; fact-check et passe on-page à faire |
 | Mise à jour planifiée | sans objet (ni année au titre, ni au slug) |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -365,13 +365,13 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 | # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | couverture | 2 (recommandée) | par script : coupes agrandies, un rond et un profilé, sans marque | TSA | sans objet | aucune | ne pas dessiner de flèche d'effet ; se distinguer des couvertures jauge et plan. **Aucun gros plan libre convaincant trouvé** | |
-| I2 | corps, joueur en rond (peut servir de couverture) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_vs_Richard_Gasquet,_2025_Roland_Garros,_2025-05-29_(1079).jpg (4000 × 3000 ; Sinner penché, regarde sa raquette) | Like tears in rain | CC BY-SA 4.0 (API Commons, 2026-12-29) | crédit, lien de licence, « recadrée », partage à l'identique | panneaux de stade admis ; légende : Roland-Garros, 29/05/2025, contre Richard Gasquet ; la photo de 2025 ne prouve pas le cordage montré | |
-| I3 | corps, variante de I2 | 1 | même série, `…_(216).jpg` (coup droit) | Like tears in rain | CC BY-SA 4.0 (API Commons, 2026-12-29) | idem | têtes de spectateurs au premier plan. Écarter (138), (571) et (790) : c'est Gasquet | |
-| I4 | corps, joueur en profilé | 1 | réemploi `public/blog/images/bilan-2026-alcaraz-coupe-davis.webp` (https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Coppa_Davis_2026.jpg) | Asdalol | CC0 (selon le crédit du dépôt) | crédit d'usage | déjà vue dans le bilan 2026 | |
-| I5 | corps, variante de I4 | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_-_Roland_Garros_2025_-_serving.jpg (4264 × 2843) | Kuberzog (métadonnées : « Martin Terrien ») | CC BY-SA 4.0 (API Commons, 2026-12-29) | comme I2 | **auteur ambigu** : préférer I4 | |
-| I6 | corps, schéma des coupes | 2 | reprendre `public/blog/images/schema-profils-cordage-fr.svg` | TSA | sans objet | — | **manquent le pentagone et la version EN** ; retirer la phrase « les arêtes accrochent davantage la balle », incorporée au SVG | |
-| I7 | corps, graphique | 2 | par script : F19 à F24, indice d'effet et rigidité en deux panneaux, rond et profilé distingués | TSA | sans objet | source et date du relevé TWU en légende | montrer aussi les paires où le profilé est devant | |
+| I1 | couverture | 2 (recommandée) | par script : coupes agrandies, un rond et un profilé, sans marque | TSA | sans objet | aucune | ne pas dessiner de flèche d'effet ; se distinguer des couvertures jauge et plan. **Aucun gros plan libre convaincant trouvé** | **Retenue**, FR et EN : `couverture-rond-ou-profile-*.webp`, motif ajouté à `build-covers.py` |
+| I2 | corps, joueur en rond (peut servir de couverture) | 1 | https://commons.wikimedia.org/wiki/File:Jannik_Sinner_vs_Richard_Gasquet,_2025_Roland_Garros,_2025-05-29_(1079).jpg (4000 × 3000 ; Sinner penché, regarde sa raquette) | Like tears in rain | CC BY-SA 4.0 (API Commons, 2026-12-29) | crédit, lien de licence, « recadrée », partage à l'identique | panneaux de stade admis ; légende : Roland-Garros, 29/05/2025, contre Richard Gasquet ; la photo de 2025 ne prouve pas le cordage montré | **Retenue**, corps (`photo-sinner-roland-garros-2025.webp`). Page Commons rouverte le 29/12 (HTTP 200, CC BY-SA 4.0) ; recadrée 800 × 1333 |
+| I3 | corps, variante de I2 | 1 | même série, `…_(216).jpg` (coup droit) | Like tears in rain | CC BY-SA 4.0 (API Commons, 2026-12-29) | idem | têtes de spectateurs au premier plan. Écarter (138), (571) et (790) : c'est Gasquet | Écartée, I2 suffit |
+| I4 | corps, joueur en profilé | 1 | réemploi `public/blog/images/bilan-2026-alcaraz-coupe-davis.webp` (https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_Coppa_Davis_2026.jpg) | Asdalol | CC0 (selon le crédit du dépôt) | crédit d'usage | déjà vue dans le bilan 2026 | **Retenue**, corps, à côté de I2 |
+| I5 | corps, variante de I4 | 1 | https://commons.wikimedia.org/wiki/File:Carlos_Alcaraz_-_Roland_Garros_2025_-_serving.jpg (4264 × 2843) | Kuberzog (métadonnées : « Martin Terrien ») | CC BY-SA 4.0 (API Commons, 2026-12-29) | comme I2 | **auteur ambigu** : préférer I4 | Écartée, auteur ambigu |
+| I6 | corps, schéma des coupes | 2 | reprendre `public/blog/images/schema-profils-cordage-fr.svg` | TSA | sans objet | — | **manquent le pentagone et la version EN** ; retirer la phrase « les arêtes accrochent davantage la balle », incorporée au SVG | **Retenu**, redessiné : pentagone, version EN, phrase retirée |
+| I7 | corps, graphique | 2 | par script : F19 à F24, indice d'effet et rigidité en deux panneaux, rond et profilé distingués | TSA | sans objet | source et date du relevé TWU en légende | montrer aussi les paires où le profilé est devant | **Retenu**, indice seul, sans rigidité (Q-5) : `build-rond-profile-figures.mts`, option `--check` |
 
 Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensuite répondu 429 : arrêt (F9). Le rédacteur rouvre la page de la photo retenue avant de l'intégrer.
 
@@ -437,6 +437,11 @@ Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensu
   - « Amplifient le snapback […] contredit par F11 » me paraît un cran trop fort : F11 est une tendance sur le glissement, avec un contre-exemple (F24). Même correction (retirer), sans écrire l'inverse.
   - À `tsa-core` : corriger les descriptions Revolve et Revolve Spin avant ou avec l'article, sinon la fiche liée contredit le tableau.
   - D'accord ? Non bloquant : la rédaction peut partir sur cette version, la plus prudente.
+- **Q-6** · de `tsa-redacteur` à `tsa-pigiste` · 2026-12-29 — à vérifier au fact-check :
+  - j'écris « les deux premiers du relevé sont carrés », pas « le haut du classement est profilé » : le troisième (Blue Rock N Power, 11,1) et le quatrième (RPM Blast Rough 17, 9,9) n'ont pas de forme au dossier ;
+  - « cinq des six comparaisons » (accroche plus, glisse moins bien) est mon décompte sur les frottements de F19 à F24 ;
+  - `cordage-terre-battue` §2 : j'ai aussi changé deux affirmations voisines, contredites par le nouvel article (« compte autant que sa matière », RPM Blast qui « doit son mordant à son profil »). D'accord ? Le reste de la page (tableaux, conclusion) conseille toujours un poly façonné sur terre ; non touché.
+- **Q-7** · de `tsa-redacteur` à `tsa-core` · 2026-12-29 — les descriptions de Revolve et Revolve Spin contredisent toujours l'article : les corriger avant ou avec sa mise en ligne. En attendant, l'article ne lie pas ces deux fiches.
 
 ---
 
@@ -449,7 +454,35 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 `scripts/redaction/verifier-valeurs.mts`.
 
 ```valeurs-produit
-# sujet                                   | champ           | valeur citée | où
+# sujet | champ | valeur citée | où (mêmes valeurs en FR et en EN)
+raquette yonex-vcore-100 | ra | 65 | tableau fermeté
+raquette yonex-vcore-100 | tamis | 100 | phrase avant le tableau
+raquette head-extreme-mp-2026 | ra | 67 | tableau fermeté
+raquette head-extreme-mp-2026 | tamis | 100 | phrase avant le tableau
+cordage toroline-o-toro-snap | rigidite | 164,6 | tableau fermeté
+rcs yonex-vcore-100 + toroline-o-toro-snap @ 24 | rcs | 25 | tableau, texte
+rcs head-extreme-mp-2026 + toroline-o-toro-snap @ 24 | rcs | 26 | tableau, texte
+cordage toroline-o-toro-spin | rigidite | 173,2 | tableau fermeté
+rcs yonex-vcore-100 + toroline-o-toro-spin @ 24 | rcs | 26 | tableau, texte
+rcs head-extreme-mp-2026 + toroline-o-toro-spin @ 24 | rcs | 27 | tableau, texte
+cordage head-lynx | rigidite | 185,7 | tableau fermeté
+rcs yonex-vcore-100 + head-lynx @ 24 | rcs | 28 | tableau, texte
+rcs head-extreme-mp-2026 + head-lynx @ 24 | rcs | 28 | tableau, texte
+cordage solinco-hyper-g | rigidite | 218,3 | tableau fermeté
+rcs yonex-vcore-100 + solinco-hyper-g @ 24 | rcs | 31 | tableau, texte
+rcs head-extreme-mp-2026 + solinco-hyper-g @ 24 | rcs | 32 | tableau, texte
+cordage head-lynx-tour | rigidite | 228,6 | tableau fermeté
+rcs yonex-vcore-100 + head-lynx-tour @ 24 | rcs | 32 | tableau, texte
+rcs head-extreme-mp-2026 + head-lynx-tour @ 24 | rcs | 33 | tableau, texte
+cordage solinco-tour-bite | rigidite | 255 | tableau fermeté
+rcs yonex-vcore-100 + solinco-tour-bite @ 24 | rcs | 35 | tableau, texte
+rcs head-extreme-mp-2026 + solinco-tour-bite @ 24 | rcs | 36 | tableau, texte
+cordage luxilon-alu-power | rigidite | 230 | section fermeté
+rcs yonex-vcore-100 + luxilon-alu-power @ 24 | rcs | 32 | section fermeté
+rcs yonex-vcore-100 + babolat-rpm-team @ 24 | rcs | 38 | section pros
+rcs head-extreme-mp-2026 + babolat-rpm-team @ 24 | rcs | 39 | section pros
+# Hyper-G Round (226,3 lb/in, mesure TWU) : pas de fiche, donc hors contrôle ; fait F19.
+# Indices TWU : contrôlés par build-rond-profile-figures.mts --check.
 ```
 
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
@@ -500,3 +533,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - 2026-12-29 · `tsa-pigiste` — étape 2 : §2 (39 faits), §3 (7 candidats), réponse à Q-1, Q-3 et Q-4 ouvertes. Angle : tient sous réserve de réécriture. Refus : API Commons 429 après lecture des licences ; solincosports.com non retenté. RELAIS → `tsa-acquisition` (Q-3), puis `tsa-redacteur`.
 - 2026-12-29 · `tsa-core` — réponses à Q-2 et Q-4 (§4). Fiche Hyper-G Round : chantier à part. « Mesurée par TWU » et † admis pour les Toroline. Divergences relues ; dix baisses de rigidité en attente du GO de Pierre. Aucune donnée modifiée. RELAIS → `tsa-redacteur` (légende).
 - 2026-12-29 · `tsa-acquisition` — révision du §1 après Q-3 : ouverture, angle (six comparaisons), corrections liées, metas, plan, FAQ, visuel 2. Réponse à Q-3, Q-5 ouverte (non bloquante). RELAIS → `tsa-redacteur` (étape 3).
+- 2026-12-29 · `tsa-redacteur` — étape 3 : FR et EN rédigés, couvertures, schéma des coupes, graphique et tableaux par script, photos de Sinner et d'Alcaraz, `CREDITS.md`. Écart au plan : la réserve sur la matière et les limites ont leur propre passage. Corrigés : `cordage-terre-battue` §2 (texte, légende, dates au 29/12), légende de `nouveautes-equipement-tennis-2025-2026` (dates inchangées, aucun chiffre modifié). Huit liens entrants, sans chiffre, dates inchangées. Aucune exception d'images concernée. `<head>` provisoire, sans FAQPage. `audit:jsonld` échoue tant que sitemap et index ne sont pas à jour. Q-6 et Q-7 ouvertes. RELAIS → `tsa-pigiste` (§5) et `tsa-acquisition` (§6).

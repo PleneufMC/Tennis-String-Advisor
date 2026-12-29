@@ -195,6 +195,19 @@ def motif_hybrid(img: Image.Image) -> None:
     img.paste(layer, (0, 0), layer)
 
 
+def motif_round_shaped(img: Image.Image) -> None:
+    """Deux coupes de polyester côte à côte, une ronde et une à cinq arêtes : aucune marque, aucune flèche d'effet."""
+    layer, d = overlay(img)
+    r = 118 * S
+    cx, cy = 820 * S, 215 * S
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 45), outline=(255, 255, 255, 240), width=12 * S)
+    cx, cy, r = 1015 * S, 420 * S, 135 * S
+    pts = [(cx + math.cos(math.radians(-90 + 72 * k)) * r, cy + math.sin(math.radians(-90 + 72 * k)) * r) for k in range(5)]
+    d.polygon(pts, fill=ACCENT + (70,))
+    d.line(pts + pts[:2], fill=ACCENT + (255,), width=12 * S, joint="curve")
+    img.paste(layer, (0, 0), layer)
+
+
 def ball(d: ImageDraw.ImageDraw, bx: int, by: int, br: int) -> None:
     """Balle de tennis générique : disque et deux coutures incurvées."""
     d.ellipse([bx - br, by - br, bx + br, by + br], fill=ACCENT + (255,))
@@ -272,6 +285,10 @@ COVERS = [
      "Lire la fiche d'une raquette", "Poids, tamis, RA, équilibre, swingweight : ce que dit chaque chiffre"),
     ("couverture-caracteristiques-raquette-en.webp", motif_racquet_frame, "Racquets",
      "How to read a racquet spec sheet", "Weight, head size, RA, balance, swingweight: what each number tells you"),
+    ("couverture-rond-ou-profile-fr.webp", motif_round_shaped, "Cordage",
+     "Cordage rond ou profilé ?", "Ce que la forme d'un polyester change, et ce qu'elle ne dit pas"),
+    ("couverture-rond-ou-profile-en.webp", motif_round_shaped, "Strings",
+     "Shaped or round poly?", "What the shape of a polyester string changes, and what it does not tell you"),
     ("couverture-blog-fr.webp", motif_grid, "Blog",
      "Cordage, tension et confort du bras", "Guides et analyses fondés sur des mesures publiées"),
     ("couverture-blog-en.webp", motif_grid, "Blog",
