@@ -159,7 +159,7 @@ function chart(l: Lang): string {
   const desc = PAIRS.map((p) => `${p.round.label} ${num(twu(p.round.twu), l)}, ${p.shaped.label} ${num(twu(p.shaped.twu), l)}`).join(' ; ') + ' ; ' + TOPS.map((t) => `${t.label} ${num(twu(t.twu), l)}`).join(', ');
   const title = l === 'fr' ? `Indice TWU de potentiel d'effet, rond puis profilé : ${desc}` : `TWU spin potential index, round then shaped: ${desc.replace(/ ; /g, '; ')}`;
   const cap = l === 'fr'
-    ? 'Six gammes voisines, puis, sous le trait, les deux premiers du relevé, tous deux carrés. Le profilé est tantôt devant, tantôt derrière. Wilson Revolve&nbsp;: version non profilée. Graphique Tennis String Advisor, d\'après les mesures de Tennis Warehouse University (51&nbsp;lb, relevé du 29&nbsp;septembre 2026).'
+    ? 'Six comparaisons, dans cinq marques, puis, sous le trait, les deux premiers du relevé, tous deux carrés. Le profilé est tantôt devant, tantôt derrière. Wilson Revolve&nbsp;: version non profilée. Graphique Tennis String Advisor, d\'après les mesures de Tennis Warehouse University (51&nbsp;lb, relevé du 29&nbsp;septembre 2026).'
     : 'Six sibling pairs and, below the line, the top two strings in the data, both square. The shaped string is sometimes ahead, sometimes behind. Wilson Revolve: unshaped version. Chart by Tennis String Advisor, from Tennis Warehouse University measurements (51&nbsp;lb, retrieved September 29, 2026).';
   const id = `fig-rond-profile-indices-${l}`;
   return `      <figure class="tsa-fig">
@@ -220,10 +220,11 @@ function expectations(l: Lang): string[] {
         `${spreads.length} polyesters mesurés en au moins deux jauges, l'écart médian est de ${n(med)}`,
         `Weiss Cannon Ultra Cable (${n(twu(TOPS[0].twu))})`, `Völkl V-Square (${n(twu(TOPS[1].twu))})`,
         `O-Toro Snap, à ${n(twu(PAIRS[1].round.twu))}`,
-        `${stiff(str('luxilon-alu-power').stiffness, l)} lb/in sur sa fiche, donne ${rcs('luxilon-alu-power', vc)}`,
-        `${stiff(str('toroline-o-toro-spin').stiffness, l)} lb/in, donne ${rcs('toroline-o-toro-spin', vc)}`,
+        `le Revolve Spin est à ${n(twu(PAIRS[4].shaped.twu))} et l'ALU Power Spin à ${n(twu(PAIRS[3].shaped.twu))}`,
+        ...['head-lynx', 'head-lynx-tour', 'toroline-o-toro-spin'].map((id) => `(${stiff(str(id).stiffness, l)} lb/in), donne ${rcs(id, vc)}`),
+        `le Hyper-G y est à ${rcs('solinco-hyper-g', vc)}`,
         `indice ${rcs('babolat-rpm-team', vc)} sur la VCORE 100 et ${rcs('babolat-rpm-team', ex)} sur l'Extreme MP`,
-        `(${rcs('head-lynx', vc)} sur la VCORE 100)`, `(${rcs('toroline-o-toro-snap', vc)})`, `(${rcs('toroline-o-toro-spin', vc)})`,
+        `(${rcs('head-lynx', vc)})`, `(${rcs('toroline-o-toro-snap', vc)})`, `(${rcs('toroline-o-toro-spin', vc)})`,
         `passe à ${rcs('head-lynx-tour', vc)}`, `à ${rcs('solinco-tour-bite', vc)}`,
       ]
     : [
@@ -231,10 +232,11 @@ function expectations(l: Lang): string[] {
         `${spreads.length} polys measured in at least two gauges, the median spread is ${n(med)}`,
         `Weiss Cannon Ultra Cable (${n(twu(TOPS[0].twu))})`, `Völkl V-Square (${n(twu(TOPS[1].twu))})`,
         `O-Toro Snap, at ${n(twu(PAIRS[1].round.twu))}`,
-        `${stiff(str('luxilon-alu-power').stiffness, l)} lb/in on its product page, gives ${rcs('luxilon-alu-power', vc)}`,
-        `${stiff(str('toroline-o-toro-spin').stiffness, l)} lb/in, gives ${rcs('toroline-o-toro-spin', vc)}`,
+        `Revolve Spin sits at ${n(twu(PAIRS[4].shaped.twu))} and ALU Power Spin at ${n(twu(PAIRS[3].shaped.twu))}`,
+        ...['head-lynx', 'head-lynx-tour', 'toroline-o-toro-spin'].map((id) => `(${stiff(str(id).stiffness, l)} lb/in) gives ${rcs(id, vc)}`),
+        `Hyper-G sits at ${rcs('solinco-hyper-g', vc)}`,
         `index of ${rcs('babolat-rpm-team', vc)} on the VCORE 100 and ${rcs('babolat-rpm-team', ex)} on the Extreme MP`,
-        `(${rcs('head-lynx', vc)} on the VCORE 100)`, `(${rcs('toroline-o-toro-snap', vc)})`, `(${rcs('toroline-o-toro-spin', vc)})`,
+        `(${rcs('head-lynx', vc)})`, `(${rcs('toroline-o-toro-snap', vc)})`, `(${rcs('toroline-o-toro-spin', vc)})`,
         `moves up to ${rcs('head-lynx-tour', vc)}`, `to ${rcs('solinco-tour-bite', vc)}`,
       ];
 }
