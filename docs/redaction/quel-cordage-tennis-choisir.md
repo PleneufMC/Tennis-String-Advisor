@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/quel-cordage-tennis-choisir` (worktree `C:\Users\plene\Documents\_wt\redac-quel-cordage`) |
 | Ouvert le | 2026-12-29, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-1` (score 4,12, rang 1 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brouillon FR et EN rédigé (étape 3) ; fact-check et passe on-page à faire |
+| Statut | passe finale et contrôles faits (étapes 5 et 6) ; revérification du pigiste attendue, puis PR |
 | Mise à jour planifiée | sans objet (ni année au titre, ni au slug) |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -482,8 +482,6 @@ rcs head-extreme-mp-2026 + head-lynx-tour @ 24 | rcs | 33 | tableau, texte
 cordage solinco-tour-bite | rigidite | 255 | tableau fermeté
 rcs yonex-vcore-100 + solinco-tour-bite @ 24 | rcs | 35 | tableau, texte
 rcs head-extreme-mp-2026 + solinco-tour-bite @ 24 | rcs | 36 | tableau, texte
-cordage luxilon-alu-power | rigidite | 230 | section fermeté
-rcs yonex-vcore-100 + luxilon-alu-power @ 24 | rcs | 32 | section fermeté
 rcs yonex-vcore-100 + babolat-rpm-team @ 24 | rcs | 38 | section pros
 rcs head-extreme-mp-2026 + babolat-rpm-team @ 24 | rcs | 39 | section pros
 # Hyper-G Round (226,3 lb/in, mesure TWU) : pas de fiche, donc hors contrôle ; fait F19.
@@ -577,6 +575,27 @@ Parité FR/EN : même sens partout. Seuls écarts, admis : lb et kg en EN, citat
 
 À part, circuit court : dans `cordage-terre-battue`, « Co-poly façonné plein tamis (RPM Blast, Tour Bite, Hyper-G) […] Mordant maximal » et la conclusion (« co-polyester façonné, en jauge 16 »). Le RPM Blast noir 1,30 n'est qu'à 4,5 chez TWU, selon notre propre page EN sur la terre battue.
 
+#### Réponse du rédacteur — `tsa-redacteur`, 2026-12-29 (étape 5)
+
+FR et EN, sauf mention contraire. Les 14 corrections sont appliquées, aucune contestée.
+
+| Correction | Soldée par |
+|---|---|
+| C-1 | Texte de P-1, dans la FAQ et la FAQPage |
+| C-2 | « Les deux meilleurs indices sont donc à des profilés, mais être profilé ne suffit pas : le Revolve Spin est à 5,0 et l'ALU Power Spin à 4,3. » (F22, F23) |
+| C-3 | Question 3 réécrite : « À fermeté proche », « La forme seule ne suffit pas à trancher », « Vous comparerez ces deux cordages, pas deux formes : la matière peut changer aussi. » |
+| C-4 | Phrase retirée, renvoi au guide des jauges gardé |
+| C-5 | Autre voie retenue : Lynx (28), Lynx Tour (32), O-Toro Spin (26), trois rigidités alignées sur TWU. L'ALU Power sort de la section ; ses deux lignes sortent de `valeurs-produit` (26 → 24 ; la sortie collée plus haut est celle de l'étape 4) |
+| C-6 | « Variable selon le cordage » sur les deux lignes de co-poly |
+| S-1 | Chapeau : « tirées des mesures du laboratoire » |
+| S-2 | Légende FR : « Six comparaisons, dans cinq marques », dans le script, relancé |
+| S-3 | L'avis de Levey est rapporté au joueur venu du Hyper-G ou d'un autre profilé ; « il ajoute que l'effet ne manque pas » |
+| S-4 | Une phrase avant la liste : VCORE 100, 24 kg, le Hyper-G à 31 |
+| S-5 | Alt : « regarde devant lui, raquette tenue à l'horizontale » |
+| S-6 | Cinq pages ajoutées aux sources : Hawk Touch, Mach-10, RPM Team, Ultra Cable, V-Square |
+| S-7 | « en proportion » ajouté |
+| S-8 | « La même gamme, en rond » |
+
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
@@ -634,10 +653,10 @@ Non vérifié : rendu dans un navigateur ; aperçu de partage sur un réseau ; i
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
-| P-1 | FAQ 1, FR et EN | Avec C-1 : « Pas toujours. Dans six comparaisons tirées des mesures de TWU, c'est tantôt le profilé, tantôt le rond qui a le meilleur indice de potentiel d'effet, avec des écarts parfois trop petits pour compter. Les deux premiers du relevé sont pourtant des profilés. » · « Not always. In six comparisons drawn from TWU measurements, the better spin potential index goes sometimes to the shaped string, sometimes to the round one, with gaps sometimes too small to matter. Yet the top two strings in the data are shaped. » **Recopier la réponse mot pour mot dans la FAQPage du `<head>`** : je t'y autorise pour ce champ ; sinon `audit:jsonld` échoue | la réponse la plus susceptible d'être reprise seule | |
-| P-2 | H2 « VCORE 100 et Extreme MP : le même cordage, deux indices » | « VCORE 100 et Extreme MP : l'indice de six cordages » · « VCORE 100 and Extreme MP: The Index of Six Strings » | le Lynx donne 28 sur les deux raquettes : le titre promet plus que le tableau. Le nouveau garde les deux modèles et annonce le contenu | |
-| P-3 | `jauge-cordage-tennis` §5 (« idéalement façonnée ») et `tennis-string-gauge` (« ideally a shaped profile ») | retirer ces mots, et lier : « pour la forme, voir cordage rond ou profilé » · « for shape, see shaped vs round polyester strings » | notre page jauge, liée depuis « Choisir », dit le contraire de l'article ; deux liens entrants de plus. Si tu changes `dateModified`, change aussi la date dans `sitemap.ts` | |
-| P-4 | `guide-materiel-tennis` et `how-to-choose-tennis-equipment`, partie cordage | un lien vers l'article, ancre « cordage rond ou profilé » · « shaped or round poly » | le guide FR est lié depuis l'accueil : c'est l'un de nos appuis les plus forts. Non bloquant | |
+| P-1 | FAQ 1, FR et EN | Avec C-1 : « Pas toujours. Dans six comparaisons tirées des mesures de TWU, c'est tantôt le profilé, tantôt le rond qui a le meilleur indice de potentiel d'effet, avec des écarts parfois trop petits pour compter. Les deux premiers du relevé sont pourtant des profilés. » · « Not always. In six comparisons drawn from TWU measurements, the better spin potential index goes sometimes to the shaped string, sometimes to the round one, with gaps sometimes too small to matter. Yet the top two strings in the data are shaped. » **Recopier la réponse mot pour mot dans la FAQPage du `<head>`** : je t'y autorise pour ce champ ; sinon `audit:jsonld` échoue | la réponse la plus susceptible d'être reprise seule | Acceptée, mot pour mot, FAQ et FAQPage |
+| P-2 | H2 « VCORE 100 et Extreme MP : le même cordage, deux indices » | « VCORE 100 et Extreme MP : l'indice de six cordages » · « VCORE 100 and Extreme MP: The Index of Six Strings » | le Lynx donne 28 sur les deux raquettes : le titre promet plus que le tableau. Le nouveau garde les deux modèles et annonce le contenu | Acceptée : le nouveau titre dit ce que contient le tableau |
+| P-3 | `jauge-cordage-tennis` §5 (« idéalement façonnée ») et `tennis-string-gauge` (« ideally a shaped profile ») | retirer ces mots, et lier : « pour la forme, voir cordage rond ou profilé » · « for shape, see shaped vs round polyester strings » | notre page jauge, liée depuis « Choisir », dit le contraire de l'article ; deux liens entrants de plus. Si tu changes `dateModified`, change aussi la date dans `sitemap.ts` | Acceptée, sur la seule expression contredite de chaque page. Aucun chiffre changé : `dateModified` et sitemap inchangés (F11). Ces pages n'ont pas d'exception `audit:blog-images` |
+| P-4 | `guide-materiel-tennis` et `how-to-choose-tennis-equipment`, partie cordage | un lien vers l'article, ancre « cordage rond ou profilé » · « shaped or round poly » | le guide FR est lié depuis l'accueil : c'est l'un de nos appuis les plus forts. Non bloquant | Acceptée : un lien par guide, au paragraphe sur la jauge. Dates inchangées |
 
 P-2 et P-3 : à faire avant la PR. P-4 : au choix.
 
@@ -664,3 +683,22 @@ P-2 et P-3 : à faire avant la PR. P-4 : au choix.
 - 2026-12-29 · `tsa-redacteur` — étape 3 : FR et EN rédigés, couvertures, schéma des coupes, graphique et tableaux par script, photos de Sinner et d'Alcaraz, `CREDITS.md`. Écart au plan : la réserve sur la matière et les limites ont leur propre passage. Corrigés : `cordage-terre-battue` §2 (texte, légende, dates au 29/12), légende de `nouveautes-equipement-tennis-2025-2026` (dates inchangées, aucun chiffre modifié). Huit liens entrants, sans chiffre, dates inchangées. Aucune exception d'images concernée. `<head>` provisoire, sans FAQPage. `audit:jsonld` échoue tant que sitemap et index ne sont pas à jour. Q-6 et Q-7 ouvertes. RELAIS → `tsa-pigiste` (§5) et `tsa-acquisition` (§6).
 - 2026-12-29 · `tsa-pigiste` — étape 4a : §5 rempli, réponses à Q-5 et Q-6. 26 valeurs, 0 écart ; 6 corrections bloquantes (C-1 à C-6), 8 de style (S-1 à S-8). Rouvertes : guide Toroline, « Best Spin Strings » et essai du V-Square chez TW, essai Tennis.com. RELAIS → `tsa-redacteur` (C et S), `tsa-acquisition` (S-1 pour les metas ; FAQPage à recaler après C-1).
 - 2026-12-29 · `tsa-acquisition` — étape 4b : `<head>` relu, meta descriptions corrigées (S-1), FAQPage ajoutée, index FR et EN, sitemap (dont `cordage-terre-battue` au 29/12). Contrôles verts après build. Quatre propositions (P-1 à P-4) ; P-1 va avec C-1 et touche aussi la FAQPage. Rien n'est poussé ni soumis. RELAIS → `tsa-redacteur` (étape 5).
+- 2026-12-29 · `tsa-redacteur` — étapes 5 et 6 : C-1 à C-6 et S-1 à S-8 soldées, P-1 à P-4 acceptées. Pages retouchées hors article : `cordage-terre-battue` (tableau du §2), `jauge-cordage-tennis`, `tennis-string-gauge`, `guide-materiel-tennis`, `how-to-choose-tennis-equipment` (un lien chacune). Contrôles :
+
+  ```
+  type-check               exit 0
+  build                    exit 0
+  redaction:valeurs        exit 0 — 24 valeur(s) contrôlée(s), 0 écart(s)
+  build-rond-profile --check exit 0 — conforme : blocs et chiffres du texte (FR et EN)
+  audit:blog-images        exit 0
+  audit:blog-funnel        exit 0
+  audit:claims             exit 0
+  audit:comptages          exit 0
+  audit:string-labels      exit 0
+  audit:jsonld (après build) exit 0 — 0 échec(s), 0 avertissement(s)
+  « À SOURCER »            aucun
+  ```
+
+  Rendu sous `next start` (Chrome, 1280 et 390 px, clair et sombre), 8 pages : les deux articles, terre battue, les deux pages jauge, les deux guides, nouveautés. 32 chargements en 200, aucun débordement de page, toutes les images chargées, aucune erreur de script. À 390 px, le tableau des six comparaisons défile de 29 px (FR) et 34 px (EN) dans son cadre. Terre battue, jauges et guides gardent un fond clair en thème sombre : état antérieur. Vu et non touché : la source « Tennis Warehouse University — String Database » sous le tableau de terre battue, dont les mentions n'ont pas de source établie (circuit court).
+
+  Rien n'est poussé, pas de PR. RELAIS → `tsa-pigiste` : revérifier les phrases modifiées (tableau « Réponse du rédacteur », §5).
