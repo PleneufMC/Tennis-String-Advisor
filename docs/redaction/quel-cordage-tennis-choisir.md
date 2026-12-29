@@ -80,7 +80,7 @@ Le format se décide au brief : une page dédiée ne se justifie que si elle ré
 2. **Le reliquat est une vraie question, sans page.** « Rond ou profilé » vient des forums (ligne W52-1) et des pages anglophones lui sont dédiées (SERP ci-dessous). Chez nous, elle tient en un paragraphe de `cordage-terre-battue` (§2, à nuancer) et un de `montage-hybride-cordage-tennis` (§2, hybrides seulement).
 3. **Une mise à jour ne convient pas.** L'intention de la page terre battue est la surface, celle de `meilleur-cordage-polyester-2026` un classement de 18 cordages. Loger la question dans l'une ou l'autre la rend introuvable.
 
-Limite assumée : la demande n'est **pas chiffrée** (Search Console et GA4 inaccessibles selon la ligne). La requête est plus étroite que « quel cordage choisir », et cette page ne vise pas à la remplacer. **Condition d'arrêt** : si le pigiste ne peut établir ni les paires de Q1 ni la forme de leurs cordages (Q2), l'article perd son apport ; on se rabat alors sur la seule correction de `cordage-terre-battue` (circuit court).
+Limite assumée : la demande n'est **pas chiffrée** (Search Console et GA4 inaccessibles selon la ligne). La requête est plus étroite que « quel cordage choisir », et cette page ne vise pas à la remplacer. **Condition d'arrêt** (non déclenchée, §2) : si le pigiste ne peut établir ni les paires de Q1 ni la forme de leurs cordages (Q2), l'article perd son apport ; on se rabat alors sur la seule correction de `cordage-terre-battue` (circuit court).
 
 ### Requête et intention
 
@@ -120,22 +120,30 @@ Ouvert aussi : essai Tennis Warehouse US de la Hyper-G Round (mai 2024). Ses tes
 
 ### Angle différenciant
 
-**L'avis courant et la mesure ne disent pas la même chose, et aucune page ouverte ne le relève.** Partout : « un profilé accroche, donc plus d'effet ». Le relevé TWU versionné du dépôt (`data/reference/twu-releve-complet.json`, 51 lb, Fast) permet de comparer des **cordages d'une même gamme** :
+*Révisé le 29/12/2026 après le dossier de faits (Q-3). La première version, fondée sur deux paires, concluait à tort que le rond « n'est pas derrière ».*
 
-| Gamme | Cordage (forme : à confirmer, Q2) | Rigidité, lb/in | Perte de tension, % | Indice TWU de potentiel d'effet |
+**La forme seule ne permet pas de prédire l'effet d'un polyester.** Aucune page ouverte ne l'établit : elles disent « un profilé accroche, donc plus d'effet », sans mesure. Six comparaisons rond/profilé, dans cinq gammes, tirées du relevé TWU (51 lb, Fast, 29/09/2026) :
+
+| Gamme | Rond : indice TWU | Profilé : indice TWU | Écart du profilé | Fait |
 |---|---|---|---|---|
-| Solinco | Hyper-G 16 (profilé) | 219,5 | 26,3 | 7,0 |
-| Solinco | Hyper-G 16 Round 1,30 (rond) | 226,3 | 32,3 | 7,3 |
-| Toroline | O-Toro Spin 1,23 (pentagonal) | 173,2 | 38,3 | 8,2 |
-| Toroline | O-Toro Snap 1,25 (rond) | 164,6 | 41,7 | 8,7 |
+| Solinco | Hyper-G Round 1,30 : 7,3 | Hyper-G 1,30 (carrée) : 7,0 | −0,3 | F19 |
+| Toroline | O-Toro Snap 1,25 : 8,7 | O-Toro 1,23 (hexagonale) : 9,4 | +0,7 | F20 |
+| Toroline | O-Toro Snap 1,25 : 8,7 | O-Toro Spin 1,23 (pentagonale) : 8,2 | −0,5 | F21 |
+| Luxilon | ALU Power 1,25 : 5,8 | ALU Power Spin 1,27 (pentagonale) : 4,3 | −1,5 | F22 |
+| Wilson | Revolve 1,30 : 7,2 | Revolve Spin 1,30 (cinq arêtes) : 5,0 | −2,2 | F23 |
+| Head | Sonic Pro 1,30 : 4,2 | Sonic Pro Edge 1,30 (cinq arêtes) : 4,8 | +0,6 | F24 |
 
-Dans ces deux paires, le rond n'est **pas** derrière au potentiel d'effet. L'écart de forme (0,3 et 0,5) est plus petit que l'écart entre jauges de la seule Hyper-G profilée (de 6,1 à 7,5). Bornes à tenir :
+**Les six lignes se publient ensemble, ou aucune.** Bornes :
 
-- deux paires ne font pas une loi, et le haut du classement TWU contient des profilés (V-Square, 11,3 ; Black Code 4S, 9,8) : on n'écrit **pas** « le rond donne plus d'effet », mais « la forme seule ne permet pas de le prédire » ;
-- l'indice TWU n'est pas une rotation mesurée sur le court ; les impressions de testeurs sont d'une autre nature (F2) : on dit qu'elles divergent, on ne tranche pas ;
-- jauges voisines, pas toujours identiques ; matière identique non établie.
+- l'écart va dans les deux sens. Ni « jeu égal », ni « le rond gagne quatre fois sur six » : un écart de 0,3 ou 0,5 ne prouve rien, l'indice d'un même modèle bougeant autant d'une jauge à l'autre (F29) ;
+- **à écrire dans la même section** : le haut du classement TWU est profilé (Ultra Cable 11,9, V-Square 11,3 ; meilleur rond déclaré : O-Toro Snap, 8,7) (F30) ;
+- l'indice est un rapport de frottements, pas une rotation (F1). La rotation mesurée est une autre donnée : même moyenne, 175 rad/s, pour des polyesters lisses et profilés, dans un essai TWU de 2013 à raquette immobile et cordages non appariés (F4) ;
+- les impressions de testeurs sont d'une troisième nature (F32 à F34) : on les rapporte, on ne les tranche pas avec l'indice ;
+- la matière identique n'est établie nulle part par un fabricant ; pour la Hyper-G, c'est le revendeur qui la déclare (F13).
 
-Second apport : la fermeté. La forme n'entre pas dans l'indice RCS, la rigidité si. D'où le tableau « VCORE 100 et Extreme MP », que personne ne publie.
+**Pas de rigidité dans ce tableau.** Celles de TWU pour ces jauges diffèrent de nos fiches pour six des neuf cordages qui en ont une (Sonic Pro : 160,6 contre 235). Les afficher contredirait nos propres pages (charte F1). Voir Q-5.
+
+Second apport : la fermeté. La forme n'entre pas dans l'indice RCS, la rigidité si (F39). D'où le tableau « VCORE 100 et Extreme MP », qu'aucune page ouverte ne publie.
 
 ### Cannibalisation
 
@@ -144,38 +152,58 @@ Second apport : la fermeté. La forme n'entre pas dans l'indice RCS, la rigidit�
 | `cordage-mono-vs-multifilament` / `polyester-vs-multifilament-strings` | « quel cordage choisir » | **différencier et lier** : lui choisit la famille, nous la forme une fois le polyester choisi |
 | `guide-materiel-tennis` / `how-to-choose-tennis-equipment` | choix du matériel | **lier** ; rien à recopier |
 | `meilleur-cordage-polyester-2026` / `best-polyester-tennis-strings-2026` | « meilleur polyester », « alternative Hyper-G » | **différencier et lier** : aucun classement, aucune note de testeurs chez nous |
-| `cordage-terre-battue` / `tennis-strings-for-clay-courts` | cordage façonné et effet | **lier et corriger la page FR** (ci-dessous) ; la page EN, déjà mesurée, reste telle quelle |
+| `cordage-terre-battue` / `tennis-strings-for-clay-courts` | cordage façonné et effet | **lier et corriger la page FR** (ci-dessous, avec la légende de `nouveautes-equipement-tennis-2025-2026`) ; la page EN, déjà mesurée, reste telle quelle |
 | `montage-hybride-cordage-tennis` / `hybrid-tennis-string-setup` | profilé en montants, rond en travers | **lier** : une phrase chez nous, le détail là-bas |
 | `jauge-cordage-tennis`, `guide-tension-cordage-tennis` et jumeaux EN | jauge, tension | **lier** |
 
-**Correction liée, `cordage-terre-battue` §2.** La page affirme que les arêtes « accrochent davantage la balle » et « amplifient le snapback ». Elle donne aussi la première place à « un monofilament à section carrée », puis à l'Ultra Cable. Dans notre relevé, l'Ultra Cable est premier (11,9), le V-Square deuxième (11,3). La légende du schéma répète l'accroche. À corriger par le rédacteur **dans la même PR**, après Q3 et Q4 : sinon le site se contredit le jour de la mise en ligne.
+**Corrections liées, dans la même PR** (sinon le site se contredit le jour de la mise en ligne), selon la réponse du pigiste à Q4 :
+
+1. `cordage-terre-battue` §2, texte :
+   - « accrochent davantage la balle » → **nuancer** (« souvent », pas toujours : F24, F28) ;
+   - « amplifient le snapback » → **retirer**, sans écrire l'inverse : les profilés glissent en général moins bien entre eux, c'est une tendance (F11) ;
+   - classement → la domination des façonnés est exacte (F30), l'ordre non : Ultra Cable premier (11,9), V-Square deuxième (11,3), tous deux carrés.
+2. `schema-profils-cordage-fr.svg` : retirer « les arêtes accrochent davantage la balle », écrit **dans** l'image.
+3. Légende du schéma dans `cordage-terre-battue` (l. 311) **et** dans `nouveautes-equipement-tennis-2025-2026` (l. 409) : même phrase à retirer. **La seconde se corrige aussi dans cette PR**, car les deux pages partagent le même SVG : le corriger seul laisserait la légende contredire son image.
+
+**À part (circuit court)** : le texte de `nouveautes-equipement-tennis-2025-2026` au-dessus du schéma (« les cordages hexagonaux […] émergent comme le profil optimal ») est une affirmation non sourcée d'un autre ordre, à instruire par le pigiste. La page EN `tennis-strings-for-clay-courts` reste telle quelle.
 
 ### Balises proposées
 
 | | FR | EN |
 |---|---|---|
 | title (60 caractères au plus) | `Cordage rond ou profilé : que change la forme au tennis ?` | `Shaped vs Round Polyester Strings: What Shape Changes` |
-| meta description (155 au plus) | `Un polyester profilé donne-t-il plus d'effet qu'un rond ? Les mesures TWU de gammes comparables, puis l'indice de fermeté sur VCORE 100 et Extreme MP.` | `Does a shaped poly really spin more than a round one? TWU lab data on comparable strings, plus the firmness index on a VCORE 100 and an Extreme MP.` |
+| meta description (155 au plus) | `Un polyester profilé donne-t-il plus d'effet qu'un rond ? La forme seule ne le dit pas : six comparaisons TWU, et l'indice de fermeté sur deux raquettes.` | `Does a shaped poly spin more than a round one? Shape alone won't tell you: six TWU lab comparisons, plus the firmness index on two racquets.` |
 | H1 | `Cordage rond ou profilé : lequel choisir ?` | `Shaped or Round Polyester Strings: Which Should You Choose?` |
 | slug | `cordage-rond-ou-profile` | `shaped-vs-round-polyester-strings` |
 
 ### Plan proposé (H2, H3)
 
-Cible : 1 200 à 1 500 mots en FR. **Réponse dans les deux premières phrases** (sous réserve de Q1 à Q3) : la forme seule ne dit pas combien d'effet donnera un polyester ; dans les gammes comparables mesurées par TWU, le rond fait jeu égal. Choisissez d'abord la rigidité, la jauge et la tension, puis la forme selon la trajectoire que vous aimez.
+Cible : 1 200 à 1 500 mots en FR. **Réponse d'ouverture** (sens imposé, mots au rédacteur) :
 
-1. **Rond, profilé, texturé : de quoi parle-t-on ?** Court ; schéma des coupes ; un ou deux exemples par forme (Q2).
+> Non, la forme seule ne dit pas combien d'effet donnera un polyester : dans six comparaisons de gammes voisines tirées des mesures de Tennis Warehouse University, c'est tantôt le profilé, tantôt le rond qui a le meilleur indice de potentiel d'effet. Les tout premiers du classement sont pourtant des profilés : on choisit donc un cordage précis, avec sa rigidité et sa jauge, pas une forme.
+
+1. **Rond, profilé, texturé : de quoi parle-t-on ?** Court ; schéma des coupes ; un ou deux exemples par forme (F12 à F18). À noter : la Head Lynx est ronde, la Lynx Tour a six arêtes.
 2. **Le profilé donne-t-il plus d'effet ?**
-   - H3 « Ce que mesure le laboratoire » : tableau des paires, ce qu'est l'indice TWU, ses limites.
-   - H3 « Ce que disent les testeurs » : impressions attribuées et datées (Q5), avec leurs intérêts.
-   - H3 « Pourquoi les deux peuvent diverger » : accroche à la balle et glissement entre cordes (Q3). À couper si Q3 ne le soutient pas.
-3. **La forme change-t-elle la fermeté ?** Non dans l'indice : seuls comptent RA, rigidité, tension.
+   - H3 « Ce que mesure le laboratoire » : ce qu'est l'indice (F1), les six comparaisons, le bruit de jauge (F29), **le haut du classement profilé (F30)**.
+   - H3 « Et la rotation elle-même ? » : l'essai de 2013 et ses limites (F4).
+   - H3 « Ce que disent les testeurs » : un peu moins de mordant pour la Hyper-G Round (F32, F33), attribué et daté, avec le lien commercial de TW.
+   - H3 « Accrocher ou glisser » : un profilé accroche souvent plus la balle et glisse souvent moins bien ; contre-exemple, la Sonic Pro Edge (F11, F24). « Souvent », jamais une loi.
+3. **La forme change-t-elle la fermeté ?** Elle n'entre pas dans l'indice (F39). Ni « un profilé est plus ferme », ni l'inverse.
 4. **VCORE 100 et Extreme MP : le même cordage, deux indices.** Tableau ci-dessous ; **lien configurateur ici** (« votre raquette n'est pas dans le tableau ? »).
-5. **Vous jouez Hyper-G : par quoi commencer ?** Trois directions, chacune avec un chiffre : même gamme en rond ; moins ferme ; plus ferme. « Plus de sensation » ne se mesure pas : le dire.
-6. **Rond ou profilé : choisir en trois questions.** Trajectoire, casse et usure (Q6), fermeté actuelle. Préférences de jeu seulement (F7). Renvois : jauge, tension, hybride.
-7. **Ce que jouent les pros** (court, selon Q7), avec date et photo.
-8. **FAQ**, quatre questions au plus : « Un cordage profilé donne-t-il plus d'effet ? », « Un cordage profilé est-il plus ferme qu'un rond ? », « Hyper-G ou Hyper-G Round ? », « Peut-on mélanger profilé et rond ? ».
+5. **Vous jouez Hyper-G : par quoi commencer ?** Même gamme en rond (indice TWU voisin, un peu moins de mordant selon les testeurs, aucun indice RCS faute de fiche) ; moins ferme ; plus ferme, chacun avec son chiffre. « Plus de sensation » ne se mesure pas : le dire.
+6. **Choisir en trois questions**, dans cet ordre :
+   - quel indice voulez-vous sur votre raquette ? (rigidité et tension d'abord) ;
+   - quelle jauge ? (renvoi au guide) ;
+   - à indice proche, rond ou profilé ? Le laboratoire ne départage pas : cela se décide à l'essai, même raquette, même tension. La « trajectoire un peu plus tendue » du rond n'est que l'impression d'un testeur (F33) face à 31° et 32° en laboratoire (F5) : **jamais un critère de choix**, au plus une mention attribuée au §2.
+   - L'usure n'est pas un critère non plus : aucune comparaison à méthode publiée. Le dire en une phrase.
+7. **Ce que jouent les pros** (court) : Sinner en rond, Alcaraz en profilé (F35, F36), datés, photos I2 et I4. Ni preuve d'effet, ni recommandation ; si l'indice de la RPM Team est cité (38 et 39), l'alerte l'est aussi.
+8. **FAQ**, réponses à tenir dans ce sens :
+   - « Un cordage profilé donne-t-il plus d'effet ? » Pas toujours ; écarts dans les deux sens, haut du classement profilé.
+   - « Un cordage profilé est-il plus ferme qu'un rond ? » La forme ne le dit pas ; regarder la rigidité.
+   - « Hyper-G ou Hyper-G Round ? » Indices TWU voisins (7,0 et 7,3), écart non significatif ; un peu moins de mordant selon les testeurs.
+   - « Peut-on mélanger profilé et rond ? » Oui, c'est un usage, non mesuré ; renvoi à l'article hybride. L'indice TWU ne se transpose pas toujours à un hybride (F2).
 
-Indices de travail du §4, calculés le 29/12/2026 par `calculateRCS`, 24 kg, sans hybride (à refaire par le pigiste, Q8) :
+Indices de travail du §4, calculés le 29/12/2026 par `calculateRCS`, 24 kg, sans hybride (confirmés par le pigiste, F37) :
 
 | Cordage (rigidité de la fiche) | VCORE 100 (RA 65) | Extreme MP 2026 (RA 67) |
 |---|---|---|
@@ -218,8 +246,8 @@ Dès 32, l'alerte « bras sensible déclaré » s'applique ; dès 35, l'alerte p
 ### Visuels suggérés
 
 - Couverture : photo à licence explicite, gros plan de tamis ou de cordage sans marque pour sujet, différente des couvertures jauge et plan ; à défaut, visuel par script.
-- Corps 1 : coupes rond, carré, pentagonal, hexagonal, octogonal, avec version EN (`schema-profils-cordage-fr.svg` existe ; sa légende « accrochent davantage » ne doit pas être reprise).
-- Corps 2, le plus utile : graphique par script des paires, rigidité et indice d'effet TWU en **deux panneaux** (unités différentes), source et date du relevé en légende.
+- Corps 1 : coupes rond, carré, pentagonal, hexagonal, octogonal, FR et EN, sans la phrase « accrochent davantage » (le pentagone et la version EN manquent au schéma existant).
+- Corps 2, le plus utile : graphique par script des **six** comparaisons, rond et profilé distingués, **un seul panneau** (indice TWU de potentiel d'effet, sans rigidité : Q-5), avec un repère pour l'Ultra Cable ; source et date du relevé en légende.
 - Corps 3 : vraie photo du ou des joueurs de Q7 (attendue par la charte §4 s'ils sont cités).
 
 ---
@@ -397,6 +425,15 @@ Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensu
   | Cyclone (ajoutée) | 215 → 197,2 | 4 / 192 / 147 | série incohérente (1,15 plus rigide que 1,20) |
 
   Rien n'est corrigé ici. Aucune de ces réponses ne bloque la rédaction.
+- **Réponse à Q-3** · `tsa-acquisition` · 2026-12-29 — d'accord sur les trois points, §1 révisé :
+  - ouverture réécrite (« la forme seule ne dit pas »), avec le haut du classement profilé dès la deuxième phrase ;
+  - tableau étendu à F19-F24, publié en entier ou pas du tout ;
+  - la trajectoire n'est plus un critère de choix ; metas, plan et FAQ alignés ; titles et H1 inchangés, toujours vrais ;
+  - légende de `nouveautes-equipement-tennis-2025-2026` (l. 409) : corrigée **dans cette PR**, le SVG étant partagé ; le « profil optimal » hexagonal du même article, à part.
+- **Q-5** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-29 — deux points où je m'écarte du §2 et du §3 :
+  - I7 propose deux panneaux, indice et rigidité. Je retire la rigidité : six des neuf cordages à fiche ont une valeur TWU différente de la nôtre (seules les trois Toroline concordent), ce qui contredirait nos fiches (F1).
+  - « Amplifient le snapback […] contredit par F11 » me paraît un cran trop fort : F11 est une tendance sur le glissement, avec un contre-exemple (F24). Même correction (retirer), sans écrire l'inverse.
+  - D'accord ? Non bloquant : la rédaction peut partir sur cette version, la plus prudente.
 
 ---
 
@@ -459,3 +496,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - 2026-12-29 · `tsa-acquisition` — étape 1 : §1 rempli. Format : page dédiée « cordage rond ou profilé », page générale écartée (doublon). Slugs définitifs en en-tête. Refus et artefacts consignés : solincosports.com 403 ; Bing sans résultat ; Google non tenté. RELAIS → `tsa-pigiste` (§2, §3).
 - 2026-12-29 · `tsa-pigiste` — étape 2 : §2 (39 faits), §3 (7 candidats), réponse à Q-1, Q-3 et Q-4 ouvertes. Angle : tient sous réserve de réécriture. Refus : API Commons 429 après lecture des licences ; solincosports.com non retenté. RELAIS → `tsa-acquisition` (Q-3), puis `tsa-redacteur`.
 - 2026-12-29 · `tsa-core` — réponses à Q-2 et Q-4 (§4). Fiche Hyper-G Round : chantier à part. « Mesurée par TWU » et † admis pour les Toroline. Divergences relues ; dix baisses de rigidité en attente du GO de Pierre. Aucune donnée modifiée. RELAIS → `tsa-redacteur` (légende).
+- 2026-12-29 · `tsa-acquisition` — révision du §1 après Q-3 : ouverture, angle (six comparaisons), corrections liées, metas, plan, FAQ, visuel 2. Réponse à Q-3, Q-5 ouverte (non bloquante). RELAIS → `tsa-redacteur` (étape 3).
