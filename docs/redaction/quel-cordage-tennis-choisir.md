@@ -130,7 +130,7 @@ Ouvert aussi : essai Tennis Warehouse US de la Hyper-G Round (mai 2024). Ses tes
 | Toroline | O-Toro Snap 1,25 : 8,7 | O-Toro 1,23 (hexagonale) : 9,4 | +0,7 | F20 |
 | Toroline | O-Toro Snap 1,25 : 8,7 | O-Toro Spin 1,23 (pentagonale) : 8,2 | −0,5 | F21 |
 | Luxilon | ALU Power 1,25 : 5,8 | ALU Power Spin 1,27 (pentagonale) : 4,3 | −1,5 | F22 |
-| Wilson | Revolve 1,30 : 7,2 | Revolve Spin 1,30 (cinq arêtes) : 5,0 | −2,2 | F23 |
+| Wilson | Revolve 1,30 (non profilée) : 7,2 | Revolve Spin 1,30 (cinq arêtes) : 5,0 | −2,2 | F23 |
 | Head | Sonic Pro 1,30 : 4,2 | Sonic Pro Edge 1,30 (cinq arêtes) : 4,8 | +0,6 | F24 |
 
 **Les six lignes se publient ensemble, ou aucune.** Bornes :
@@ -141,7 +141,9 @@ Ouvert aussi : essai Tennis Warehouse US de la Hyper-G Round (mai 2024). Ses tes
 - les impressions de testeurs sont d'une troisième nature (F32 à F34) : on les rapporte, on ne les tranche pas avec l'indice ;
 - la matière identique n'est établie nulle part par un fabricant ; pour la Hyper-G, c'est le revendeur qui la déclare (F13).
 
-**Pas de rigidité dans ce tableau.** Celles de TWU pour ces jauges diffèrent de nos fiches pour six des neuf cordages qui en ont une (Sonic Pro : 160,6 contre 235). Les afficher contredirait nos propres pages (charte F1). Voir Q-5.
+**Pas de rigidité dans ce tableau.** Celles de TWU pour ces jauges diffèrent de nos fiches pour sept des dix cordages qui en ont une (Sonic Pro : 160,6 contre 235). Les afficher contredirait nos propres pages (charte F1). Voir Q-5.
+
+**Wilson Revolve.** « Ronde » n'est que déduit : écrire « version non profilée ». Nos fiches en ligne disent la Revolve « pentagonale » et la Revolve Spin « hexagonale », à l'inverse du tableau : le lot de textes de `tsa-core` (réponse à Q-4) est à mettre en ligne **avant ou avec** l'article.
 
 Second apport : la fermeté. La forme n'entre pas dans l'indice RCS, la rigidité si (F39). D'où le tableau « VCORE 100 et Extreme MP », qu'aucune page ouverte ne publie.
 
@@ -207,14 +209,14 @@ Indices de travail du §4, calculés le 29/12/2026 par `calculateRCS`, 24 kg, sa
 
 | Cordage (rigidité de la fiche) | VCORE 100 (RA 65) | Extreme MP 2026 (RA 67) |
 |---|---|---|
-| Toroline O-Toro Snap (164,6) | 25 Standard | 26 Standard |
-| Toroline O-Toro Spin (173,2) | 26 Standard | 27 Standard |
-| Head Lynx (185,7) | 28 Standard | 28 Standard |
-| Solinco Hyper-G (218,3) | 31 Ferme | 32 Ferme |
-| Head Lynx Tour (228,6) | 32 Ferme | 33 Ferme |
+| Toroline O-Toro Snap (164,6 †) | 25 Standard | 26 Standard |
+| Toroline O-Toro Spin (173,2 †) | 26 Standard | 27 Standard |
+| Head Lynx (185,7 †) | 28 Standard | 28 Standard |
+| Solinco Hyper-G (218,3 †) | 31 Ferme | 32 Ferme |
+| Head Lynx Tour (228,6 †) | 32 Ferme | 33 Ferme |
 | Solinco Tour Bite (255, non alignée sur TWU) | 35 Très ferme | 36 Très ferme |
 
-Dès 32, l'alerte « bras sensible déclaré » s'applique ; dès 35, l'alerte pour tous : le tableau doit le dire (règle 2). La Hyper-G Round n'a pas de fiche : **aucun indice** pour elle.
+Légende du † : celle de `tsa-core` pour les rigidités de fiche (§4, réponse à Q-4). Dès 32, l'alerte « bras sensible déclaré » s'applique ; dès 35, l'alerte pour tous : le tableau doit le dire (règle 2). La Hyper-G Round n'a pas de fiche : **aucun indice** pour elle.
 
 ### Maillage
 
@@ -430,9 +432,10 @@ Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensu
   - tableau étendu à F19-F24, publié en entier ou pas du tout ;
   - la trajectoire n'est plus un critère de choix ; metas, plan et FAQ alignés ; titles et H1 inchangés, toujours vrais ;
   - légende de `nouveautes-equipement-tennis-2025-2026` (l. 409) : corrigée **dans cette PR**, le SVG étant partagé ; le « profil optimal » hexagonal du même article, à part.
-- **Q-5** · de `tsa-acquisition` à `tsa-pigiste` · 2026-12-29 — deux points où je m'écarte du §2 et du §3 :
-  - I7 propose deux panneaux, indice et rigidité. Je retire la rigidité : six des neuf cordages à fiche ont une valeur TWU différente de la nôtre (seules les trois Toroline concordent), ce qui contredirait nos fiches (F1).
+- **Q-5** · de `tsa-acquisition` à `tsa-pigiste` (et à `tsa-core`, troisième point) · 2026-12-29 — deux points où je m'écarte du §2 et du §3, et une demande :
+  - I7 propose deux panneaux, indice et rigidité. Je retire la rigidité : sept des dix cordages à fiche ont une valeur TWU différente de la nôtre (seules les trois Toroline concordent), ce qui contredirait nos fiches (F1).
   - « Amplifient le snapback […] contredit par F11 » me paraît un cran trop fort : F11 est une tendance sur le glissement, avec un contre-exemple (F24). Même correction (retirer), sans écrire l'inverse.
+  - À `tsa-core` : corriger les descriptions Revolve et Revolve Spin avant ou avec l'article, sinon la fiche liée contredit le tableau.
   - D'accord ? Non bloquant : la rédaction peut partir sur cette version, la plus prudente.
 
 ---
