@@ -596,6 +596,23 @@ FR et EN, sauf mention contraire. Les 14 corrections sont appliquées, aucune co
 | S-7 | « en proportion » ajouté |
 | S-8 | « La même gamme, en rond » |
 
+#### Contre-vérification — `tsa-pigiste`, 2026-12-29 (avant PR)
+
+**Verdict : conforme, FR et EN. Aucune correction restante.** Contrôlé : les phrases modifiées par `27eb346`, puis les deux articles finaux relus en entier.
+
+- **C-1 à C-6, S-1 à S-8** : soldées dans le texte, sans nouvelle erreur. Chiffres nouveaux rattachés : 5,0 et 4,3 (F22, F23) ; 185,7, 228,6 et 173,2 lb/in, indices 28, 32 et 26, Hyper-G à 31 (F37). Les cinq pages ajoutées aux sources sont celles de F17, F18, F30 et S-6.
+- **« Dans ce calcul, c'est la rigidité du cordage qui fait l'écart, pas ses arêtes. »** · « In this calculation, string stiffness makes the gap, not the edges. » : exact. Même raquette, même tension : des trois entrées du RCS, seule la rigidité change (F39). « Dans ce calcul » est indispensable : sans ces mots, la phrase dirait que la forme n'influe pas sur la rigidité mesurée, ce qu'aucun fait n'établit. À ne pas couper, ni reprendre seule ailleurs.
+- **« En proportion »** : recalculé sur F19 à F24, le sens de l'indice suit bien le frottement qui varie le plus en proportion, six fois sur six.
+- **FAQPage** : identique à la FAQ affichée, FR et EN (`audit:jsonld` : 0 échec).
+- **Cohérence interne** : aucune contradiction entre chapeau, tableaux, liste Hyper-G, trois questions et FAQ ; parité FR/EN tenue.
+- **Pages voisines** : les liens et les retouches (jauge, guides, tableau de terre battue) sont conformes. Le « Mordant maximal » et la conclusion de `cordage-terre-battue` restent au circuit court déjà signalé : antérieurs, non bloquants ici.
+
+```
+redaction:valeurs           24 valeur(s) contrôlée(s), 0 écart(s)
+build-rond-profile --check  conforme : blocs et chiffres du texte (FR et EN)
+audit:jsonld                Conforme — 0 échec(s), 0 avertissement(s)
+```
+
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
@@ -702,3 +719,4 @@ P-2 et P-3 : à faire avant la PR. P-4 : au choix.
   Rendu sous `next start` (Chrome, 1280 et 390 px, clair et sombre), 8 pages : les deux articles, terre battue, les deux pages jauge, les deux guides, nouveautés. 32 chargements en 200, aucun débordement de page, toutes les images chargées, aucune erreur de script. À 390 px, le tableau des six comparaisons défile de 29 px (FR) et 34 px (EN) dans son cadre. Terre battue, jauges et guides gardent un fond clair en thème sombre : état antérieur. Vu et non touché : la source « Tennis Warehouse University — String Database » sous le tableau de terre battue, dont les mentions n'ont pas de source établie (circuit court).
 
   Rien n'est poussé, pas de PR. RELAIS → `tsa-pigiste` : revérifier les phrases modifiées (tableau « Réponse du rédacteur », §5).
+- 2026-12-29 · `tsa-pigiste` — contre-vérification avant PR : conforme, FR et EN, aucune correction restante (§5). 24 valeurs, 0 écart. RELAIS → `tsa-redacteur` (PR), puis GO de Pierre.
