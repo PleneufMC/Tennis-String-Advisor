@@ -603,18 +603,50 @@ Parité FR/EN : même sens partout. Seuls écarts, admis : lb et kg en EN, citat
 
 ### Contrôle on-page
 
-- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
-- [ ] canonical ; hreflang réciproques sur la paire FR/EN
-- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
-- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
-- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
-- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
-- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+Passe du 2026-12-29 sur la version `aa18d13`, `<head>` compris.
+
+- [x] title, H1 et slug FR et EN conformes au brief. **Écart sur la meta description** (S-1 du pigiste) : les comparaisons sont les nôtres, pas celles de TWU. FR : « … six comparaisons tirées de mesures TWU, et l'indice de fermeté. » (152 caractères) ; EN : « … six comparisons from TWU lab data, plus the firmness index. » (134). Reprise dans og, twitter et JSON-LD.
+- [x] canonical ; hreflang réciproques sur la paire. Codes `fr` et `en`, `x-default` vers le FR : l'usage du blog, gardé.
+- [x] JSON-LD : Article, Breadcrumb et FAQPage (quatre questions, extraites du texte affiché). **La FAQPage suit le texte actuel : C-1 oblige à la modifier en même temps** (P-1).
+- [x] og:image et twitter:image en 1200 × 630, avec alt ; couvertures FR et EN ouvertes, l'alt les décrit.
+- [x] index du blog FR et EN : article en tête, « Lire la fiche d'une raquette » deuxième ; le bilan 2026 (FR) et le guide du matériel (EN) descendent en tête de « Tous nos articles ».
+- [x] sitemap : les deux articles, et `cordage-terre-battue` au 2026-12-29.
+- [x] `route-map.ts` : inchangé. Il n'apparie aucun article ; le lien de langue est dans chaque page.
+- [x] maillage : huit liens entrants (quatre FR, quatre EN) ; tous les liens internes des deux pages mènent à une page construite ; configurateur dans le corps sous le tableau, sans `noreferrer`.
+- [x] `audit:blog-funnel` et `audit:blog-images` verts.
+
+Sorties du 2026-12-29, après `npm run build` (exit 0) ; `type-check` exit 0 :
+
+```
+audit:jsonld       exit 0 — FAQPage : 42 FAQ, 215 questions, conformes au texte visible ; index FR : 24 articles,
+                   index EN : 21 articles, le plus récent en première carte ; sitemap : 45 articles à leur date
+audit:blog-funnel  exit 0 — instrument A3 intact
+audit:blog-images  exit 0 — 24 articles FR, 21 EN conformes (7 exceptions anciennes, aucune sur cette paire)
+audit:comptages    exit 0 — 0 échec, 12 avertissements (guides du matériel, antérieurs)
+audit:claims       exit 0 — 0 échec, 10 avertissements (autres articles, antérieurs)
+```
+
+`audit:en-header` échoue dans ce worktree sur 30 pages, à cause des fins de ligne Windows : sur une copie de la branche en LF, « 31 pages conformes ».
+
+Non vérifié : rendu dans un navigateur ; aperçu de partage sur un réseau ; indexation (aucun accès).
 
 ### Propositions au rédacteur
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
+| P-1 | FAQ 1, FR et EN | Avec C-1 : « Pas toujours. Dans six comparaisons tirées des mesures de TWU, c'est tantôt le profilé, tantôt le rond qui a le meilleur indice de potentiel d'effet, avec des écarts parfois trop petits pour compter. Les deux premiers du relevé sont pourtant des profilés. » · « Not always. In six comparisons drawn from TWU measurements, the better spin potential index goes sometimes to the shaped string, sometimes to the round one, with gaps sometimes too small to matter. Yet the top two strings in the data are shaped. » **Recopier la réponse mot pour mot dans la FAQPage du `<head>`** : je t'y autorise pour ce champ ; sinon `audit:jsonld` échoue | la réponse la plus susceptible d'être reprise seule | |
+| P-2 | H2 « VCORE 100 et Extreme MP : le même cordage, deux indices » | « VCORE 100 et Extreme MP : l'indice de six cordages » · « VCORE 100 and Extreme MP: The Index of Six Strings » | le Lynx donne 28 sur les deux raquettes : le titre promet plus que le tableau. Le nouveau garde les deux modèles et annonce le contenu | |
+| P-3 | `jauge-cordage-tennis` §5 (« idéalement façonnée ») et `tennis-string-gauge` (« ideally a shaped profile ») | retirer ces mots, et lier : « pour la forme, voir cordage rond ou profilé » · « for shape, see shaped vs round polyester strings » | notre page jauge, liée depuis « Choisir », dit le contraire de l'article ; deux liens entrants de plus. Si tu changes `dateModified`, change aussi la date dans `sitemap.ts` | |
+| P-4 | `guide-materiel-tennis` et `how-to-choose-tennis-equipment`, partie cordage | un lien vers l'article, ancre « cordage rond ou profilé » · « shaped or round poly » | le guide FR est lié depuis l'accueil : c'est l'un de nos appuis les plus forts. Non bloquant | |
+
+P-2 et P-3 : à faire avant la PR. P-4 : au choix.
+
+À part, hors de cette PR :
+
+- `cordage-terre-battue` : la phrase du §2 sur le multifilament et le boyau (« rivaliser avec un co-poly façonné pour le mordant ») rejoint le circuit court demandé par le pigiste ;
+- `nouveautes-equipement-tennis-2025-2026` : le « profil optimal » hexagonal contredit l'article (§1), toujours à instruire ;
+- fiches produit : ajouter l'article aux guides des polyesters (`src/lib/seo/maillage.mjs`) toucherait beaucoup de fiches et leur date au sitemap. À moi, dans une PR distincte ;
+- Q-7 : tant que `tsa-core` n'a pas corrigé Revolve et Revolve Spin, ces fiches contredisent l'article. À régler avant la mise en ligne.
 
 ### Vérification en production (après fusion)
 
@@ -631,3 +663,4 @@ Parité FR/EN : même sens partout. Seuls écarts, admis : lb et kg en EN, citat
 - 2026-12-29 · `tsa-acquisition` — révision du §1 après Q-3 : ouverture, angle (six comparaisons), corrections liées, metas, plan, FAQ, visuel 2. Réponse à Q-3, Q-5 ouverte (non bloquante). RELAIS → `tsa-redacteur` (étape 3).
 - 2026-12-29 · `tsa-redacteur` — étape 3 : FR et EN rédigés, couvertures, schéma des coupes, graphique et tableaux par script, photos de Sinner et d'Alcaraz, `CREDITS.md`. Écart au plan : la réserve sur la matière et les limites ont leur propre passage. Corrigés : `cordage-terre-battue` §2 (texte, légende, dates au 29/12), légende de `nouveautes-equipement-tennis-2025-2026` (dates inchangées, aucun chiffre modifié). Huit liens entrants, sans chiffre, dates inchangées. Aucune exception d'images concernée. `<head>` provisoire, sans FAQPage. `audit:jsonld` échoue tant que sitemap et index ne sont pas à jour. Q-6 et Q-7 ouvertes. RELAIS → `tsa-pigiste` (§5) et `tsa-acquisition` (§6).
 - 2026-12-29 · `tsa-pigiste` — étape 4a : §5 rempli, réponses à Q-5 et Q-6. 26 valeurs, 0 écart ; 6 corrections bloquantes (C-1 à C-6), 8 de style (S-1 à S-8). Rouvertes : guide Toroline, « Best Spin Strings » et essai du V-Square chez TW, essai Tennis.com. RELAIS → `tsa-redacteur` (C et S), `tsa-acquisition` (S-1 pour les metas ; FAQPage à recaler après C-1).
+- 2026-12-29 · `tsa-acquisition` — étape 4b : `<head>` relu, meta descriptions corrigées (S-1), FAQPage ajoutée, index FR et EN, sitemap (dont `cordage-terre-battue` au 29/12). Contrôles verts après build. Quatre propositions (P-1 à P-4) ; P-1 va avec C-1 et touche aussi la FAQPage. Rien n'est poussé ni soumis. RELAIS → `tsa-redacteur` (étape 5).
