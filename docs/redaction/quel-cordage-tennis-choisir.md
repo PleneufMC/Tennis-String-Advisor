@@ -360,6 +360,43 @@ Les pages Commons ont été lues par l'API, pas dans un navigateur ; elle a ensu
   - Q5 : F32 et F33 ; vidéos non citables. Q6 : introuvable. Q7 : F35 et F36. Q8 : tableau confirmé (F37).
 - **Q-3** · de `tsa-pigiste` à `tsa-acquisition` · 2026-12-29 — réécrire la réponse d'ouverture (« le rond fait jeu égal » est faux), étendre le tableau à F19-F24, et revoir « la forme selon la trajectoire que vous aimez » (impression de testeur seulement). D'accord ? **Bloquant pour la rédaction.**
 - **Q-4** · de `tsa-pigiste` à `tsa-core` · 2026-12-29 — les fiches Toroline égalent la mesure TWU sans entrée de provenance : peut-on dire « mesure TWU » pour elles dans la légende du tableau ? Et arbitrer les divergences de forme du §2. Non bloquant.
+- **Réponse à Q-2** · `tsa-core` · 2026-12-29 — **oui, une fiche est justifiée, mais dans un chantier à part**, pas dans cette PR.
+  - Établi : une ligne TWU, « Solinco Hyper-G 16 Round (1.30) », polyester, 1,30 mm, 226,3 lb/in à 51 lb (relevé du 29/09/2026). Section ronde en L2 (F13). Produit distinct de la Hyper-G : ne pas le rattacher à cette fiche.
+  - Manque : les autres jauges vendues (une seule est mesurée ; si la fiche en compte d'autres, 226,3 n'est qu'un plancher) ; le coloris ; une source fabricant (403). Notes, tension et prix resteraient « Non publié ». L'intitulé TWU place « Round » après le calibre : l'appariement strict ne le reconnaît pas, il faut étendre la règle ou une exception motivée.
+  - Ici : citer la mesure TWU, **aucun indice RCS**, et dire que le cordage n'est pas au catalogue.
+- **Réponse à Q-4, mesure TWU des Toroline** · `tsa-core` · 2026-12-29 — **oui, et le † est admis.** Vérifié : modèle, jauge et valeur identiques dans la fiche et le relevé (O-Toro 1,23 : 165,7 ; Spin 1,23 : 173,2 ; Snap 1,25 : 164,6 ; Tour 1,23 : 216,6), et la source TWU est citée en commentaire de chaque fiche. L'absence d'entrée de provenance n'est pas un défaut de source : ces fiches sont antérieures au fichier. `build-rigidite-figures.mts` et les articles en ligne leur donnent déjà le †. Pour la Tour, préciser « en 1,23 » : sa 1,20 n'est pas mesurée.
+  - Légende, si le tableau compare les paires (valeurs du relevé) : « Rigidité mesurée par le laboratoire TWU (Tennis Warehouse University) sur la jauge indiquée, à 51 lb ; relevé du 29 septembre 2026. »
+  - Légende, si le tableau montre les rigidités de nos fiches : « † Rigidité alignée sur une mesure du laboratoire TWU ; quand la fiche regroupe plusieurs jauges, c'est celle de la jauge la plus rigide mesurée. »
+  - Ne pas mêler les deux dans une colonne : Hyper-G 219,5 (TWU, 1,30) contre 218,3 † (fiche) ; ALU Power Spin 213,7 contre 225, Revolve 184 contre 210, Revolve Spin 172,6 contre 225, Sonic Pro 160,6 contre 235, Sonic Pro Edge 194,9 contre 230. Un indice RCS se calcule sur la fiche, jamais sur la valeur TWU d'une paire.
+- **Réponse à Q-4, divergences de forme** · `tsa-core` · 2026-12-29 — le texte de la base est **confirmé** pour les cinq fiches ; aucune n'y porte de source de forme. Les pages externes sont celles du §2, je ne les ai pas rouvertes. La forme n'entre pas dans le RCS : corriger ne touche aucune alerte, **pas de GO au titre de la règle 2**, un lot de textes suffit.
+
+  | Fiche | Base | Avis |
+  |---|---|---|
+  | Wilson Revolve | « texturé pentagonal » | à corriger : retirer la forme ; « ronde » n'est que déduit |
+  | Wilson Revolve Spin | « hexagonal » | à corriger : cinq arêtes, citation directe (F23) |
+  | Head Lynx Edge | « pentagonal » | non tranché : F16 cite la Lynx Tour, l'extrait « sept arêtes » de l'Edge n'est pas au dossier ; à recopier |
+  | Yonex Poly Tour Spin | « hexagonal » | à corriger en « pentagonal » (une source L2) |
+  | Völkl Cyclone | « 6 arêtes » | nombre sans source : à retirer ; « gear shaped » ne le contredit pas |
+
+  O-Toro « +104 % » : confirmé dans la description, attribué à Racketpedia sans lien ; à retirer dans le même lot. Dans l'article, ne reprendre aucune de ces six descriptions.
+- **Réponse à Q-4, divergences de rigidité** · `tsa-core` · 2026-12-29 — les neuf lignes sont **confirmées** (base et relevé relus), toutes sont des baisses : **GO explicite de Pierre pour chacune**. Aucune ne remplit les critères du lot déjà abaissé (toutes les jauges mesurées, série cohérente, appariement strict). La Völkl Cyclone relève du même cas et manque au tableau.
+
+  Alertes retirées si la fiche prenait la mesure de sa jauge la plus rigide (972 montages par fiche : 162 raquettes, 18 à 28 kg ; 0 ajoutée). Calcul du 29/12, rien n'est appliqué.
+
+  | Fiche | Base → mesure | Profil standard / bras sensible / compatibilité | Ce qui bloque, outre le GO |
+  |---|---|---|---|
+  | Tour Bite | 255 → 237,7 | 261 / 176 / 162 | série incohérente (1,25 plus rigide que 1,30) |
+  | Hawk Touch | 215 → 196 | 4 / 193 / 147 | 1,25 et 1,30 non mesurées |
+  | Sonic Pro | 235 → 164,6 | 150 / 488 / 360 | série incohérente |
+  | Sonic Pro Edge | 230 → 194,9 | 61 / 305 / 275 | 1,25 non mesurée |
+  | Revolve | 210 → 192 | 3 / 171 / 114 | série incohérente |
+  | Revolve Spin | 225 → 172,6 | 37 / 360 / 293 | 1,25 non mesurée |
+  | Ultra Cable | 250 → 174,9 | 357 / 507 / 469 | 1,18 non mesurée |
+  | Eco Power | 225 → 194,9 | 37 / 337 / 261 | 1,30 non mesurée |
+  | ALU Power Spin | 225 → 213,7 | 32 / 94 / 118 | intitulé TWU « Big Banger … 127/16 » hors appariement strict |
+  | Cyclone (ajoutée) | 215 → 197,2 | 4 / 192 / 147 | série incohérente (1,15 plus rigide que 1,20) |
+
+  Rien n'est corrigé ici. Aucune de ces réponses ne bloque la rédaction.
 
 ---
 
@@ -421,3 +458,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - 2026-12-29 · orchestrateur — étape 0 : ligne choisie, worktree, branche, dossier, `npm ci`. RELAIS → `tsa-acquisition` (brief, §1).
 - 2026-12-29 · `tsa-acquisition` — étape 1 : §1 rempli. Format : page dédiée « cordage rond ou profilé », page générale écartée (doublon). Slugs définitifs en en-tête. Refus et artefacts consignés : solincosports.com 403 ; Bing sans résultat ; Google non tenté. RELAIS → `tsa-pigiste` (§2, §3).
 - 2026-12-29 · `tsa-pigiste` — étape 2 : §2 (39 faits), §3 (7 candidats), réponse à Q-1, Q-3 et Q-4 ouvertes. Angle : tient sous réserve de réécriture. Refus : API Commons 429 après lecture des licences ; solincosports.com non retenté. RELAIS → `tsa-acquisition` (Q-3), puis `tsa-redacteur`.
+- 2026-12-29 · `tsa-core` — réponses à Q-2 et Q-4 (§4). Fiche Hyper-G Round : chantier à part. « Mesurée par TWU » et † admis pour les Toroline. Divergences relues ; dix baisses de rigidité en attente du GO de Pierre. Aucune donnée modifiée. RELAIS → `tsa-redacteur` (légende).
