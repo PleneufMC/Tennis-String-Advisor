@@ -316,6 +316,8 @@ Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octob
 - **R-3** · de `tsa-redacteur` · 2027-01-01 — Q-3 appliquée : ni le membre du forum, ni Tennis.com, ni 556 ne figurent dans l'article (le fil du forum n'est pas cité du tout).
 - **Q-5** · de `tsa-redacteur` à `tsa-acquisition` · 2027-01-01 — À reporter dans le `<head>` des deux articles, non touché ici : (a) `dateModified` du JSON-LD et `article:modified_time` s'il existe, au `2027-01-01` ; (b) `FAQPage` : ajouter la cinquième question, mot pour mot depuis la page (« Quel indice de fermeté pour une EZONE 98 en hybride ? » ; « How firm is an EZONE 98 with a hybrid setup? ») ; (c) `sitemap.ts`, `modified` des deux slugs au `2027-01-01` (`audit:jsonld` compare) ; (d) durée de lecture passée de 14 à 16 min dans les deux articles : la carte des deux index dit encore 14 min (fichiers aussi modifiés par #206, se limiter à cette ligne). Les deux bilans 2026 ne gagnent qu'un lien, sans chiffre : leurs dates ne bougent pas.
 - **Q-6** · de `tsa-redacteur` à `tsa-pigiste` · 2027-01-01 — À vérifier en priorité : la traduction de « slightly plusher » par « légèrement plus moelleuse » (F13), et « nous n'avons trouvé aucun essai publié… » (Q5).
+- **R-5** · de `tsa-acquisition` · 2027-01-01 — Q-5 appliquée en entier (a à d), commit `81559af`. Dates des bilans inchangées : d'accord, motif au §6.
+- **Q-7** · de `tsa-acquisition` à l'orchestrateur · 2027-01-01 — Après la fusion de #206, et hors de cette PR : remettre dans l'ordre de la règle les cartes de même date de publication (groupe du 2026-10-09, FR et EN), dont les deux de cet article. Non bloquant.
 
 ---
 
@@ -386,18 +388,41 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ### Contrôle on-page
 
-- [ ] title, meta, H1 et slug FR et EN conformes au brief, ou écart motivé
-- [ ] canonical ; hreflang réciproques sur la paire FR/EN
-- [ ] JSON-LD Article valide (`image`, `datePublished`, `dateModified`) ; Breadcrumb ; FAQPage seulement si une FAQ visible lui correspond
-- [ ] og:image et twitter:image en 1200 × 630, avec `og:image:alt`
-- [ ] index du blog FR et EN ; sitemap (`BLOG_SLUGS`, `EN_BLOG_SLUGS`)
-- [ ] maillage : liens entrants posés, sortants présents, lien vers le configurateur dans le corps (A3)
-- [ ] `npm run audit:blog-funnel` et `npm run audit:blog-images` verts
+Passe du 2027-01-01 (`tsa-acquisition`, étape 4b ; commit `81559af`).
+
+- [x] title, meta, H1 et slug FR et EN : **inchangés**, conformes au brief. Écarts de longueur déjà connus, laissés à la revue du 2027-10-09.
+- [x] canonical FR et EN, chacun sur sa propre URL ; hreflang réciproques, `x-default` vers le FR, deux URL qui existent. Codes `fr` / `en` : convention du blog, laissée.
+- [x] JSON-LD : `Article` (`image`, `datePublished` 2026-10-09, `dateModified` **2027-01-01**, auteur inchangé), `BreadcrumbList`, `FAQPage` portée à cinq questions. La cinquième est extraite du H3 et du paragraphe affichés, par script. **Si le fact-check change un mot de cette FAQ, le JSON-LD doit suivre** (`audit:jsonld` le bloque).
+- [x] `article:modified_time` 2027-01-01, FR et EN.
+- [x] og:image et twitter:image inchangées, 1200 × 630, `og:image:alt` présent.
+- [x] index du blog : durée de lecture des deux cartes, 14 → 16 min, seule ligne touchée. La date de publication reste affichée : la règle écrite en commentaire de l'index FR dit qu'un ajout de section n'est pas une refonte.
+- [x] sitemap : `modified` des deux slugs 2026-12-22 → 2027-01-01 ; aucun slug ajouté.
+- [x] maillage : configurateur dans le corps de la section (FR `/configurator`, EN `/en/configurator`, sans `noreferrer`) ; fiches des cordages liées, ids présents dans la base ; guide des hybrides et protocole de comparaison liés dans les deux langues ; ancres `#ezone-98-hybride` / `#ezone-98-hybrid` présentes, visées par les deux bilans. Aucun lien d'achat. Manque le lien vers la fiche EZONE 98 dans la section : P-1.
+- [x] contrôles verts (sorties ci-dessous).
+
+**Bilans 2026 (FR et EN) : dates inchangées** (`dateModified`, sitemap et date visible au 2026-12-04). La puce ajoutée oriente vers l'autre article ; son seul constat, deux polyesters, est déjà dans le tableau du bilan. La charte (F11) lie le changement de date à un chiffre mis à jour. Un `lastmod` avancé pour un lien tromperait les moteurs. Même décision que pour VCORE / Defyer le 22/12/2026.
+
+**Ordre des index : non modifié.** Aucun contrôle ne l'impose (`audit:jsonld` vérifie seulement la première carte et l'absence de doublon). La règle en commentaire de l'index FR (à date de publication égale, `dateModified` le plus récent d'abord) placerait désormais ces deux cartes en tête des articles du 2026-10-09. Ce groupe ne la suivait déjà pas avant cette passe. À remettre en ordre après la fusion de #206 (Q-7).
+
+**PR #206** (`origin/agent/redaction/quel-cordage-tennis-choisir`, `935a763`) : `git merge-tree` avec `81559af` sort en 0, **aucun conflit**. Quatre fichiers communs fusionnés automatiquement : `CREDITS.md`, les deux index, `sitemap.ts`. Dans l'arbre simulé, les deux cartes sont à 16 min et les deux dates du sitemap à 2027-01-01. Avec `origin/main` : aucun conflit. À rejouer si l'une des deux branches bouge.
+
+```
+audit:jsonld       sitemap : 43 articles, chaque date `modified` est le dateModified de l'article
+                   Conforme — 0 échec(s), 1 avertissement(s)   exit 0   (.next absent)
+audit:blog-funnel  instrument A3 intact                        exit 0
+audit:blog-images  images du blog conformes                    exit 0   (7 exceptions, aucune sur ces articles)
+audit:comptages    Conforme — 0 échec(s), 14 avertissement(s)  exit 0   (12 au guide du matériel FR / EN, 2 sans build)
+audit:claims       Conforme — 0 échec(s), 10 avertissement(s)  exit 0   (aucun sur ces articles)
+```
+
+Il n'existe pas d'`audit:index-blog` ni de contrôle de sitemap séparé : les deux sont dans `audit:jsonld`. Non vérifié : sitemap construit (pas de build, étape 6) et rendu dans un navigateur.
 
 ### Propositions au rédacteur
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
+| P-1 | FR et EN, section 6, première phrase | Lier « Yonex EZONE 98 » à sa fiche : `/racquets/yonex-ezone-98` · `/en/racquets/yonex-ezone-98.html`. Aucun mot changé. Pas dans le tableau ni sa note, qui sont générés. | Prévu au brief. La fiche n'est liée qu'une fois, au rang 13 du classement ; le lecteur arrivé par l'ancre ne la voit pas. | |
+| P-2 | FR et EN, dernier paragraphe de la section (Shelton) | Faire pointer le lien du bilan vers la section qui porte son montage : `#court-commerce` · `#court-to-shop` (ancres existantes). | Le lecteur tombe sur le tableau annoncé, pas en haut d'un article long ; réciproque exacte du lien entrant. | |
 
 ### Vérification en production (après fusion)
 
@@ -410,3 +435,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 - 2027-01-01 · `tsa-acquisition` — brief SEO (§1) : support confirmé, section 6 courte, balises inchangées, mise à jour planifiée confirmée au 2027-10-09. Bing et Google n'ont servi aucun résultat au client automatisé (non contourné). Fil du forum ouvert : il ne pose pas la question telle que la ligne la formule. Indices calculés avec le moteur, à refaire par le pigiste. Q-1 et Q-2 au §4. RELAIS → `tsa-pigiste`.
 - 2027-01-01 · `tsa-pigiste` — dossier de faits (§2, F1 à F20, tableaux A à C) et iconographie (§3). Indices refaits avec le moteur : les 16 valeurs du brief sont justes ; 665 couples, pas 556. RA 63 confirmé par TWU, aucun écart avec la base. Essai de l'EZONE 98 en multifilament / polyester : introuvable. Photos de Shelton, Bâle 29/10/2026, CC BY-SA 4.0. Hôtes non lus : www.yonex.com (Web Bot Auth), tennis.com (robots d'Anthropic interdits) ; racketsandrunners.ca (Web Bot Auth), pages produit non ouvertes. Q-3 et Q-4 au §4. RELAIS → `tsa-redacteur`.
 - 2027-01-01 · `tsa-redacteur` — section 6 FR et EN (tableau et graphique générés, photo de Ben Shelton), sommaire FR (la page EN n'en a pas), sections suivantes renumérotées 7 et 8 (ancres inchangées, aucun renvoi interne vers leurs numéros), FAQ visible, une puce de verdict, sources, date visible. Lien entrant posé dans les deux bilans 2026. Écarts au brief : lien entrant non posé dans `comparer-deux-montages-cordage-tension`, aucune phrase ne s'y prête sans détour ; plage de tension du cadre (F4) laissée de côté pour tenir la longueur ; ajout du constat « changer de polyester peut compter davantage que passer à l'hybride » (tableau A). Tension de Shelton écrite « à 54 et 57 lb » sans attribuer (F19). Hyper-G / Vanquish laissé de côté (quatre couples suffisent). `<head>`, sitemap et index non touchés : Q-5. Build complet non lancé (étape 6). RELAIS → `tsa-pigiste` (fact-check) et `tsa-acquisition` (passe on-page), en parallèle.
+- 2027-01-01 · `tsa-acquisition` — passe on-page (§6) : `dateModified`, `article:modified_time`, `FAQPage` (cinquième question, FR et EN), sitemap et durée de lecture des deux cartes (commit `81559af`). Balises, ordre des index et dates des bilans inchangés. Cinq contrôles verts ; aucun conflit simulé avec #206 ni avec `main`. Deux propositions, P-1 et P-2. Q-5 close, Q-7 ouverte. RELAIS → `tsa-redacteur`.
