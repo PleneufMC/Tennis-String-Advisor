@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride` (worktree `C:\Users\plene\Documents\_wt\redac-ezone-98`) |
 | Ouvert le | 2027-01-01, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-2` (score 2,9, rang 2 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | dossier de faits |
+| Statut | rédaction |
 | Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; confirmée par `tsa-acquisition` le 2027-01-01 |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -170,20 +170,121 @@ Statuts : **confirmé** · **divergent** (→ `tsa-core`) · **introuvable** · 
 
 | # | Énoncé | Valeur | Niveau | Source (URL ouverte) | Consulté le | Extrait verbatim (25 mots au plus) | Recoupement | Base TSA | Statut |
 |---|---|---|---|---|---|---|---|---|---|
-| F1 | | | | | | | | | |
+| F1 | RA de l’EZONE 98 (2025, 8e génération), mesuré par TWU | 63 | L1 | https://www.tennis-warehouse.com/learning_center/racquet_reviews/EZ98BBreview.html (page d’essai, février 2025, bloc « Tennis Warehouse University Lab Data ») | 2027-01-01 | « Flex Rating Test / 63 / LOW » | F2 (même groupe, non indépendant) ; Tennis.com publierait 62 (brief, page non rouverte, voir « Introuvable ») | RA 63 | **confirmé** |
+| F2 | Autres caractéristiques, raquette **cordée** | swingweight 320 ; 323 g ; 32,49 cm ; 98 in² ; 16 × 19 ; 23,8 / 24,5 / 19,5 mm | L1 (swingweight), L2 (le reste) | https://www.tennis-warehouse.com/learning_center/racquet_reviews/EZ98BBreview.html ; https://www.tennis-warehouse.com/Yonex_EZONE_98_2025/descpageRCYONEX-EZ98BB.html | 2027-01-01 | « Swing Weight / 320 / MEDIUM » ; « Strung Weight: 11.4oz / 323g » | deux pages du même groupe | 98 in², 16x19 : identiques ; swingweight et équilibre absents de la fiche | **confirmé** ; ne pas écrire le swingweight comme une donnée de notre fiche |
+| F3 | Poids non cordé et génération | 305 g ; « eighth version » | L2 | https://www.tennis-warehouse.com/learning_center/racquet_reviews/EZ98BBreview.html | 2027-01-01 | « 98-square-inch head size and 305-gram (10.8-ounce) unstrung weight » ; « this eighth version of the EZONE 98 » | `racquet-tester-ratings.ts` : génération testée 2025, 305 g, RA 63 | 305 g (non cordé) ; variante « 98 », sans génération | **confirmé** : la fiche décrit la 2025 |
+| F4 | Plage de tension du cadre | 45-60 lb (20,4-27,2 kg) ; optimum 53 lb (24,0 kg) | L2 | https://www.tennis-warehouse.com/Yonex_EZONE_98_2025/descpageRCYONEX-EZ98BB.html | 2027-01-01 | « Tension range 45 to 60 pounds, optimum 53 pounds. » | F12 : 45-60 lb, autre éditeur, génération 2020 | — | **confirmé en L2** ; L0 non lu. 28 kg (61,7 lb) sort de la plage |
+| F5 | Indices des quatre montages du brief, plus un, RA 63, à 24/24, 22/22 et 24/22 kg | tableau A ci-dessous | BASE | `setupFirmnessIndex`, `getStringRecommendation`, base de la branche (identique à `origin/main` pour `src/data` et `src/lib`) | 2027-01-01 | — | les 16 valeurs du brief à 24 kg : toutes retrouvées | RA 63 | **confirmé** |
+| F6 | Mêmes montages de 18 à 28 kg, et tension où ils atteignent 32 puis 35 | tableau B ci-dessous | BASE | idem F5 | 2027-01-01 | — | — | idem | **confirmé** |
+| F7 | Rigidités des neuf cordages des tableaux | 4G 286,9 ; Razor Code 242,9 ; Ice Code 221,2 ; Hyper-G 218,3 ; ALU Power Soft 197,7 ; NXT 173,7 ; X-One Biphase 166,9 ; NRG2 164 ; Vanquish 160 lb/in | BASE (mesures TWU, 51 lb, Fast) | `src/data/string-stiffness-provenance.ts`, statut `appliquee` | 2027-01-01 | — | relevé versionné `data/reference/twu-releve-complet.json` | idem | **confirmé** : **toutes † (9 cordages distincts)** ; réserves aux points glissants |
+| F8 | Tous les couples polyester / multifilament à rigidité mesurée où le polyester est le plus rigide, RA 63, 24 kg, polyester en montants | **665 couples** ; indice 23 à 33 ; 0 à 7 points sous le polyester intégral (0 point : 27 couples) ; palier changé : 353 | BASE | idem F5, même définition du † que `build-hybride-figures.mts` | 2027-01-01 | — | à RA 64, le même calcul rend 665 et 372, chiffres du guide des hybrides | 46 polyesters, 15 multifilaments | **confirmé**. 556 ne se cite pas (voir Q3) |
+| F9 | Mêmes 665 couples, multifilament en montants | indice 22 à 32 ; 0 à 8 points sous le polyester intégral ; inversion : 0 point (284), 1 (368), 2 (13) ; palier changé par l’inversion : 43 | BASE | idem F8 | 2027-01-01 | — | — | — | **confirmé** |
+| F10 | Seuils sur les 665 couples, 24 kg | dès 32 : polyester intégral 180, hybride 41, hybride inversé 2 ; dès 35 : 45, 0 et 0 | BASE | idem F8 ; `ARM_ALERT_RCS` = 32 / 35 | 2027-01-01 | — | — | — | **confirmé** (compte des couples, pas des polyesters ; constat, jamais un conseil de santé) |
+| F11 | RA 63 au lieu de 64, même montage | 0 ou 1 point de moins | BASE | balayage de 17 108 montages (18, 22, 24, 28 kg) | 2027-01-01 | — | — | — | **confirmé** |
+| F12 | Essai publié par TennisCompanion : génération **2020**, polyester intégral, puis conseil d’hybride **non essayé** | Poly Tour Pro 1,25 à 52 lb (23,6 kg) | L3 (liens affiliés déclarés) | https://tenniscompanion.org/yonex-ezone-98/ | 2027-01-01 | « For my playtest, I strung with 1.25 mm Poly Tour Pro at 52 lbs or 23.6 kg. » ; « Combining a poly with a multifilament tennis string would be an excellent option. » | — | — | **confirmé** comme conseil ; n’est pas un essai du montage |
+| F13 | Essai Tennis Warehouse de l’EZONE 98 2025 : toucher décrit, **cordage et tension non publiés** | « plush » ; par rapport à la 2022, même cordage et même tension, non nommés | L3 (testeurs d’un revendeur) | https://www.tennis-warehouse.com/learning_center/racquet_reviews/EZ98BBreview.html | 2027-01-01 | « side by side with the 2022 version (same string, same tension) » ; « this 2025 edition feels slightly plusher » | — | — | **confirmé** : sensation du cadre, jamais celle d’un hybride |
+| F14 | Hybride essayé sur un cadre **voisin**, l’EZONE 98**+** 2025 (rallongée) : polyester / polyester | Polytour Drive en montants, Polytour Strike en travers ; tension non publiée | L3 (testeur d’un revendeur) | https://www.tennis-warehouse.com/learning_center/racquet_reviews/LEZ98Breview.html | 2027-01-01 | « A full bed of poly was too stiff » ; « softer hybrid setup, like POLYTOUR DRIVE in the mains and POLYTOUR STRIKE in the crosses » | — | 98+ absente de la question | **confirmé**, hors sujet strict : ni ce cadre, ni un multifilament |
+| F15 | Deux guides en ligne conseillent un hybride pour ce cadre, sans essai déclaré de ce montage | iq.tennis : polyester en montants, multifilament en travers, 48-52 lb ; Racqix : autres couples | L3 faible (liens affiliés chez iq.tennis) | https://iq.tennis/articles/yonex-ezone ; https://www.racqix.com/en/tennis-racquets/yonex-ezone-98-2025/string-guide | 2027-01-01 | « Poly mains, multifilament crosses » ; Racqix : « Specification-matched; not presented as personally playtested. » | Racqix écrit RA 68 pour ce cadre, contredit par F1 | — | **signal** ; ne pas citer Racqix |
+| F16 | Fil du forum : l’auteur joue un polyester / polyester et le trouve raide ; il corrige ensuite sa tension | 51/48 lb annoncés, puis 52/50 lb | L4 | https://tt.tennis-warehouse.com/index.php?threads/just-got-the-ezone-98.807048/ | 2027-01-01 | « Feels board like with these at 51/48. » ; « I was now told the tensions were 52/50. » | — | — | **signal** |
+| F17 | Même fil : le membre passé à « multi poly » (multifilament « bi phase » en montants) joue une EZONE **100**, pas une 98 | — | L4 | https://tt.tennis-warehouse.com/index.php?threads/just-got-the-ezone-98.807048/ | 2027-01-01 | « I use the ezone 100 which doesn’t feel the same as the 98 probably but the multi mains (bi phase) really changed the feel » | — | fiche EZONE 100 : RA 68 | **signal** ; **contredit le §1** |
+| F18 | Shelton, cadre et cordages | EZONE 98 ; Poly Tour Rev / Poly Tour Pro (deux polyesters) | L3 | https://www.tennisnerd.net/gear/racquets/racquets-and-apparel-in-turin-atp-finals-gear-preview/70621 (12/11/2026) ; https://www.tennisnerd.net/gear/racquets/pro-player-racquets/ben-sheltons-racquet-player-profile/40929 (mis à jour le 30/11/2026) | 2027-01-01 | « Yonex EZONE 98 / Yonex PT Rev / PT Pro (54/57 lbs) » ; « seems to have settled on the Yonex Ezone 98 » | FA22 et FA24 du dossier `bilan-materiel-tennis-2026` (Yonex, L0, lu le 03/12/2026) | Rev 205, Pro 220, **non mesurées** ; indice 30, Ferme, à 54/57 lb comme à 24 kg | **confirmé** au 30/11/2026 ; réserve F4 obligatoire |
+| F19 | Shelton, tension de chaque cordage | 12/11 : « 54/57 » (ordre non expliqué) ; 30/11 : Rev à **57** lb, Pro à **54** lb | L3 | idem F18 | 2027-01-01 | « Yonex PolyTour Rev at 57 lbs and Yonex PolyTour Pro at 54 lbs » | même site, deux pages | même moyenne (55,5 lb), donc même indice : 30 | **divergent entre pages** : écrire « 54 et 57 lb » sans attribuer, ou donner les deux versions |
+| F20 | Vidéos de la ligne : chaîne, date, intérêt, cordage | tableau C ci-dessous | L3 | pages YouTube (titre, date et description lus) | 2027-01-01 | voir tableau C | — | — | **confirmé** pour lien, chaîne, date, intérêt ; contenu parlé **non vérifié** |
+
+#### Tableau A — indice et palier à RA 63 (F5)
+
+Colonnes : polyester intégral · hybride polyester en montants · hybride multifilament en montants · multifilament intégral. Paliers : C Confortable, S Standard, F Ferme, TF Très ferme.
+
+| Couple | 24/24 kg | 22/22 kg | 24/22 kg (départ du configurateur) |
+|---|---|---|---|
+| Luxilon 4G † / Wilson NXT † | 38 TF · 33 F · 32 F · 26 S | 37 TF · 32 F · 31 F · 25 S | 37 TF · 32 F · 31 F · 25 S |
+| Tecnifibre Razor Code † / X-One Biphase † | 33 F · 30 F · 29 S · 25 S | 32 F · 29 S · 28 S · 24 C | 33 F · 29 S · 28 S · 24 C |
+| Tecnifibre Ice Code † / NRG2 † | 31 F · 28 S · 28 S · 24 C | 30 F · 27 S · 27 S · 23 C | 30 F · 28 S · 27 S · 24 C |
+| Solinco Hyper-G † / Vanquish † (ajout) | 30 F · 28 S · 27 S · 24 C | 29 S · 27 S · 26 S · 23 C | 30 F · 27 S · 27 S · 24 C |
+| Luxilon ALU Power Soft † / X-One Biphase † | 28 S · 27 S · 26 S · 25 S | 27 S · 26 S · 25 S · 24 C | 28 S · 26 S · 26 S · 24 C |
+
+24/22 kg donne les mêmes valeurs que 23/23 kg : l'indice lit la tension moyenne.
+
+#### Tableau B — de 18 à 28 kg, même tension dans les deux sens, RA 63 (F6)
+
+Onze valeurs par ligne : 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 kg. « Dès 32 », « dès 35 » : première tension de la plage qui atteint le seuil.
+
+| Couple | Montage | Indices | Dès 32 | Dès 35 |
+|---|---|---|---|---|
+| 4G / NXT | polyester intégral | 35 35 36 36 37 37 38 38 39 39 40 | 18 kg | 18 kg |
+| | polyester en montants | 30 30 31 31 32 32 33 33 34 34 35 | 22 kg | 28 kg |
+| | multifilament en montants | 29 29 30 30 31 31 32 32 33 33 34 | 24 kg | jamais |
+| | multifilament intégral | 23 23 24 24 25 25 26 26 27 27 28 | jamais | jamais |
+| Razor Code / X-One Biphase | polyester intégral | 30 31 31 32 32 33 33 34 34 35 35 | 21 kg | 27 kg |
+| | polyester en montants | 27 27 28 28 29 29 30 30 31 31 32 | 28 kg | jamais |
+| | multifilament en montants | 26 26 27 27 28 28 29 29 30 30 31 | jamais | jamais |
+| | multifilament intégral | 22 22 23 23 24 24 25 25 26 26 27 | jamais | jamais |
+| Ice Code / NRG2 | polyester intégral | 28 28 29 29 30 30 31 31 32 32 33 | 26 kg | jamais |
+| | polyester en montants | 25 26 26 27 27 28 28 29 29 30 30 | jamais | jamais |
+| | multifilament en montants | 25 25 26 26 27 27 28 28 29 29 30 | jamais | jamais |
+| | multifilament intégral | 21 22 22 23 23 24 24 25 25 26 26 | jamais | jamais |
+| Hyper-G / Vanquish | polyester intégral | 27 28 28 29 29 30 30 31 31 32 32 | 27 kg | jamais |
+| | polyester en montants | 25 25 26 26 27 27 28 28 29 29 30 | jamais | jamais |
+| | multifilament en montants | 24 25 25 26 26 27 27 28 28 29 29 | jamais | jamais |
+| | multifilament intégral | 21 22 22 23 23 24 24 25 25 26 26 | jamais | jamais |
+| ALU Power Soft / X-One Biphase | polyester intégral | 25 26 26 27 27 28 28 29 29 30 30 | jamais | jamais |
+| | polyester en montants | 24 24 25 25 26 26 27 27 28 28 29 | jamais | jamais |
+| | multifilament en montants | 23 24 24 25 25 26 26 27 27 28 28 | jamais | jamais |
+| | multifilament intégral | 22 22 23 23 24 24 25 25 26 26 27 | jamais | jamais |
+
+« Jamais » vaut pour 18 à 28 kg seulement. La plage publiée du cadre va de 20,4 à 27,2 kg (F4) : 18, 19, 20 et 28 kg en sortent.
+
+#### Tableau C — les trois vidéos de la ligne (F20)
+
+| Vidéo | Chaîne, date, durée | Intérêt visible | Cordage et tension |
+|---|---|---|---|
+| https://www.youtube.com/watch?v=LNc_YYPz9X0 | Rackets & Runners, 25/11/2026, 19 min ; présentée par Luca Berg | revendeur : classement des **ventes de son magasin** (« top 5 best selling rackets at the store in 2026 »), liens vers ses fiches ; EZONE 98 n° 5 (« 3:37 Number 5: Yonex Ezone 98 ») | aucun dans la description |
+| https://www.youtube.com/watch?v=s49L5hSb8Uo | Rackets & Runners, 10/11/2026, 41 min ; Luca Berg | revendeur (lien du magasin) | aucun dans la description ; le rang « A » de la ligne n'y figure pas |
+| https://www.youtube.com/watch?v=co5jNRSMnDE | TennCom, 19/09/2026, 14 min ; « Beckett » | « Affiliate Links and Discount Codes » ; vend des cordages (Grapplesnake Canada, « My Custom String ») | « My fav strings in the EZONE 98 » : Grapplesnake Soldier en montants, Toroline A5 (polyester) en travers ; **tension non publiée** dans la description |
+
+Prêt ou don des raquettes : non précisé dans les trois descriptions. Les sous-titres passent par une adresse que le `robots.txt` de YouTube interdit aux robots : non lus.
+
+#### Réponses aux questions du brief et de la ligne
+
+- **Q1** : **confirmé**. La fiche décrit la 2025 (8e génération) ; RA 63 est la mesure TWU de cette génération (F1 à F3). « RA 63-65 » (avis du comité) : sans source, ne pas écrire.
+- **Q2** : **confirmé** (F5 à F7). Les 16 valeurs du brief sont justes ; toutes les rigidités sont †. Le brief annonçait huit rigidités : ses quatre couples emploient **sept** cordages (X-One Biphase sert deux fois).
+- **Q3** : **tranché : 665**. L'écart vient des huit fiches Toroline en polyester (O-Toro, Snap, Spin, Tour, Super Toro, Cash, Snapper, A5), mesurées par TWU mais consignées en commentaire de la base, sans statut `appliquee`. 38 × 15 = 570 combinaisons, 556 retenues sans elles ; 46 × 15 = 690, **665** avec elles. L'étendue (23 à 33, 0 à 7 points) est la même dans les deux cas. Le texte dit « où le polyester, plus rigide, est en montants ».
+- **Q4** : **confirmé en L2** seulement (F4). L0 non lu : voir « Introuvable ».
+- **Q5** : **introuvable** (ci-dessous).
+- **Q6** : **partiel** (F20). « TennCom change à la fois cordage, tension et plomb » n'est **pas vérifié** ; la description dit seulement « testing new string setups and customization options ».
+- **Q7** : **confirmé** au 30/11/2026 pour cadre et cordages ; **divergent** pour la tension de chacun (F18, F19). Aucune source plus récente trouvée.
+- **Écart avec un polyester plein, même tension** (question de la ligne) : 5, 3, 3, 2 et 1 points à 24 kg, polyester en montants, dans l'ordre du tableau A ; 6, 4, 3, 3 et 2, multifilament en montants.
+- **Tension relative montants / travers, source primaire** : **introuvable** ; déjà instruit (F28 de `guide-tension-cordage-tennis.md`), recherche refaite ce jour sans résultat L0. Les usages de revendeurs et de médias se contredisent. L'indice lit la moyenne.
 
 ### Introuvable
 
-- …
+- **Essai publié de l'EZONE 98 (2025) en multifilament / polyester, dans un sens ou l'autre, avec couple et tension.** Trois recherches le 01/01/2027, pages F12 à F17 ouvertes. On trouve des conseils, un essai en polyester intégral (génération 2020) et des essais sans cordage publié. **Aucune sensation ne peut donc être écrite pour ce montage.** Formulation défendable : « nous n'avons pas trouvé d'essai publié… au 1er janvier 2027 », pas « il n'en existe aucun ».
+  - Trace la plus proche, L4 : un membre de Talk Tennis dit un hybride Poly Tour / Rexis à 52 (unité non écrite) plus doux, avec moins d'effet, sur une EZONE 98 de génération non précisée (https://tt.tennis-warehouse.com/index.php?threads/ezone-98-opinions.690288/). Signal, non écrivable comme fait.
+- **Plage de tension en L0.** `www.yonex.com/agents.md`, lu ce jour, exige désormais Web Bot Auth, comme us.yonex.com : aucune page produit ouverte. Un extrait de moteur donne 45-60 lb ; ce n'est pas une source.
+- **Tennis.com (RA 62, swingweight 318)** : son `robots.txt` interdit les robots d'Anthropic ; page non rouverte. Valeurs du brief **non revérifiées** : ne pas les citer. L'écart de 1 point ne contredit pas F1.
+- **Cadre réel de Shelton** : poids, équilibre, swingweight inconnus (Tennisnerd : « We will update this post as soon as we know more »).
+- **Date de la prochaine EZONE 98** : rien trouvé.
 
 ### Divergences avec la base (pour `tsa-core`)
 
 | Produit | Champ | Base | Source externe (niveau, URL) | Écart |
 |---|---|---|---|---|
+| `yonex-ezone-98` | RA, poids, tamis, plan | 63 ; 305 g ; 98 in² ; 16x19 | F1 à F3 | **aucun** |
+| `yonex-ezone-98` | génération | non nommée (variante « 98 ») | 2025, 8e (F3) | précision à envisager, comme « 100 (2025) » ; aucune valeur en jeu |
+| huit polyesters Toroline | statut de provenance | commentaire de la base, pas d'entrée `appliquee` | — | cause de l'écart 556 / 665 ; chantier déjà connu de `tsa-core` |
 
 ### Points glissants repérés
 
-- …
+- **L'hybride n'est pas mesuré.** L'indice est une estimation du site à partir de deux rigidités mesurées séparément. Écrire « estimé ».
+- **La baisse vient du polyester, pas de l'hybride en soi** : 5 points avec le 4G, 1 avec l'ALU Power Soft. 27 couples sur 665 ne baissent pas du tout (F8).
+- **« Le sens se choisit au jeu : 0 à 2 points »** est juste, mais le palier peut changer : Razor Code / X-One Biphase, 30 Ferme puis 29 Standard à 24 kg. À 22 kg et à 24/22 kg, les deux sens sont Standard : nommer la tension.
+- **4G / NXT au seuil** : 33 et 32 à 24 kg, donc au seuil bras sensible ou au-dessus, dans les deux sens ; à 24/22 kg, 32 et 31. Le dire comme un constat.
+- **Jauge.** La rigidité est celle de la jauge la plus rigide mesurée : Razor Code 242,9 en 1,30 mais 229,2 en 1,25 et 216,6 en 1,20 ; X-One Biphase 166,9 en 1,24 et 145,7 en 1,18. Ice Code et Vanquish : seule la 1,30 est mesurée.
+- **NXT** : série suspecte (sa 1,35 est mesurée plus souple), valeur conservée par exemption datée. Razor Code / X-One Biphase est un exemple plus solide.
+- **« Plush » (F13) et « board like » (F16)** décrivent des montages différents : ne pas les opposer, ne pas en tirer l'effet du cordage.
+- **TennisCompanion et iq.tennis disent « comfort »** : préférence de jeu, jamais un effet sur le bras.
+- **Shelton** : polyester / polyester, donc **pas** le montage de la question ; ses deux rigidités ne sont pas † ; son indice se dit « transposé sur la raquette du commerce ».
+- **Ventes d'un magasin, tier list et classement TSA** sont trois natures différentes (F2 de la charte).
 
 ---
 
@@ -196,7 +297,13 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 | # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | couverture | | | | | | | |
+| I1 | couverture | — | inchangée (brief) | — | — | — | — | |
+| I2 | corps, passage sur Shelton (**premier choix**) | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06420.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | joueur de face, en course, raquette et balle visibles, 4752 × 2672 ; aucun panneau ; petit logo de tenue | |
+| I3 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06288.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | volée basse, tamis visible, « BASEL » au sol, 4752 × 2672 | |
+| I4 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06235.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | préparation de revers, 4599 × 2586 ; grand panneau « J. Safra Sarasin » (admis, charte v1.5) | |
+| I5 | corps, **prioritaire** | 2 | graphique par script : tableau A, 24/24 kg (F5), paliers, seuils 32 et 35 | Tennis String Advisor | création du site | légende : RA 63, 24 kg, base au 2027-01-01, hybrides « estimés » | aucune marque hors noms de cordages | |
+
+Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octobre 2026 (description Commons : « Ben Shelton in action at Swiss Indoors Basel on 29 October 2026, where the top seed was defeated by Swiss wildcard Jérôme Kym »). Images vues en vignette, rien n'a été téléchargé dans le dépôt. Ne pas écrire dans la légende que la raquette photographiée est le modèle du commerce (F4), ni son cordage de ce jour-là (non sourcé).
 
 ---
 
@@ -204,6 +311,8 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 - **Q-1** · de `tsa-acquisition` à l'orchestrateur · 2027-01-01 — Après la fusion de la PR #206, poser dans `montage-hybride-cordage-tennis` §4 et `hybrid-tennis-string-setup` §4 un lien vers `#ezone-98-hybride` / `#ezone-98-hybrid` (ancre « le même calcul sur une EZONE 98 » · « the same calculation on an EZONE 98 »). Rien à faire avant.
 - **Q-2** · de `tsa-acquisition` à l'orchestrateur, pour Pierre · 2027-01-01 — Support confirmé pour cette ligne. Pour les suivantes : ne plus ajouter de section consacrée à un seul modèle dans cet article (ce serait la troisième) et prévoir un autre support. Non bloquant.
+- **Q-3** · de `tsa-pigiste` à `tsa-redacteur` · 2027-01-01 — Trois points du §1 à ne pas reprendre : (a) le membre du forum en « multi poly » joue une EZONE **100** (F17), ce n'est donc pas un témoignage sur la 98 ; (b) Tennis.com, RA 62 / 318, non revérifié ; (c) 556 couples, remplacé par 665 (F8).
+- **Q-4** · de `tsa-pigiste` à l'orchestrateur · 2027-01-01 — Shelton : Tennisnerd donne « 54/57 » le 12/11 et Rev 57 / Pro 54 le 30/11 (F19). `bilan-materiel-tennis-2026` publie 54 lb en montants et 57 en travers ; l'indice (30) ne change pas, les bornes de la note du tableau si (29 et 32 dans l'ordre publié, 30 et 31 dans l'autre). Vérification en circuit court à prévoir, hors de cette PR.
 
 ---
 
@@ -263,3 +372,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 ## 7. Journal
 
 - 2027-01-01 · `tsa-acquisition` — brief SEO (§1) : support confirmé, section 6 courte, balises inchangées, mise à jour planifiée confirmée au 2027-10-09. Bing et Google n'ont servi aucun résultat au client automatisé (non contourné). Fil du forum ouvert : il ne pose pas la question telle que la ligne la formule. Indices calculés avec le moteur, à refaire par le pigiste. Q-1 et Q-2 au §4. RELAIS → `tsa-pigiste`.
+- 2027-01-01 · `tsa-pigiste` — dossier de faits (§2, F1 à F20, tableaux A à C) et iconographie (§3). Indices refaits avec le moteur : les 16 valeurs du brief sont justes ; 665 couples, pas 556. RA 63 confirmé par TWU, aucun écart avec la base. Essai de l'EZONE 98 en multifilament / polyester : introuvable. Photos de Shelton, Bâle 29/10/2026, CC BY-SA 4.0. Hôtes non lus : www.yonex.com (Web Bot Auth), tennis.com (robots d'Anthropic interdits) ; racketsandrunners.ca (Web Bot Auth), pages produit non ouvertes. Q-3 et Q-4 au §4. RELAIS → `tsa-redacteur`.
