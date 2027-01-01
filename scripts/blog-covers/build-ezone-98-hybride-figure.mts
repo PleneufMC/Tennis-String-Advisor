@@ -224,7 +224,7 @@ function expectations(lang: Lang): string[] {
         `${d(g4)} points with Luxilon 4G and NXT, only one with ALU Power Soft`,
         `stays at ${g4.polyMains} or ${g4.multiMains} depending on the direction`,
         `full ALU Power Soft gives ${alu.full}, less than Razor Code in a hybrid (${razor.polyMains} or ${razor.multiMains})`,
-        `Across the ${g.pairs} pairs`, `${g.dropMin} to ${g.dropMax} points below`, `never by more than ${g.invMax}`,
+        `Across the ${g.pairs} pairs`, `${g.dropMin} to ${g.dropMax} points below`, `never more than ${g.invMax}`,
         `shows ${r2422[0]} instead of ${razor.polyMains}`,
         `goes from ${razor.polyMains} (${q(razor.polyMains)}) to ${razor.multiMains} (${q(razor.multiMains)})`,
         `range from ${Math.min(...hyb)} to ${Math.max(...hyb)}`,
