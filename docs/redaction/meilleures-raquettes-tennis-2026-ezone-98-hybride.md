@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride` (worktree `C:\Users\plene\Documents\_wt\redac-ezone-98`) |
 | Ouvert le | 2027-01-01, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-2` (score 2,9, rang 2 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | passe finale et contrôles faits (2027-01-01) ; contre-vérification ciblée du pigiste attendue avant la PR |
+| Statut | vérification soldée ; PR #207 ouverte le 2027-01-01, **en attente du GO de Pierre** (charte §6) |
 | Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; confirmée par `tsa-acquisition` le 2027-01-01 |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -603,3 +603,4 @@ rendu conforme
 
 La page EN ne gère pas le thème sombre (elle reste claire quand le système est sombre), sur `origin/main` aussi. La classe `dark` y a été forcée pour vérifier le graphique ; les légendes pâles sur fond clair n'apparaissent que dans ce cas forcé. À 390 px, le tableau défile dans son cadre. Non vérifié : liens externes (rouverts par le pigiste au §5), autres navigateurs.
 - 2027-01-01 · `tsa-pigiste` — contre-vérification ciblée du commit `18838e0` (§5) : C-1, C-2, S-1 à S-6, P-1, P-2, FAQ EN et son `FAQPage`. **Conforme**, aucun écart restant. Q-4 (tensions de Shelton dans le bilan 2026) reste ouverte, hors de cette PR. RELAIS → `tsa-redacteur` (étape 7).
+- 2027-01-01 · orchestrateur — contre-vérification lue (conforme), branche poussée, PR #207 ouverte (étape 7). En attente du GO de Pierre. Aucune fusion.
