@@ -502,6 +502,17 @@ Entre parenthèses, la valeur avant arrondi. Balayage Python : 46 polyesters, 15
 | Cadre de Shelton | Yonex | F18 : source datée, réserve écrite |
 | Position par rapport au seuil bras sensible (32) | médecin | F10 : constat sur l'indice, aucun effet annoncé, renvoi vers un professionnel de santé en cas de douleur persistante |
 
+### Contre-vérification du commit `18838e0` (2027-01-01)
+
+Lecture limitée aux phrases touchées, FR et EN ; aucun contrôle relancé.
+
+- **C-1, C-2** : appliquées telles que demandées, FR et EN. Les deux lignes « sans défense » du test de glissance sont levées (F19, F13).
+- **S-1 à S-6** : appliquées, FR et EN selon le cas ; « une excellente option » et la préférence pour le polyester sont bien sur la page de TennisCompanion (F12) ; « le même indice ou un point de plus » à RA 64 est exact (F11).
+- **P-1, P-2** : liens posés, aucun mot changé ; la fiche `yonex-ezone-98` existe dans la base, les ancres `#court-commerce` et `#court-to-shop` existent dans les bilans.
+- **FAQ EN** : texte affiché et `FAQPage` identiques mot pour mot. Motif anglais de `--check` aligné sur la phrase, chiffre toujours recalculé.
+
+**Conclusion : conforme.** Aucun écart restant. Cette conclusion remplace celle du premier passage.
+
 ---
 
 ## 6. Revue SEO — `tsa-acquisition`
@@ -591,3 +602,4 @@ rendu conforme
 ```
 
 La page EN ne gère pas le thème sombre (elle reste claire quand le système est sombre), sur `origin/main` aussi. La classe `dark` y a été forcée pour vérifier le graphique ; les légendes pâles sur fond clair n'apparaissent que dans ce cas forcé. À 390 px, le tableau défile dans son cadre. Non vérifié : liens externes (rouverts par le pigiste au §5), autres navigateurs.
+- 2027-01-01 · `tsa-pigiste` — contre-vérification ciblée du commit `18838e0` (§5) : C-1, C-2, S-1 à S-6, P-1, P-2, FAQ EN et son `FAQPage`. **Conforme**, aucun écart restant. Q-4 (tensions de Shelton dans le bilan 2026) reste ouverte, hors de cette PR. RELAIS → `tsa-redacteur` (étape 7).
