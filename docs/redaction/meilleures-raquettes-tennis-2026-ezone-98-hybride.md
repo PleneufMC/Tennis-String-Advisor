@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride` (worktree `C:\Users\plene\Documents\_wt\redac-ezone-98`) |
 | Ouvert le | 2027-01-01, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-2` (score 2,9, rang 2 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | rédaction |
+| Statut | fact-check et passe SEO |
 | Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; confirmée par `tsa-acquisition` le 2027-01-01 |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -297,11 +297,11 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 | # | Emplacement | Voie | Page de l'image ou prompt | Auteur | Licence (lue le) | Obligations | Risques (marque, personne, texte incrusté) | Décision du rédacteur |
 |---|---|---|---|---|---|---|---|---|
-| I1 | couverture | — | inchangée (brief) | — | — | — | — | |
-| I2 | corps, passage sur Shelton (**premier choix**) | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06420.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | joueur de face, en course, raquette et balle visibles, 4752 × 2672 ; aucun panneau ; petit logo de tenue | |
-| I3 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06288.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | volée basse, tamis visible, « BASEL » au sol, 4752 × 2672 | |
-| I4 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06235.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | préparation de revers, 4599 × 2586 ; grand panneau « J. Safra Sarasin » (admis, charte v1.5) | |
-| I5 | corps, **prioritaire** | 2 | graphique par script : tableau A, 24/24 kg (F5), paliers, seuils 32 et 35 | Tennis String Advisor | création du site | légende : RA 63, 24 kg, base au 2027-01-01, hybrides « estimés » | aucune marque hors noms de cordages | |
+| I1 | couverture | — | inchangée (brief) | — | — | — | — | **inchangée** |
+| I2 | corps, passage sur Shelton (**premier choix**) | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06420.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | joueur de face, en course, raquette et balle visibles, 4752 × 2672 ; aucun panneau ; petit logo de tenue | **retenue** : `public/blog/images/shelton-bale-2026.webp`, 1200 × 800, recadrée ; licence et auteur relus par l'API Commons le 2027-01-01 ; image ouverte et regardée avant intégration ; inscrite dans `CREDITS.md` |
+| I3 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06288.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | volée basse, tamis visible, « BASEL » au sol, 4752 × 2672 | non retenue : joueur de profil, visage baissé, I2 plus lisible |
+| I4 | idem | 1 | https://commons.wikimedia.org/wiki/File:Ben_Shelton_in_action_at_Swiss_Indoors_Basel_on_29_October_2026_DSC06235.jpg | Peter Arnold | CC BY-SA 4.0 (page ouverte, lue le 2027-01-01) | crédit « Peter Arnold », lien vers la page et la licence, « recadrée » le cas échéant, partage à l’identique | préparation de revers, 4599 × 2586 ; grand panneau « J. Safra Sarasin » (admis, charte v1.5) | non retenue : une seule photo suffit à la section |
+| I5 | corps, **prioritaire** | 2 | graphique par script : tableau A, 24/24 kg (F5), paliers, seuils 32 et 35 | Tennis String Advisor | création du site | légende : RA 63, 24 kg, base au 2027-01-01, hybrides « estimés » | aucune marque hors noms de cordages | **retenu** : `scripts/blog-covers/build-ezone-98-hybride-figure.mts` génère le graphique ET le tableau (FR, EN) ; `--check` relit aussi 12 phrases chiffrées par langue |
 
 Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octobre 2026 (description Commons : « Ben Shelton in action at Swiss Indoors Basel on 29 October 2026, where the top seed was defeated by Swiss wildcard Jérôme Kym »). Images vues en vignette, rien n'a été téléchargé dans le dépôt. Ne pas écrire dans la légende que la raquette photographiée est le modèle du commerce (F4), ni son cordage de ce jour-là (non sourcé).
 
@@ -313,6 +313,9 @@ Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octob
 - **Q-2** · de `tsa-acquisition` à l'orchestrateur, pour Pierre · 2027-01-01 — Support confirmé pour cette ligne. Pour les suivantes : ne plus ajouter de section consacrée à un seul modèle dans cet article (ce serait la troisième) et prévoir un autre support. Non bloquant.
 - **Q-3** · de `tsa-pigiste` à `tsa-redacteur` · 2027-01-01 — Trois points du §1 à ne pas reprendre : (a) le membre du forum en « multi poly » joue une EZONE **100** (F17), ce n'est donc pas un témoignage sur la 98 ; (b) Tennis.com, RA 62 / 318, non revérifié ; (c) 556 couples, remplacé par 665 (F8).
 - **Q-4** · de `tsa-pigiste` à l'orchestrateur · 2027-01-01 — Shelton : Tennisnerd donne « 54/57 » le 12/11 et Rev 57 / Pro 54 le 30/11 (F19). `bilan-materiel-tennis-2026` publie 54 lb en montants et 57 en travers ; l'indice (30) ne change pas, les bornes de la note du tableau si (29 et 32 dans l'ordre publié, 30 et 31 dans l'autre). Vérification en circuit court à prévoir, hors de cette PR.
+- **R-3** · de `tsa-redacteur` · 2027-01-01 — Q-3 appliquée : ni le membre du forum, ni Tennis.com, ni 556 ne figurent dans l'article (le fil du forum n'est pas cité du tout).
+- **Q-5** · de `tsa-redacteur` à `tsa-acquisition` · 2027-01-01 — À reporter dans le `<head>` des deux articles, non touché ici : (a) `dateModified` du JSON-LD et `article:modified_time` s'il existe, au `2027-01-01` ; (b) `FAQPage` : ajouter la cinquième question, mot pour mot depuis la page (« Quel indice de fermeté pour une EZONE 98 en hybride ? » ; « How firm is an EZONE 98 with a hybrid setup? ») ; (c) `sitemap.ts`, `modified` des deux slugs au `2027-01-01` (`audit:jsonld` compare) ; (d) durée de lecture passée de 14 à 16 min dans les deux articles : la carte des deux index dit encore 14 min (fichiers aussi modifiés par #206, se limiter à cette ligne). Les deux bilans 2026 ne gagnent qu'un lien, sans chiffre : leurs dates ne bougent pas.
+- **Q-6** · de `tsa-redacteur` à `tsa-pigiste` · 2027-01-01 — À vérifier en priorité : la traduction de « slightly plusher » par « légèrement plus moelleuse » (F13), et « nous n'avons trouvé aucun essai publié… » (Q5).
 
 ---
 
@@ -326,6 +329,39 @@ tableaux, telle qu'elle est écrite. Champs : voir l'en-tête de
 
 ```valeurs-produit
 # sujet                                   | champ           | valeur citée | où
+raquette yonex-ezone-98                   | ra              | 63           | FR/EN §6, tableau, graphique, FAQ
+cordage luxilon-4g                        | rigidite        | 286,9        | FR tableau §6
+cordage luxilon-4g                        | rigidite        | 286.9        | EN table §6
+cordage luxilon-4g                        | type            | Polyester    | FR/EN §6
+cordage tecnifibre-razor-code             | rigidite        | 242,9        | FR tableau §6
+cordage tecnifibre-razor-code             | rigidite        | 242.9        | EN table §6
+cordage tecnifibre-razor-code             | type            | Polyester    | FR/EN §6
+cordage tecnifibre-ice-code               | rigidite        | 221,2        | FR tableau §6
+cordage tecnifibre-ice-code               | rigidite        | 221.2        | EN table §6
+cordage tecnifibre-ice-code               | type            | Polyester    | FR/EN §6
+cordage luxilon-alu-power-soft            | rigidite        | 197,7        | FR tableau §6
+cordage luxilon-alu-power-soft            | rigidite        | 197.7        | EN table §6
+cordage luxilon-alu-power-soft            | type            | Polyester    | FR/EN §6
+cordage wilson-nxt                        | rigidite        | 173,7        | FR tableau §6
+cordage wilson-nxt                        | rigidite        | 173.7        | EN table §6
+cordage wilson-nxt                        | type            | Multifilament | FR/EN §6
+cordage tecnifibre-x-one-biphase          | rigidite        | 166,9        | FR tableau §6
+cordage tecnifibre-x-one-biphase          | rigidite        | 166.9        | EN table §6
+cordage tecnifibre-x-one-biphase          | type            | Multifilament | FR/EN §6
+cordage tecnifibre-nrg2                   | rigidite        | 164          | FR tableau §6
+cordage tecnifibre-nrg2                   | rigidite        | 164          | EN table §6
+cordage tecnifibre-nrg2                   | type            | Multifilament | FR/EN §6
+rcs yonex-ezone-98 + luxilon-4g @ 24 | rcs | 38 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + tecnifibre-razor-code @ 24 | rcs | 33 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + tecnifibre-ice-code @ 24 | rcs | 31 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + luxilon-alu-power-soft @ 24 | rcs | 28 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + wilson-nxt @ 24 | rcs | 26 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + tecnifibre-x-one-biphase @ 24 | rcs | 25 | FR/EN tableau et graphique §6 (intégral)
+rcs yonex-ezone-98 + tecnifibre-nrg2 @ 24 | rcs | 24 | FR/EN tableau et graphique §6 (intégral)
+cordage yonex-poly-tour-rev               | type            | Polyester    | FR/EN §6 (Shelton)
+cordage yonex-poly-tour-pro               | type            | Polyester    | FR/EN §6 (Shelton)
+# Hors de portée de l'outil : les indices d'hybride (26 à 33) et le décompte des 665 couples ; contrôlés par
+# npx --yes tsx scripts/blog-covers/build-ezone-98-hybride-figure.mts --check (moteur réel).
 ```
 
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
@@ -373,3 +409,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 - 2027-01-01 · `tsa-acquisition` — brief SEO (§1) : support confirmé, section 6 courte, balises inchangées, mise à jour planifiée confirmée au 2027-10-09. Bing et Google n'ont servi aucun résultat au client automatisé (non contourné). Fil du forum ouvert : il ne pose pas la question telle que la ligne la formule. Indices calculés avec le moteur, à refaire par le pigiste. Q-1 et Q-2 au §4. RELAIS → `tsa-pigiste`.
 - 2027-01-01 · `tsa-pigiste` — dossier de faits (§2, F1 à F20, tableaux A à C) et iconographie (§3). Indices refaits avec le moteur : les 16 valeurs du brief sont justes ; 665 couples, pas 556. RA 63 confirmé par TWU, aucun écart avec la base. Essai de l'EZONE 98 en multifilament / polyester : introuvable. Photos de Shelton, Bâle 29/10/2026, CC BY-SA 4.0. Hôtes non lus : www.yonex.com (Web Bot Auth), tennis.com (robots d'Anthropic interdits) ; racketsandrunners.ca (Web Bot Auth), pages produit non ouvertes. Q-3 et Q-4 au §4. RELAIS → `tsa-redacteur`.
+- 2027-01-01 · `tsa-redacteur` — section 6 FR et EN (tableau et graphique générés, photo de Ben Shelton), sommaire FR (la page EN n'en a pas), sections suivantes renumérotées 7 et 8 (ancres inchangées, aucun renvoi interne vers leurs numéros), FAQ visible, une puce de verdict, sources, date visible. Lien entrant posé dans les deux bilans 2026. Écarts au brief : lien entrant non posé dans `comparer-deux-montages-cordage-tension`, aucune phrase ne s'y prête sans détour ; plage de tension du cadre (F4) laissée de côté pour tenir la longueur ; ajout du constat « changer de polyester peut compter davantage que passer à l'hybride » (tableau A). Tension de Shelton écrite « à 54 et 57 lb » sans attribuer (F19). Hyper-G / Vanquish laissé de côté (quatre couples suffisent). `<head>`, sitemap et index non touchés : Q-5. Build complet non lancé (étape 6). RELAIS → `tsa-pigiste` (fact-check) et `tsa-acquisition` (passe on-page), en parallèle.
