@@ -7,8 +7,8 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride` (worktree `C:\Users\plene\Documents\_wt\redac-ezone-98`) |
 | Ouvert le | 2027-01-01, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-2` (score 2,9, rang 2 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | brief |
-| Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; à confirmer par `tsa-acquisition` |
+| Statut | dossier de faits |
+| Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; confirmée par `tsa-acquisition` le 2027-01-01 |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
 > On n'écrit que dans ses sections ; on répond aux questions qui nous sont
@@ -64,62 +64,100 @@ Export CSV du 2027-01-01 09:30. Recopié tel quel ; l'avis du comité est tronqu
 
 ### Requête et intention
 
-- Requête principale FR : …
-- Requête principale EN : …
-- Requêtes secondaires : …
-- Intention, en une phrase (ce que le lecteur veut savoir ou décider) : …
+- Requête principale FR : « cordage hybride ezone 98 » (variantes : « quel cordage pour yonex ezone 98 », « ezone 98 multifilament polyester »).
+- Requête principale EN : « ezone 98 hybrid string setup » (variantes : « best strings for ezone 98 », « ezone 98 multi poly »).
+- Requêtes secondaires : « ezone 98 RA » / « ezone 98 stiffness » ; « multi mains poly crosses » / « multifilament en montants ».
+- Intention : le joueur a déjà (ou va acheter) une EZONE 98 et veut savoir ce que change un hybride multifilament / polyester, par rapport à un polyester intégral, avant de payer la pose.
+- Volume : non mesurable (Search Console et GA4 en échec dans la feuille, Bing Webmaster Tools non branché). Longue traîne : une section courte, jamais une page dédiée.
+- **Ce que dit vraiment le fil du forum** (ouvert le 01/01/2027, L4, signal seulement) : l'auteur (25/12/2026) ne demande pas un avis sur un hybride multi/mono. Il joue deux cordages nommés « a5 spin infrared » et « a5 », à 51/48 lb, trouve le cadre « board like », et cite « hybrids » parmi ses options. C'est un autre membre qui dit être passé du polyester intégral à « multi poly », multifilament **en montants** (« bi phase »). La question de la ligne est donc une reformulation. Deux conséquences : traiter les **deux sens** de montage, et ne pas écrire « les joueurs se demandent… » d'après ce fil.
 
 ### Durée de vie (evergreen d'abord, charte §1)
 
-- Durée de vie attendue : … (des années · une saison · quelques semaines)
-- Pourquoi : … (intention durable, ou raison qui justifie l'exception d'actualité)
-- Année dans le titre ou le slug : non · oui, parce que … → date de mise à jour planifiée en en-tête
+- Durée de vie attendue : la méthode (même cadre, polyester intégral contre hybride, lire l'écart d'indice) dure des années ; les chiffres, tant que la fiche EZONE 98 (RA 63) et les rigidités citées ne changent pas.
+- Pourquoi : choisir un cordage pour un cadre qu'on possède est une intention durable, qui survit à l'arrêt de la vente du modèle.
+- Année dans le titre ou le slug : oui, déjà en ligne (classement daté). **Mise à jour planifiée confirmée : 2027-10-09 au plus tard.** Revue anticipée de la section si Yonex met en vente une nouvelle EZONE 98, ou si la base change le RA de la fiche ou une rigidité citée.
 
 ### SERP observée
 
-Un relevé est un indice (personnalisation, localisation), pas une mesure : moteur, date et requête exacte.
+Relevés du 2027-01-01 par client automatisé : un indice, pas une mesure.
 
 | Moteur | Date | Rang | Résultat | Ce qu'il couvre | Ce qu'il rate |
 |---|---|---|---|---|---|
-| Bing | | | | | |
-| Google | | | | | |
+| Bing (`ezone 98 hybrid string setup`, `setlang=en`) | 2027-01-01 | — | « There are no results » servi au client automatisé | — | Page vide pour un robot, non contournée (F9). Ne dit rien de la vraie SERP. |
+| Google (`ezone 98 hybrid string setup`) | 2027-01-01 | — | Aucun résultat servi (« trouble accessing Google Search ») | — | Refus de fait, non contourné (F9). |
+| Outil de recherche de l'agent, à défaut (EN, `Yonex EZONE 98 best strings hybrid poly multi feel…`) | 2027-01-01 | 1-7 | tennisexpress.com, même fiche produit en plusieurs collections | Specs, prix, généralités sur l'hybride | Revendeur ; aucun couple pour ce cadre |
+| idem | 2027-01-01 | 8 | tenniscompanion.org/yonex-ezone-98 (ouverte) | Essai de la génération **2020** en Poly Tour Pro intégral à 52 lb ; conseille « combining a poly with a multifilament » ; liens affiliés | Le conseil n'est ni essayé ni chiffré ; pas la génération en vente |
+| idem | 2027-01-01 | 9 et 12 | tennis.com, J. Levey, 15/03/2025 (ouverte) | Essai de la 8e génération : RA 62, swingweight 318, cadre décrit comme amorti | Cordage et tension de l'essai non donnés |
+| idem (FR, `Yonex EZONE 98 quel cordage hybride…`) | 2027-01-01 | 1-5 | tenniswarehouse-europe.com (fiches, page d'essai), tennisexpress.com, racketsandrunners.ca | Specs, plage de tension | Aucune réponse à la question. Pages TWE non ouvertes (refus 406 du 10/10/2026) |
 
 ### Angle différenciant
 
-Ce que TSA peut dire et que les résultats ci-dessus ne disent pas (le bras, l'indice RCS, les données de la base) : …
+Personne, dans ce relevé, ne chiffre un hybride sur ce cadre. TSA le peut, et la réponse tient en trois constats (calculs du moteur `setupFirmnessIndex`, RA 63, base au 01/01/2027, **à refaire par le pigiste**) :
+
+1. **L'hybride abaisse l'indice par rapport au polyester intégral, d'une valeur qui dépend surtout du polyester.** À 24 kg dans les deux sens :
+
+   | Polyester / multifilament | Polyester intégral | Hybride, polyester en montants | Hybride, multifilament en montants | Multifilament intégral |
+   |---|---|---|---|---|
+   | Luxilon 4G / Wilson NXT | 38 | 33 | 32 | 26 |
+   | Tecnifibre Razor Code / X-One Biphase | 33 | 30 | 29 | 25 |
+   | Tecnifibre Ice Code / NRG2 | 31 | 28 | 28 | 24 |
+   | Luxilon ALU Power Soft / X-One Biphase | 28 | 27 | 26 | 25 |
+
+2. **Le cadre compte peu** : RA 63 contre 64, la raquette de référence du guide des hybrides, c'est au plus un point (Ice Code / NRG2 : 28 ici, 29 dans le guide). Le lecteur peut donc lire le guide pour le reste.
+3. **Le sens se choisit au jeu** : inversé, l'indice bouge de 0 à 2 points ; 1 kg de tension en vaut un demi.
+
+Sur les **sensations**, la réponse franche est : aucun essai publié de ce montage sur ce cadre n'a été trouvé à ce stade. L'article donne l'indice et le palier, puis dit quoi comparer soi-même (renvoi au protocole). Il n'invente aucun toucher, et n'attribue pas au cadre ce qu'un essai en polyester intégral décrit.
+
+Le couple Razor Code / X-One Biphase est le meilleur exemple à détailler : il passe de Ferme (30) à Standard (29) selon le sens, et le membre du forum cite « bi phase » en montants.
 
 ### Cannibalisation
 
 | Article existant | Requête proche | Décision (lier · fusionner · différencier) |
 |---|---|---|
-| | | |
+| `meilleures-raquettes-tennis-2026` / `best-tennis-racquets-2026` | « ezone 98 » (13e, RA 63, indice 31 en Head Lynx Tour à 22 kg) | **Mettre à jour** : support retenu. |
+| `montage-hybride-cordage-tennis` / `hybrid-tennis-string-setup` | « cordage hybride » | **Lier, ne pas répéter.** Il couvre déjà : définition, sens et frottement (§2), quatre familles (§3), méthode 60/40 et six hybrides à RA 64 (§4), écart de tension (§5), FAQ confort. La section n'apporte que l'EZONE 98 et la comparaison avec le polyester intégral. Non modifiable ici (PR #206). |
+| `cordage-mono-vs-multifilament` / `polyester-vs-multifilament-strings` | « multi ou poly » | Différencier ; non modifiable (PR #206). |
+| `bilan-materiel-tennis-2026` / `pro-tennis-equipment-2026-review` | « raquette Shelton », EZONE 98 en poly/poly | Lier pour le montage de Shelton ; différencier (actualité des pros). |
+| `comparer-deux-montages-cordage-tension` | « comparer deux cordages » | Lier pour l'essai à faire soi-même. |
+
+**Support confirmé.** Le guide des hybrides serait thématiquement plus proche, mais il raisonne volontairement hors cadre et la PR #206 le modifie. L'article des raquettes porte déjà le RA, l'indice et la fiche de l'EZONE 98. Réserve : après VCORE / Defyer, c'est la deuxième section consacrée à un modèle ; une troisième brouillerait la cible « meilleures raquettes » (voir Q-2 du §4).
 
 ### Balises proposées
 
-| | FR | EN |
-|---|---|---|
-| title (60 caractères au plus) | | |
-| meta description (155 au plus) | | |
-| H1 | | |
-| slug | | |
+**Inchangées** : title, meta, H1 et slugs FR et EN. Une section ne déplace pas la cible de la page. Écarts de longueur déjà connus, laissés à la revue du 2027-10-09. Le slug EN reste `best-tennis-racquets-2026` (celui de la feuille n'existe pas). Changent seulement : `dateModified` et date visible, sommaire, FAQ et `FAQPage` si la question ci-dessous est retenue.
 
 ### Plan proposé (H2, H3)
 
-1. …
+Nouvelle section **6**, après « VCORE 100 ou Defyer 100 » et avant « Votre bras d'abord » (qui devient 7, « Celles qui manquent » 8). Ancres existantes inchangées. Cible : 350 à 450 mots hors tableau, pas un second guide.
+
+1. H2 `id="ezone-98-hybride"` — FR « 6. EZONE 98 en hybride : quelle fermeté attendre ? » · EN `id="ezone-98-hybrid"` « 6. EZONE 98 With a Hybrid: How Firm Is It? » (casse à aligner sur les H2 de la page). Les deux premières phrases donnent la réponse chiffrée, montage nommé.
+   1. H3 Polyester intégral ou hybride : l'écart d'indice (tableau ci-dessus, paliers écrits ; **lien vers le configurateur ici**, avec la consigne de régler les deux curseurs à la même tension : il part de 24 / 22 kg)
+   2. H3 Multifilament en montants ou en travers ? (0 à 2 points ; renvoi au guide des hybrides pour le reste)
+   3. H3 Quelles sensations ? Ce que les essais ne disent pas (essais du cadre, cordage précisé ou non ; comparer soi-même ; montage de Shelton en exemple, poly/poly donc **pas** le montage de la question)
+2. FAQ (visible et `FAQPage` mot pour mot), une seule question : « Quel indice de fermeté pour une EZONE 98 en hybride ? » · « How firm is an EZONE 98 with a hybrid setup? »
+3. « L'essentiel » : une puce au plus, avec lien vers la section.
 
 ### Maillage
 
-- Entrants (articles existants qui pointeront vers celui-ci, avec l'ancre envisagée) : …
-- Sortants (lien vers le configurateur dans le corps, obligatoire ; fiches produit ; articles) : …
+- Entrants à poser dans cette PR (aucun n'est touché par #206) : `bilan-materiel-tennis-2026` et `pro-tennis-equipment-2026-review`, près du montage de Shelton (ancre « l'EZONE 98 en hybride multifilament / polyester » · « the EZONE 98 with a multifilament / polyester hybrid ») ; `comparer-deux-montages-cordage-tension` si une phrase s'y prête. Chaque article modifié doit passer `audit:blog-images`.
+- Entrants après la fusion de #206 : voir Q-1 du §4.
+- Sortants : configurateur (`/configurator` ; EN `/en/configurator`, jamais `noreferrer`) ; `/racquets/yonex-ezone-98` (EN `/en/racquets/yonex-ezone-98.html`) ; fiches des cordages du tableau ; `montage-hybride-cordage-tennis` / `hybrid-tennis-string-setup` ; `comparer-deux-montages-cordage-tension` et son jumeau EN s'il existe ; bilan 2026. Aucun lien d'achat.
 
 ### Questions de faits pour le pigiste
 
-- Q1. …
+- Q1. Fiche `yonex-ezone-98` (RA 63, 305 g, 98 in², 16x19, sans génération) : décrit-elle bien la 2025 (8e) ? RA, équilibre, swingweight par niveau. Tennis.com (L3) publie RA 62 et swingweight 318. L'avis du comité « RA 63-65 » n'a pas de source.
+- Q2. Refaire les indices du tableau à RA 63, à 22 et 24 kg (et 24 / 22, réglage de départ du configurateur), dans les deux sens, avec paliers. Les huit rigidités sont-elles toutes alignées TWU (†) ?
+- Q3. Étendue sur tous les couples polyester / multifilament mesurés à RA 63 et 24 kg. Mon calcul : 556 couples, indices 23 à 33, de 0 à 7 points sous le polyester intégral. Il ne retient que les 54 cordages au statut `appliquee`, alors que le guide des hybrides en compte 62 et 665 couples : **ne pas citer 556** avant d'avoir repris la même définition.
+- Q4. Plage de tension recommandée par Yonex pour l'EZONE 98, en L0 (un extrait de recherche attribue 20-27 kg à TWE : non vérifié). www.yonex.com se lit ; us.yonex.com exige Web Bot Auth.
+- Q5. Existe-t-il un essai publié de l'EZONE 98 en multifilament / polyester, dans un sens ou l'autre, avec couple et tension ? Sinon, l'écrire en « introuvable ».
+- Q6. Les trois vidéos de la ligne : cordage et tension dits, génération, intérêt déclaré (Rackets & Runners, revendeur ; TennCom, liens affiliés). TennCom change-t-il bien cordage, tension et plomb à la fois ?
+- Q7. Shelton : reprendre FA24 du dossier `bilan-materiel-tennis-2026` (EZONE 98, Poly Tour Rev / Poly Tour Pro, 54/57 lb, Tennisnerd, 12/11/2026). Toujours vrai au 01/01/2027 ? Réserve F4 sur le cadre.
 
 ### Visuels suggérés
 
-- Couverture : …
-- Corps : … (schéma, graphique tiré de la base, photo légendée)
+- Couverture : inchangée.
+- Corps, prioritaire : graphique par script (voie 2), un trait par couple, du multifilament intégral au polyester intégral, les deux hybrides marqués dessus ; bandes des paliers, seuils 32 et 35 ; RA 63, 24 kg, date de la base en légende. FR en kg, EN en lb et kg. `build-hybride-figures.mts` est le point de départ.
+- Corps, avec le passage sur Shelton : une vraie photo de lui en match sous licence (Wikimedia Commons), légende qui, où, quand (charte §4, attendue quand on parle d'un joueur). Aucune n'est dans `CREDITS.md`. Sans photo libre, garder la phrase et le dire au §3.
 
 ---
 
@@ -164,8 +202,8 @@ rédacteur note ici le prompt employé, puis le recopie dans `CREDITS.md`.
 
 ## 4. Questions ouvertes
 
-- **Q-1** · de `<agent>` à `<agent>` · AAAA-MM-JJ — …
-  - → `<agent>`, AAAA-MM-JJ : … (fait n° …)
+- **Q-1** · de `tsa-acquisition` à l'orchestrateur · 2027-01-01 — Après la fusion de la PR #206, poser dans `montage-hybride-cordage-tennis` §4 et `hybrid-tennis-string-setup` §4 un lien vers `#ezone-98-hybride` / `#ezone-98-hybrid` (ancre « le même calcul sur une EZONE 98 » · « the same calculation on an EZONE 98 »). Rien à faire avant.
+- **Q-2** · de `tsa-acquisition` à l'orchestrateur, pour Pierre · 2027-01-01 — Support confirmé pour cette ligne. Pour les suivantes : ne plus ajouter de section consacrée à un seul modèle dans cet article (ce serait la troisième) et prévoir un autre support. Non bloquant.
 
 ---
 
@@ -224,4 +262,4 @@ Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ## 7. Journal
 
-- AAAA-MM-JJ · `<agent>` — ce qui a été fait. RELAIS → …
+- 2027-01-01 · `tsa-acquisition` — brief SEO (§1) : support confirmé, section 6 courte, balises inchangées, mise à jour planifiée confirmée au 2027-10-09. Bing et Google n'ont servi aucun résultat au client automatisé (non contourné). Fil du forum ouvert : il ne pose pas la question telle que la ligne la formule. Indices calculés avec le moteur, à refaire par le pigiste. Q-1 et Q-2 au §4. RELAIS → `tsa-pigiste`.
