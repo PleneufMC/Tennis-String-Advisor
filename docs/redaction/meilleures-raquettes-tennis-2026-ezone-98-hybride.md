@@ -316,6 +316,7 @@ Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octob
 - **R-3** · de `tsa-redacteur` · 2027-01-01 — Q-3 appliquée : ni le membre du forum, ni Tennis.com, ni 556 ne figurent dans l'article (le fil du forum n'est pas cité du tout).
 - **Q-5** · de `tsa-redacteur` à `tsa-acquisition` · 2027-01-01 — À reporter dans le `<head>` des deux articles, non touché ici : (a) `dateModified` du JSON-LD et `article:modified_time` s'il existe, au `2027-01-01` ; (b) `FAQPage` : ajouter la cinquième question, mot pour mot depuis la page (« Quel indice de fermeté pour une EZONE 98 en hybride ? » ; « How firm is an EZONE 98 with a hybrid setup? ») ; (c) `sitemap.ts`, `modified` des deux slugs au `2027-01-01` (`audit:jsonld` compare) ; (d) durée de lecture passée de 14 à 16 min dans les deux articles : la carte des deux index dit encore 14 min (fichiers aussi modifiés par #206, se limiter à cette ligne). Les deux bilans 2026 ne gagnent qu'un lien, sans chiffre : leurs dates ne bougent pas.
 - **Q-6** · de `tsa-redacteur` à `tsa-pigiste` · 2027-01-01 — À vérifier en priorité : la traduction de « slightly plusher » par « légèrement plus moelleuse » (F13), et « nous n'avons trouvé aucun essai publié… » (Q5).
+- **R-6** · de `tsa-pigiste` · 2027-01-01 — (a) « Légèrement plus moelleuse » traduit justement « slightly plusher ». C'est l'attribution qui ne va pas : l'avis est celui d'un seul testeur (C-2, §5). (b) « Nous n'avons trouvé aucun essai publié… » est conforme, parce que daté et limité au couple et à la tension publiés.
 - **R-5** · de `tsa-acquisition` · 2027-01-01 — Q-5 appliquée en entier (a à d), commit `81559af`. Dates des bilans inchangées : d'accord, motif au §6.
 - **Q-7** · de `tsa-acquisition` à l'orchestrateur · 2027-01-01 — Après la fusion de #206, et hors de cette PR : remettre dans l'ordre de la règle les cartes de même date de publication (groupe du 2026-10-09, FR et EN), dont les deux de cet article. Non bloquant.
 
@@ -369,18 +370,129 @@ cordage yonex-poly-tour-pro               | type            | Polyester    | FR/
 Sortie de `npm run redaction:valeurs -- docs/redaction/<slug-fr>.md` :
 
 ```
-(coller la sortie)
+> tennis-string-advisor@2.10.0 redaction:valeurs
+> npx --yes tsx scripts/redaction/verifier-valeurs.mts docs/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride.md
+
+  OK    raquette yonex-ezone-98 | ra | 63
+  OK    cordage luxilon-4g | rigidite | 286,9
+  OK    cordage luxilon-4g | rigidite | 286.9
+  OK    cordage luxilon-4g | type | Polyester
+  OK    cordage tecnifibre-razor-code | rigidite | 242,9
+  OK    cordage tecnifibre-razor-code | rigidite | 242.9
+  OK    cordage tecnifibre-razor-code | type | Polyester
+  OK    cordage tecnifibre-ice-code | rigidite | 221,2
+  OK    cordage tecnifibre-ice-code | rigidite | 221.2
+  OK    cordage tecnifibre-ice-code | type | Polyester
+  OK    cordage luxilon-alu-power-soft | rigidite | 197,7
+  OK    cordage luxilon-alu-power-soft | rigidite | 197.7
+  OK    cordage luxilon-alu-power-soft | type | Polyester
+  OK    cordage wilson-nxt | rigidite | 173,7
+  OK    cordage wilson-nxt | rigidite | 173.7
+  OK    cordage wilson-nxt | type | Multifilament
+  OK    cordage tecnifibre-x-one-biphase | rigidite | 166,9
+  OK    cordage tecnifibre-x-one-biphase | rigidite | 166.9
+  OK    cordage tecnifibre-x-one-biphase | type | Multifilament
+  OK    cordage tecnifibre-nrg2 | rigidite | 164
+  OK    cordage tecnifibre-nrg2 | rigidite | 164
+  OK    cordage tecnifibre-nrg2 | type | Multifilament
+  OK    rcs yonex-ezone-98 + luxilon-4g @ 24 | rcs | 38
+  OK    rcs yonex-ezone-98 + tecnifibre-razor-code @ 24 | rcs | 33
+  OK    rcs yonex-ezone-98 + tecnifibre-ice-code @ 24 | rcs | 31
+  OK    rcs yonex-ezone-98 + luxilon-alu-power-soft @ 24 | rcs | 28
+  OK    rcs yonex-ezone-98 + wilson-nxt @ 24 | rcs | 26
+  OK    rcs yonex-ezone-98 + tecnifibre-x-one-biphase @ 24 | rcs | 25
+  OK    rcs yonex-ezone-98 + tecnifibre-nrg2 @ 24 | rcs | 24
+  OK    cordage yonex-poly-tour-rev | type | Polyester
+  OK    cordage yonex-poly-tour-pro | type | Polyester
+
+31 valeur(s) contrôlée(s), 0 écart(s)
 ```
+
+Code de sortie : 0.
+
+Sortie de `npx --yes tsx scripts/blog-covers/build-ezone-98-hybride-figure.mts --check` (code 0) :
+
+```
+  OK    public/blog/meilleures-raquettes-tennis-2026.html : bloc « tableau » conforme à la base
+  OK    public/blog/meilleures-raquettes-tennis-2026.html : bloc « graphique » conforme à la base
+  OK    public/en/blog/best-tennis-racquets-2026.html : bloc « tableau » conforme à la base
+  OK    public/en/blog/best-tennis-racquets-2026.html : bloc « graphique » conforme à la base
+
+blocs et phrases conformes à la base
+```
+
+**Recalcul indépendant (2027-01-01).** Formule réécrite en Python, rigidités lues dans `src/data/`, puis appel direct à `setupFirmnessIndex`, sans passer par le script du graphique. Les deux donnent les mêmes valeurs :
+
+| Couple, RA 63 | Intégral | Polyester en montants | Multifilament en montants | Multifilament intégral | À 24/22 kg, deux sens |
+|---|---|---|---|---|---|
+| 4G / NXT | 38 (37,90) | 33 (32,96) | 32 (31,72) | 26 (25,55) | 32 · 31 |
+| Razor Code / X-One Biphase | 33 (33,10) | 30 (29,78) | 29 (28,95) | 25 (24,81) | 29 · 28 |
+| Ice Code / NRG2 | 31 (30,73) | 28 (28,23) | 28 (27,61) | 24 (24,49) | 28 · 27 |
+| ALU Power Soft / X-One Biphase | 28 (28,17) | 27 (26,82) | 26 (26,49) | 25 (24,81) | 26 · 26 |
+
+Entre parenthèses, la valeur avant arrondi. Balayage Python : 46 polyesters, 15 multifilaments, 665 couples, baisse de 0 à 7, inversion de 0 à 2.
 
 ### Affirmations
 
 | # | Phrase de l'article (FR · EN) | Fait n° | Conforme | Correction demandée |
 |---|---|---|---|---|
+| A1 | Puce de verdict : 24 kg, quatre couples, 26 à 33, 1 à 6 points sous le polyester intégral | F5 | oui, FR et EN | — |
+| A2 | Ouverture : 30, « ferme », Razor Code / X-One Biphase, contre 33 ; 1 à 6 points | F5 | oui, FR et EN | — |
+| A3 | Tableau : 20 indices, 20 paliers, 7 rigidités †, RA 63, 24 kg (52,9 lb) | F5, F7 | oui, FR et EN | — |
+| A4 | « Plus les deux cordages diffèrent en rigidité, plus l'indice baisse » ; 5 points, puis un seul | F5 | oui avant arrondi | S-3 |
+| A5 | 665 couples, 0 à 7 points | F8 | oui, FR et EN | — |
+| A6 | 4G / NXT à 33 ou 32, ferme, au seuil 32 ou au-dessus | F5, F10 | oui ; constat, sans public de santé (F7) | — |
+| A7 | ALU Power Soft intégral 28, moins que le Razor Code en hybride (30 ou 29) | F5 | oui, FR et EN | — |
+| A8 | Graphique, `<title>` et légende, FR et EN | F5 | oui : 16 valeurs, positions sur l'axe, bandes et seuils 32 / 35 justes ; rendu regardé hors navigateur | — |
+| A9 | Configurateur : départ 24 / 22 kg, 29 au lieu de 30, libellé du second cordage | F5 ; `configurator/page.tsx`, `i18n/configurator.ts` | oui, FR et EN | — |
+| A10 | Inversion : 0 ou 1 point sur les quatre couples, jamais plus de 2 sur 665 ; 30 puis 29 | F5, F9 | oui | S-4 (syntaxe EN) |
+| A11 | « nous n'avons trouvé aucun essai publié… » · « we have found no published playtest… » | Q5, « Introuvable » | oui, daté et limité à notre recherche | — |
+| A12 | « Tennis Warehouse, revendeur, juge la version 2025 "légèrement plus moelleuse"… » | F13, page rouverte | **non** : impression d'**un** testeur (Troy), pas un jugement du revendeur | **C-2** |
+| A13 | TennisCompanion : conseil d'associer les deux, essai de la 2020 en polyester intégral | F12, page rouverte | oui, mais tait que l'auteur préfère le polyester | S-1 |
+| A14 | Shelton : « le Poly Tour Rev et le Poly Tour Pro, à 54 et 57 lb » | F18, F19, deux pages rouvertes | **non** : se lit Rev 54, Pro 57 ; la source citée (30/11) dit l'inverse | **C-1** |
+| A15 | Shelton : EZONE 98, deux polyesters, réserve sur le cadre | F18, F4 de la charte | oui, FR et EN ; aucune spec du commerce prêtée au joueur | — |
+| A16 | Photo : Ben Shelton, Bâle, 29/10/2026, Peter Arnold, CC BY-SA 4.0, recadrée | I2, page rouverte | oui : lien de licence, mention de recadrage, `CREDITS.md` ; `alt` conforme à l'image | — |
+| A17 | FAQ visible et `FAQPage` : 26 à 33, 30, 29, 33 | F5 | oui, FR et EN | S-5 (EN) |
+| A18 | Sources : RA 63 mesuré, février 2025 ; sept cordages ; dates | F1, F7, F12, F18 | oui, FR et EN | — |
+| A19 | Puce des deux bilans : hybride de Shelton à deux polyesters, lien vers la section | F18 | oui ; ancres exactes | — |
+
+**Corrections bloquantes**
+
+- **C-1** (A14, F19). Tennisnerd écrit « PT Rev / PT Pro (54/57 lbs) » le 12/11 et « PolyTour Rev at 57 lbs and […] PolyTour Pro at 54 lbs » le 30/11. L'énumération parallèle attribue malgré elle.
+  - FR : « il associe deux polyesters, le Poly Tour Rev et le Poly Tour Pro, l'un à 54 lb (24,5 kg), l'autre à 57 lb (25,9 kg) : ses relevés du 12 et du 30 novembre ne donnent pas le même ordre. »
+  - EN : « he combines two polyesters, Poly Tour Rev and Poly Tour Pro, one at 54 lb (24.5 kg), the other at 57 lb (25.9 kg): its November 12 and November 30 reports do not give the same order. »
+- **C-2** (A12, F13). La phrase source est à la première personne : « I would say this 2025 edition feels slightly plusher ». La comparaison à cordage et tension identiques est du même testeur.
+  - FR : « Un testeur de Tennis Warehouse, revendeur, trouve la version 2025 « légèrement plus moelleuse » que la 2022, à cordage et tension identiques (février 2025). La page ne nomme ni l'un ni l'autre. »
+  - EN : « One playtester at Tennis Warehouse, a retailer, finds the 2025 version "slightly plusher" than the 2022, with the same string at the same tension (February 2025). The page names neither. »
+
+**Corrections de style ou de précision, non bloquantes**
+
+- **S-1** (A13). La page dit « a poly would be my preferred type of string with this racquet ». FR : « voit dans l'association polyester / multifilament une « excellente option », mais préfère le polyester et a essayé la version 2020 en polyester intégral. » EN : « calls combining a polyester with a multifilament "an excellent option", but prefers polyester and tested the 2020 version with full polyester. »
+- **S-2** (F11). Le guide des hybrides est à RA 64 : Ice Code / NRG2 y vaut 29 et 28, ici 28 et 28 ; ALU Power Soft / X-One Biphase y vaut 27 et 27, ici 27 et 26. Ce n'est pas une contradiction, mais rien ne le dit. Après le lien du guide, FR : « Ses exemples sont calculés avec une raquette de RA 64 : le même montage y donne le même indice ou un point de plus. » EN : « Its examples use a racquet with an RA of 64: the same setup gives the same index there, or one point more. »
+- **S-3** (A4). Razor Code et Ice Code baissent tous deux de 3 points, pour des écarts de 76 et 57 lb/in. FR : « plus l'indice baisse, avant arrondi : » · EN : « the more the index drops, before rounding: ».
+- **S-4** (A10). EN : « removes 0 or 1 point on these four pairs, and never more than 2 across the 665 » au lieu de « never **by** more than 2 ». Le motif attendu par `--check` (`never by more than`) est à changer en même temps.
+- **S-5** (A17). EN : « on our EZONE 98 product page » laisse croire que la fiche affiche ces indices. « Example, with the EZONE 98 in our database (RA 63): » ; le `FAQPage` suit mot pour mot.
+- **S-6**. FR, nouvelle section : une vingtaine d'espaces ordinaires devant « : », « ? » ou un guillemet fermant (charte §5 : insécables). Le reste de l'article a le même défaut, antérieur.
+
+**Cohérence.** Aucune contradiction avec le reste de l'article : EZONE 98 à RA 63 et 31 (Head Lynx Tour, 22 kg) au classement, recalculé. Guide des hybrides : valeurs à RA 64, écarts expliqués (S-2), 665 couples et étendue 0 à 7 identiques. Parité FR / EN : mêmes faits, mêmes chiffres. Conversions : 24 kg = 52,9 lb, 22 kg = 48,5 lb, 54 lb = 24,5 kg, 57 lb = 25,9 kg, toutes justes. F5 et F6 : rien à signaler. F7 : aucun effet sur la santé, aucun avis conditionné par un état de santé ; `audit:claims` sans constat sur ces articles. F11 : dates présentes.
+
+**Conclusion : non conforme en l'état. Deux corrections bloquantes (C-1, C-2), six de précision (S-1 à S-6). Aucun chiffre d'indice n'est à corriger.** C-1 et C-2 appliquées telles quelles, l'article est conforme ; toute autre formulation repasse ici.
 
 ### Test de glissance
 
 | Affirmation contestable | Par qui (fabricant · cordeur · médecin) | Défense (fait n°) ou « sans défense » |
 |---|---|---|
+| L'hybride baisse l'indice de 1 à 6 points | cordeur : un hybride ne se réduit pas à deux rigidités | F5 ; dit « estimation » sous le tableau, dans la légende et dans la FAQ |
+| « L'indice tranche peu » entre les deux sens | cordeur : le sens change nettement le jeu | F9 ; la phrase porte sur l'indice seul et renvoie au guide pour ce que fait chaque sens |
+| « L'hybride ne garantit pas un montage souple » (4G / NXT à 33 ou 32) | fabricant (Luxilon, Wilson) | F5, F7 : deux rigidités †, montage nommé |
+| « Changer de polyester peut compter davantage » | fabricant, cordeur | F5 : 28 contre 30 ou 29 ; « peut », deux exemples nommés |
+| Rigidité du Razor Code, 242,9 | fabricant (Tecnifibre) : la 1,25 est mesurée plus souple | F7 ; la note dit « celle de la jauge la plus rigide mesurée » |
+| « nous n'avons trouvé aucun essai publié » | testeur qui en aurait publié un | Q5 : borné à notre recherche et au 1er janvier 2027 |
+| « Tennis Warehouse […] juge » | Tennis Warehouse | **sans défense telle quelle** : C-2 |
+| TennisCompanion « conseille » l'hybride | l'auteur du site | F12 : « an excellent option » ; précision S-1 |
+| Tensions de Shelton | cordeur, Yonex | **sans défense telle quelle** : C-1 |
+| Cadre de Shelton | Yonex | F18 : source datée, réserve écrite |
+| Position par rapport au seuil bras sensible (32) | médecin | F10 : constat sur l'indice, aucun effet annoncé, renvoi vers un professionnel de santé en cas de douleur persistante |
 
 ---
 
@@ -436,3 +548,4 @@ Il n'existe pas d'`audit:index-blog` ni de contrôle de sitemap séparé : les d
 - 2027-01-01 · `tsa-pigiste` — dossier de faits (§2, F1 à F20, tableaux A à C) et iconographie (§3). Indices refaits avec le moteur : les 16 valeurs du brief sont justes ; 665 couples, pas 556. RA 63 confirmé par TWU, aucun écart avec la base. Essai de l'EZONE 98 en multifilament / polyester : introuvable. Photos de Shelton, Bâle 29/10/2026, CC BY-SA 4.0. Hôtes non lus : www.yonex.com (Web Bot Auth), tennis.com (robots d'Anthropic interdits) ; racketsandrunners.ca (Web Bot Auth), pages produit non ouvertes. Q-3 et Q-4 au §4. RELAIS → `tsa-redacteur`.
 - 2027-01-01 · `tsa-redacteur` — section 6 FR et EN (tableau et graphique générés, photo de Ben Shelton), sommaire FR (la page EN n'en a pas), sections suivantes renumérotées 7 et 8 (ancres inchangées, aucun renvoi interne vers leurs numéros), FAQ visible, une puce de verdict, sources, date visible. Lien entrant posé dans les deux bilans 2026. Écarts au brief : lien entrant non posé dans `comparer-deux-montages-cordage-tension`, aucune phrase ne s'y prête sans détour ; plage de tension du cadre (F4) laissée de côté pour tenir la longueur ; ajout du constat « changer de polyester peut compter davantage que passer à l'hybride » (tableau A). Tension de Shelton écrite « à 54 et 57 lb » sans attribuer (F19). Hyper-G / Vanquish laissé de côté (quatre couples suffisent). `<head>`, sitemap et index non touchés : Q-5. Build complet non lancé (étape 6). RELAIS → `tsa-pigiste` (fact-check) et `tsa-acquisition` (passe on-page), en parallèle.
 - 2027-01-01 · `tsa-acquisition` — passe on-page (§6) : `dateModified`, `article:modified_time`, `FAQPage` (cinquième question, FR et EN), sitemap et durée de lecture des deux cartes (commit `81559af`). Balises, ordre des index et dates des bilans inchangés. Cinq contrôles verts ; aucun conflit simulé avec #206 ni avec `main`. Deux propositions, P-1 et P-2. Q-5 close, Q-7 ouverte. RELAIS → `tsa-redacteur`.
+- 2027-01-01 · `tsa-pigiste` — fact-check et test de glissance (§5), FR et EN. Indices recalculés par deux voies indépendantes du script : tous justes ; `redaction:valeurs` 31 valeurs, 0 écart ; `--check` conforme. Cinq pages rouvertes (Tennis Warehouse, TennisCompanion, deux Tennisnerd, Commons). Deux corrections bloquantes : tensions de Shelton attribuées à l'envers de la source citée (C-1), avis d'un testeur prêté au revendeur (C-2) ; six de précision (S-1 à S-6). R-6 au §4. Non vérifié : rendu dans un navigateur. RELAIS → `tsa-redacteur` (étape 5).
