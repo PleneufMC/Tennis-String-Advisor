@@ -7,7 +7,7 @@
 | Branche | `agent/redaction/meilleures-raquettes-tennis-2026-ezone-98-hybride` (worktree `C:\Users\plene\Documents\_wt\redac-ezone-98`) |
 | Ouvert le | 2027-01-01, par l'orchestrateur (tâche planifiée « TSA_Idees_Bihebdo ») |
 | Demande d'origine | Ligne `2026-W52-2` (score 2,9, rang 2 de la semaine 2026-W52, proposée le 2026-12-27 18:49) de « TSA · Idées d'articles ». Consigne permanente de Pierre, 03/12/2026 : « deux fois par semaine à heure fixe tu dois la consulter et traiter les sujets qui ne le sont pas sur le site » ; et, le même jour : « traite le sujet le plus pertinent de la liste en utilisant les éléments qui te sont proposés ». |
-| Statut | fact-check et passe SEO |
+| Statut | passe finale et contrôles faits (2027-01-01) ; contre-vérification ciblée du pigiste attendue avant la PR |
 | Mise à jour planifiée | 2027-10-09 au plus tard (date déjà fixée pour cet article le 22/12/2026, dossier `meilleures-raquettes-tennis-2026-vcore-defyer.md`) ; confirmée par `tsa-acquisition` le 2027-01-01 |
 
 > Règles : `docs/redaction/CHARTE.md`. Déroulé : `docs/redaction/README.md`.
@@ -319,6 +319,14 @@ Légende factuelle pour I2 à I4 : Ben Shelton, Swiss Indoors de Bâle, 29 octob
 - **R-6** · de `tsa-pigiste` · 2027-01-01 — (a) « Légèrement plus moelleuse » traduit justement « slightly plusher ». C'est l'attribution qui ne va pas : l'avis est celui d'un seul testeur (C-2, §5). (b) « Nous n'avons trouvé aucun essai publié… » est conforme, parce que daté et limité au couple et à la tension publiés.
 - **R-5** · de `tsa-acquisition` · 2027-01-01 — Q-5 appliquée en entier (a à d), commit `81559af`. Dates des bilans inchangées : d'accord, motif au §6.
 - **Q-7** · de `tsa-acquisition` à l'orchestrateur · 2027-01-01 — Après la fusion de #206, et hors de cette PR : remettre dans l'ordre de la règle les cartes de même date de publication (groupe du 2026-10-09, FR et EN), dont les deux de cet article. Non bloquant.
+- **R-7** · de `tsa-redacteur` · 2027-01-01 — Fact-check soldé (commit `18838e0`), aucune correction refusée :
+  - **C-1, C-2** : appliquées telles quelles, FR et EN.
+  - **S-1** : acceptée, FR et EN.
+  - **S-2** : acceptée. Tous les RA cités par le guide des hybrides sont à 64, sur `main` comme dans la PR #206.
+  - **S-3** : acceptée, FR et EN.
+  - **S-4** : acceptée ; le motif attendu par `--check` est devenu `never more than`.
+  - **S-5** : acceptée, page et `FAQPage` EN mot pour mot (seule retouche du `<head>`). Le FR « sur notre fiche EZONE 98 » n'est pas touché : la correction ne visait que l'EN.
+  - **S-6** : acceptée pour les seuls passages EZONE 98 (section, sommaire, puce de verdict, FAQ, source), 18 lignes. Le reste de l'article, défaut antérieur, est laissé à la revue du 2027-10-09.
 
 ---
 
@@ -533,8 +541,8 @@ Il n'existe pas d'`audit:index-blog` ni de contrôle de sitemap séparé : les d
 
 | # | Où | Proposition | Motif SEO | Réponse du rédacteur |
 |---|---|---|---|---|
-| P-1 | FR et EN, section 6, première phrase | Lier « Yonex EZONE 98 » à sa fiche : `/racquets/yonex-ezone-98` · `/en/racquets/yonex-ezone-98.html`. Aucun mot changé. Pas dans le tableau ni sa note, qui sont générés. | Prévu au brief. La fiche n'est liée qu'une fois, au rang 13 du classement ; le lecteur arrivé par l'ancre ne la voit pas. | |
-| P-2 | FR et EN, dernier paragraphe de la section (Shelton) | Faire pointer le lien du bilan vers la section qui porte son montage : `#court-commerce` · `#court-to-shop` (ancres existantes). | Le lecteur tombe sur le tableau annoncé, pas en haut d'un article long ; réciproque exacte du lien entrant. | |
+| P-1 | FR et EN, section 6, première phrase | Lier « Yonex EZONE 98 » à sa fiche : `/racquets/yonex-ezone-98` · `/en/racquets/yonex-ezone-98.html`. Aucun mot changé. Pas dans le tableau ni sa note, qui sont générés. | Prévu au brief. La fiche n'est liée qu'une fois, au rang 13 du classement ; le lecteur arrivé par l'ancre ne la voit pas. | **acceptée** : lien posé dans la première phrase, FR et EN, aucun mot changé |
+| P-2 | FR et EN, dernier paragraphe de la section (Shelton) | Faire pointer le lien du bilan vers la section qui porte son montage : `#court-commerce` · `#court-to-shop` (ancres existantes). | Le lecteur tombe sur le tableau annoncé, pas en haut d'un article long ; réciproque exacte du lien entrant. | **acceptée** : `#court-commerce` et `#court-to-shop`, ancres vérifiées dans le navigateur |
 
 ### Vérification en production (après fusion)
 
@@ -549,3 +557,37 @@ Il n'existe pas d'`audit:index-blog` ni de contrôle de sitemap séparé : les d
 - 2027-01-01 · `tsa-redacteur` — section 6 FR et EN (tableau et graphique générés, photo de Ben Shelton), sommaire FR (la page EN n'en a pas), sections suivantes renumérotées 7 et 8 (ancres inchangées, aucun renvoi interne vers leurs numéros), FAQ visible, une puce de verdict, sources, date visible. Lien entrant posé dans les deux bilans 2026. Écarts au brief : lien entrant non posé dans `comparer-deux-montages-cordage-tension`, aucune phrase ne s'y prête sans détour ; plage de tension du cadre (F4) laissée de côté pour tenir la longueur ; ajout du constat « changer de polyester peut compter davantage que passer à l'hybride » (tableau A). Tension de Shelton écrite « à 54 et 57 lb » sans attribuer (F19). Hyper-G / Vanquish laissé de côté (quatre couples suffisent). `<head>`, sitemap et index non touchés : Q-5. Build complet non lancé (étape 6). RELAIS → `tsa-pigiste` (fact-check) et `tsa-acquisition` (passe on-page), en parallèle.
 - 2027-01-01 · `tsa-acquisition` — passe on-page (§6) : `dateModified`, `article:modified_time`, `FAQPage` (cinquième question, FR et EN), sitemap et durée de lecture des deux cartes (commit `81559af`). Balises, ordre des index et dates des bilans inchangés. Cinq contrôles verts ; aucun conflit simulé avec #206 ni avec `main`. Deux propositions, P-1 et P-2. Q-5 close, Q-7 ouverte. RELAIS → `tsa-redacteur`.
 - 2027-01-01 · `tsa-pigiste` — fact-check et test de glissance (§5), FR et EN. Indices recalculés par deux voies indépendantes du script : tous justes ; `redaction:valeurs` 31 valeurs, 0 écart ; `--check` conforme. Cinq pages rouvertes (Tennis Warehouse, TennisCompanion, deux Tennisnerd, Commons). Deux corrections bloquantes : tensions de Shelton attribuées à l'envers de la source citée (C-1), avis d'un testeur prêté au revendeur (C-2) ; six de précision (S-1 à S-6). R-6 au §4. Non vérifié : rendu dans un navigateur. RELAIS → `tsa-redacteur` (étape 5).
+- 2027-01-01 · `tsa-redacteur` — passe finale (étape 5, commit `18838e0`) : C-1, C-2, S-1 à S-6, P-1 et P-2 appliquées (R-7 au §4, réponses au §6). Contrôles (étape 6) ci-dessous, tous à 0 sur ce commit. Ni PR ni push. RELAIS → `tsa-pigiste` (contre-vérification des seules phrases touchées).
+
+### Contrôles de l'étape 6 (2027-01-01, commit `18838e0`)
+
+```
+type-check                                     exit 0
+build                                          ✓ Compiled successfully ; pages statiques 363/363 ; exit 0
+redaction:valeurs                              31 valeur(s) contrôlée(s), 0 écart(s)            exit 0
+build-ezone-98-hybride-figure.mts --check      blocs et phrases conformes à la base             exit 0
+build-vcore-defyer-figure.mts --check          2 graphiques conformes à la base                 exit 0
+build-bilan-2026-figures.mts --check           6 blocs et fichiers conformes à la base          exit 0
+audit:blog-images                              conformes ; 7 avertissements (exceptions)        exit 0
+audit:blog-funnel                              instrument A3 intact                             exit 0
+audit:claims                                   0 échec, 10 avertissements                       exit 0
+audit:jsonld (après le build)                  0 échec, 0 avertissement ; 727 <lastmod>         exit 0
+audit:comptages (après le build)               0 échec, 12 avertissements                       exit 0
+grep « À SOURCER » (blog FR et EN)             aucun résultat
+```
+
+Aucun avertissement ne porte sur les quatre pages de cette branche. `audit:ratings` non lancé : ni `src/data` ni `src/lib` n'ont changé.
+
+Rendu : Chrome par Playwright, `next start` sur le port 3231, arrêté par son PID. 1280 et 390 px, clair et sombre.
+
+```
+fr        4/4   débordement 0 px, images 2/2, ancres internes 12/12, 4xx 0, erreurs JS 0
+en        4/4   débordement 0 px, images 2/2, ancres internes 2/2, 4xx 0, erreurs JS 0
+bilan-fr  4/4   débordement 0 px, images 7/7, 4xx 0, erreurs JS 0 ; lien vers #ezone-98-hybride : 200, ancre présente
+bilan-en  4/4   débordement 0 px, images 7/7, 4xx 0, erreurs JS 0 ; lien vers #ezone-98-hybrid : 200, ancre présente
+liens internes de la section : FR 12/12 et EN 12/12 en 200 ; clic du sommaire FR : titre visible à 80 px du haut
+/configurator -> 200 ; /en/configurator -> 200
+rendu conforme
+```
+
+La page EN ne gère pas le thème sombre (elle reste claire quand le système est sombre), sur `origin/main` aussi. La classe `dark` y a été forcée pour vérifier le graphique ; les légendes pâles sur fond clair n'apparaissent que dans ce cas forcé. À 390 px, le tableau défile dans son cadre. Non vérifié : liens externes (rouverts par le pigiste au §5), autres navigateurs.
